@@ -114,4 +114,4 @@ func _letters() -> void:
 	face.draw_rect(Rect2(s.x * 0.070, s.y * 0.345, w * 0.985, 5), Color(Game.ORANGE, a))
 	face.draw_string(Game.font("bold"), Vector2(s.x * 0.070, s.y * 0.418), "HOUR SEVEN", HORIZONTAL_ALIGNMENT_LEFT, -1, int(s.y * 0.062), Color(Game.ORANGE, a))
 	face.draw_string(Game.font("text"), Vector2(s.x * 0.070, s.y * 0.95), "Created by Ian Whittington     WhitCo Productions", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(Game.CREAM, 0.55 * a))
-	face.draw_string(Game.font("mono"), Vector2(s.x * 0.90, s.y * 0.95), "build 1", HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Color(Game.CREAM, 0.4 * a))
+	face.draw_string(Game.font("mono"), Vector2(s.x * 0.90, s.y * 0.95), "build %d" % int(Game.read_json("res://data/build.json").build), HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Color(Game.CREAM, 0.4 * a))

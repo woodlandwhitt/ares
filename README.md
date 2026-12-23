@@ -2,6 +2,8 @@
 
 A cinematic first-person sci-fi adventure for Android, from Ian Whittington's animated series **ARES**. Seven animals are sold to the public as goodwill ambassadors to Mars. Nobody tells them it's a rescue mission. The voice in your helmet may not belong to whoever it says it does.
 
+**Play it on Android:** [download the latest build](https://github.com/woodlandwhitt/ares/releases/latest/download/ARES.apk) and open it on your phone.
+
 **The rule:** while anyone is on the radio, the empty suits walk toward the nearest voice. When the air is quiet, they don't move at all.
 
 ## What's here
@@ -18,4 +20,12 @@ A cinematic first-person sci-fi adventure for Android, from Ian Whittington's an
     tools/check.sh                                                               # every script loads
     tools/shot.sh out.jpg tests/stage.tscn crew                                  # a photograph from the phone's renderer
 
-Every push to `main` builds an APK and publishes it as a release.
+Every push to `main` has robots play the game, then builds an APK and publishes it as a release.
+
+## Signing
+
+The signing key is never in the code. Builds use the repository secrets `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD` and `KEY_ALIAS` if they exist. Until then they use a throwaway test key kept in the build cache. If that key is ever replaced, Android will ask for the old copy to be uninstalled first. Add the secrets before the game goes on a store.
+
+## Rights
+
+ARES, its characters and its story belong to Ian Whittington. All rights reserved. Third-party work keeps its own licence: see `CREDITS.md`.

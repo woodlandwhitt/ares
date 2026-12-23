@@ -1,21 +1,29 @@
 name: Build APK
-# Every push to main builds the next numbered release (build-N) with its APK.
-# A pull request builds a test APK only, kept on the run's page as an artifact.
+# Every push to main builds the next numbered release (build-N), with its APK at
+# https://github.com/woodlandwhitt/ares/releases/latest/download/ARES.apk
 on:
   push:
     branches: [main]
-    paths: ['game/**', 'android/**', '.github/workflows/apk.yml']
-  pull_request:
-    paths: ['game/**', 'android/**', '.github/workflows/apk.yml']
+    paths: ['game/**', '.github/workflows/apk.yml']
   workflow_dispatch:
+  schedule:
+    - cron: '23 9 * * 1,4'       # only keeps the test signing key from expiring; builds nothing
 permissions:
   contents: write
 concurrency:
-  group: apk-${{ github.ref }}
+  group: apk
   cancel-in-progress: false
 jobs:
-  build:
+  keep-key:
+    if: github.event_name == 'schedule'
     runs-on: ubuntu-latest
+    steps:
+      - uses: actions/cache/restore@v4
+        with: { path: ~/ares.keystore, key: ares-test-key-v1 }
+  build:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
     env:
       GODOT: 4.8-stable
     steps:
@@ -29,7 +37,7 @@ jobs:
           path: |
             ~/godot-bin
             ~/godot-templates
-          key: godot-${{ env.GODOT }}
+          key: godot-android-${{ env.GODOT }}
       - name: Download Godot
         if: steps.godot-cache.outputs.cache-hit != 'true'
         run: |
@@ -37,48 +45,61 @@ jobs:
           wget -q https://github.com/godotengine/godot/releases/download/$GODOT/Godot_v${GODOT}_linux.x86_64.zip
           unzip -q Godot_v${GODOT}_linux.x86_64.zip && mv Godot_v${GODOT}_linux.x86_64 ~/godot-bin/godot
           wget -q https://github.com/godotengine/godot/releases/download/$GODOT/Godot_v${GODOT}_export_templates.tpz
-          unzip -q Godot_v${GODOT}_export_templates.tpz -d tpl && mv tpl/templates/* ~/godot-templates/
-      - name: Install Godot and point it at the Android SDK
+          unzip -qj Godot_v${GODOT}_export_templates.tpz 'templates/android_*' templates/version.txt -d ~/godot-templates
+          rm -f Godot_v*
+      - name: Point Godot at the Android SDK
         run: |
+          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "build-tools;36.1.0" "platforms;android-36" > /dev/null
           T=$HOME/.local/share/godot/export_templates/${GODOT/-/.}
-          mkdir -p $T && cp -r ~/godot-templates/* $T/
-          mkdir -p $HOME/.config/godot
+          mkdir -p $T $HOME/.config/godot && cp ~/godot-templates/* $T/
           printf '[gd_resource type="EditorSettings" format=3]\n\n[resource]\nexport/android/android_sdk_path = "%s"\nexport/android/java_sdk_path = "%s"\n' "$ANDROID_HOME" "$JAVA_HOME" > $HOME/.config/godot/editor_settings-4.8.tres
           cp $HOME/.config/godot/editor_settings-4.8.tres $HOME/.config/godot/editor_settings-4.tres
           ~/godot-bin/godot --version
-      - name: Work out the build number
+      # The signing key is never in the code. If the repository has the secrets KEYSTORE_BASE64, KEYSTORE_PASSWORD and
+      # KEY_ALIAS, they're used. Until then a throwaway test key is made once and kept between builds.
+      - name: Keep the test signing key
+        if: ${{ env.HAS_KEY != 'true' }}
+        env: { HAS_KEY: "${{ secrets.KEYSTORE_BASE64 != '' }}" }
+        uses: actions/cache@v4
+        with: { path: ~/ares.keystore, key: ares-test-key-v1 }
+      - name: Set up the signing key
         env:
-          GH_TOKEN: ${{ github.token }}
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+        run: |
+          P=android; A=ares
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > ~/ares.keystore; P="$KEYSTORE_PASSWORD"; A="$KEY_ALIAS"
+          elif [ ! -f ~/ares.keystore ]; then
+            keytool -genkeypair -keystore ~/ares.keystore -storepass $P -keypass $P -alias $A -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=ARES Test Build,O=WhitCo Productions,C=US"
+          fi
+          { echo "GODOT_ANDROID_KEYSTORE_RELEASE_PATH=$HOME/ares.keystore"; echo "GODOT_ANDROID_KEYSTORE_RELEASE_USER=$A"; echo "GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD=$P"; } >> "$GITHUB_ENV"
+      - name: Work out the build number
+        env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           LAST=$(gh release list --repo "${{ github.repository }}" --limit 100 --json tagName --jq '.[].tagName' | grep '^build-' | sed 's/build-//' | sort -n | tail -1)
           N=$(( ${LAST:-0} + 1 ))
           echo "N=$N" >> $GITHUB_ENV
           echo "{\"build\": $N}" > game/data/build.json
           sed -i "s/^version\/code=.*/version\/code=$N/; s/^version\/name=.*/version\/name=\"0.$N\"/" game/export_presets.cfg
-          true
       - name: Import assets
-        run: ~/godot-bin/godot --headless --path game --import 2>&1 | tail -20 || true
-      - name: Run the core tests
-        run: ~/godot-bin/godot --headless --path game --fixed-fps 60 res://tests/run.tscn -- all 5
-      - name: Export APK
-        env:
-          GODOT_ANDROID_KEYSTORE_RELEASE_PATH: ${{ github.workspace }}/android/debug.keystore
-          GODOT_ANDROID_KEYSTORE_RELEASE_USER: androiddebugkey
-          GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD: android
+        run: ~/godot-bin/godot --headless --path game --import 2>&1 | grep -E "ERROR" | head -20 || true
+      - name: Robots play it
+        run: |
+          for t in game/tests/*_run.tscn game/tests/run.tscn; do
+            echo "== $t"; ~/godot-bin/godot --headless --fixed-fps 60 --path game res://tests/$(basename $t)
+          done
+      - name: Export the APK
         run: |
           mkdir -p game/build
-          ~/godot-bin/godot --headless --path game --export-release "Android" build/ARES.apk
-          ls -la game/build
-          test -s game/build/ARES.apk
-          cp game/build/ARES.apk ARES.apk
+          ~/godot-bin/godot --headless --path game --export-release "Android" build/ARES.apk 2>&1 | grep -vE "^$|%" | tail -20
+          test -s game/build/ARES.apk && ls -la game/build
       - uses: actions/upload-artifact@v6
-        with:
-          name: ARES-apk
-          path: ARES.apk
+        with: { name: ARES-apk, path: game/build/ARES.apk }
       - name: Publish the release
         if: github.ref == 'refs/heads/main'
-        env:
-          GH_TOKEN: ${{ github.token }}
+        env: { GH_TOKEN: "${{ github.token }}" }
         run: |
-          NOTES=$(python3 .github/release_notes.py $N 2>/dev/null || echo "ARES: Hour Seven, build $N.")
-          gh release create "build-$N" ARES.apk --title "ARES: Hour Seven (build $N)" --notes "$NOTES" --target "${{ github.sha }}"
+          NOTES="$(sed -n "/^## Build $N\$/,/^## Build /p" docs/BUILDS.md | sed '1d;/^## Build /d')"
+          gh release create "build-$N" game/build/ARES.apk --title "ARES build $N" --notes "${NOTES:-ARES, build $N.}" --target "${{ github.sha }}"

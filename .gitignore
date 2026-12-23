@@ -2,3 +2,6 @@ game/.godot/
 game/build/
 *.apk
 __pycache__/
+*.keystore
+*.jks
+*.idsig
