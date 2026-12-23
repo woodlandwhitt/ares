@@ -15,7 +15,7 @@ const WHO := {"ares": Color("ffb45e"), "zebra": Color("f2efe6"), "nibs": Color("
 	"ares_copy": Color("ffb45e"), "crewman": Color("d8d2c4")}
 
 var settings := {"sensitivity": 1.0, "invert_y": false, "subtitles": true, "text_size": 1.0, "bob": 1.0, "vibration": true, "left_handed": false,
-	"button_size": 1.0, "difficulty": 1, "quality": 2, "volume": 1.0, "music": 0.8, "reduced_flash": false, "gyro": false, "show_fps": false}
+	"button_size": 1.0, "difficulty": 1, "quality": 1, "volume": 1.0, "music": 0.8, "reduced_flash": false, "gyro": false, "show_fps": false}
 var progress := {"chapter": "", "checkpoint": 0, "done": {}, "heard": [], "bones": 0}
 var crew := {}
 var last_said := ""                      # the last thing the player said aloud: what you hear when you're caught
@@ -23,6 +23,9 @@ var checkpoint := 0                      # where a level should pick up
 var returning := false                   # true when a level is starting again after being caught
 var testing := false
 var _fonts := {}
+var _cap := 1.0                          # the sharpest this setting allows
+var _slow := 0.0
+var _fast := 0.0
 var _fade: ColorRect
 var _layer: CanvasLayer
 
@@ -83,14 +86,32 @@ func apply() -> void:
 	var q := int(settings.quality)
 	var vp := get_viewport()
 	vp.msaa_3d = [Viewport.MSAA_DISABLED, Viewport.MSAA_2X, Viewport.MSAA_4X][q]
-	vp.scaling_3d_scale = [0.7, 0.85, 1.0][q]
+	_cap = [0.70, 0.85, 1.0][q]
+	vp.scaling_3d_scale = _cap
+	vp.mesh_lod_threshold = [5.0, 3.0, 1.5][q]
 	RenderingServer.directional_shadow_atlas_set_size([1024, 2048, 4096][q], true)
 	Engine.max_fps = 30 if q == 0 else 60
 
+## Sharpness gives way before smoothness does: a phone that's struggling draws fewer pixels until it isn't.
+func _process(dt: float) -> void:
+	if testing or not OS.has_feature("mobile") or get_tree().paused:
+		return
+	var goal := float(Engine.max_fps)
+	var fps := Engine.get_frames_per_second()
+	_slow = _slow + dt if fps < goal * 0.86 else 0.0
+	_fast = _fast + dt if fps > goal * 0.96 else 0.0
+	var vp := get_viewport()
+	if _slow > 1.6:
+		_slow = 0.0
+		vp.scaling_3d_scale = maxf(0.5, vp.scaling_3d_scale - 0.08)
+	elif _fast > 7.0 and vp.scaling_3d_scale < _cap:
+		_fast = 0.0
+		vp.scaling_3d_scale = minf(_cap, vp.scaling_3d_scale + 0.04)
+
 ## Hosts are slower in Story, and much quicker in Page 40.
 func difficulty() -> Dictionary:
-	return [{"name": "Story", "host": 1.05, "hush": 60.0, "air": 0.0, "wake": 0.8}, {"name": "Crew", "host": 1.6, "hush": 26.0, "air": 1.0, "wake": 0.45},
-		{"name": "Page 40", "host": 2.15, "hush": 15.0, "air": 1.5, "wake": 0.25}][int(settings.difficulty)]
+	return [{"name": "Story", "host": 1.05, "hush": 60.0, "air": 0.0, "wake": 0.8}, {"name": "Crew", "host": 1.75, "hush": 26.0, "air": 1.0, "wake": 0.45},
+		{"name": "Page 40", "host": 1.95, "hush": 15.0, "air": 1.5, "wake": 0.35}][int(settings.difficulty)]
 
 func heard(id: String) -> void:
 	if not id in progress.heard:

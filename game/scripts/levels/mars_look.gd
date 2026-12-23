@@ -47,7 +47,7 @@ func _ground() -> void:
 	m.set_shader_parameter("macro", load("res://textures/macro.png"))
 	for g: MeshInstance3D in ground.find_children("*", "MeshInstance3D", true, false):
 		g.material_override = m
-		if g.name.begins_with("f"):
+		if not g.name.begins_with("n"):         # the far country shades itself
 			g.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var b := StaticBody3D.new()
 	var c := CollisionShape3D.new()
@@ -246,6 +246,7 @@ func _place(n: String, at: Vector3, rot: Vector3, mat: Material, solid_ := true)
 
 func _ships() -> void:
 	var paint := hull_material(0.42, 0.8)
+	paint.set_shader_parameter("inside", 1.0)
 	capsule = _place("capsule", on_ground(0, 0.8, 0.12), Vector3(deg_to_rad(-9), deg_to_rad(4), deg_to_rad(6)), paint)
 	hatch = capsule.find_child("hatch", true, false)
 	lamp = OmniLight3D.new()

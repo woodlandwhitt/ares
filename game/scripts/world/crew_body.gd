@@ -50,7 +50,7 @@ static func mat(n: String) -> Material:
 		m.metallic_texture = orm
 		m.metallic_texture_channel = BaseMaterial3D.TEXTURE_CHANNEL_BLUE
 		m.rim_enabled = n.ends_with("_head")
-		m.rim = 0.35
+		m.rim = 0.16
 		m.rim_tint = 0.6
 		_mats[n] = m
 	return _mats[n]

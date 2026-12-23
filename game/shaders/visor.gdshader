@@ -11,11 +11,11 @@ float noise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * 
 	return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y); }
 void fragment() {
 	vec2 p = UV * 2.0 - 1.0;
-	float e = pow(pow(abs(p.x), 3.6) + pow(abs(p.y * 0.98), 3.6), 1.0 / 3.6);
+	float e = pow(pow(abs(p.x), 5.0) + pow(abs(p.y), 5.0), 0.2);
 	float pulse = 0.5 + 0.5 * sin(TIME * (3.0 + strain * 5.0));
-	float edge = smoothstep(1.035, 1.075, e) * frame;
-	float shade = smoothstep(0.62, 1.12, e) * (0.42 + strain * 0.4 + strain * pulse * 0.12) + smoothstep(0.25, 0.0, air) * smoothstep(0.2, 1.0, e) * 0.85;
-	float glint = smoothstep(0.018, 0.0, abs(e - 1.022)) * smoothstep(0.2, -1.0, p.y + p.x * 0.4) * 0.45 * frame;
+	float edge = smoothstep(1.075, 1.10, e) * frame;
+	float shade = smoothstep(0.70, 1.14, e) * (0.34 + strain * 0.4 + strain * pulse * 0.12) + smoothstep(0.25, 0.0, air) * smoothstep(0.2, 1.0, e) * 0.85;
+	float glint = smoothstep(0.018, 0.0, abs(e - 1.068)) * smoothstep(0.2, -1.0, p.y + p.x * 0.4) * 0.45 * frame;
 	float smear = smoothstep(0.55, 1.0, e) * smoothstep(0.52, 0.85, noise(p * vec2(3.0, 6.0) + 4.0)) * 0.05 * frame;
 	float grit = step(0.9965, hash(floor(UV * vec2(420.0, 236.0)))) * smoothstep(0.7, 1.0, e) * 0.22 * frame;
 	vec3 c = mix(vec3(0.0), rim_color.rgb, edge);

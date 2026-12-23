@@ -3,8 +3,8 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://xcnjnr44u6l3"
-path.s3tc="res://.godot/imported/cart_industrial_storage_cart_nor_gl_1k.jpg-e0a093e4165d21308a3440ba7d97dbac.s3tc.ctex"
-path.etc2="res://.godot/imported/cart_industrial_storage_cart_nor_gl_1k.jpg-e0a093e4165d21308a3440ba7d97dbac.etc2.ctex"
+path.bptc="res://.godot/imported/cart_industrial_storage_cart_nor_gl_1k.jpg-e0a093e4165d21308a3440ba7d97dbac.bptc.ctex"
+path.astc="res://.godot/imported/cart_industrial_storage_cart_nor_gl_1k.jpg-e0a093e4165d21308a3440ba7d97dbac.astc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
@@ -16,12 +16,12 @@ generator_parameters={
 [deps]
 
 source_file="res://props/cart_industrial_storage_cart_nor_gl_1k.jpg"
-dest_files=["res://.godot/imported/cart_industrial_storage_cart_nor_gl_1k.jpg-e0a093e4165d21308a3440ba7d97dbac.s3tc.ctex", "res://.godot/imported/cart_industrial_storage_cart_nor_gl_1k.jpg-e0a093e4165d21308a3440ba7d97dbac.etc2.ctex"]
+dest_files=["res://.godot/imported/cart_industrial_storage_cart_nor_gl_1k.jpg-e0a093e4165d21308a3440ba7d97dbac.bptc.ctex", "res://.godot/imported/cart_industrial_storage_cart_nor_gl_1k.jpg-e0a093e4165d21308a3440ba7d97dbac.astc.ctex"]
 
 [params]
 
 compress/mode=2
-compress/high_quality=false
+compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0

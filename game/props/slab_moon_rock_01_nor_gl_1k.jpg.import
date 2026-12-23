@@ -3,8 +3,8 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dwkhqg48bsed"
-path.s3tc="res://.godot/imported/slab_moon_rock_01_nor_gl_1k.jpg-2fde35831dc58746ab45f420b554d29c.s3tc.ctex"
-path.etc2="res://.godot/imported/slab_moon_rock_01_nor_gl_1k.jpg-2fde35831dc58746ab45f420b554d29c.etc2.ctex"
+path.bptc="res://.godot/imported/slab_moon_rock_01_nor_gl_1k.jpg-2fde35831dc58746ab45f420b554d29c.bptc.ctex"
+path.astc="res://.godot/imported/slab_moon_rock_01_nor_gl_1k.jpg-2fde35831dc58746ab45f420b554d29c.astc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
@@ -16,12 +16,12 @@ generator_parameters={
 [deps]
 
 source_file="res://props/slab_moon_rock_01_nor_gl_1k.jpg"
-dest_files=["res://.godot/imported/slab_moon_rock_01_nor_gl_1k.jpg-2fde35831dc58746ab45f420b554d29c.s3tc.ctex", "res://.godot/imported/slab_moon_rock_01_nor_gl_1k.jpg-2fde35831dc58746ab45f420b554d29c.etc2.ctex"]
+dest_files=["res://.godot/imported/slab_moon_rock_01_nor_gl_1k.jpg-2fde35831dc58746ab45f420b554d29c.bptc.ctex", "res://.godot/imported/slab_moon_rock_01_nor_gl_1k.jpg-2fde35831dc58746ab45f420b554d29c.astc.ctex"]
 
 [params]
 
 compress/mode=2
-compress/high_quality=false
+compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0

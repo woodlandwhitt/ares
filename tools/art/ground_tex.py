@@ -1,10 +1,11 @@
 """Packs scanned surfaces for the ground shader: normal in red and green, light and dark in blue, roughness in alpha.
 python ground_tex.py TEX_DIR GAME_DIR"""
-import cv2, numpy as np, sys
+import cv2, numpy as np, sys, os
 SRC, GAME = sys.argv[1:3]
-for out, name, px in (("dust", "moon_dusted_05", 1024), ("ripple", "moon_dusted_02", 1024), ("gravel", "red_laterite_soil_stones", 1024), ("rock", "rock_face_03", 1024), ("strata", "cliff_side", 1024), ("plate", "metal_plate_02", 1024), ("tread", "metal_plate", 512), ("panel", "blue_metal_plate", 1024), ("rubber", "rubber_tiles", 512), ("rust", "rusty_metal_04", 1024), ("grate", "metal_grate_rusty", 512), ("pvc", "weathered_pvc_tank", 1024)):
+for out, name, px in (("dust", "moon_dusted_05", 1024), ("ripple", "moon_dusted_02", 1024), ("gravel", "red_laterite_soil_stones", 1024), ("rock", "rock_face_03", 1024), ("strata", "cliff_side", 1024), ("plate", "metal_plate_02", 1024), ("tread", "metal_plate", 512), ("panel", "blue_metal_plate", 1024), ("rubber", "rubber_tiles", 512), ("rust", "rusty_metal_04", 1024), ("grate", "metal_grate_rusty", 512), ("pvc", "weathered_pvc_tank", 1024), ("rib", "painted_metal_shutter", 1024)):
+	if os.path.exists("%s/textures/g_%s.png" % (GAME, out)) and "--all" not in sys.argv: continue
 	d = cv2.imread("%s/%s_diff.jpg" % (SRC, name)).astype(np.float32); n = cv2.imread("%s/%s_nor_gl.jpg" % (SRC, name)); a = cv2.imread("%s/%s_arm.jpg" % (SRC, name))
-	l = cv2.cvtColor(d / 255, cv2.COLOR_BGR2GRAY); l = l / np.maximum(cv2.GaussianBlur(l, (0, 0), l.shape[0] / 5, borderType=cv2.BORDER_REFLECT), .02); l *= .35 + .65 * a[..., 2] / 255.0; l = np.clip((l / l.mean() - 1) * 1.15 * .5 + .5, 0, 1)
+	l = cv2.cvtColor(d / 255, cv2.COLOR_BGR2GRAY); l = l / np.maximum(cv2.resize(cv2.GaussianBlur(cv2.resize(l, (128, 128), interpolation=cv2.INTER_AREA), (0, 0), 25, borderType=cv2.BORDER_REFLECT), l.shape[::-1]), .02); l *= .35 + .65 * a[..., 2] / 255.0; l = np.clip((l / l.mean() - 1) * 1.15 * .5 + .5, 0, 1)
 	im = np.dstack([l * 255, n[..., 1], n[..., 2], a[..., 1]]).astype(np.uint8); cv2.imwrite("%s/textures/g_%s.png" % (GAME, out), cv2.resize(im, (px, px), interpolation=cv2.INTER_AREA))
 # a boot print: an old sole with bars and a heel, pressed into dust. Normal in rg, depth in b, how much of it there is in a
 S = 512; y, x = np.mgrid[0:S, 0:S] / S * 2 - 1; y *= 1.0

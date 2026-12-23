@@ -4,6 +4,7 @@ extends Node
 
 var bad := 0
 var level: Node
+var blind := false                        # pays the Hosts no attention at all
 
 func check(ok: bool, what: String) -> void:
 	if not ok:
@@ -13,6 +14,8 @@ func check(ok: bool, what: String) -> void:
 func _ready() -> void:
 	var a := OS.get_cmdline_user_args()
 	var which: String = a[0] if a.size() > 0 else "all"
+	if a.size() > 2:
+		Game.settings.difficulty = int(a[2])
 	if which in ["rule", "all"]:
 		await rule()
 	if which in ["careful", "all"]:
@@ -29,7 +32,7 @@ func _ready() -> void:
 			seed(i + 1)
 			if await reckless():
 				won += 1
-		check(won == 0, "a player who just runs and shouts doesn't (%d of 4)" % won)
+		check(won == 0, "a player who runs, shouts and ignores them doesn't (%d of 4)" % won)
 	print("FAILED %d" % bad if bad else "all good")
 	get_tree().quit(1 if bad else 0)
 
@@ -110,6 +113,7 @@ func walk(to: Vector3, close := 0.5, run := false, budget := 40.0) -> bool:
 		var dir := Vector3(n.x - pl.global_position.x, 0, n.z - pl.global_position.z).normalized()
 		# don't walk into one, and get out of the way of one that's coming
 		for h: Host in level.hosts.values():
+			if blind: break
 			var a := pl.global_position - h.global_position
 			a.y = 0
 			var r := 2.6 if h.walking else 0.8
@@ -195,7 +199,10 @@ func careful() -> bool:
 	if h.h_stores.global_position.z < 16.6 and h.h_stores.global_position.x > 20.5: return fail("it wouldn't come out")
 	if not await walk(L.at("fuse"), 1.2): return fail("fuse")
 	use(L.things.fuse)
-	await frames(60 * 3)
+	for i in 14:
+		await frames(30)
+		if OS.has_environment("TRACE"): print("      ", i * 0.5, " ", h.h_stores.global_position.snappedf(0.1), " ", Radio.live.map(func(t): return t.id), " me ", L.player.global_position.snappedf(0.1), " tape at ", L.decoy.global_position.snappedf(0.1), " over ", L.over)
+	await frames(6)
 	await quiet()
 	await frames(60 * 4)
 	await quiet(8.0)
@@ -243,6 +250,8 @@ func careful() -> bool:
 		await frames(60 * 3)
 		await quiet()
 	if not await walk(Vector3(21.5, 0, 41), 0.8, true): return fail("shutter")
+	if not await walk(Vector3(22.9, 0, 41.2), 0.6, true): return fail("the lever")
+	use(L.things.lever)
 	await frames(60)
 	for s in ["l", "r"]:
 		L._listen(s)
@@ -250,10 +259,16 @@ func careful() -> bool:
 		await quiet()
 	L._hatch(L.real_side)
 	await frames(60 * 14)
-	print("    through: ", L.finished)
+	print("    through: ", L.finished, "  over ", L.over, "  lobby ", L.lobby, "  at ", L.player.global_position.snappedf(0.1), "  hosts ", L.hosts.values().map(func(h): return h.global_position.snappedf(0.1)), Radio.log_.slice(-8))
 	return L.finished
 
 func reckless() -> bool:
+	blind = true
+	var r: bool = await _reckless()
+	blind = false
+	return r
+
+func _reckless() -> bool:
 	await start(2)
 	var L := level
 	for step_ in ["east", "west"]:
@@ -268,6 +283,9 @@ func reckless() -> bool:
 		await frames(200)
 		if L.over: return false
 	L._ask_open()
-	await walk(Vector3(21.5, 0, 38), 0.8, true, 10.0)
-	await frames(60 * 12)
-	return not L.over and L.shutter_open
+	if not await walk(Vector3(21.5, 0, 41), 0.8, true, 25.0): return false
+	for s in ["l", "r"]:                  # (never mind the lever)
+		L._listen(s)
+		await frames(40)
+		await quiet()
+	return not L.over

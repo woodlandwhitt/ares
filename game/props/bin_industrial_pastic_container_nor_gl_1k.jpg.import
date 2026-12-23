@@ -3,8 +3,8 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://btchgtq6qj2gj"
-path.s3tc="res://.godot/imported/bin_industrial_pastic_container_nor_gl_1k.jpg-c24bf6155c100c240a474f5bfa205ff9.s3tc.ctex"
-path.etc2="res://.godot/imported/bin_industrial_pastic_container_nor_gl_1k.jpg-c24bf6155c100c240a474f5bfa205ff9.etc2.ctex"
+path.bptc="res://.godot/imported/bin_industrial_pastic_container_nor_gl_1k.jpg-c24bf6155c100c240a474f5bfa205ff9.bptc.ctex"
+path.astc="res://.godot/imported/bin_industrial_pastic_container_nor_gl_1k.jpg-c24bf6155c100c240a474f5bfa205ff9.astc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
@@ -16,12 +16,12 @@ generator_parameters={
 [deps]
 
 source_file="res://props/bin_industrial_pastic_container_nor_gl_1k.jpg"
-dest_files=["res://.godot/imported/bin_industrial_pastic_container_nor_gl_1k.jpg-c24bf6155c100c240a474f5bfa205ff9.s3tc.ctex", "res://.godot/imported/bin_industrial_pastic_container_nor_gl_1k.jpg-c24bf6155c100c240a474f5bfa205ff9.etc2.ctex"]
+dest_files=["res://.godot/imported/bin_industrial_pastic_container_nor_gl_1k.jpg-c24bf6155c100c240a474f5bfa205ff9.bptc.ctex", "res://.godot/imported/bin_industrial_pastic_container_nor_gl_1k.jpg-c24bf6155c100c240a474f5bfa205ff9.astc.ctex"]
 
 [params]
 
 compress/mode=2
-compress/high_quality=false
+compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0

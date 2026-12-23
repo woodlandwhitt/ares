@@ -42,6 +42,7 @@ func _ready() -> void:
 		_breath = Sfx.loop("breath", self, -20.0, "Suit")
 		Sfx.loop("wind", self, -24.0, "World")
 	var cp := Game.checkpoint
+	look.lamp.light_energy = 0.7 if cp <= 0 else 0.5
 	Game.returning = false
 	if cp <= 0:
 		_wake()
@@ -96,6 +97,9 @@ func _props() -> void:
 	Props.put(look, "bin", look.on_ground(5.8, -2.4, 0.18), 1.9).rotation = Vector3(0.4, 1.9, 0.5)
 	Props.put(look, "medkit", look.on_ground(8.3, -9.9), 0.8, 1.1)
 	Props.put(look, "searchlight", look.on_ground(-7.0, -5.2), 2.9, 1.3)
+	# what didn't
+	for a: Array in [["instrument", Vector3(-1.02, 1.30, -1.02), 0.82, 1.15, 0.0], ["radio", Vector3(0.98, 0.36, -0.92), -0.7, 1.05, 0.0], ["medkit", Vector3(-0.72, 0.37, -1.12), 0.5, 0.8, 0.0], ["toolbox", Vector3(0.42, 0.37, -1.32), 2.7, 0.8, 0.0], ["clipboard", Vector3(0.12, 0.38, -0.62), 1.1, 1.0, 0.0]]:
+		Props.put(look.capsule, a[0], a[1], a[2], a[3], 14.0)
 	_leaves()
 	# a climb: three rocks, each taller than the last
 	look.rock("slab", look.on_ground(-16.4, -13.6, -0.1), 0.3, Vector3(1.7, 1.9, 2.4))
@@ -253,8 +257,9 @@ func stepped(p: Vector3, face_: float, foot: int) -> void:
 # ---- waking up --------------------------------------------------------------------------------------------------------
 
 func _wake() -> void:
-	player.global_position = look.capsule.to_global(Vector3(0, 0.42, 0.55))
-	player.face(0.0, 0.25)
+	player.global_position = look.capsule.to_global(Vector3(0, 0.42, 0.45))
+	player.duck = 0.62                         # sitting where he landed
+	player.face(0.06, -0.13)
 	player.free = false
 	hud.playing = false
 	hud.lids = 1.0
@@ -310,7 +315,7 @@ func _open_hatch() -> void:
 	var out := create_tween()
 	out.tween_method(func(v: float):
 		var q := path.sample_baked(v * path.get_baked_length())
-		q.y -= 0.42 * exp(-pow((v - 0.55) / 0.2, 2.0))
+		player.duck = 0.62 * smoothstep(1.0, 0.72, v)
 		player.global_position = q
 		player.reset_physics_interpolation(), 0.0, 1.0, 5.2).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	await out.finished
@@ -538,7 +543,7 @@ func _process(dt: float) -> void:
 	if over:
 		return
 	var p := player.global_position
-	fire.light_energy = (1.8 + sin(Time.get_ticks_msec() * 0.021) * 0.5 + randf() * 0.4) if stage == 0 else 0.0
+	fire.light_energy = (1.15 + sin(Time.get_ticks_msec() * 0.021) * 0.5 + randf() * 0.4) if stage == 0 else 0.0
 	smoke.emitting = stage == 0
 	hud.touch.buttons.thumb[3] = stage >= 1 and hud.playing
 	if hud.playing and Controls.tapped("thumb"):

@@ -3,8 +3,8 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://egghe1srgrro"
-path.s3tc="res://.godot/imported/hand_thumb_nor.png-4d5398ddccd0b8cd9ffa1f61705c6e46.s3tc.ctex"
-path.etc2="res://.godot/imported/hand_thumb_nor.png-4d5398ddccd0b8cd9ffa1f61705c6e46.etc2.ctex"
+path.bptc="res://.godot/imported/hand_thumb_nor.png-4d5398ddccd0b8cd9ffa1f61705c6e46.bptc.ctex"
+path.astc="res://.godot/imported/hand_thumb_nor.png-4d5398ddccd0b8cd9ffa1f61705c6e46.astc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
@@ -13,12 +13,12 @@ metadata={
 [deps]
 
 source_file="res://models/hands/hand_thumb_nor.png"
-dest_files=["res://.godot/imported/hand_thumb_nor.png-4d5398ddccd0b8cd9ffa1f61705c6e46.s3tc.ctex", "res://.godot/imported/hand_thumb_nor.png-4d5398ddccd0b8cd9ffa1f61705c6e46.etc2.ctex"]
+dest_files=["res://.godot/imported/hand_thumb_nor.png-4d5398ddccd0b8cd9ffa1f61705c6e46.bptc.ctex", "res://.godot/imported/hand_thumb_nor.png-4d5398ddccd0b8cd9ffa1f61705c6e46.astc.ctex"]
 
 [params]
 
 compress/mode=2
-compress/high_quality=false
+compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0

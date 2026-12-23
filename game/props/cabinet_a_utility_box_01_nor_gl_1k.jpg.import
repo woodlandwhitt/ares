@@ -3,8 +3,8 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d1sb84eeu8n2t"
-path.s3tc="res://.godot/imported/cabinet_a_utility_box_01_nor_gl_1k.jpg-a988a3c82a7c5ae898d1c45220ece1b3.s3tc.ctex"
-path.etc2="res://.godot/imported/cabinet_a_utility_box_01_nor_gl_1k.jpg-a988a3c82a7c5ae898d1c45220ece1b3.etc2.ctex"
+path.bptc="res://.godot/imported/cabinet_a_utility_box_01_nor_gl_1k.jpg-a988a3c82a7c5ae898d1c45220ece1b3.bptc.ctex"
+path.astc="res://.godot/imported/cabinet_a_utility_box_01_nor_gl_1k.jpg-a988a3c82a7c5ae898d1c45220ece1b3.astc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
@@ -16,12 +16,12 @@ generator_parameters={
 [deps]
 
 source_file="res://props/cabinet_a_utility_box_01_nor_gl_1k.jpg"
-dest_files=["res://.godot/imported/cabinet_a_utility_box_01_nor_gl_1k.jpg-a988a3c82a7c5ae898d1c45220ece1b3.s3tc.ctex", "res://.godot/imported/cabinet_a_utility_box_01_nor_gl_1k.jpg-a988a3c82a7c5ae898d1c45220ece1b3.etc2.ctex"]
+dest_files=["res://.godot/imported/cabinet_a_utility_box_01_nor_gl_1k.jpg-a988a3c82a7c5ae898d1c45220ece1b3.bptc.ctex", "res://.godot/imported/cabinet_a_utility_box_01_nor_gl_1k.jpg-a988a3c82a7c5ae898d1c45220ece1b3.astc.ctex"]
 
 [params]
 
 compress/mode=2
-compress/high_quality=false
+compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0

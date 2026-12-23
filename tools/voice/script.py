@@ -91,7 +91,7 @@ s01|ship|pa|chime|Medical bay. Please form an orderly line. Your health is impor
 s02|ship|pa|chime|Medical bay. The doctor will see you shortly. The doctor sees everyone eventually.
 d07|ares|suit|afraid|Nominal. Nominal. Nominal.
 d08|nibs|crew|panic|There's a tape player in the stores! I can see it on the camera! It records! I love it! I'd die for it! Not literally!
-s03|ship|pa|chime|Fuse removed. Fuse removed. Please put it back.
+s03|ship|pa|chime|Fuse removed.
 d09|nibs|crew|panic|Commander? You've gone quiet. I don't like it when it's quiet. My mother used to say quiet is just loud that hasn't happened yet, and then she'd check the windows, and then we'd all check the windows.
 d10|ares|crew|hushed|Nibs. Keep talking.
 d11|nibs|crew|glad|Really? Nobody's ever said that to me.
@@ -108,7 +108,7 @@ k2|nibs|crew|glad|I made a list of everything that could go wrong, and then I ma
 k3|nibs|crew|glad|Did you know meerkats take turns on watch? I've been on watch since March. Nobody's relieved me. I don't think there's a schedule. I think it's just me.
 a1|ares|crew|hushed|Nibs, keep talking.
 a2|ares|crew|hushed|Tell me about the parachutes.
-a3|ares|crew|hushed|Nibs. Hush.
+a3|ares|crew|hushed|Hush now, Nibs.
 a4|ares|crew|hushed|Quiet, buddy. Quiet.
 a5|ares|crew|hushed|Open the shutter, Nibs.
 v1|ares|open|shout|Hey! Over here! Big fella!

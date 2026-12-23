@@ -107,7 +107,7 @@ func pause_now() -> void:
 
 ## No violence is shown. It goes dark, and it says the last thing you said, in your voice.
 func caught(_by: Node) -> void:
-	if over:
+	if over or Game.has_meta("safe"):
 		return
 	over = true
 	hud.playing = false

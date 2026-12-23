@@ -119,3 +119,122 @@ func hands(cam: Camera3D, x: Array) -> void:
 		b.rotation.y = 0.3
 	for i in 60:
 		await get_tree().process_frame
+
+func deck(cam: Camera3D, x: Array) -> void:
+	for c in get_children():
+		if c != cam:
+			c.queue_free()
+	Game.testing = true
+	cam.current = false
+	Game.checkpoint = 0
+	var l = load("res://scenes/deck.tscn").instantiate()
+	add_child(l)
+	await get_tree().process_frame
+	Game.fade(0.0, 0.0)
+	l.player.set_physics_process(false)
+	l.player.looking = false
+	l.player.global_position = Vector3(float(x[0]), 0.02, float(x[1]))
+	l.player.face(deg_to_rad(float(x[2])), deg_to_rad(float(x[3])))
+	l.hud.playing = true
+	if x.size() > 4:
+		l.look.want = Vector2(float(x[4]), float(x[4]))
+	if x.size() > 5:
+		l.over = false
+		for h in l.hosts.values():
+			h.glow = 1.0
+	get_viewport().msaa_3d = Viewport.MSAA_2X
+	for i in 12:
+		await get_tree().process_frame
+
+
+func scene(cam: Camera3D, x: Array) -> void:
+	for c in get_children():
+		if c != cam:
+			c.queue_free()
+	cam.current = false
+	Game.settings.quality = 0
+	var l = load("res://scenes/%s.tscn" % x[0]).instantiate()
+	add_child(l)
+	Game.testing = false
+	for i in int(x[1]):
+		await get_tree().process_frame
+	Game.fade(0.0, 0.0)
+
+
+func host(cam: Camera3D, _x: Array) -> void:
+	await deck(cam, ["12.2", "8.6", "-90", "2", "0"])
+	var l = get_child(get_child_count() - 1)
+	var h: Host = l.hosts.h_neck
+	l.hud.subs.clear()
+	for i in 12:
+		h.glow = 1.0
+		h.set_physics_process(false)
+		h.global_position = Vector3(14.1, 0, 8.6)
+		h.rotation.y = PI * 0.5
+		h.body.suit.gaze = l.player.cam
+		h.body.walk(1.0)
+		await get_tree().process_frame
+
+func camp(cam: Camera3D, x: Array) -> void:
+	for c in get_children():
+		if c != cam:
+			c.queue_free()
+	cam.current = false
+	Game.testing = true
+	Game.checkpoint = 1
+	Game.progress.done = {}
+	Game.settings.quality = 0
+	var l = load("res://scenes/mars.tscn").instantiate()
+	add_child(l)
+	await get_tree().process_frame
+	l.player.set_physics_process(false)
+	l.player.looking = false
+	l.player.global_position = l.look.on_ground(float(x[0]), float(x[1]))
+	l.player.face(deg_to_rad(float(x[2])), deg_to_rad(float(x[3])))
+	l.look.set_dusk(float(x[4]))
+	l.dusk = float(x[4])
+	if x.size() > 5:
+		l.stage = 3
+		l._ridge_cast()
+	for i in 14:
+		await get_tree().process_frame
+	Game.fade(0.0, 0.0)
+	print("draws ", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME), " tris ", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME), " vram MB ", int(RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_VIDEO_MEM_USED) / 1048576.0))
+
+
+func icon(cam: Camera3D, _x: Array) -> void:
+	for c in get_children():
+		if c is MeshInstance3D:
+			c.visible = false
+	var b := CrewBody.make("ares")
+	add_child(b)
+	b.twos = false
+	b.rotation.y = PI + 0.42
+	b.gaze = Vector3(0.4, 1.75, 6)
+	cam.position = Vector3(0, 1.62, 1.55)
+	cam.look_at(Vector3(0.0, 1.60, 0))
+	cam.fov = 31
+
+
+## film OUT mars 60,120 ... : play a scene as it really is and photograph it at those frames.
+func film(cam: Camera3D, x: Array) -> void:
+	for c in get_children():
+		if c != cam:
+			c.queue_free()
+	cam.current = false
+	Game.settings.quality = 0
+	Game.testing = false
+	Controls.touch_active = true
+	Game.checkpoint = int(x[1])
+	Game.progress.done = {}
+	var l = load("res://scenes/%s.tscn" % x[0]).instantiate()
+	add_child(l)
+	var at := Array(x[2].split(",")).map(func(q): return int(q))
+	for i in at[-1] + 1:
+		await get_tree().process_frame
+		if i in at:
+			await RenderingServer.frame_post_draw
+			get_viewport().get_texture().get_image().save_jpg("/tmp/film_%s_%d.jpg" % [x[0], i], 0.9)
+		if x.size() > 3 and i == int(x[3]):
+			Controls.press("radio")
+			Controls.release("radio")

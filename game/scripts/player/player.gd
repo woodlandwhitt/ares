@@ -24,6 +24,7 @@ var strain := 0.0                         # how scared or out of breath: drives 
 var surface := "metal"
 var speed_scale := 1.0
 var shake := 0.0
+var duck := 0.0                           # how far below standing the eyes are
 var _aim := Vector2.ZERO
 var _aim_speed := 0.0
 var _loose := Vector2.ZERO
@@ -109,7 +110,7 @@ func _process(dt: float) -> void:
 func _apply() -> void:
 	rotation.y = yaw + _loose.x
 	var o := get_global_transform_interpolated().origin if is_inside_tree() else Vector3.ZERO
-	head.global_transform = Transform3D(Basis.from_euler(Vector3(clampf(pitch + _loose.y, -1.5, 1.5), yaw + _loose.x, 0)), o + Vector3.UP * float(who.eye))
+	head.global_transform = Transform3D(Basis.from_euler(Vector3(clampf(pitch + _loose.y, -1.5, 1.5), yaw + _loose.x, 0)), o + Vector3.UP * (float(who.eye) - duck))
 
 func _bob(dt: float) -> void:
 	var v := Vector2(velocity.x, velocity.z).length()

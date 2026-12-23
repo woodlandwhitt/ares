@@ -3,8 +3,8 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://buy4fgo404v8o"
-path.s3tc="res://.godot/imported/breaker_power_box_01_nor_gl_1k.jpg-ebc2166f8d2cd17e20094fd85eb02b88.s3tc.ctex"
-path.etc2="res://.godot/imported/breaker_power_box_01_nor_gl_1k.jpg-ebc2166f8d2cd17e20094fd85eb02b88.etc2.ctex"
+path.bptc="res://.godot/imported/breaker_power_box_01_nor_gl_1k.jpg-ebc2166f8d2cd17e20094fd85eb02b88.bptc.ctex"
+path.astc="res://.godot/imported/breaker_power_box_01_nor_gl_1k.jpg-ebc2166f8d2cd17e20094fd85eb02b88.astc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
@@ -16,12 +16,12 @@ generator_parameters={
 [deps]
 
 source_file="res://props/breaker_power_box_01_nor_gl_1k.jpg"
-dest_files=["res://.godot/imported/breaker_power_box_01_nor_gl_1k.jpg-ebc2166f8d2cd17e20094fd85eb02b88.s3tc.ctex", "res://.godot/imported/breaker_power_box_01_nor_gl_1k.jpg-ebc2166f8d2cd17e20094fd85eb02b88.etc2.ctex"]
+dest_files=["res://.godot/imported/breaker_power_box_01_nor_gl_1k.jpg-ebc2166f8d2cd17e20094fd85eb02b88.bptc.ctex", "res://.godot/imported/breaker_power_box_01_nor_gl_1k.jpg-ebc2166f8d2cd17e20094fd85eb02b88.astc.ctex"]
 
 [params]
 
 compress/mode=2
-compress/high_quality=false
+compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0

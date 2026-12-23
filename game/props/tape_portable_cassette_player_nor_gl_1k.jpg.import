@@ -3,8 +3,8 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dt5lq6l3t0unf"
-path.s3tc="res://.godot/imported/tape_portable_cassette_player_nor_gl_1k.jpg-3f2451312f17d3dc04c11d43ca40067b.s3tc.ctex"
-path.etc2="res://.godot/imported/tape_portable_cassette_player_nor_gl_1k.jpg-3f2451312f17d3dc04c11d43ca40067b.etc2.ctex"
+path.bptc="res://.godot/imported/tape_portable_cassette_player_nor_gl_1k.jpg-3f2451312f17d3dc04c11d43ca40067b.bptc.ctex"
+path.astc="res://.godot/imported/tape_portable_cassette_player_nor_gl_1k.jpg-3f2451312f17d3dc04c11d43ca40067b.astc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
@@ -16,12 +16,12 @@ generator_parameters={
 [deps]
 
 source_file="res://props/tape_portable_cassette_player_nor_gl_1k.jpg"
-dest_files=["res://.godot/imported/tape_portable_cassette_player_nor_gl_1k.jpg-3f2451312f17d3dc04c11d43ca40067b.s3tc.ctex", "res://.godot/imported/tape_portable_cassette_player_nor_gl_1k.jpg-3f2451312f17d3dc04c11d43ca40067b.etc2.ctex"]
+dest_files=["res://.godot/imported/tape_portable_cassette_player_nor_gl_1k.jpg-3f2451312f17d3dc04c11d43ca40067b.bptc.ctex", "res://.godot/imported/tape_portable_cassette_player_nor_gl_1k.jpg-3f2451312f17d3dc04c11d43ca40067b.astc.ctex"]
 
 [params]
 
 compress/mode=2
-compress/high_quality=false
+compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0

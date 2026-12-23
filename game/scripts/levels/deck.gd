@@ -36,6 +36,7 @@ func _ready() -> void:
 	rows = map.rows
 	chapter = "deck"
 	base("ares")
+	player.speed_scale = 0.84                  # a suit's no good for corners
 	for k in map.speakers:
 		spk[k] = Vector3(map.speakers[k][0], 2.5, map.speakers[k][1])
 	places.nibs = Vector3(map.nibs[0], 4.0, map.nibs[1])
@@ -202,6 +203,8 @@ func _things() -> void:
 	for i in 3:
 		var n := i + 1
 		things["log%d" % n] = Thing.put(self, at("log%d" % n, 0.9), "Play the recording (out loud)", _log.bind(n))
+	things.lever = Thing.put(self, Vector3(23.7, 1.35, 40.7), "Drop the shutter", _drop_shutter)
+	things.lever.on = false
 	for s in ["l", "r"]:
 		var p := at("hatch_" + s, 1.4)
 		var in_ := 0.35 if s == "l" else -0.35
@@ -238,7 +241,9 @@ func _take_fuse() -> void:
 	Sfx.ui("pick", -4.0)
 	Controls.buzz(30)
 	things.box.label = "Put the fuse in"
-	await wait(0.5)
+	for i in 3:                               # long enough to run, if you're quick
+		Sfx.at("tick", at("fuse"), 2.0, 0.8)
+		await wait(0.4)
 	await say("s03", {"at": spk.fuse})
 	await wait(2.4)
 	if over:
@@ -325,6 +330,7 @@ func _resume(n: int) -> void:
 	if n >= 1:
 		doors.neck.global_position.y = 1.5
 		_door_cells(Rect2(13, 8, 1, 1), true)
+		hosts.h_neck.global_position = Vector3(11.2, 0, 8.8)
 		hosts.h_stores.awake = true
 		said_stop = true
 	if n >= 2:
@@ -342,8 +348,6 @@ func _resume(n: int) -> void:
 		things.west.on = false
 		shutter_open = true
 		nibs_here = false
-		doors.shutter.global_position.y += 3.8
-		_door_cells(Rect2(20, 39, 3, 1), false)
 		if look and look.has_method("power"):
 			look.power(2)
 		_enter_lobby()
@@ -366,6 +370,7 @@ func _enter_lobby() -> void:
 	if lobby:
 		return
 	lobby = true
+	things.lever.on = Game.checkpoint < 3
 	Game.reach("deck", 3)
 	await wait(1.0)
 	await say("d16")
@@ -481,6 +486,29 @@ func _ask_open() -> void:
 	await wait(1.0)
 	await say("d14")
 
+## The lever by the door. It only works if nobody's standing in the way.
+func _drop_shutter() -> void:
+	for h: Host in hosts.values():
+		var q := h.global_position
+		if q.x > 19.6 and q.x < 23.4 and q.z > 38.7 and q.z < 40.2:
+			Sfx.at("button", things.lever.global_position, -2.0, 0.6)
+			hud.tell("It won't drop. One of them is in the way.", 3.0)
+			return
+	things.lever.on = false
+	Sfx.at("breaker", things.lever.global_position, 0.0)
+	_door_cells(Rect2(20, 39, 3, 1), true)
+	var d: StaticBody3D = doors.shutter
+	var t := create_tween()
+	t.tween_property(d, "global_position:y", 2.0, 0.55).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	await t.finished
+	Sfx.at("slam", d.global_position, 6.0)
+	Controls.buzz(110, 1.0)
+	player.shake = 0.5
+	await wait(4.0)
+	for i in 3:
+		Sfx.at("knock", d.global_position, 2.0)
+		await wait(0.55)
+
 func _listen(s: String) -> void:
 	var real := s == real_side
 	var n := 1 if not Game.progress.done.get("asked_" + s, false) else 2
@@ -543,7 +571,7 @@ func hint() -> void:
 	elif player.global_position.z < 19.0:
 		h = "The door south wants a fuse. Somebody put the fuse at the end of the narrow aisle."
 	elif lobby:
-		h = "Zebra counted the pages. How many was it?"
+		h = "Zebra counted the pages. How many was it?" if not things.lever.on else "That lever drops the shutter. I'd like the shutter dropped."
 	elif breakers < 2:
 		h = "Two breakers. East wall, and the far corner. Then Nibs can open the shutter."
 	else:

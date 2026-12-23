@@ -1,0 +1,23 @@
+# Canon
+
+The show comes first. If the game contradicts this page, the game is wrong.
+
+## Locked: from the pilot, "Ambassadors"
+
+- The First Frontier Initiative: "a goodwill mission for all mankind (and animalkind)."
+- The spokesperson is never fully seen: hands, a tie, a practiced smile. "Next question."
+- Call sign: Ares Actual. The capsule is cramped, retrofitted and not built for a giraffe.
+- Page 40: "in the event of mission failure, all personnel are considered..." Nobody finishes the sentence.
+- Nothing in the flight plan past hour six. The radio dies at hour seven.
+- Before the crash, an overloaded utility door bursts and fills the cabin with eucalyptus.
+- The capsule crashes. All seven survive.
+- Old human boot prints lead to a ridge and a far larger, older ship, scorched and silent. Nibs asks where the first ones went.
+- It was a rescue mission, with under a 1 percent chance. Mission Control knew the first crew died violently, not how or why, and told no one. The animals find out a day after they first step outside.
+- Comedy leads. Horror is a slow burn underneath it.
+
+## Proposed for the game (Ian can veto)
+
+- The wreck is the *Providence*; its mission was Frontier Zero; six humans; erased from the record.
+- The Repeater: something under Mars that listens to radio and calls back. Approved by Ian, 23 December 2026.
+- Mission Control cut the link on purpose, by memo.
+- Page 40 ends "to have never been launched."

@@ -7,8 +7,9 @@ uniform sampler2D macro : filter_linear_mipmap, repeat_enable;
 uniform float tile = 0.35;
 uniform float dusty = 1.0;
 uniform vec3 dust_color : source_color = vec3(0.68, 0.37, 0.21);
-varying vec3 wp;
-void vertex() { wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz; }
+uniform float inside = 0.0;       // 1 for the capsule: the sky doesn't reach in there
+varying vec3 wp; varying vec3 op;
+void vertex() { wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz; op = VERTEX; }
 void fragment() {
 	vec4 p = texture(plate, UV * tile), r = texture(rust, UV * tile * 0.7 + 0.2);
 	vec3 m = texture(macro, UV * 0.09).rgb, m2 = texture(macro, wp.xz * 0.05 + wp.y * 0.07).rgb;
@@ -24,6 +25,8 @@ void fragment() {
 	vec3 W = (INV_VIEW_MATRIX * vec4(N, 0.0)).xyz;
 	float d = smoothstep(0.25, 0.95, W.y + (m2.b - 0.5) * 0.9 + (p.b - 0.5) * 0.5) * dusty + smoothstep(0.55, 0.9, m2.r) * 0.25 * dusty * w;
 	c = mix(c, dust_color * mix(0.8, 1.15, m.r), clamp(d, 0.0, 1.0) * 0.85); rough = mix(rough, 0.95, clamp(d, 0.0, 1.0)); metal *= 1.0 - clamp(d, 0.0, 1.0);
+	float cone = 2.15 - 1.33 * pow(clamp(op.y / 3.05, 0.0, 1.0), 1.08);
+	AO = mix(1.0, 0.16, inside * step(length(op.xz), cone - 0.09) * step(0.3, op.y)); AO_LIGHT_AFFECT = 0.0;
 	ALBEDO = c; ROUGHNESS = clamp(rough, 0.2, 1.0); METALLIC = metal; SPECULAR = 0.45;
 	NORMAL = FRONT_FACING ? N : -N;
 }

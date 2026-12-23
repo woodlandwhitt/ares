@@ -3,8 +3,8 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cubkt2b4ti4k1"
-path.s3tc="res://.godot/imported/kepler_suit_nor.png-c9bc91425e489edf211f7f2fb9bd4092.s3tc.ctex"
-path.etc2="res://.godot/imported/kepler_suit_nor.png-c9bc91425e489edf211f7f2fb9bd4092.etc2.ctex"
+path.bptc="res://.godot/imported/kepler_suit_nor.png-c9bc91425e489edf211f7f2fb9bd4092.bptc.ctex"
+path.astc="res://.godot/imported/kepler_suit_nor.png-c9bc91425e489edf211f7f2fb9bd4092.astc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
@@ -13,12 +13,12 @@ metadata={
 [deps]
 
 source_file="res://models/crew/kepler_suit_nor.png"
-dest_files=["res://.godot/imported/kepler_suit_nor.png-c9bc91425e489edf211f7f2fb9bd4092.s3tc.ctex", "res://.godot/imported/kepler_suit_nor.png-c9bc91425e489edf211f7f2fb9bd4092.etc2.ctex"]
+dest_files=["res://.godot/imported/kepler_suit_nor.png-c9bc91425e489edf211f7f2fb9bd4092.bptc.ctex", "res://.godot/imported/kepler_suit_nor.png-c9bc91425e489edf211f7f2fb9bd4092.astc.ctex"]
 
 [params]
 
 compress/mode=2
-compress/high_quality=false
+compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0

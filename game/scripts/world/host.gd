@@ -39,7 +39,7 @@ func _ready() -> void:
 	_turn = rotation.y
 
 func _physics_process(dt: float) -> void:
-	var t: Radio.Tx = Radio.nearest(global_position, 45.0) if awake else null
+	var t: Radio.Tx = Radio.nearest(global_position, 45.0) if awake and not Game.has_meta("no_hosts") else null
 	glow = move_toward(glow, 1.0 if t else 0.0, dt * (5.0 if t else 1.2))
 	if t == null:
 		_was = null
@@ -71,7 +71,8 @@ func _physics_process(dt: float) -> void:
 	if _next < _path.size():
 		var p := _path[_next]
 		var d := Vector3(p.x - global_position.x, 0, p.z - global_position.z)
-		var sp := float(Game.difficulty().host)
+		# the longer it hears a voice, the surer it gets of it: short words are safer than long ones
+		var sp := float(Game.difficulty().host) * minf(1.9, 1.0 + 0.13 * maxf(0.0, wake - 1.0))
 		if d.length() < 0.18:
 			_next += 1
 		else:

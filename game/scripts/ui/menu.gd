@@ -1,0 +1,70 @@
+class_name Menu
+extends Control
+## A column of big, plain choices on a dark band. Used by the title, the pause and the settings.
+
+signal chosen(i: int)
+var items: Array = []                    # [text, note] or {setting}
+var focus := 0
+var rects: Array[Rect2] = []
+var at := Vector2(0.075, 0.44)           # fraction of the screen
+var line := 62.0
+var size_ := 34
+var wide := 620.0
+var _t := 0.0
+
+func _ready() -> void:
+	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
+	process_mode = Node.PROCESS_MODE_ALWAYS
+
+func _process(dt: float) -> void:
+	_t += dt
+	if not visible:
+		return
+	var v := int(Input.is_action_just_pressed("back") or Input.is_action_just_pressed("look_down")) - int(Input.is_action_just_pressed("forward") or Input.is_action_just_pressed("look_up"))
+	if v != 0 and not items.is_empty():
+		focus = wrapi(focus + v, 0, items.size())
+		Sfx.ui("tick", -14.0)
+	if Input.is_action_just_pressed("jump") or Input.is_action_just_pressed("use"):
+		_go(focus)
+	queue_redraw()
+
+func _go(i: int) -> void:
+	if i >= 0 and i < items.size():
+		Sfx.ui("button", -6.0)
+		Controls.buzz(12, 0.3)
+		chosen.emit(i)
+
+func _gui_input(e: InputEvent) -> void:
+	var p := Vector2.INF
+	if e is InputEventScreenTouch and e.pressed:
+		p = e.position
+	elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT and not Controls.on_phone():
+		p = e.position
+	elif e is InputEventMouseMotion:
+		for i in rects.size():
+			if rects[i].has_point(e.position):
+				focus = i
+	if p != Vector2.INF:
+		for i in rects.size():
+			if rects[i].has_point(p):
+				focus = i
+				accept_event()
+				_go(i)
+				return
+
+func _draw() -> void:
+	rects = []
+	var f := Game.font("bold")
+	var n := Game.font("text")
+	var x := size.x * at.x
+	var y := size.y * at.y
+	for i in items.size():
+		var r := Rect2(x - 18, y + i * line, wide, line - 6)
+		rects.append(r)
+		var on := i == focus
+		if on:
+			draw_rect(Rect2(r.position.x, r.position.y + 6, 5, r.size.y - 12), Game.ORANGE)
+		draw_string(f, Vector2(x + (8 if on else 0), r.position.y + line * 0.62), items[i][0], HORIZONTAL_ALIGNMENT_LEFT, -1, size_, Game.CREAM if on else Color(Game.CREAM, 0.68))
+		if String(items[i][1]) != "":
+			var w := f.get_string_size(items[i][0], HORIZONTAL_ALIGNMENT_LEFT, -1, size_).x
+			draw_string(n, Vector2(x + w + 24, r.position.y + line * 0.60), items[i][1], HORIZONTAL_ALIGNMENT_LEFT, -1, 19, Color(Game.ORANGE if on else Game.CREAM, 0.9 if on else 0.42))

@@ -3,8 +3,8 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d3q3ocsewewhd"
-path.s3tc="res://.godot/imported/boulder_b_namaqualand_boulder_06_nor_gl_1k.jpg-a4f98e8c4e2b8f3b8bf8f126fd06ff83.s3tc.ctex"
-path.etc2="res://.godot/imported/boulder_b_namaqualand_boulder_06_nor_gl_1k.jpg-a4f98e8c4e2b8f3b8bf8f126fd06ff83.etc2.ctex"
+path.bptc="res://.godot/imported/boulder_b_namaqualand_boulder_06_nor_gl_1k.jpg-a4f98e8c4e2b8f3b8bf8f126fd06ff83.bptc.ctex"
+path.astc="res://.godot/imported/boulder_b_namaqualand_boulder_06_nor_gl_1k.jpg-a4f98e8c4e2b8f3b8bf8f126fd06ff83.astc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
@@ -16,12 +16,12 @@ generator_parameters={
 [deps]
 
 source_file="res://props/boulder_b_namaqualand_boulder_06_nor_gl_1k.jpg"
-dest_files=["res://.godot/imported/boulder_b_namaqualand_boulder_06_nor_gl_1k.jpg-a4f98e8c4e2b8f3b8bf8f126fd06ff83.s3tc.ctex", "res://.godot/imported/boulder_b_namaqualand_boulder_06_nor_gl_1k.jpg-a4f98e8c4e2b8f3b8bf8f126fd06ff83.etc2.ctex"]
+dest_files=["res://.godot/imported/boulder_b_namaqualand_boulder_06_nor_gl_1k.jpg-a4f98e8c4e2b8f3b8bf8f126fd06ff83.bptc.ctex", "res://.godot/imported/boulder_b_namaqualand_boulder_06_nor_gl_1k.jpg-a4f98e8c4e2b8f3b8bf8f126fd06ff83.astc.ctex"]
 
 [params]
 
 compress/mode=2
-compress/high_quality=false
+compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0

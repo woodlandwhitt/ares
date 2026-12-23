@@ -3,8 +3,8 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cikowgnglxswh"
-path.s3tc="res://.godot/imported/zebra_suit_nor.png-1498b84ba3c4c0c0d596496b84a0904b.s3tc.ctex"
-path.etc2="res://.godot/imported/zebra_suit_nor.png-1498b84ba3c4c0c0d596496b84a0904b.etc2.ctex"
+path.bptc="res://.godot/imported/zebra_suit_nor.png-1498b84ba3c4c0c0d596496b84a0904b.bptc.ctex"
+path.astc="res://.godot/imported/zebra_suit_nor.png-1498b84ba3c4c0c0d596496b84a0904b.astc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
@@ -13,12 +13,12 @@ metadata={
 [deps]
 
 source_file="res://models/crew/zebra_suit_nor.png"
-dest_files=["res://.godot/imported/zebra_suit_nor.png-1498b84ba3c4c0c0d596496b84a0904b.s3tc.ctex", "res://.godot/imported/zebra_suit_nor.png-1498b84ba3c4c0c0d596496b84a0904b.etc2.ctex"]
+dest_files=["res://.godot/imported/zebra_suit_nor.png-1498b84ba3c4c0c0d596496b84a0904b.bptc.ctex", "res://.godot/imported/zebra_suit_nor.png-1498b84ba3c4c0c0d596496b84a0904b.astc.ctex"]
 
 [params]
 
 compress/mode=2
-compress/high_quality=false
+compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0

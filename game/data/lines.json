@@ -684,7 +684,7 @@
   "name": "SHIP",
   "ch": "pa",
   "mood": "chime",
-  "text": "Fuse removed. Fuse removed. Please put it back.",
+  "text": "Fuse removed.",
   "click": false
  },
  "d09": {
@@ -820,7 +820,7 @@
   "name": "ARES",
   "ch": "crew",
   "mood": "hushed",
-  "text": "Nibs. Hush.",
+  "text": "Hush now, Nibs.",
   "click": true
  },
  "a4": {
