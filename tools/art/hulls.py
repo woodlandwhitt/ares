@@ -1,0 +1,136 @@
+"""The animals' capsule and the wreck of the Providence, built from plates. python hulls.py GAME_DIR
+Colours go in the vertices (rgb = paint, alpha = wear); the hull shader adds plate seams, rivets, soot and dust."""
+import bpy, bmesh, sys, math, random
+from mathutils import Vector, Matrix, noise
+GAME = sys.argv[1]; random.seed(12)
+def L(h): h = h.lstrip("#"); return [(int(h[i:i + 2], 16) / 255) ** 2.2 for i in (0, 2, 4)]
+CREAM, ORANGE, TEAL, BRASS, DARK, BONE, SOOT, STEEL = map(L, ("#e9dcc0", "#dc5f22", "#2f7f7a", "#a97c38", "#2a2622", "#bdb39d", "#2c2826", "#6c6a66"))
+class Mesh:
+	def __init__(s, name): s.bm = bmesh.new(); s.col = s.bm.loops.layers.float_color.new("Color"); s.uv = s.bm.loops.layers.uv.new("UVMap"); s.name = name; s.M = Matrix.Identity(4)
+	def paint(s, faces, c, w=.3, uv=None):
+		for f in faces:
+			for l in f.loops:
+				l[s.col] = (*c, w); p = l.vert.co; n = f.normal
+				l[s.uv].uv = uv(p) if uv else ((p.y, p.z) if abs(n.x) > max(abs(n.y), abs(n.z)) else ((p.x, p.z) if abs(n.y) > abs(n.z) else (p.x, p.y)))
+	def add(s, bm2, c, w=.3, M=None):
+		me = bpy.data.meshes.new("t"); bm2.to_mesh(me); bm2.free(); me.transform(s.M @ (M or Matrix.Identity(4))); n = len(s.bm.faces); s.bm.from_mesh(me); s.bm.faces.ensure_lookup_table(); fs = s.bm.faces[n:]; [f.normal_update() for f in fs]; s.paint(fs, c, w); bpy.data.meshes.remove(me); return fs
+	def box(s, at, size, c, w=.3, rot=(0, 0, 0), bev=.02):
+		b = bmesh.new(); bmesh.ops.create_cube(b, size=1); bmesh.ops.scale(b, vec=size, verts=b.verts)
+		if bev: bmesh.ops.bevel(b, geom=b.edges[:], offset=min(bev, min(size) * .4), segments=1, affect="EDGES")
+		return s.add(b, c, w, Matrix.Translation(at) @ (Matrix.Rotation(rot[2], 4, "Z") @ Matrix.Rotation(rot[1], 4, "Y") @ Matrix.Rotation(rot[0], 4, "X")))
+	def lathe(s, prof, c, w=.3, seg=40, a0=0, a1=math.tau, M=None, smooth=True, gap=None, thick=0):
+		"""prof = [(radius, height)]; gap = function(angle, height) -> True to leave a hole."""
+		b = bmesh.new(); full = abs(a1 - a0 - math.tau) < 1e-4; n = seg if full else seg + 1; rows = [[b.verts.new((r * math.cos(a0 + (a1 - a0) * i / seg), r * math.sin(a0 + (a1 - a0) * i / seg), h)) for i in range(n)] for r, h in prof]
+		for j in range(len(rows) - 1):
+			for i in range(seg):
+				k = (i + 1) % n; a = a0 + (a1 - a0) * (i + .5) / seg
+				if gap and gap(a, (prof[j][1] + prof[j + 1][1]) / 2): continue
+				q = [rows[j][i], rows[j][k], rows[j + 1][k], rows[j + 1][i]]
+				if prof[j][0] < 1e-4: q = [q[0], q[2], q[3]]
+				elif prof[j + 1][0] < 1e-4: q = q[:3]
+				try: f = b.faces.new(q); f.smooth = smooth
+				except ValueError: pass
+		if thick: bmesh.ops.solidify(b, geom=b.faces[:], thickness=thick)
+		bmesh.ops.recalc_face_normals(b, faces=b.faces[:]) if thick else None
+		fs = s.add(b, c, w, M)
+		for f in fs: f.smooth = smooth
+		return fs
+	def pipe(s, pts, r, c, w=.3, seg=8):
+		b = bmesh.new(); rows = []
+		for i, p in enumerate(pts):
+			p = Vector(p); d = (Vector(pts[min(i + 1, len(pts) - 1)]) - Vector(pts[max(i - 1, 0)])).normalized(); u = d.orthogonal().normalized(); v = d.cross(u); rows.append([b.verts.new(p + (u * math.cos(math.tau * k / seg) + v * math.sin(math.tau * k / seg)) * r) for k in range(seg)])
+		for a, q in zip(rows[:-1], rows[1:]):
+			for k in range(seg): f = b.faces.new([a[k], a[(k + 1) % seg], q[(k + 1) % seg], q[k]]); f.smooth = True
+		return s.add(b, c, w)
+	def out(s):
+		me = bpy.data.meshes.new(s.name); s.bm.to_mesh(me); s.bm.free(); o = bpy.data.objects.new(s.name, me); bpy.context.scene.collection.objects.link(o); m = bpy.data.materials.get("hull") or bpy.data.materials.new("hull"); me.materials.append(m)
+		me.color_attributes.active_color_name = "Color"; me.color_attributes.render_color_index = 0; return o
+def save(name):
+	bpy.ops.export_scene.gltf(filepath=GAME + "/models/%s.glb" % name, export_format="GLB", export_yup=True, export_animations=False, export_vertex_color="ACTIVE", export_all_vertex_colors=False, export_tangents=True, export_apply=True)
+	print(name, sum(len(p.vertices) - 2 for o in bpy.data.objects if o.type == "MESH" for p in o.data.polygons), "triangles")
+def fresh(): bpy.ops.wm.read_factory_settings(use_empty=True)
+# ---- the capsule: a bell four metres across, nose up, its hatch facing +Y (north, once it's in the game: -z)
+def capsule():
+	fresh(); m = Mesh("capsule"); R0, R1, H = 2.15, .82, 3.05; door = math.pi / 2; r = lambda h: R0 + (R1 - R0) * (h / H) ** 1.08
+	gap = lambda a, h: abs((a - door + math.pi) % math.tau - math.pi) < .30 and .38 < h < 2.02
+	hs = [0, .18, .38, .7, 1.05, 1.4, 1.75, 2.02, 2.3, 2.6, 2.85, H]; stripe = lambda h: ORANGE if 1.05 <= h < 1.4 else (TEAL if 2.6 <= h < 2.85 else CREAM)
+	for a, b in zip(hs[:-1], hs[1:]): m.lathe([(r(a), a), (r(b), b)], stripe((a + b) / 2), .45, 63, gap=gap)
+	for h in (.18, 1.05, 2.3, 2.85): m.lathe([(r(h) + .002, h - .03), (r(h) + .035, h - .018), (r(h) + .035, h + .018), (r(h) + .002, h + .03)], BRASS if h in (1.05, 2.85) else STEEL, .4, 63, gap=gap)
+	for i in range(18):
+		a = math.tau * i / 18 + .17
+		if abs((a - door + math.pi) % math.tau - math.pi) < .4: continue
+		m.pipe([(math.cos(a) * (r(h) + .012), math.sin(a) * (r(h) + .012), h) for h in (.2, .9, 1.6, 2.28)], .016, STEEL, .5, 5)
+	# the heat shield, cracked and black, and the belly it hit with
+	m.lathe([(R0, 0), (R0 + .07, -.05), (R0 + .02, -.2), (R0 * .86, -.38), (R0 * .55, -.52), (0.0001, -.58)], SOOT, .95, 63)
+	# nose: docking ring, folded antenna
+	m.lathe([(R1, H), (R1 * .8, H + .1), (R1 * .55, H + .12), (R1 * .55, H + .34), (R1 * .44, H + .36), (R1 * .44, H + .15), (.0001, H + .15)], STEEL, .4, 40); m.lathe([(.34, H + .34), (.4, H + .36), (.4, H + .42), (.34, H + .44)], BRASS, .3, 40)
+	# inside: a floor, an inner skin, ribs, light
+	m.lathe([(.0001, .34), (r(.34) - .12, .34)], STEEL, .5, 40)
+	inner = [(r(h) - .13, h) for h in (.34, .7, 1.4, 2.02, 2.6, 2.95)]; b = m.lathe(inner, L("#c9bb9a"), .35, 63, gap=gap)
+	for f in b: f.normal_flip()
+	fr = [(a, h) for a, h in ((-.31, .36), (-.31, 2.04), (.31, 2.04), (.31, .36), (-.31, .36))]; q = lambda a, h, o: (math.cos(door + a) * (r(h) + o), math.sin(door + a) * (r(h) + o), h)
+	for (a, h), (a2, h2) in zip(fr[:-1], fr[1:]):
+		pts = [q(a + (a2 - a) * t / 6, h + (h2 - h) * t / 6, -.05) for t in range(7)]; m.pipe(pts, .06, ORANGE, .4, 8)
+	for i in range(10):
+		a = math.tau * i / 10 + .35
+		if abs((a - door + math.pi) % math.tau - math.pi) < .5: continue
+		m.pipe([(math.cos(a) * (r(h) - .15), math.sin(a) * (r(h) - .15), h) for h in (.36, 1, 1.7, 2.4, 2.9)], .028, L("#8d7f63"), .4, 6)
+	for a, w_ in ((-1.2, .5), (-.55, .55), (-1.85, .5), (2.7, .45), (.45, .45)):
+		c = Vector((math.cos(a), math.sin(a), 0)); m.box(c * 1.42 + Vector((0, 0, 1.25)), (.24, w_, .5), L("#b9ad8d"), .3, (0, -.18, a), .03)
+		for k in range(4): m.box(c * 1.28 + Vector((-math.sin(a), math.cos(a), 0)) * (-.16 + k * .105) + Vector((0, 0, 1.18 + .16 * (k % 2))), (.03, .06, .06), [ORANGE, BRASS, TEAL, CREAM][k], .1, (0, -.18, a), .008)
+	for a in (-1.2, -2.2, -.2): c = Vector((math.cos(a), math.sin(a), 0)) * .72; m.box(c + Vector((0, 0, .52)), (.5, .48, .12), L("#7a3a1c"), .4, (0, 0, a), .05); m.box(c * 1.32 + Vector((0, 0, .86)), (.12, .46, .62), L("#7a3a1c"), .4, (0, -.25, a), .05)
+	o = m.out()
+	# the hatch on its own hinge, thrown open
+	m = Mesh("hatch"); d = [(r(h), h) for h in (.38, .8, 1.2, 1.6, 2.02)]
+	for a, b in zip(d[:-1], d[1:]): m.lathe([a, b], ORANGE if 1.05 < (a[1] + b[1]) / 2 < 1.4 else CREAM, .5, 8, door - .29, door + .29, thick=-.09)
+	m.lathe([(.0001, 0), (.17, 0), (.17, .05), (.12, .07), (.0001, .07)], BRASS, .3, 24, M=Matrix.Translation((0, r(1.25) + .0, 1.25)) @ Matrix.Rotation(-math.pi / 2 + .42, 4, "X")); h = m.out(); piv = Vector((math.cos(door + .3) * r(1.2), math.sin(door + .3) * r(1.2), 0)); h.data.transform(Matrix.Translation(-piv)); h.location = piv
+	save("capsule")
+# ---- the Providence: a hundred and ten metres of somebody else's ship, nose in the ground, broken at the waist
+def providence():
+	fresh()
+	def hull(m, x0, x1, R, n, holes, seg=36, taper=None):
+		xs = [x0 + (x1 - x0) * i / n for i in range(n + 1)]; rr = lambda x: R * (taper(x) if taper else 1)
+		for i in range(n):
+			for k in range(seg):
+				a, b = math.tau * k / seg, math.tau * (k + 1) / seg; mid = (xs[i] + xs[i + 1]) / 2
+				if holes(mid, (a + b) / 2): continue
+				j = noise.noise(Vector((mid * .15, k * .9, 3))) * .12; c = [BONE, BONE, L("#a79d87"), L("#c9c0aa")][int(abs(noise.noise(Vector((i * 3.1, k * 1.7, 0)))) * 9) % 4]; w = .55 + .4 * max(0, noise.noise(Vector((mid * .06, math.sin(a) * 1.5, math.cos(a) * 1.5))))
+				if 8 < (k % seg) < 11 and x0 > -20: c = L("#7d2f1d")
+				b_ = bmesh.new(); p = [(xs[i] + .04, a + .006), (xs[i + 1] - .04, a + .006), (xs[i + 1] - .04, b - .006), (xs[i] + .04, b - .006)]; vs = [b_.verts.new((x, math.cos(t) * (rr(x) + j), math.sin(t) * (rr(x) + j))) for x, t in p]; f = b_.faces.new(vs); f.normal_update()
+				if f.normal.dot(Vector((0, math.cos(a), math.sin(a)))) < 0: f.normal_flip()
+				m.add(b_, c, w)
+		for i, x in enumerate(xs):                     # ribs, bare where the plates have gone
+			arc = [t for t in range(seg + 1)]; pts = [(x, math.cos(math.tau * t / seg) * (rr(x) - .22), math.sin(math.tau * t / seg) * (rr(x) - .22)) for t in arc]; m.pipe(pts, .2 if i % 3 else .3, L("#4b443c"), .8, 5)
+		for k in range(0, seg, 6): t = math.tau * k / seg; m.pipe([(x, math.cos(t) * (rr(x) - .35), math.sin(t) * (rr(x) - .35)) for x in xs], .14, L("#4b443c"), .8, 4)
+	def bite(cx, ca, rx, ra, s): return lambda x, a: ((x - cx) / rx) ** 2 + (((a - ca + math.pi) % math.tau - math.pi) / ra) ** 2 < 1 + noise.noise(Vector((x * .5, a * 3, s))) * .8
+	m = Mesh("fore"); b1, b2, b3 = bite(-4, 1.9, 9, .8, 1), bite(-34, .7, 7, .55, 2), bite(4, 4.0, 5, 1.6, 6); hull(m, -46, 4, 7.4, 20, lambda x, a: b1(x, a) or b2(x, a) or b3(x, a), taper=lambda x: 1 if x > -30 else 1 - ((-30 - x) / 16) ** 2 * .55)
+	m.lathe([(7.4 * .45, 0), (7.4 * .40, 1.6), (7.4 * .22, 3.4), (.001, 4.0)], BONE, .8, 28, M=Matrix.Translation((-46, 0, 0)) @ Matrix.Rotation(-math.pi / 2, 4, "Y"))
+	for i in range(5): m.box((-40 + i * 1.7, 0, 6.35 - i * -.14), (1.1, 3.4, .5), L("#15181a"), .2, (0, -.12, 0), .1)             # bridge windows
+	for x, y, s in ((-22, 5.6, 1), (-10, -5.9, 1), (-28, -4.4, 1)): m.box((x, y * .98, 5.0), (7, 1.5, 1.7), L("#8f8672"), .7, (-.75 * (1 if y > 0 else -1), 0, 0), .2)
+	m.lathe([(.001, 0), (.5, .02), (2.2, .5), (3.6, 1.5), (3.7, 1.52), (2.2, .62), (.5, .16), (.001, .14)], L("#aaa08a"), .7, 32, M=Matrix.Translation((-15, 0, 9.6)) @ Matrix.Rotation(.7, 4, "Y") @ Matrix.Rotation(.3, 4, "X")); m.pipe([(-15, 0, 7), (-15, 0, 9.6)], .28, STEEL, .8, 8); m.pipe([(-15, 0, 9.8), (-13.6, -.4, 11.2)], .06, STEEL, .5, 5)
+	for i in range(3): m.pipe([(-6 + i * 2.2, -1 + i, 7.2), (-6.4 + i * 2.6, -1.2 + i, 13 + i * 2.5)], .07, L("#3b3733"), .7, 5)
+	m.out()
+	m = Mesh("aft"); c1, c2 = bite(12, 1.2, 6, 1.4, 4), bite(34, 2.4, 6, .5, 5); hull(m, 9, 47, 7.4, 15, lambda x, a: c1(x, a) or c2(x, a))
+	for k in range(4):
+		a = math.tau * k / 4 + .6; c = (47.5, math.cos(a) * 4.0, math.sin(a) * 4.0); M = Matrix.Translation(c) @ Matrix.Rotation(math.pi / 2, 4, "Y"); m.lathe([(1.2, -1), (1.15, .6), (1.5, 1.8), (2.4, 3.6), (3.15, 5.6), (3.05, 5.62), (2.3, 3.6), (1.35, 1.8), (.9, .6), (.001, .5)], L("#4a4039"), .9, 32, M=M)
+		for h, r in ((1.0, 1.32), (2.6, 2.0), (4.4, 2.8)): m.lathe([(r, h - .09), (r + .12, h), (r, h + .09)], L("#6b5a48"), .8, 32, M=M)
+	m.lathe([(7.4, 0), (6.6, .7), (.001, .9)], L("#7d7362"), .8, 36, M=Matrix.Translation((46.6, 0, 0)) @ Matrix.Rotation(math.pi / 2, 4, "Y"))
+	for sgn in (1, -1): m.box((30, sgn * 12.5, 1.2), (12, 11, .5), L("#a59b85"), .8, (sgn * -.12, .05, sgn * .14), .15)
+	m.out()
+	m = Mesh("bits"); rnd = random.Random(5)
+	for i in range(46):
+		x, y = rnd.uniform(-52, 56), rnd.choice((-1, 1)) * rnd.uniform(7, 24); s = rnd.uniform(.6, 3.4); m.box((x, y, rnd.uniform(-.2, .5)), (s, s * rnd.uniform(.3, 1), .12), rnd.choice((BONE, L("#7d7362"), L("#4b443c"))), .9, (rnd.uniform(-.5, .5), rnd.uniform(-.6, .6), rnd.uniform(0, 6)), .03)
+	for i in range(9): x = rnd.uniform(2, 11); m.pipe([(x, rnd.uniform(-5, 5), rnd.uniform(-1, 5)), (x + rnd.uniform(-2, 2), rnd.uniform(-7, 7), -1)], .16, L("#4b443c"), .9, 6)
+	m.out(); save("providence")
+def mast():
+	fresh(); m = Mesh("mast"); H = 5.2
+	for k in range(3): a = math.tau * k / 3; m.pipe([(math.cos(a) * 1.05, math.sin(a) * 1.05, 0), (math.cos(a) * .12, math.sin(a) * .12, 1.7)], .035, STEEL, .3, 6); m.box((math.cos(a) * 1.05, math.sin(a) * 1.05, .02), (.26, .26, .05), ORANGE, .4, (0, 0, a), .01)
+	m.pipe([(0, 0, .3), (0, 0, 2.4)], .06, CREAM, .3, 10); m.pipe([(0, 0, 2.3), (0, 0, 4.0)], .042, STEEL, .2, 8); m.pipe([(0, 0, 3.9), (0, 0, H)], .025, BRASS, .2, 8)
+	for i, h in enumerate((3.0, 3.5, 4.0, 4.5, 4.9)): w = .75 - i * .11; m.pipe([(-w, 0, h), (w, 0, h)], .012, BRASS, .1, 5)
+	m.box((0, -.2, 1.15), (.5, .3, .42), CREAM, .35, (0, 0, 0), .05); m.box((0, -.36, 1.17), (.4, .02, .3), DARK, .2, (0, 0, 0), .01); m.box((-.12, -.375, 1.22), (.12, .015, .12), L("#1d3a30"), .0, (0, 0, 0), .005)
+	for i in range(3): m.lathe([(.001, 0), (.028, 0), (.026, .03), (.001, .03)], [ORANGE, BRASS, CREAM][i], .1, 14, M=Matrix.Translation((.04 + i * .065, -.375, 1.12)) @ Matrix.Rotation(math.pi / 2, 4, "X"))
+	m.box((0, 0, .32), (.42, .42, .2), L("#8f8672"), .4, (0, 0, .5), .04); m.out(); save("mast")
+def cylinder():
+	fresh(); m = Mesh("cylinder"); m.lathe([(.001, 0), (.1, .0), (.125, .03), (.125, .5), (.11, .57), (.05, .62), (.05, .66), (.001, .66)], TEAL, .35, 24); m.lathe([(.127, .1), (.132, .11), (.132, .15), (.127, .16)], CREAM, .3, 24); m.lathe([(.127, .36), (.132, .37), (.132, .44), (.127, .45)], ORANGE, .3, 24)
+	m.lathe([(.055, .66), (.06, .67), (.06, .7), (.03, .72), (.001, .72)], BRASS, .2, 16); m.pipe([(-.09, 0, .6), (-.1, 0, .76), (-.03, 0, .8), (.03, 0, .8), (.1, 0, .76), (.09, 0, .6)], .012, STEEL, .3, 6); m.out(); save("cylinder")
+for f in (capsule, providence, mast, cylinder): f()

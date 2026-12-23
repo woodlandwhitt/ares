@@ -3,6 +3,7 @@ shader_type canvas_item;
 uniform float strain = 0.0;
 uniform float air = 1.0;
 uniform float frame = 1.0;
+uniform float lids = 0.0;           // 1 = eyes shut
 uniform vec4 rim_color : source_color = vec4(0.055, 0.045, 0.04, 1.0);
 uniform vec4 light : source_color = vec4(1.0, 0.72, 0.45, 1.0);
 float hash(vec2 p) { return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5); }
@@ -20,5 +21,7 @@ void fragment() {
 	vec3 c = mix(vec3(0.0), rim_color.rgb, edge);
 	float a = max(clamp(shade, 0.0, 0.96), edge);
 	c += light.rgb * (glint + smear + grit);
-	COLOR = vec4(c, clamp(a + glint + smear + grit, 0.0, 1.0));
+	float lid = smoothstep(-0.03, 0.10, abs(p.y) - (1.0 - lids) * 1.45 * (1.0 - p.x * p.x * 0.42 * lids));
+	c = mix(c, vec3(0.012, 0.006, 0.005), lid * step(0.001, lids));
+	COLOR = vec4(c, clamp(max(a + glint + smear + grit, lid * step(0.001, lids)), 0.0, 1.0));
 }

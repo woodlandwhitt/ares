@@ -1,0 +1,121 @@
+extends Node3D
+## Photographs things: godot --path game res://tests/stage.tscn -- OUT.jpg what [args]
+func _ready() -> void:
+	var a := OS.get_cmdline_user_args()
+	var env := WorldEnvironment.new()
+	var e := Environment.new()
+	e.background_mode = Environment.BG_COLOR
+	e.background_color = Color(0.36, 0.2, 0.13)
+	e.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	e.ambient_light_color = Color(0.75, 0.62, 0.55)
+	e.ambient_light_energy = 0.55
+	e.tonemap_mode = Environment.TONE_MAPPER_AGX
+	env.environment = e
+	add_child(env)
+	var sun := DirectionalLight3D.new()
+	sun.rotation_degrees = Vector3(-32, 145, 0)
+	sun.light_color = Color(1, 0.88, 0.72)
+	sun.light_energy = 2.2
+	sun.shadow_enabled = true
+	add_child(sun)
+	var rim := DirectionalLight3D.new()
+	rim.rotation_degrees = Vector3(-15, -40, 0)
+	rim.light_color = Color(0.55, 0.7, 1)
+	rim.light_energy = 0.9
+	add_child(rim)
+	var fl := MeshInstance3D.new()
+	var pm := PlaneMesh.new()
+	pm.size = Vector2(60, 60)
+	fl.mesh = pm
+	var fm := StandardMaterial3D.new()
+	fm.albedo_color = Color(0.45, 0.22, 0.12)
+	fl.material_override = fm
+	add_child(fl)
+	var cam := Camera3D.new()
+	add_child(cam)
+	await call(a[1], cam, a.slice(2))
+	for i in (8 if a[1] == "mars" else 24):
+		await get_tree().process_frame
+	await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_jpg(a[0], 0.9)
+	get_tree().quit()
+
+func crew(cam: Camera3D, _x: Array) -> void:
+	var i := 0
+	for w in ["nibs", "buttons", "gary", "reg", "zebra", "ares", "kepler", "human"]:
+		var b := CrewBody.make(w)
+		add_child(b)
+		b.position = Vector3(-3.9 + i * 1.12, 0, 0)
+		b.rotation.y = PI
+		b.twos = false
+		i += 1
+	cam.position = Vector3(0, 1.75, 6.6)
+	cam.look_at(Vector3(0, 1.62, 0))
+	cam.fov = 36
+
+func face(cam: Camera3D, x: Array) -> void:
+	var i := 0
+	for w: String in x:
+		var b := CrewBody.make(w)
+		add_child(b)
+		b.position = Vector3(i * 0.95 - (x.size() - 1) * 0.475, 0, 0)
+		b.rotation.y = PI + 0.35
+		b.twos = false
+		await get_tree().process_frame
+		var y := b.skel.get_bone_global_rest(b._head).origin.y
+		b.position.y = 1.5 - y
+		var k: float = 1.0 / (CrewBody.INFO[w][0] * CrewBody.INFO[w][1]) * 0.24
+		b.scale = Vector3.ONE * k
+		b.position.y = 1.5 - y * k
+		b.gaze = Vector3(b.position.x, 1.5, 4)
+		i += 1
+	cam.position = Vector3(0, 1.52, 2.1)
+	cam.look_at(Vector3(0, 1.46, 0))
+	cam.fov = 40 if x.size() > 3 else 30
+
+func mars(cam: Camera3D, x: Array) -> void:
+	for c in get_children():
+		if c != cam:
+			c.queue_free()
+	var m := MarsLook.new()
+	add_child(m)
+	m.setup()
+	m.set_dusk(float(x[0]))
+	var p := m.on_ground(float(x[1]), float(x[2]), float(x[3]))
+	cam.position = p
+	cam.far = 6000
+	cam.fov = 62
+	cam.rotation_degrees = Vector3(float(x[5]), float(x[4]), 0)
+	get_viewport().msaa_3d = Viewport.MSAA_DISABLED
+	if x.size() > 6:
+		for i in 3:
+			var b := CrewBody.make(["zebra", "nibs", "kepler"][i])
+			add_child(b)
+			b.position = m.on_ground(p.x - 1.5 + i * 1.6, p.z - 6.0 - i)
+			b.rotation.y = PI
+
+
+func hands(cam: Camera3D, x: Array) -> void:
+	Game.testing = true
+	cam.current = false
+	var p := Player.new()
+	add_child(p)
+	p.setup("ares")
+	p.free = false
+	p.looking = false
+	p.set_physics_process(false)
+	var a := Arms.new()
+	a.player = p
+	p.cam.add_child(a)
+	a.set(x[0], 1.0)
+	if x.size() > 1:
+		a.set(x[1], 1.0)
+	p.air = 0.7
+	p.face(2.5)
+	for i in 3:
+		var b := CrewBody.make(["nibs", "zebra", "buttons"][i])
+		add_child(b)
+		b.position = Vector3(1.2 + i * 1.1, 0, 3.3 - i * 0.5)
+		b.rotation.y = 0.3
+	for i in 60:
+		await get_tree().process_frame

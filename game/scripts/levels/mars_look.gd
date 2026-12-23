@@ -1,0 +1,264 @@
+class_name MarsLook
+extends Node3D
+## Mars to look at: the ground, the rocks, the sky and the light, from afternoon (0) to blue dusk (1).
+
+var data: Dictionary
+var heights: PackedFloat32Array
+var sun: DirectionalLight3D
+var env: Environment
+var sky: ShaderMaterial
+var dusk := 0.0
+var ground: Node3D
+var tracks: MultiMesh
+var _track := 0
+
+func setup() -> void:
+	data = Game.read_json("res://data/mars.json")
+	heights = FileAccess.get_file_as_bytes("res://data/mars_height.bin").to_float32_array()
+	_ground()
+	_rocks()
+	_light()
+	_prints()
+	_ships()
+
+func height(x: float, z: float) -> float:
+	var n := int(data.n)
+	var u := clampf((x - float(data.x0)) / float(data.cell), 0, n - 1.001)
+	var v := clampf((z - float(data.z0)) / float(data.cell), 0, n - 1.001)
+	var i := int(u)
+	var j := int(v)
+	var a := u - i
+	var b := v - j
+	return lerpf(lerpf(heights[j * n + i], heights[j * n + i + 1], a), lerpf(heights[(j + 1) * n + i], heights[(j + 1) * n + i + 1], a), b)
+
+func on_ground(x: float, z: float, up := 0.0) -> Vector3:
+	return Vector3(x, height(x, z) + up, z)
+
+func normal(x: float, z: float) -> Vector3:
+	return Vector3(height(x - 0.6, z) - height(x + 0.6, z), 1.2, height(x, z - 0.6) - height(x, z + 0.6)).normalized()
+
+func _ground() -> void:
+	ground = (load("res://models/mars_ground.glb") as PackedScene).instantiate()
+	add_child(ground)
+	var m := ShaderMaterial.new()
+	m.shader = load("res://shaders/ground.gdshader")
+	for k in ["dust", "ripple", "gravel", "strata"]:
+		m.set_shader_parameter(k, load("res://textures/g_%s.png" % k))
+	m.set_shader_parameter("macro", load("res://textures/macro.png"))
+	for g: MeshInstance3D in ground.find_children("*", "MeshInstance3D", true, false):
+		g.material_override = m
+		if g.name.begins_with("f"):
+			g.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var b := StaticBody3D.new()
+	var c := CollisionShape3D.new()
+	var s := HeightMapShape3D.new()
+	var n := int(data.n)
+	s.map_width = n
+	s.map_depth = n
+	s.map_data = heights
+	c.shape = s
+	b.add_child(c)
+	add_child(b)
+	b.position = Vector3(float(data.x0) + (n - 1) * 0.5, 0, float(data.z0) + (n - 1) * 0.5)
+
+func _rocks() -> void:
+	for k: String in data.rocks:
+		var bins := {}
+		var small := k.begins_with("stone")
+		var m := Props.mesh(k)
+		for r: Array in data.rocks[k]:
+			var t := Transform3D(Basis.from_euler(Vector3(r[4], r[3], r[5])).scaled(Vector3(r[6], r[7], r[8])), Vector3(r[0], r[1], r[2]))
+			var key := Vector2i(int(floor(r[0] / 40.0)), int(floor(r[2] / 40.0))) if small else Vector2i(int(floor(r[0] / 110.0)), int(floor(r[2] / 110.0)))
+			if not bins.has(key):
+				var a: Array[Transform3D] = []
+				bins[key] = a
+			bins[key].append(t)
+			if k.begins_with("boulder") or k == "spire":
+				solid(m, t)
+		for b in bins:
+			Props.many(self, m, Props.rock_material(k), bins[b], 60.0 if small else 260.0, not small)
+
+func solid(m: Mesh, t: Transform3D) -> void:
+	var b := StaticBody3D.new()
+	var c := CollisionShape3D.new()
+	c.shape = m.create_convex_shape(true, true)
+	b.add_child(c)
+	add_child(b)
+	# a body can't be scaled, so its shape's points are
+	var pts := (c.shape as ConvexPolygonShape3D).points
+	for i in pts.size():
+		pts[i] = t.basis * pts[i]
+	(c.shape as ConvexPolygonShape3D).points = pts
+	b.position = t.origin
+
+func rock(k: String, at: Vector3, yaw: float, size: Vector3, tilt := Vector2.ZERO, hard := true) -> void:
+	var t := Transform3D(Basis.from_euler(Vector3(tilt.x, yaw, tilt.y)).scaled_local(size), at)
+	var i := MeshInstance3D.new()
+	i.mesh = Props.mesh(k)
+	i.material_override = Props.rock_material(k)
+	i.transform = t
+	add_child(i)
+	if hard:
+		solid(i.mesh, t)
+
+func _light() -> void:
+	var we := WorldEnvironment.new()
+	env = Environment.new()
+	var s := Sky.new()
+	sky = ShaderMaterial.new()
+	sky.shader = load("res://shaders/sky_mars.gdshader")
+	sky.set_shader_parameter("macro", load("res://textures/macro.png"))
+	s.sky_material = sky
+	s.radiance_size = Sky.RADIANCE_SIZE_128
+	s.process_mode = Sky.PROCESS_MODE_INCREMENTAL
+	env.background_mode = Environment.BG_SKY
+	env.sky = s
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
+	env.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
+	env.tonemap_mode = Environment.TONE_MAPPER_AGX
+	env.tonemap_exposure = 1.15
+	env.glow_enabled = true
+	env.glow_intensity = 0.45
+	env.glow_bloom = 0.04
+	env.glow_hdr_threshold = 1.1
+	env.fog_enabled = true
+	env.fog_mode = Environment.FOG_MODE_EXPONENTIAL
+	env.fog_sky_affect = 0.0
+	env.adjustment_enabled = true
+	env.adjustment_contrast = 1.1
+	env.adjustment_saturation = 1.0
+	we.environment = env
+	add_child(we)
+	sun = DirectionalLight3D.new()
+	sun.shadow_enabled = true
+	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
+	sun.directional_shadow_max_distance = 90.0
+	sun.directional_shadow_split_1 = 0.18
+	sun.directional_shadow_blend_splits = true
+	sun.shadow_bias = 0.04
+	sun.shadow_normal_bias = 1.6
+	sun.light_angular_distance = 0.35
+	add_child(sun)
+	set_dusk(0.0)
+
+func set_dusk(v: float) -> void:
+	dusk = clampf(v, 0.0, 1.0)
+	var el := deg_to_rad(lerpf(27.0, 3.2, pow(dusk, 0.8)))
+	var az := deg_to_rad(lerpf(-128.0, -38.0, dusk))              # from the west round toward the ridge
+	var d := Vector3(sin(az) * cos(el), sin(el), -cos(az) * cos(el))
+	sun.look_at_from_position(d * 10.0, Vector3.ZERO)
+	sky.set_shader_parameter("sun", d)
+	sky.set_shader_parameter("dusk", smoothstep(0.35, 1.0, dusk))
+	sun.light_color = Color(1.0, 0.86, 0.70).lerp(Color(0.80, 0.88, 1.0), smoothstep(0.55, 1.0, dusk))
+	sun.light_energy = lerpf(3.1, 1.25, smoothstep(0.4, 1.0, dusk))
+	env.ambient_light_energy = lerpf(1.0, 1.5, dusk)
+	env.fog_light_color = Color(0.70, 0.44, 0.27).lerp(Color(0.20, 0.125, 0.10), smoothstep(0.35, 1.0, dusk))
+	env.fog_sun_scatter = lerpf(0.10, 0.13, dusk)
+	env.fog_density = lerpf(0.0011, 0.0019, dusk)
+
+func _prints() -> void:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for p: Array in data.prints:
+		_print(st, p[0], p[1], p[2], 0.21, 0.40, -1.0 if (int(p[0] * 1000) % 2) else 1.0)
+	st.generate_tangents()
+	var m := MeshInstance3D.new()
+	m.mesh = st.commit()
+	m.material_override = print_material(0.75)
+	m.name = "OldPrints"
+	m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(m)
+	# and the ones being made now
+	tracks = MultiMesh.new()
+	tracks.transform_format = MultiMesh.TRANSFORM_3D
+	var q := PlaneMesh.new()
+	q.size = Vector2(0.26, 0.40)
+	q.subdivide_depth = 2
+	tracks.mesh = q
+	tracks.instance_count = 160
+	for i in 160:
+		tracks.set_instance_transform(i, Transform3D(Basis().scaled(Vector3.ZERO), Vector3(0, -99, 0)))
+	var ti := MultiMeshInstance3D.new()
+	ti.multimesh = tracks
+	ti.material_override = print_material(0.1)
+	ti.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	ti.custom_aabb = AABB(Vector3(-250, -60, -350), Vector3(500, 120, 500))
+	add_child(ti)
+
+func print_material(age: float) -> ShaderMaterial:
+	var pm := ShaderMaterial.new()
+	pm.shader = load("res://shaders/print.gdshader")
+	pm.set_shader_parameter("print", load("res://textures/print.png"))
+	pm.set_shader_parameter("age", age)
+	return pm
+
+func _print(st: SurfaceTool, x: float, z: float, a: float, w: float, l: float, flip: float) -> void:
+	var r := Vector3(cos(a), 0, -sin(a)) * w * 0.5 * flip
+	var f := Vector3(-sin(a), 0, -cos(a)) * l * 0.5
+	for j in 3:
+		for i in 1:
+			var c := [Vector2(-1, 1 - j * 0.6667), Vector2(1, 1 - j * 0.6667), Vector2(-1, 1 - (j + 1) * 0.6667), Vector2(1, 1 - (j + 1) * 0.6667)]
+			for k in ([0, 1, 2, 1, 3, 2] if flip > 0 else [0, 2, 1, 1, 2, 3]):
+				var q: Vector2 = c[k]
+				var p := Vector3(x, 0, z) + r * q.x + f * q.y
+				st.set_uv(Vector2(q.x * 0.5 + 0.5, 0.5 - q.y * 0.5))
+				st.set_normal(normal(p.x, p.z))
+				st.set_color(Color(1, 1, 1, 1))
+				st.add_vertex(on_ground(p.x, p.z, 0.012))
+
+func track(at: Vector3, yaw: float, foot: int) -> void:
+	if absf(at.y - height(at.x, at.z)) > 0.25:
+		return
+	var b := Basis(Vector3.UP, yaw)
+	var p := at + b.x * 0.13 * foot
+	var n := normal(p.x, p.z)
+	var x := b.x * foot
+	var z := x.cross(n).normalized() * foot
+	tracks.set_instance_transform(_track, Transform3D(Basis(x, n, b.z), on_ground(p.x, p.z, 0.014)))
+	_track = (_track + 1) % tracks.instance_count
+
+static func hull_material(tile := 0.35, dusty := 1.0) -> ShaderMaterial:
+	var m := ShaderMaterial.new()
+	m.shader = load("res://shaders/hull.gdshader")
+	m.set_shader_parameter("plate", load("res://textures/g_plate.png"))
+	m.set_shader_parameter("rust", load("res://textures/g_rust.png"))
+	m.set_shader_parameter("macro", load("res://textures/macro.png"))
+	m.set_shader_parameter("tile", tile)
+	m.set_shader_parameter("dusty", dusty)
+	return m
+
+var capsule: Node3D
+var hatch: MeshInstance3D
+var providence: Node3D
+var mast: Node3D
+var lamp: OmniLight3D
+
+func _place(n: String, at: Vector3, rot: Vector3, mat: Material, solid_ := true) -> Node3D:
+	var s := (load("res://models/%s.glb" % n) as PackedScene).instantiate() as Node3D
+	add_child(s)
+	s.position = at
+	s.rotation = rot
+	for m: MeshInstance3D in s.find_children("*", "MeshInstance3D", true, false):
+		m.material_override = mat
+		if solid_:
+			m.create_trimesh_collision()
+	return s
+
+func _ships() -> void:
+	var paint := hull_material(0.42, 0.8)
+	capsule = _place("capsule", on_ground(0, 0.8, 0.12), Vector3(deg_to_rad(-9), deg_to_rad(4), deg_to_rad(6)), paint)
+	hatch = capsule.find_child("hatch", true, false)
+	lamp = OmniLight3D.new()
+	lamp.light_color = Color(1.0, 0.72, 0.42)
+	lamp.light_energy = 1.6
+	lamp.omni_range = 5.0
+	lamp.position = Vector3(0, 2.2, 0)
+	capsule.add_child(lamp)
+	mast = _place("mast", on_ground(-8, -4.5), Vector3(0, 0.4, 0.03), hull_material(0.8, 0.25), false)
+	var y := height(-26, -250)
+	providence = _place("providence", Vector3(-22, y + 5.0, -238), Vector3(0, deg_to_rad(11), deg_to_rad(-2)), hull_material(0.16, 1.15), false)
+	providence.scale = Vector3.ONE * 1.3
+	var fore: Node3D = providence.find_child("fore", true, false)
+	fore.rotation = Vector3(0.22, 0.10, 0.075)
+	fore.position.y -= 0.6
+	(providence.find_child("aft", true, false) as Node3D).rotation = Vector3(-0.3, -0.05, 0.03)

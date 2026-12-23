@@ -1,0 +1,47 @@
+shader_type spatial;
+render_mode diffuse_burley, specular_schlick_ggx;
+// Martian ground: fine dust, coarse grit and layered rock, chosen by what the terrain tool painted into the vertices.
+// red = bare rock, green = grit, blue = how much sky it sees, alpha = scorched
+uniform sampler2D dust : filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D ripple : filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D gravel : filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D strata : filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D macro : filter_linear_mipmap, repeat_enable;
+uniform vec3 pale : source_color = vec3(0.78, 0.54, 0.38);
+uniform vec3 red : source_color = vec3(0.60, 0.345, 0.225);
+uniform vec3 dark : source_color = vec3(0.33, 0.215, 0.165);
+varying vec3 wp; varying vec3 wn; varying vec4 vc;
+void vertex() { wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz; wn = NORMAL; vc = COLOR; }
+void fragment() {
+	float dist = length(VERTEX);
+	vec3 m1 = texture(macro, wp.xz * 0.0043).rgb, m2 = texture(macro, wp.zx * 0.031 + 0.37).rgb;
+	float near = smoothstep(42.0, 6.0, dist);
+	vec4 a = mix(texture(ripple, wp.xz * 0.115), texture(dust, mat2(vec2(0.8, 0.6), vec2(-0.6, 0.8)) * wp.xz * 0.43), 0.35 + 0.3 * near);
+	vec4 g = texture(gravel, wp.xz * 0.36);
+	float grit = smoothstep(0.35, 0.65, vc.g + (g.b - 0.5) * 0.9 + (m2.g - 0.5) * 0.7);
+	vec2 n = mix(a.rg, g.rg, grit) * 2.0 - 1.0;
+	n *= mix(0.55, 1.15, near);
+	vec3 col = mix(red, pale, smoothstep(0.25, 0.8, m1.r * 0.65 + m2.r * 0.35 + (m2.b - 0.5) * 0.25));
+	col *= mix(1.0, mix(0.62, 1.38, a.b), 0.7 + 0.3 * near);
+	vec3 gc = mix(dark, red, smoothstep(0.3, 0.75, g.b)) * mix(0.6, 1.5, g.b);
+	col = mix(col, gc, grit * 0.72);
+	float rough = mix(0.96, 0.86, grit);
+	vec3 N = normalize(wn + vec3(n.x, 0.0, -n.y) * 0.9);
+	if (vc.r > 0.02) {
+		// rock in its layers, seen from the side it faces
+		vec2 uv = abs(wn.x) > abs(wn.z) ? vec2(wp.z, -wp.y) : vec2(wp.x, -wp.y);
+		vec4 r = texture(strata, uv * 0.085), r2 = texture(strata, uv * 0.31 + 0.3);
+		float band = texture(macro, vec2(wp.y * 0.021 + m2.b * 0.02, 0.2)).b;
+		vec3 rc = mix(dark * 1.35, mix(red * 1.05, pale * 0.86, smoothstep(0.35, 0.7, band)), 0.35 + 0.65 * r.b) * mix(0.7, 1.35, r2.b);
+		vec2 rn = (r.rg * 2.0 - 1.0) * 1.1 + (r2.rg * 2.0 - 1.0) * 0.6 * near;
+		vec3 t = abs(wn.x) > abs(wn.z) ? vec3(0.0, 0.0, 1.0) : vec3(1.0, 0.0, 0.0);
+		vec3 RN = normalize(wn + t * rn.x + vec3(0.0, 1.0, 0.0) * rn.y);
+		float k = smoothstep(0.25, 0.75, vc.r + (r.b - 0.5) * 0.6 - smoothstep(0.75, 0.95, wn.y) * 0.3);
+		col = mix(col, rc, k); N = normalize(mix(N, RN, k)); rough = mix(rough, 0.88, k);
+	}
+	col = mix(col, col * vec3(0.26, 0.24, 0.25), vc.a * 0.85);
+	ALBEDO = col;
+	NORMAL = normalize((VIEW_MATRIX * vec4(N, 0.0)).xyz);
+	ROUGHNESS = rough; SPECULAR = 0.25;
+	AO = vc.b; AO_LIGHT_AFFECT = 0.35;
+}

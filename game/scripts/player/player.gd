@@ -50,7 +50,8 @@ func setup(id: String) -> void:
 	floor_max_angle = deg_to_rad(50.0)
 	floor_snap_length = 0.35
 	head = Node3D.new()
-	head.position.y = who.eye
+	head.top_level = true                       # placed every frame, so looking is never a physics tick behind
+	head.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	add_child(head)
 	cam = Camera3D.new()
 	cam.fov = who.fov
@@ -61,6 +62,7 @@ func setup(id: String) -> void:
 	add_to_group("player")
 
 func face(y: float, p := 0.0) -> void:
+	reset_physics_interpolation()
 	yaw = y
 	pitch = p
 	_loose = Vector2.ZERO
@@ -106,7 +108,8 @@ func _process(dt: float) -> void:
 
 func _apply() -> void:
 	rotation.y = yaw + _loose.x
-	head.rotation.x = clampf(pitch + _loose.y, -1.5, 1.5)
+	var o := get_global_transform_interpolated().origin if is_inside_tree() else Vector3.ZERO
+	head.global_transform = Transform3D(Basis.from_euler(Vector3(clampf(pitch + _loose.y, -1.5, 1.5), yaw + _loose.x, 0)), o + Vector3.UP * float(who.eye))
 
 func _bob(dt: float) -> void:
 	var v := Vector2(velocity.x, velocity.z).length()

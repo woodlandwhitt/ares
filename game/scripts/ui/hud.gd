@@ -20,6 +20,9 @@ var subs: Array = []                     # {name, color, text, left, dir, click}
 var card := {}                           # a full-screen title: {top, big, t}
 var note := ""
 var note_t := 0.0
+var lids := 0.0                           # 1 = eyes shut
+var dial := -1.0                          # 0 to 1 while a radio is being tuned
+var dial_lock := 0.0
 var _bars := 0.0
 var _t := 0.0
 
@@ -107,6 +110,7 @@ func _process(dt: float) -> void:
 		m.set_shader_parameter("air", player.air)
 		touch.buttons.use[3] = player.target != null and choices.is_empty()
 		prompt = player.target.label if player.target else ""
+	m.set_shader_parameter("lids", lids)
 	m.set_shader_parameter("frame", 1.0 if display > 0.01 else 0.0)
 	draw_.queue_redraw()
 
@@ -155,6 +159,8 @@ func _paint() -> void:
 			_text(bold, r.position + Vector2(22, 36), choices[i], 21, Game.CREAM)
 			if not Controls.on_phone():
 				_text(mono, r.position + Vector2(r.size.x - 26, 35), str(i + 1), 16, Color(Game.CREAM, 0.5))
+	if dial >= 0.0:
+		_dial(s, mono)
 	# the cinema frame
 	if _bars > 0.003:
 		var h := maxf(0.0, (s.y - s.x / 2.39) * 0.5) * _bars
@@ -214,3 +220,19 @@ func _line(l: Dictionary, y: float, ts: float, s: Vector2, bold: Font, text: Fon
 	if l.click and l.left < 0.75:
 		_text(mono, Vector2(nx + nw + 8, top - 2), "[click]", int(13 * ts), Color(Game.CREAM, 0.85 * a), false, 5)
 	return top - ns * 1.7
+
+## The mast's tuning dial: a lit window with a needle in it.
+func _dial(s: Vector2, mono: Font) -> void:
+	var w := minf(620.0, s.x * 0.5)
+	var r := Rect2(s.x * 0.5 - w * 0.5, s.y * 0.60, w, 84)
+	draw_.draw_rect(r.grow(8), Color(Game.INK, 0.85))
+	draw_.draw_rect(r, Color(0.96, 0.80, 0.50, 0.92))
+	for i in 41:
+		var x := r.position.x + 20 + (w - 40) * i / 40.0
+		draw_.draw_line(Vector2(x, r.position.y + 14), Vector2(x, r.position.y + (38 if i % 5 == 0 else 27)), Color(Game.INK, 0.8), 2.0 if i % 5 == 0 else 1.0)
+		if i % 10 == 0:
+			_text(mono, Vector2(x, r.position.y + 62), str(88 + i), 17, Color(Game.INK, 0.85), true)
+	var nx := r.position.x + 20 + (w - 40) * dial
+	draw_.draw_line(Vector2(nx, r.position.y + 4), Vector2(nx, r.end.y - 4), Color("c9301c"), 3.0)
+	draw_.draw_rect(Rect2(r.position.x, r.end.y - 5, w * dial_lock, 5), Color("2f7f7a"))
+	_text(Game.font("bold"), Vector2(s.x * 0.5, r.position.y - 20), "Turn the dial. Listen for where the static goes quiet.", 18, Game.CREAM, true, 6)

@@ -10,6 +10,7 @@ var chapter := ""
 var _pause: Control
 var _choosing := false
 var idle := 0.0
+var _talk := 0
 
 func base(id := "ares") -> void:
 	add_to_group("level")
@@ -44,9 +45,18 @@ func say(id: String, opts := {}) -> void:
 	await Radio.say(id, at, opts)
 
 func talk(ids: Array, gap := 0.35) -> void:
+	var mine := _talk
 	for id in ids:
+		if mine != _talk or over:
+			return
 		await say(id)
 		await wait(gap)
+
+## Everyone stops, including whoever was about to answer.
+func silence() -> void:
+	_talk += 1
+	Radio.cut()
+	Voice.stop_all()
 
 func _process(dt: float) -> void:
 	idle += dt

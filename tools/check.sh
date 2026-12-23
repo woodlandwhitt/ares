@@ -1,4 +1,3 @@
 #!/bin/bash
-# Parse every script, and say which don't.
-cd "$(dirname "$0")/../game"
-for f in $(find scripts tests -name '*.gd'); do godot --headless --path . --check-only --script "$f" 2>&1 | grep -A1 "Parse Error\|Compile Error" | grep -v "depended\|^--" ; done | sort | uniq
+# Load every script and print any mistakes.
+cd "$(dirname "$0")/../game"; timeout 100 godot --headless --path . res://tests/parse.tscn 2>&1 | grep -E "Parse Error|Compile Error|BROKEN|read|res://scripts.*:[0-9]+\)" | grep -v "backtrace" | awk '!s[$0]++' | head -30

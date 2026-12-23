@@ -1,0 +1,60 @@
+"""Ares's hands as Ares sees them (x right, y up, -z ahead, the eye at the origin). python hands.py OUT_DIR GAME_DIR
+radio: the right hand holding the handset. gauge: the left forearm and its needle. thumb: the thumbs-up. hold: a hand for carrying things."""
+import sys, bpy, numpy as np
+from sculpt import *
+OUT, GAME = sys.argv[1:3]; ONLY = sys.argv[3].split(",") if len(sys.argv) > 3 else None
+CLOTH, GLOVE, TIP, ORANGE, BRASS, CLAW, DARK = "#e6dac0", "#cabd9f", "#c98b34", "#dc5f22", "#b88a3e", "#efe4cc", "#2a2622"
+V = lambda *a: np.array(a, float)
+def sleeve(s, e, w, r0=.078, r1=.058):
+	e, w = np.array(e, float), np.array(w, float); d = (w - e) / np.linalg.norm(w - e); s.limb(e, w - d * .03, r0, r1, CLOTH, FABRIC, k=.01)
+	t = np.array([0, 0, 1.0]); x = np.cross(d, t); x /= np.linalg.norm(x); R = np.stack([x, d, np.cross(x, d)], 1)
+	for i in range(3): s.add(3, w - d * (.05 + .028 * i), [r1 + .004 + i * .001, .0125, 1], CLOTH, FABRIC, k=.012, R=R)
+	s.add(3, w - d * .022, [r1 - .002, .0105, 1], BRASS, METAL, k=.003, R=R); s.add(4, w - d * .15, [r1 * 2, .01, .002], ORANGE, FABRIC, op=2, soft=.003, k=0, R=R); return d, R
+def finger(s, pts, r=.0145, claw=True):
+	pts = [np.array(p, float) for p in pts]
+	for i, (a, b) in enumerate(zip(pts[:-1], pts[1:])): s.limb(a, b, r * (1.06 - .06 * i), r * (1.0 - .06 * i), TIP if i == len(pts) - 2 else GLOVE, RUBBER, k=.006 if i else .012)
+	for p in pts[1:-1]: s.ball(p, r * 1.08, GLOVE, RUBBER, k=.005)
+	if claw: d = pts[-1] - pts[-2]; d /= np.linalg.norm(d); c = pts[-1] + d * r * .6; s.limb(c, c + d * .02 + V(0, -.006, 0), .0065, .0012, CLAW, SKIN, k=.0015)
+def radio():
+	s = Shape(); C = V(.175, -.155, -.45); w = C + V(.045, -.105, -.028); sleeve(s, (.36, -.56, -.08), w)
+	s.limb(w + V(0, -.01, 0), C + V(.034, -.03, -.036), .046, .036, GLOVE, RUBBER, k=.02); s.box(C + V(.018, -.005, -.042), (.036, .05, .017), .015, GLOVE, RUBBER, k=.02)
+	for i in range(4): y = .038 - i * .0265; finger(s, [C + V(.022, y, -.048), C + V(-.038, y, -.046), C + V(-.056, y - .002, -.016), C + V(-.043, y - .004, .012)])
+	# the handset: a brick of cream enamel with one job
+	h = Shape(); h.base = np.eye(4); h.base[:3, 3] = C; h.base[:3, :3] = euler((-8, 10, -4))
+	h.box((0, .01, 0), (.039, .098, .021), .011, "#e9dcc0", SHELL, k=0); h.box((0, .01, .002), (.041, .012, .023), .004, ORANGE, SHELL, op=2, soft=.0015, k=0)
+	h.box((0, .078, .021), (.028, .017, .004), .003, DARK, SHELL, k=.001); h.box((0, .078, .0245), (.024, .013, .002), .002, "#16382c", GLASS, k=.0005)
+	for i in range(6): h.box((0, -.03 - i * .0085, .022), (.026, .0021, .003), .001, "#1b1714", RUBBER, op=1, k=.0006)
+	h.tube((.0, .035, .023), .0165, .006, BRASS, METAL, k=.001, rot=(90, 0, 0)); h.tube((.0, .035, .029), .011, .004, "#2f2a26", RUBBER, k=.001, rot=(90, 0, 0)); h.box((.004, .042, .034), (.0012, .005, .0012), .0004, "#f2e6cc", SHELL, k=0)
+	h.box((.041, .03, 0), (.005, .026, .011), .004, ORANGE, RUBBER, k=.001); h.tube((-.024, .112, -.004), .0085, .012, DARK, RUBBER, k=.001); h.limb((-.024, .118, -.004), (-.024, .245, -.004), .0055, .004, "#2a2622", RUBBER, k=.001); h.ball((-.024, .248, -.004), .0062, BRASS, METAL, k=.001)
+	h.tube((.02, .11, -.002), .0085, .006, BRASS, METAL, k=.001)
+	for x in (-.031, .031):
+		for y in (-.077, .06): h.tube((x, y, .021), .0032, .002, "#8b8372", METAL, k=.0004, rot=(90, 0, 0))
+	h.ball((-.03, -.06, .02), .016, "#8a4a2a", DUST, op=2, soft=.02, k=.35, pat=4, color2="#e9dcc0", ps=60); s.P += h.P
+	finger(s, [C + V(.05, -.045, -.012), C + V(.057, .0, .012), C + V(.041, .034, .03)], .0165)
+	return s, (.02, -.66, -.62), (.46, .13, .02)
+def gauge():
+	s = Shape(); e, w = V(-.47, -.50, -.13), V(-.13, -.235, -.43); d, R = sleeve(s, e, w); g = e + (w - e) * .56; n = -g / np.linalg.norm(g); n = n - d * (n @ d) * .8; n /= np.linalg.norm(n)
+	x = np.cross(V(0, 1, 0), n); x /= np.linalg.norm(x); y = np.cross(n, x); G = np.stack([x, n, -y], 1); c = g + n * .066
+	s.add(4, c, [.047, .017, .005], "#d8ccb0", SHELL, k=.006, R=G); s.add(3, c + n * .017, [.042, .005, 1], BRASS, METAL, k=.001, R=G); s.add(4, c + n * .016, [.039, .003, .001], "#f1e7cf", SHELL, k=0, R=G)
+	for i in range(11):
+		a = np.radians(-125 + 25 * i); p = c + n * .0195 + (x * np.sin(a) + y * np.cos(a)) * .032; s.ball(p, .0019 if i % 5 else .0031, "#c22f1c" if i < 3 else "#2a2622", SHELL, op=2, soft=.0008, k=0)
+	for i in range(9): a = np.radians(-125 + 6 * i); s.ball(c + n * .019 + (x * np.sin(a) + y * np.cos(a)) * .026, .0026, "#c9402a", SHELL, op=2, soft=.001, k=0)
+	for t in (.33, .8): s.add(3, e + (w - e) * t, [.068 - t * .008, .007, 3.0], "#5b4a38", FABRIC, k=.003, R=R)
+	p = w + d * .055; up = V(-.35, .75, .5); up -= d * (up @ d); up /= np.linalg.norm(up); sd = np.cross(d, up); s.limb(w - d * .01, w + d * .05, .046, .044, GLOVE, RUBBER, k=.014); s.add(2, p + d * .025, [.022, .045, .042, .02], GLOVE, RUBBER, k=.02, R=np.stack([up, d, sd], 1))
+	for i in range(4): o = p + d * .062 + sd * (.036 - .024 * i); finger(s, [o, o + d * .036 - up * .006, o + d * .058 - up * .028, o + d * .062 - up * .05])
+	o = p + d * .005 + sd * .042; finger(s, [o, o + d * .032 + sd * .024 - up * .01, o + d * .062 + sd * .024 - up * .022], .0165); np.save("/tmp/needle.npy", np.stack([c + n * .0205, x, y, n])); return s, (-.62, -.62, -.66), (.06, -.06, -.02)
+def thumb():
+	s = Shape(); e, w = V(-.40, -.60, -.10), V(-.20, -.27, -.42); d, _ = sleeve(s, e, w); c = w + V(.02, .065, -.03); s.limb(w - d * .01, c + V(0, -.02, 0), .045, .042, GLOVE, RUBBER, k=.02); s.box(c, (.034, .046, .042), .022, GLOVE, RUBBER, k=.02)
+	for i in range(4): y = c[1] + .031 - i * .0235; a = V(c[0] + .012, y, c[2] - .044); finger(s, [a, a + V(.046, 0, .004), a + V(.05, -.002, .036), a + V(.018, -.004, .052)], .0145)
+	a = c + V(-.004, .034, .012); finger(s, [a, a + V(-.002, .042, .006), a + V(.004, .088, -.002)], .018); return s, (-.52, -.7, -.62), (.03, .0, .02)
+def hold():
+	s = Shape(); C = V(.17, -.2, -.44); w = C + V(.05, -.07, .02); sleeve(s, (.37, -.56, -.05), w); s.limb(w, C + V(.03, -.03, -.01), .045, .036, GLOVE, RUBBER, k=.02); s.box(C + V(.012, -.024, -.012), (.042, .013, .042), .012, GLOVE, RUBBER, k=.02)
+	for i in range(4): z = -.042 + i * .025; finger(s, [C + V(-.01, -.026, z), C + V(-.055, -.026, z - .002), C + V(-.092, -.012, z - .004), C + V(-.096, .014, z - .004)])
+	finger(s, [C + V(.045, -.02, .02), C + V(.07, .012, .008), C + V(.066, .042, -.006)], .0165); return s, (-.0, -.66, -.62), (.48, .0, .06)
+bpy.ops.wm.read_factory_settings(use_empty=True)
+for name, fn in (("radio", radio), ("gauge", gauge), ("thumb", thumb), ("hold", hold)):
+	if ONLY and name not in ONLY: continue
+	s, lo, hi = fn(); v, f = s.mesh(lo, hi, .0042, 9000 if name == "radio" else 6000); (_, v, f, uv, n, _), = finish([(name, s, v, f)], 1024, "hand_" + name, OUT, reach=.01, fine=.0007)
+	bpy.ops.wm.read_factory_settings(use_empty=True); B = lambda p: (p[0], -p[2], p[1]); me = bpy.data.meshes.new(name); me.from_pydata([B(p) for p in v], [], f.tolist()); me.uv_layers.new(name="UVMap"); li = np.zeros(len(me.loops), np.int32); me.loops.foreach_get("vertex_index", li); u = uv[li].copy(); u[:, 1] = 1 - u[:, 1]; me.uv_layers[0].data.foreach_set("uv", u.reshape(-1)); me.polygons.foreach_set("use_smooth", [True] * len(me.polygons)); me.normals_split_custom_set_from_vertices([B(q) for q in n])
+	o = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(o); bpy.ops.export_scene.gltf(filepath="%s/models/hand_%s.glb" % (GAME, name), export_format="GLB", export_yup=True, export_tangents=True, export_materials="NONE", export_animations=False); print("hand", name, len(f), flush=True)
+import json; q = np.load("/tmp/needle.npy"); json.dump(q.tolist(), open(GAME + "/data/needle.json", "w"))
