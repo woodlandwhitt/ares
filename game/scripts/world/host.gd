@@ -1,0 +1,106 @@
+class_name Host
+extends Node3D
+## An empty suit that walks on your words. It stands perfectly still while the air is quiet. While anyone is
+## transmitting it walks toward the nearest voice, and it takes hold of anyone it reaches on the way.
+
+const REACH := 0.95
+
+var level: Node                         # needs path(from, to) -> PackedVector3Array
+var awake := true                       # false: hasn't noticed anything yet (behind a closed door)
+var walking := false
+var wake := 0.0                         # the moment between hearing and moving
+var glow := 0.0
+var id := ""
+var zone := Rect2()                     # the part of the ship it can get to
+var body: Node3D
+var stuck := 0.0
+var _path: PackedVector3Array
+var _next := 0
+var _goal := Vector3.INF
+var _solid: AnimatableBody3D
+var _turn := 0.0
+var _step := 0.0
+var _was: Radio.Tx
+
+func _ready() -> void:
+	add_to_group("hosts")
+	_solid = AnimatableBody3D.new()
+	_solid.sync_to_physics = false
+	_solid.collision_layer = 4
+	_solid.collision_mask = 0
+	var c := CollisionShape3D.new()
+	var s := CapsuleShape3D.new()
+	s.radius = 0.36
+	s.height = 1.95
+	c.shape = s
+	c.position.y = 0.98
+	_solid.add_child(c)
+	add_child(_solid)
+	_turn = rotation.y
+
+func _physics_process(dt: float) -> void:
+	var t: Radio.Tx = Radio.nearest(global_position, 45.0) if awake else null
+	glow = move_toward(glow, 1.0 if t else 0.0, dt * (5.0 if t else 1.2))
+	if t == null:
+		_was = null
+		wake = 0.0
+		if walking:
+			walking = false
+			if body and body.has_method("freeze"):
+				body.freeze()
+		return
+	if t != _was:
+		_was = t
+		_goal = Vector3.INF
+	wake += dt
+	var to := t.where()
+	if body and body.has_method("listen"):
+		body.listen(to, glow)
+	if wake < float(Game.difficulty().wake):
+		return
+	# find the way again if the voice has moved
+	var flat := Vector3(to.x, 0, to.z)
+	if zone.has_area():
+		flat.x = clampf(flat.x, zone.position.x + 0.3, zone.end.x - 0.3)
+		flat.z = clampf(flat.z, zone.position.y + 0.3, zone.end.y - 0.3)
+	if _goal == Vector3.INF or _goal.distance_to(flat) > 0.6:
+		_goal = flat
+		_path = level.path(global_position, flat)
+		_next = 1
+	walking = true
+	if _next < _path.size():
+		var p := _path[_next]
+		var d := Vector3(p.x - global_position.x, 0, p.z - global_position.z)
+		var sp := float(Game.difficulty().host)
+		if d.length() < 0.18:
+			_next += 1
+		else:
+			var dir := d.normalized()
+			var push := Vector3.ZERO
+			for h: Host in get_tree().get_nodes_in_group("hosts"):
+				if h != self:
+					var a := global_position - h.global_position
+					a.y = 0
+					if a.length() < 0.95 and a.length() > 0.01:
+						push += a.normalized() * (0.95 - a.length()) * 1.6
+			var mv := (dir + push).limit_length(1.0) * sp * dt
+			if level.open_at(global_position + mv) and (not zone.has_area() or zone.has_point(Vector2(global_position.x + mv.x, global_position.z + mv.z))):
+				global_position += mv
+			elif level.open_at(global_position + dir * sp * dt) and not zone.has_area():
+				global_position += dir * sp * dt
+			else:
+				_goal = Vector3.INF          # nudged off its line: look again
+			_turn = lerp_angle(_turn, atan2(-dir.x, -dir.z), 1.0 - exp(-dt * 5.0))
+			rotation.y = _turn
+			_step += sp * dt
+			if _step > 0.72:
+				_step = 0.0
+				Sfx.at("host_step_%d" % (randi() % 3), global_position, -4.0, randf_range(0.85, 1.0), 4.0)
+			if body and body.has_method("walk"):
+				body.walk(sp)
+	elif body and body.has_method("reach_out"):
+		body.reach_out()
+	for pl: Player in get_tree().get_nodes_in_group("player"):
+		var a := pl.global_position - global_position
+		if absf(a.y) < 1.5 and Vector2(a.x, a.z).length() < REACH:
+			level.caught(self)

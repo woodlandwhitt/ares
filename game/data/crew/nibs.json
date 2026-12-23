@@ -1,0 +1,18 @@
+{
+ "id": "nibs",
+ "name": "Nibs",
+ "species": "meerkat",
+ "role": "Mission Specialist",
+ "eye": 0.6,
+ "walk": 2.8,
+ "run": 5.2,
+ "jump": 3.2,
+ "radius": 0.2,
+ "fov": 82,
+ "bob": 0.8,
+ "ability": "the_pack",
+ "ability_name": "The Pack",
+ "display": "warnings",
+ "hands": "meerkat",
+ "playable": false
+}

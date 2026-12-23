@@ -1,0 +1,216 @@
+class_name Hud
+extends CanvasLayer
+## Everything between the player's eyes and the world: the visor and what it claims, subtitles, the radio's choices.
+## Ares's visor rounds everything up to good news.
+
+signal picked(i: int)
+
+var playing := false
+var player: Player
+var touch: TouchControls
+var visor: ColorRect
+var draw_: Control
+var bars := 0.0                          # 0 none, 1 the full cinema frame
+var choices: Array = []                  # [text, ...]
+var choice_rects: Array[Rect2] = []
+var display := 1.0                       # how bright the visor's own display is
+var claims := {"AIR": "NOMINAL", "SUIT": "NOMINAL", "MORALE": "HIGH"}
+var prompt := ""
+var subs: Array = []                     # {name, color, text, left, dir, click}
+var card := {}                           # a full-screen title: {top, big, t}
+var note := ""
+var note_t := 0.0
+var _bars := 0.0
+var _t := 0.0
+
+func _ready() -> void:
+	layer = 10
+	visor = ColorRect.new()
+	visor.set_anchors_preset(Control.PRESET_FULL_RECT)
+	visor.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var m := ShaderMaterial.new()
+	m.shader = load("res://shaders/visor.gdshader")
+	visor.material = m
+	add_child(visor)
+	draw_ = Control.new()
+	draw_.set_anchors_preset(Control.PRESET_FULL_RECT)
+	draw_.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	draw_.draw.connect(_paint)
+	add_child(draw_)
+	touch = TouchControls.new()
+	touch.hud = self
+	add_child(touch)
+	Voice.started.connect(_sub)
+
+func _sub(l: Dictionary, id: String, at: Variant) -> void:
+	subs.append({"name": l.name, "color": Game.WHO.get(l.who, Game.CREAM), "text": l.text, "left": Voice.length(id) + 0.7, "at": at, "click": l.click, "suit": l.ch == "suit"})
+	if subs.size() > 3:
+		subs.pop_front()
+
+func title(top: String, big: String, secs := 3.6) -> void:
+	card = {"top": top, "big": big, "t": 0.0, "secs": secs}
+	Sfx.ui("title_hit", -4.0, 1.0, "Music")
+	await get_tree().create_timer(secs, false).timeout
+	card = {}
+
+func tell(text: String, secs := 4.0) -> void:
+	note = text
+	note_t = secs
+
+func choose(list: Array) -> void:
+	choices = list
+	_layout()
+
+func touch_choice(p: Vector2) -> bool:
+	if choices.is_empty():
+		return false
+	for i in choice_rects.size():
+		if choice_rects[i].grow(8).has_point(p):
+			_pick(i)
+			return true
+	return false
+
+func _pick(i: int) -> void:
+	choices = []
+	choice_rects = []
+	Controls.buzz(14, 0.4)
+	Sfx.ui("tick", -8.0)
+	picked.emit(i)
+
+func _layout() -> void:
+	choice_rects = []
+	var s := draw_.size
+	var h := 56.0
+	var w := 330.0
+	var x := s.x * 0.5 - w * 0.5
+	for i in choices.size():
+		choice_rects.append(Rect2(x, s.y * 0.40 + i * (h + 10.0), w, h))
+
+func _process(dt: float) -> void:
+	_t += dt
+	_bars = lerpf(_bars, bars, 1.0 - exp(-dt * 3.0))
+	note_t = maxf(0.0, note_t - dt)
+	for s in subs.duplicate():
+		s.left -= dt
+		if s.left <= 0.0:
+			subs.erase(s)
+	if card:
+		card.t += dt
+	if not choices.is_empty():
+		for i in choices.size():
+			if Controls.tapped("pick%d" % (i + 1)):
+				_pick(i)
+				break
+	var m := visor.material as ShaderMaterial
+	if player:
+		m.set_shader_parameter("strain", player.strain)
+		m.set_shader_parameter("air", player.air)
+		touch.buttons.use[3] = player.target != null and choices.is_empty()
+		prompt = player.target.label if player.target else ""
+	m.set_shader_parameter("frame", 1.0 if display > 0.01 else 0.0)
+	draw_.queue_redraw()
+
+func _text(f: Font, p: Vector2, s: String, size: int, c: Color, center := false, outline := 0) -> void:
+	if center:
+		p.x -= f.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x * 0.5
+	if outline > 0:
+		draw_.draw_string_outline(f, p, s, HORIZONTAL_ALIGNMENT_LEFT, -1, size, outline, Color(0, 0, 0, c.a * 0.75))
+	draw_.draw_string(f, p, s, HORIZONTAL_ALIGNMENT_LEFT, -1, size, c)
+
+func _paint() -> void:
+	var s := draw_.size
+	var mono := Game.font("mono")
+	var bold := Game.font("bold")
+	var text := Game.font("text")
+	# what the visor claims
+	if display > 0.01 and playing:
+		var g := Color(Color("ffc46b"), 0.78 * display)
+		var x := s.x * 0.055
+		var y := s.y * 0.105
+		var i := 0
+		for k in claims:
+			var a := 0.0
+			draw_.draw_set_transform(Vector2(x + i * i * 2.0, y + i * 23.0), a)
+			_text(mono, Vector2.ZERO, k, 15, Color(g, g.a * 0.6))
+			_text(mono, Vector2(74, 0), str(claims[k]), 15, g)
+			i += 1
+		draw_.draw_set_transform(Vector2.ZERO)
+		# a pennant, because of course there is
+		var p := Vector2(x - 20, y - 12)
+		draw_.draw_colored_polygon(PackedVector2Array([p, p + Vector2(13, 5), p + Vector2(0, 10)]), g)
+		draw_.draw_line(p + Vector2(-1, -2), p + Vector2(-1, 24), g, 1.5)
+	# the middle of the view
+	if playing and choices.is_empty():
+		var c := s * 0.5
+		if prompt != "":
+			draw_.draw_circle(c, 9.0, Color(Game.CREAM, 0.9), false, 2.0, true)
+			_text(bold, c + Vector2(0, 40), prompt, 20, Game.CREAM, true, 6)
+		else:
+			draw_.draw_circle(c, 2.0, Color(Game.CREAM, 0.55), true, -1.0, true)
+	for i in choices.size():
+		if i < choice_rects.size():
+			var r := choice_rects[i]
+			draw_.draw_rect(r, Color(Game.INK, 0.72))
+			draw_.draw_rect(Rect2(r.position, Vector2(4, r.size.y)), Game.ORANGE)
+			_text(bold, r.position + Vector2(22, 36), choices[i], 21, Game.CREAM)
+			if not Controls.on_phone():
+				_text(mono, r.position + Vector2(r.size.x - 26, 35), str(i + 1), 16, Color(Game.CREAM, 0.5))
+	# the cinema frame
+	if _bars > 0.003:
+		var h := maxf(0.0, (s.y - s.x / 2.39) * 0.5) * _bars
+		draw_.draw_rect(Rect2(0, 0, s.x, h), Color.BLACK)
+		draw_.draw_rect(Rect2(0, s.y - h, s.x, h + 1), Color.BLACK)
+	if card:
+		var a := clampf(card.t / 0.12, 0, 1) * clampf((card.secs - card.t) / 0.5, 0, 1)
+		draw_.draw_rect(Rect2(Vector2.ZERO, s), Color(0.02, 0.015, 0.015, a))
+		_text(mono, Vector2(s.x * 0.5, s.y * 0.40), card.top, 20, Color(Game.ORANGE, a), true)
+		var tf := Game.font("title")
+		var fs := 86
+		while tf.get_string_size(card.big, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > s.x * 0.86:
+			fs -= 4
+		_text(tf, Vector2(s.x * 0.5, s.y * 0.40 + fs * 1.15), card.big, fs, Color(Game.CREAM, a), true)
+	# what's being said
+	if bool(Game.settings.subtitles):
+		var ts := float(Game.settings.text_size)
+		var y := s.y * 0.86
+		for i in range(subs.size() - 1, -1, -1):
+			y = _line(subs[i], y, ts, s, bold, text, mono)
+	if note_t > 0.0:
+		_text(text, Vector2(s.x * 0.5, s.y * 0.2), note, 22, Color(Game.CREAM, clampf(note_t, 0, 1)), true, 6)
+	if bool(Game.settings.show_fps):
+		_text(mono, Vector2(10, s.y - 10), "%d fps  %d draws  %dk tris" % [Engine.get_frames_per_second(), int(RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME)), int(RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME) / 1000.0)], 14, Game.GREEN)
+
+func _line(l: Dictionary, y: float, ts: float, s: Vector2, bold: Font, text: Font, mono: Font) -> float:
+	var fs := int(22 * ts)
+	var a := clampf(l.left / 0.35, 0, 1)
+	var wide := minf(s.x * 0.58, 860.0)
+	var lines := []
+	var cur := ""
+	for w in String(l.text).split(" "):
+		var tst: String = (cur + " " + w).strip_edges()
+		if text.get_string_size(tst, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > wide:
+			lines.append(cur)
+			cur = w
+		else:
+			cur = tst
+	lines.append(cur)
+	var h := lines.size() * fs * 1.24
+	var top := y - h
+	for i in lines.size():
+		_text(text, Vector2(s.x * 0.5, top + (i + 0.8) * fs * 1.24), lines[i], fs, Color(1, 0.98, 0.94, a), true, 7)
+	var nm: String = l.name
+	var ns := int(15 * ts)
+	var nx := s.x * 0.5
+	_text(bold, Vector2(nx, top - 2), nm, ns, Color(l.color, a), true, 6)
+	var nw := bold.get_string_size(nm, HORIZONTAL_ALIGNMENT_LEFT, -1, ns).x * 0.5
+	# which way it came from
+	if l.at != null and player and is_instance_valid(player):
+		var p: Vector3 = l.at if l.at is Vector3 else (l.at.global_position if is_instance_valid(l.at) else Vector3.ZERO)
+		var d := player.to_local(p)
+		var ang := atan2(d.x, -d.z)
+		var c := Vector2(nx - nw - 16, top - 2 - ns * 0.35)
+		var u := Vector2(sin(ang), -cos(ang))
+		draw_.draw_colored_polygon(PackedVector2Array([c + u * 8, c + u.rotated(2.5) * 6, c + u.rotated(-2.5) * 6]), Color(l.color, a))
+	if l.click and l.left < 0.75:
+		_text(mono, Vector2(nx + nw + 8, top - 2), "[click]", int(13 * ts), Color(Game.CREAM, 0.85 * a), false, 5)
+	return top - ns * 1.7

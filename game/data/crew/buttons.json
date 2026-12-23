@@ -1,0 +1,18 @@
+{
+ "id": "buttons",
+ "name": "Buttons",
+ "species": "koala",
+ "role": "Communications",
+ "eye": 0.9,
+ "walk": 1.9,
+ "run": 2.8,
+ "jump": 3.0,
+ "radius": 0.3,
+ "fov": 76,
+ "bob": 1.2,
+ "ability": "dial",
+ "ability_name": "Dial",
+ "display": "waveform",
+ "hands": "koala",
+ "playable": false
+}

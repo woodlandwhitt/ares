@@ -1,0 +1,18 @@
+{
+ "id": "reg",
+ "name": "Reg",
+ "species": "vulture",
+ "role": "Medic and Quartermaster",
+ "eye": 1.3,
+ "walk": 2.3,
+ "run": 3.8,
+ "jump": 3.6,
+ "radius": 0.3,
+ "fov": 78,
+ "bob": 1.4,
+ "ability": "last_rounds",
+ "ability_name": "Last Rounds",
+ "display": "vitals",
+ "hands": "vulture",
+ "playable": false
+}

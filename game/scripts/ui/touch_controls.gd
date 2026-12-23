@@ -1,0 +1,133 @@
+class_name TouchControls
+extends Control
+## A thumb anywhere on the left is the stick; a drag anywhere on the right looks around; up to four round buttons sit
+## under the right thumb, and the ones that would do nothing right now aren't there. Several fingers work at once.
+## (Adapted from the touch controls in Ian's game See Through Me.)
+
+const STICK := 92.0
+var buttons := {"jump": ["JUMP", Vector2(0.925, 0.80), 52.0, true], "use": ["USE", Vector2(0.925, 0.565), 48.0, false], "radio": ["RADIO", Vector2(0.815, 0.68), 50.0, true],
+	"ability": ["BIG VOICE", Vector2(0.815, 0.90), 42.0, true], "thumb": ["", Vector2(0.72, 0.92), 32.0, false], "pause": ["II", Vector2(0.955, 0.075), 26.0, true]}
+var hud: Hud
+var _stick := -1
+var _origin := Vector2.ZERO
+var _pos := Vector2.ZERO
+var _look := -1
+var _fingers := {}
+var _down := {}
+var _pair := 0.0
+
+func _ready() -> void:
+	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
+	mouse_filter = MOUSE_FILTER_IGNORE
+
+func wanted() -> bool:
+	return Controls.on_phone() and hud.playing and not get_tree().paused
+
+func _center(a: String) -> Vector2:
+	var p: Vector2 = buttons[a][1]
+	if bool(Game.settings.left_handed) and p.y > 0.2:
+		p.x = 1.0 - p.x
+	return Vector2(size.x * p.x, size.y * p.y)
+
+func _hit(p: Vector2) -> String:
+	var best := ""
+	var bd := 1.25
+	for a in buttons:
+		if buttons[a][3]:
+			var d := p.distance_to(_center(a)) / (float(buttons[a][2]) * float(Game.settings.button_size))
+			if d < bd:
+				bd = d
+				best = a
+	return best
+
+func _input(e: InputEvent) -> void:
+	if not wanted():
+		return
+	if e is InputEventScreenTouch:
+		var left: bool = e.position.x < size.x * 0.42
+		if bool(Game.settings.left_handed):
+			left = e.position.x > size.x * 0.58
+		if e.pressed:
+			_down[e.index] = true
+			if hud.touch_choice(e.position):
+				_fingers[e.index] = "choice"
+				get_viewport().set_input_as_handled()
+				return
+			var a := _hit(e.position)
+			if a != "":
+				_fingers[e.index] = a
+				Controls.press(a)
+				Controls.buzz(10, 0.25)
+			elif left and _stick < 0:
+				_stick = e.index
+				_origin = e.position
+				_pos = e.position
+			elif _look < 0:
+				_look = e.index
+		else:
+			_down.erase(e.index)
+			if _fingers.has(e.index):
+				Controls.release(_fingers[e.index])
+				_fingers.erase(e.index)
+			if e.index == _stick:
+				_stick = -1
+				Controls.touch_move = Vector2.ZERO
+			if e.index == _look:
+				_look = -1
+		get_viewport().set_input_as_handled()
+	elif e is InputEventScreenDrag:
+		if e.index == _stick:
+			_pos = e.position
+			var v := _pos - _origin
+			if v.length() > STICK:
+				_origin = _pos - v.normalized() * STICK
+				v = v.normalized() * STICK
+			Controls.touch_move = Vector2(v.x, -v.y) / STICK
+		elif e.index == _look or _fingers.get(e.index, "") in ["jump", "radio", "ability"]:
+			Controls.touch_look += e.relative
+		get_viewport().set_input_as_handled()
+
+func _process(dt: float) -> void:
+	visible = wanted()
+	if not visible and (_stick >= 0 or _look >= 0 or not _fingers.is_empty()):
+		_stick = -1
+		_look = -1
+		_fingers.clear()
+		_down.clear()
+		Controls.release_all()
+	# two fingers held still: "where was I going?"
+	_pair = _pair + dt if _down.size() >= 2 and _stick < 0 and _fingers.is_empty() else 0.0
+	if _pair > 0.7:
+		_pair = -99.0
+		Controls.press("hint")
+		Controls.release("hint")
+	queue_redraw()
+
+func _draw() -> void:
+	var f := Game.font("bold")
+	for a in buttons:
+		var b: Array = buttons[a]
+		if not b[3]:
+			continue
+		var c := _center(a)
+		var r := float(b[2]) * float(Game.settings.button_size)
+		var lit: bool = a in _fingers.values()
+		draw_circle(c, r, Color(Game.INK, 0.62 if lit else 0.32), true, -1.0, true)
+		draw_circle(c, r, Color(Game.ORANGE if lit else Game.CREAM, 0.8), false, 2.0, true)
+		if a == "thumb":
+			var s := r * 0.5
+			draw_rect(Rect2(c + Vector2(-s * 0.55, -s * 0.1), Vector2(s * 1.25, s * 0.9)), Color(Game.CREAM, 0.9))
+			draw_colored_polygon(PackedVector2Array([c + Vector2(-s * 0.5, -s * 0.1), c + Vector2(-s * 0.1, -s), c + Vector2(s * 0.3, -s), c + Vector2(s * 0.15, -s * 0.1)]), Color(Game.CREAM, 0.9))
+			continue
+		var words: PackedStringArray = String(b[0]).split(" ")
+		var fs := int((17.0 if words.size() == 1 else 14.0) * float(Game.settings.button_size))
+		for i in words.size():
+			var w := f.get_string_size(words[i], HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+			draw_string(f, c + Vector2(-w * 0.5, fs * 0.36 + (i - (words.size() - 1) * 0.5) * fs), words[i], HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(Game.CREAM, 0.95))
+	if _stick >= 0:
+		draw_circle(_origin, STICK, Color(Game.INK, 0.25), true, -1.0, true)
+		draw_circle(_origin, STICK, Color(Game.CREAM, 0.5), false, 2.0, true)
+		draw_circle(_origin + (_pos - _origin).limit_length(STICK), 34, Color(Game.CREAM, 0.6), true, -1.0, true)
+	else:
+		var h := Vector2(size.x * (0.87 if bool(Game.settings.left_handed) else 0.13), size.y * 0.74)
+		draw_circle(h, STICK * 0.8, Color(Game.CREAM, 0.16), false, 2.0, true)

@@ -1,0 +1,987 @@
+{
+ "m01": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "suit",
+  "mood": "dazed",
+  "text": "Okay. Okay. Eyes open. That's step one. Nailed it.",
+  "click": false
+ },
+ "m02": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "bright",
+  "text": "Everybody who's alive, say something reassuring.",
+  "click": true
+ },
+ "m03": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "flat",
+  "text": "We crashed.",
+  "click": true
+ },
+ "m04": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "patient",
+  "text": "Something reassuring, Zebra.",
+  "click": true
+ },
+ "m05": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "flat",
+  "text": "We have stopped crashing.",
+  "click": true
+ },
+ "m06": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "panic",
+  "text": "I can feel my legs! Are you supposed to feel this many?",
+  "click": true
+ },
+ "m07": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "crew",
+  "mood": "dreamy",
+  "text": "There's a crack in the window. It looks like a little river.",
+  "click": true
+ },
+ "m08": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "crew",
+  "mood": "calm",
+  "text": "Nobody is dead. I checked twice. I was surprised the second time, too.",
+  "click": true
+ },
+ "m09": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "crew",
+  "mood": "sleepy",
+  "text": "Mm. Are we there?",
+  "click": true
+ },
+ "m10": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "crew",
+  "mood": "slow",
+  "text": "Yep.",
+  "click": true
+ },
+ "m11": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "bright",
+  "text": "My display says nominal. Everything's nominal, everybody.",
+  "click": true
+ },
+ "m12": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "flat",
+  "text": "Commander, your seat is on fire.",
+  "click": true
+ },
+ "m13": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "bright",
+  "text": "Nominally.",
+  "click": true
+ },
+ "m14": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "flat",
+  "text": "The hatch handle is in front of you. Page sixty-one says pull. Page sixty-two apologizes for page sixty-one.",
+  "click": true
+ },
+ "m15": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "crew",
+  "mood": "awe",
+  "text": "Oh. Oh, look at it.",
+  "click": true
+ },
+ "m16": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "bright",
+  "text": "Okay! We're alive. That's a win. That's a win, everybody.",
+  "click": true
+ },
+ "m17": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "panic",
+  "text": "I kissed the ground. I'm going to be honest, there were no upsides.",
+  "click": true
+ },
+ "m18": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "flat",
+  "text": "Before dark we need three things. Oxygen, oxygen, and oxygen. Three cylinders came loose in the crash.",
+  "click": true
+ },
+ "m19": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "bright",
+  "text": "My display says we have plenty.",
+  "click": true
+ },
+ "m20": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "flat",
+  "text": "Look at the gauge on your wrist, Commander. The one with the needle. The needle doesn't care about your feelings.",
+  "click": true
+ },
+ "m21": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "bright",
+  "text": "One! Easy. I was born for this.",
+  "click": true
+ },
+ "m22": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "flat",
+  "text": "You were hired from a baseball stadium.",
+  "click": true
+ },
+ "m23": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "crew",
+  "mood": "dreamy",
+  "text": "There's one up on the rocks. It's catching the light. It's the nicest one.",
+  "click": true
+ },
+ "m24": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "crew",
+  "mood": "calm",
+  "text": "Jump. You weigh about a third of what you're used to. Landing is still landing.",
+  "click": true
+ },
+ "m25": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "panic",
+  "text": "Two! Two is almost three! Three is almost four! Why am I still scared?",
+  "click": true
+ },
+ "m26": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "crew",
+  "mood": "slow",
+  "text": "There's a gap.",
+  "click": true
+ },
+ "m27": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "patient",
+  "text": "How big a gap, Gary?",
+  "click": true
+ },
+ "m28": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "crew",
+  "mood": "slow",
+  "text": "Yep.",
+  "click": true
+ },
+ "m29": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "crew",
+  "mood": "sleepy",
+  "text": "That's three. Good. I'd started picking who to share with.",
+  "click": true
+ },
+ "m30": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "crew",
+  "mood": "calm",
+  "text": "He's moving. Some of that is bouncing.",
+  "click": true
+ },
+ "m31": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "flat",
+  "text": "Bring them to the mast, then raise Mission Control. Somebody should tell them we're here.",
+  "click": true
+ },
+ "m32": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "crew",
+  "mood": "sleepy",
+  "text": "Somebody should ask them why they're not.",
+  "click": true
+ },
+ "m33": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "open",
+  "mood": "brave",
+  "text": "Mission Control, this is Ares Actual. We are down. We are alive. We are not afraid.",
+  "click": true
+ },
+ "m34": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "crew",
+  "mood": "awake",
+  "text": "Did you hear that?",
+  "click": true
+ },
+ "m35": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "flat",
+  "text": "Hear what?",
+  "click": true
+ },
+ "m36": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "crew",
+  "mood": "awake",
+  "text": "Nothing. It sounded like somebody listening.",
+  "click": true
+ },
+ "m37": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "flat",
+  "text": "Commander. Who went for a walk?",
+  "click": true
+ },
+ "m38": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "patient",
+  "text": "Nobody. We've all been right here.",
+  "click": true
+ },
+ "m39": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "flat",
+  "text": "Then whose boots are those?",
+  "click": true
+ },
+ "m40": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "afraid",
+  "text": "Those are not our boots. Those are people boots.",
+  "click": true
+ },
+ "m41": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "crew",
+  "mood": "calm",
+  "text": "The edges are soft. The dust has been at them. They're old.",
+  "click": true
+ },
+ "m42": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "patient",
+  "text": "How old?",
+  "click": true
+ },
+ "m43": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "crew",
+  "mood": "calm",
+  "text": "Old enough that he isn't in a hurry.",
+  "click": true
+ },
+ "m44": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "crew",
+  "mood": "awe",
+  "text": "They go up the ridge. The sun's going blue. I didn't know it did that.",
+  "click": true
+ },
+ "m45": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "afraid",
+  "text": "Why do they only go one way? Why are there no coming back ones?",
+  "click": true
+ },
+ "m46": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "afraid",
+  "text": "That's... that's not ours.",
+  "click": true
+ },
+ "m47": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "hushed",
+  "text": "No. It's bigger. It's older.",
+  "click": true
+ },
+ "m48": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "crew",
+  "mood": "awake",
+  "text": "We're not the first ones here.",
+  "click": true
+ },
+ "m49": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "afraid",
+  "text": "Then where'd the first ones go.",
+  "click": true
+ },
+ "h1": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "flat",
+  "text": "The first cylinder is lying by the trench we made. You can't miss it. We didn't.",
+  "click": true
+ },
+ "h2": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "flat",
+  "text": "The second is on top of the boulders. Climb the low ones first. That's not in the manual, it's just obvious.",
+  "click": true
+ },
+ "h3": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "flat",
+  "text": "The third is across the crack. Run, then jump. In that order.",
+  "click": true
+ },
+ "h4": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "flat",
+  "text": "The mast is beside the ship. It's the tall thing that isn't Kepler.",
+  "click": true
+ },
+ "h5": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "flat",
+  "text": "Follow the boot prints, Commander. All of them go the same way.",
+  "click": true
+ },
+ "t1": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "crew",
+  "mood": "calm",
+  "text": "I found an interesting bone. It was a rock. I'm keeping it.",
+  "click": true
+ },
+ "t2": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "panic",
+  "text": "I'm not panicking! This is my regular voice now!",
+  "click": true
+ },
+ "t3": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "crew",
+  "mood": "dreamy",
+  "text": "There are two moons. One of them is in a hurry.",
+  "click": true
+ },
+ "t4": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "crew",
+  "mood": "sleepy",
+  "text": "Wake me if we get rescued. Or if we don't. Actually, just don't.",
+  "click": true
+ },
+ "t5": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "crew",
+  "mood": "slow",
+  "text": "Nice out.",
+  "click": true
+ },
+ "t6": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "flat",
+  "text": "There's no section on this. There's a section on parking.",
+  "click": true
+ },
+ "b1": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "shout",
+  "text": "Listen up, team! We are doing great!",
+  "click": true
+ },
+ "b2": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "shout",
+  "text": "Everybody! Thumbs up if you're breathing!",
+  "click": true
+ },
+ "b3": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "shout",
+  "text": "Rally! Rally! That's a baseball thing!",
+  "click": true
+ },
+ "r1": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "panic",
+  "text": "I am rallied. I'm so rallied I might be sick.",
+  "click": true
+ },
+ "r2": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "crew",
+  "mood": "calm",
+  "text": "I'd give us a B minus.",
+  "click": true
+ },
+ "r3": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "crew",
+  "mood": "dreamy",
+  "text": "You have a lovely big voice, Ares.",
+  "click": true
+ },
+ "r4": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "crew",
+  "mood": "sleepy",
+  "text": "Please don't do that while I'm asleep.",
+  "click": true
+ },
+ "r5": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "crew",
+  "mood": "slow",
+  "text": "Yep.",
+  "click": true
+ },
+ "q1": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "bright",
+  "text": "What's next, Zebra?",
+  "click": true
+ },
+ "q2": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "bright",
+  "text": "How's everybody holding up?",
+  "click": true
+ },
+ "q3": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "bright",
+  "text": "Everything is under control.",
+  "click": true
+ },
+ "w1": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "sharp",
+  "text": "Commander, your needle is in the red. Get to the ship.",
+  "click": true
+ },
+ "w2": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "bright",
+  "text": "My display says nominal.",
+  "click": true
+ },
+ "d01": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "panic",
+  "text": "Commander? I'm in the control booth. I came in through a duct. The duct was very clear that it was one way.",
+  "click": true
+ },
+ "d02": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "bright",
+  "text": "Hang tight, Nibs. I'm coming to get you.",
+  "click": true
+ },
+ "d03": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "flat",
+  "text": "I'm at the outer hatch with the binder. One hundred and eighty-eight pages. I counted twice. Remember that number, Commander. It's the only thing on this ship I trust.",
+  "click": true
+ },
+ "p01": {
+  "who": "human",
+  "name": "VOICE",
+  "ch": "pa",
+  "mood": "plea",
+  "text": "Is anyone there? Please.",
+  "click": false
+ },
+ "p02": {
+  "who": "human",
+  "name": "VOICE",
+  "ch": "pa",
+  "mood": "plea",
+  "text": "Please. We can hear you.",
+  "click": false
+ },
+ "p03": {
+  "who": "human",
+  "name": "VOICE",
+  "ch": "pa",
+  "mood": "plea",
+  "text": "Don't go.",
+  "click": false
+ },
+ "d04": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "suit",
+  "mood": "afraid",
+  "text": "That's a suit. That's just an empty suit.",
+  "click": false
+ },
+ "d05": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "suit",
+  "mood": "afraid",
+  "text": "It stopped. It stopped when the voice stopped.",
+  "click": false
+ },
+ "s01": {
+  "who": "ship",
+  "name": "SHIP",
+  "ch": "pa",
+  "mood": "chime",
+  "text": "Medical bay. Please form an orderly line. Your health is important to someone.",
+  "click": false
+ },
+ "s02": {
+  "who": "ship",
+  "name": "SHIP",
+  "ch": "pa",
+  "mood": "chime",
+  "text": "Medical bay. The doctor will see you shortly. The doctor sees everyone eventually.",
+  "click": false
+ },
+ "d07": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "suit",
+  "mood": "afraid",
+  "text": "Nominal. Nominal. Nominal.",
+  "click": false
+ },
+ "d08": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "panic",
+  "text": "There's a tape player in the stores! I can see it on the camera! It records! I love it! I'd die for it! Not literally!",
+  "click": true
+ },
+ "s03": {
+  "who": "ship",
+  "name": "SHIP",
+  "ch": "pa",
+  "mood": "chime",
+  "text": "Fuse removed. Fuse removed. Please put it back.",
+  "click": false
+ },
+ "d09": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "panic",
+  "text": "Commander? You've gone quiet. I don't like it when it's quiet. My mother used to say quiet is just loud that hasn't happened yet, and then she'd check the windows, and then we'd all check the windows.",
+  "click": true
+ },
+ "d10": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "hushed",
+  "text": "Nibs. Keep talking.",
+  "click": true
+ },
+ "d11": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "glad",
+  "text": "Really? Nobody's ever said that to me.",
+  "click": true
+ },
+ "d12": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "panic",
+  "text": "I can see you! I'm waving! There are three of them. They're not waving.",
+  "click": true
+ },
+ "s04": {
+  "who": "ship",
+  "name": "SHIP",
+  "ch": "pa",
+  "mood": "chime",
+  "text": "Cargo power, one of two. Thank you for your patience.",
+  "click": false
+ },
+ "s05": {
+  "who": "ship",
+  "name": "SHIP",
+  "ch": "pa",
+  "mood": "chime",
+  "text": "Cargo power restored. Have a productive day.",
+  "click": false
+ },
+ "n1": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "afraid",
+  "text": "It's looking at me. It doesn't have a face, and it's looking at me.",
+  "click": true
+ },
+ "n2": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "panic",
+  "text": "I'm fine! I'm fine, I'm just narrating!",
+  "click": true
+ },
+ "n3": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "afraid",
+  "text": "There's one right under the window. Hello. Please don't.",
+  "click": true
+ },
+ "n4": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "panic",
+  "text": "I'm counting them so I feel involved. Three. Three. Still three.",
+  "click": true
+ },
+ "n5": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "afraid",
+  "text": "If I stop talking, I'll start thinking.",
+  "click": true
+ },
+ "k1": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "glad",
+  "text": "So I packed three parachutes, and two of them are for the other parachute, because what if it gets scared, and then I packed a small one for me to hold.",
+  "click": true
+ },
+ "k2": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "glad",
+  "text": "I made a list of everything that could go wrong, and then I made a list of everything that could go wrong with the list, and that one was longer.",
+  "click": true
+ },
+ "k3": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "glad",
+  "text": "Did you know meerkats take turns on watch? I've been on watch since March. Nobody's relieved me. I don't think there's a schedule. I think it's just me.",
+  "click": true
+ },
+ "a1": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "hushed",
+  "text": "Nibs, keep talking.",
+  "click": true
+ },
+ "a2": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "hushed",
+  "text": "Tell me about the parachutes.",
+  "click": true
+ },
+ "a3": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "hushed",
+  "text": "Nibs. Hush.",
+  "click": true
+ },
+ "a4": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "hushed",
+  "text": "Quiet, buddy. Quiet.",
+  "click": true
+ },
+ "a5": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "hushed",
+  "text": "Open the shutter, Nibs.",
+  "click": true
+ },
+ "v1": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "open",
+  "mood": "shout",
+  "text": "Hey! Over here! Big fella!",
+  "click": true
+ },
+ "v2": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "open",
+  "mood": "shout",
+  "text": "Ladies and gentlemen, your attention, please!",
+  "click": true
+ },
+ "d13": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "panic",
+  "text": "Opening! It's opening! It's very loud! I'm sorry!",
+  "click": true
+ },
+ "s06": {
+  "who": "ship",
+  "name": "SHIP",
+  "ch": "pa",
+  "mood": "chime",
+  "text": "Shutter opening. Please stand clear. Shutter opening. Please stand clear.",
+  "click": false
+ },
+ "d14": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "glad",
+  "text": "I'm taking a duct out! It's a different duct! I have a good feeling about this one!",
+  "click": true
+ },
+ "d15": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "panic",
+  "text": "There's no power! There are two breakers! One's on the east wall, and one's in the far corner, where I wouldn't go!",
+  "click": true
+ },
+ "d16": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "suit",
+  "mood": "afraid",
+  "text": "Two hatches. Two Zebras. Okay. One of you counted the pages.",
+  "click": false
+ },
+ "zf1": {
+  "who": "zebra_copy",
+  "name": "ZEBRA",
+  "ch": "pa",
+  "mood": "flat",
+  "text": "Commander, it's Zebra. Page two hundred and twelve. Open the hatch.",
+  "click": false
+ },
+ "zf2": {
+  "who": "zebra_copy",
+  "name": "ZEBRA",
+  "ch": "pa",
+  "mood": "flat",
+  "text": "It's safe. Page two hundred and twelve. Open the hatch.",
+  "click": false
+ },
+ "zr1": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "pa",
+  "mood": "flat",
+  "text": "Commander, it's Zebra. I've been out here for nine minutes. Page sixty-one says pull, so pull.",
+  "click": true
+ },
+ "zr2": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "pa",
+  "mood": "flat",
+  "text": "If this is not Commander Ares, please disregard this message. If it is, pull.",
+  "click": true
+ },
+ "d17": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "flat",
+  "text": "You're late. I wrote it down.",
+  "click": true
+ },
+ "d18": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "afraid",
+  "text": "Which one of you... never mind.",
+  "click": true
+ },
+ "d19": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "hushed",
+  "text": "What do you mean, which one?",
+  "click": true
+ },
+ "L1": {
+  "who": "crewman",
+  "name": "RECORDING",
+  "ch": "tape",
+  "mood": "tired",
+  "text": "Day forty. Somebody keeps leaving the channel open. Everyone says it isn't them. It's a small ship. It's one of us.",
+  "click": false
+ },
+ "L2": {
+  "who": "crewman",
+  "name": "RECORDING",
+  "ch": "tape",
+  "mood": "tired",
+  "text": "Day forty-four. Pruitt called me from the hold and asked me to come down. Pruitt was standing next to me.",
+  "click": false
+ },
+ "L3": {
+  "who": "crewman",
+  "name": "RECORDING",
+  "ch": "tape",
+  "mood": "hushed",
+  "text": "Day forty-six. We've stopped using the radio. We've stopped saying names. If you find this, don't play it out loud.",
+  "click": false
+ },
+ "x1": {
+  "who": "ares_copy",
+  "name": "ARES",
+  "ch": "pa",
+  "mood": "cut",
+  "text": "We are... afraid.",
+  "click": false,
+  "cut_from": "m33"
+ }
+}

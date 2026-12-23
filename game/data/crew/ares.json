@@ -1,0 +1,18 @@
+{
+ "id": "ares",
+ "name": "Ares",
+ "species": "lion",
+ "role": "Mission Commander",
+ "eye": 1.7,
+ "walk": 2.7,
+ "run": 4.6,
+ "jump": 3.35,
+ "radius": 0.34,
+ "fov": 74,
+ "bob": 1.0,
+ "ability": "big_voice",
+ "ability_name": "Big Voice",
+ "display": "optimist",
+ "hands": "lion",
+ "playable": true
+}

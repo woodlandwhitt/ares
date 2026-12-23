@@ -1,0 +1,18 @@
+{
+ "id": "gary",
+ "name": "Gary",
+ "species": "sloth",
+ "role": "Pilot",
+ "eye": 1.1,
+ "walk": 0.7,
+ "run": 0.7,
+ "jump": 2.0,
+ "radius": 0.3,
+ "fov": 68,
+ "bob": 0.5,
+ "ability": "gary_time",
+ "ability_name": "Gary Time",
+ "display": "off",
+ "hands": "sloth",
+ "playable": false
+}

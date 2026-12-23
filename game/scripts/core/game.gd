@@ -1,0 +1,135 @@
+extends Node
+## Game: settings, progress, and moving between scenes. Everything a scene needs to remember outlives it here.
+
+signal settings_changed
+
+const INK := Color("14100e")
+const CREAM := Color("efe3c8")
+const ORANGE := Color("e2682a")
+const TEAL := Color("4fb3a5")
+const GREEN := Color("9fe08a")
+const RED := Color("ff5a3c")
+const LISTENING := Color("c9b8ff")       # the Repeater's color. Nothing else in the game may use it.
+const WHO := {"ares": Color("ffb45e"), "zebra": Color("f2efe6"), "nibs": Color("e8c990"), "kepler": Color("ffd98a"), "reg": Color("e59a8c"),
+	"buttons": Color("a9c7d6"), "gary": Color("b7c98f"), "human": Color("d8d2c4"), "ship": Color("8fd0c4"), "zebra_copy": Color("f2efe6"),
+	"ares_copy": Color("ffb45e"), "crewman": Color("d8d2c4")}
+
+var settings := {"sensitivity": 1.0, "invert_y": false, "subtitles": true, "text_size": 1.0, "bob": 1.0, "vibration": true, "left_handed": false,
+	"button_size": 1.0, "difficulty": 1, "quality": 2, "volume": 1.0, "music": 0.8, "reduced_flash": false, "gyro": false, "show_fps": false}
+var progress := {"chapter": "", "checkpoint": 0, "done": {}, "heard": [], "bones": 0}
+var crew := {}
+var last_said := ""                      # the last thing the player said aloud: what you hear when you're caught
+var checkpoint := 0                      # where a level should pick up
+var returning := false                   # true when a level is starting again after being caught
+var testing := false
+var _fonts := {}
+var _fade: ColorRect
+var _layer: CanvasLayer
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	testing = DisplayServer.get_name() == "headless"
+	_load()
+	for id in ["ares", "kepler", "zebra", "buttons", "reg", "nibs", "gary"]:
+		crew[id] = read_json("res://data/crew/%s.json" % id)
+	_layer = CanvasLayer.new()
+	_layer.layer = 90
+	add_child(_layer)
+	_fade = ColorRect.new()
+	_fade.color = Color(0, 0, 0, 0)
+	_fade.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_layer.add_child(_fade)
+	apply()
+
+static func read_json(p: String) -> Variant:
+	return JSON.parse_string(FileAccess.get_file_as_string(p))
+
+func font(kind := "text") -> Font:
+	if not _fonts.has(kind):
+		var p: String = {"title": "res://fonts/title.ttf", "text": "res://fonts/text.ttf", "bold": "res://fonts/text_bold.ttf", "mono": "res://fonts/mono.ttf"}[kind]
+		_fonts[kind] = load(p) if ResourceLoader.exists(p) else ThemeDB.fallback_font
+	return _fonts[kind]
+
+func _load() -> void:
+	var f := ConfigFile.new()
+	if f.load("user://settings.cfg") == OK:
+		for k in settings:
+			settings[k] = f.get_value("settings", k, settings[k])
+	if FileAccess.file_exists("user://save.json"):
+		var d = JSON.parse_string(FileAccess.get_file_as_string("user://save.json"))
+		if d is Dictionary:
+			for k in d:
+				progress[k] = d[k]
+
+func save() -> void:
+	if testing:
+		return
+	var f := FileAccess.open("user://save.json", FileAccess.WRITE)
+	if f:
+		f.store_string(JSON.stringify(progress))
+
+func set_setting(k: String, v: Variant) -> void:
+	settings[k] = v
+	var f := ConfigFile.new()
+	for s in settings:
+		f.set_value("settings", s, settings[s])
+	f.save("user://settings.cfg")
+	apply()
+	settings_changed.emit()
+
+func apply() -> void:
+	AudioServer.set_bus_volume_db(0, linear_to_db(maxf(0.0001, float(settings.volume))))
+	var q := int(settings.quality)
+	var vp := get_viewport()
+	vp.msaa_3d = [Viewport.MSAA_DISABLED, Viewport.MSAA_2X, Viewport.MSAA_4X][q]
+	vp.scaling_3d_scale = [0.7, 0.85, 1.0][q]
+	RenderingServer.directional_shadow_atlas_set_size([1024, 2048, 4096][q], true)
+	Engine.max_fps = 30 if q == 0 else 60
+
+## Hosts are slower in Story, and much quicker in Page 40.
+func difficulty() -> Dictionary:
+	return [{"name": "Story", "host": 1.05, "hush": 60.0, "air": 0.0, "wake": 0.8}, {"name": "Crew", "host": 1.6, "hush": 26.0, "air": 1.0, "wake": 0.45},
+		{"name": "Page 40", "host": 2.15, "hush": 15.0, "air": 1.5, "wake": 0.25}][int(settings.difficulty)]
+
+func heard(id: String) -> void:
+	if not id in progress.heard:
+		progress.heard.append(id)
+
+func fade(to: float, secs := 0.6, color := Color.BLACK) -> void:
+	var c := Color(color, _fade.color.a)
+	_fade.color = c
+	if secs <= 0.0:
+		_fade.color.a = to
+		return
+	var t := create_tween()
+	t.tween_property(_fade, "color:a", to, secs)
+	await t.finished
+
+func reach(chapter: String, point: int) -> void:
+	checkpoint = maxi(point, checkpoint)
+	progress.chapter = chapter
+	progress.checkpoint = checkpoint
+	save()
+
+func go(scene: String, at := 0, secs := 0.7) -> void:
+	checkpoint = at
+	await fade(1.0, secs)
+	Radio.clear()
+	Voice.stop_all()
+	Controls.release_all()
+	get_tree().paused = false
+	get_tree().change_scene_to_file(scene)
+
+func again() -> void:
+	returning = true
+	Radio.clear()
+	Voice.stop_all()
+	Controls.release_all()
+	get_tree().reload_current_scene()
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_PAUSED or what == NOTIFICATION_APPLICATION_FOCUS_OUT:
+		save()
+		if not testing and get_tree() and get_tree().current_scene and get_tree().current_scene.has_method("pause_now") and OS.has_feature("mobile"):
+			get_tree().current_scene.pause_now()

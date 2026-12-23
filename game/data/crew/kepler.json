@@ -1,0 +1,18 @@
+{
+ "id": "kepler",
+ "name": "Kepler",
+ "species": "giraffe",
+ "role": "Navigator",
+ "eye": 3.4,
+ "walk": 2.6,
+ "run": 3.9,
+ "jump": 2.9,
+ "radius": 0.4,
+ "fov": 70,
+ "bob": 1.8,
+ "ability": "periscope",
+ "ability_name": "Periscope",
+ "display": "beauty",
+ "hands": "giraffe",
+ "playable": false
+}

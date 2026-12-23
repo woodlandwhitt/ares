@@ -1,0 +1,53 @@
+; ARES: Hour Seven. A first-person sci-fi adventure for Android, from Ian Whittington's series ARES. Godot 4.8.
+config_version=5
+
+[application]
+
+config/name="ARES: Hour Seven"
+config/description="Seven animals, one goodwill mission, and a voice on the radio."
+run/main_scene="res://scenes/title.tscn"
+config/features=PackedStringArray("4.8", "Mobile")
+config/icon="res://icons/icon_192.png"
+config/quit_on_go_back=false
+boot_splash/bg_color=Color(0.03, 0.02, 0.02, 1)
+boot_splash/show_image=false
+
+[autoload]
+
+Game="*res://scripts/core/game.gd"
+Controls="*res://scripts/core/controls.gd"
+Voice="*res://scripts/core/voice.gd"
+Radio="*res://scripts/core/radio.gd"
+Sfx="*res://scripts/core/sfx.gd"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=4
+window/energy_saving/keep_screen_on=true
+
+[input_devices]
+
+pointing/emulate_touch_from_mouse=false
+
+[physics]
+
+3d/physics_engine="Jolt Physics"
+common/physics_ticks_per_second=60
+common/physics_interpolation=true
+3d/default_gravity=3.71
+
+[rendering]
+
+renderer/rendering_method="mobile"
+renderer/rendering_method.mobile="mobile"
+textures/vram_compression/import_etc2_astc=true
+textures/default_filters/anisotropic_filtering_level=2
+anti_aliasing/quality/msaa_3d=1
+lights_and_shadows/directional_shadow/size=2048
+lights_and_shadows/directional_shadow/soft_shadow_filter_quality=2
+lights_and_shadows/positional_shadow/atlas_size=2048
+environment/defaults/default_clear_color=Color(0.02, 0.015, 0.015, 1)
