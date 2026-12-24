@@ -71,8 +71,20 @@ def sloth():
 		x = (i - 1) * .032; pts = [V(x, .004, -.12), V(x * 1.15, .010, -.158), V(x * 1.2, .0, -.186)]; finger(s, pts, .0165, False, MOSS); q = [V(x * 1.2, -.002, -.192), V(x * 1.22, -.014, -.232), V(x * 1.2, -.048, -.262), V(x * 1.15, -.088, -.268)]
 		for k in range(3): s.limb(q[k], q[k + 1], .0098 - .0024 * k, .0098 - .0024 * (k + 1), CLAW, SKIN, k=.004)
 	return s, (-.12, -.16, -.3), (.12, .12, .84)
+def paw():
+	"""Nibs's right hand, which is very small and has packed for this."""
+	s = Shape(); K = "#c98a2e"; e, w = V(.25, -.34, -.02), V(.115, -.145, -.245); d, R = sleeve(s, e, w, .052, .036, K); f = V(-.16, .30, -.94); f /= np.linalg.norm(f); sd = np.cross(f, V(0, 1, 0)); sd /= np.linalg.norm(sd); up = np.cross(sd, f); s.limb(w - d * .01, w + f * .022, .03, .027, GLOVE, RUBBER, k=.012); p = w + f * .046; s.add(2, p, [.029, .015, .029, .014], GLOVE, RUBBER, k=.016, R=np.stack([sd, up, -f], 1))
+	for i in range(3): o = p + f * .02 + sd * (-.019 + .019 * i); q = sd * (-.009 + .009 * i); finger(s, [o, o + f * .022 + q + up * .004, o + f * .040 + q * 1.6 - up * .002], .0105, True, K)
+	o = p - f * .012 - sd * .026; finger(s, [o, o - sd * .015 + f * .014, o - sd * .018 + f * .034], .0112, True, K); return s, (-.02, -.44, -.42), (.33, .01, .03)
+def wing():
+	"""Reg's right hand: a glove cut for something that used to be for flying."""
+	s = Shape(); K, F_, F2 = "#9c3f33", "#3a2f2b", "#5a4a42"; e, w = V(.40, -.52, -.02), V(.19, -.20, -.36); d, R = sleeve(s, e, w, .07, .048, K); f = V(-.14, .34, -.93); f /= np.linalg.norm(f); sd = np.cross(f, V(0, 1, 0)); sd /= np.linalg.norm(sd); up = np.cross(sd, f); s.limb(w - d * .01, w + f * .03, .04, .034, GLOVE, RUBBER, k=.014); p = w + f * .062; s.add(2, p, [.036, .016, .038, .015], GLOVE, RUBBER, k=.02, R=np.stack([sd, up, -f], 1))
+	for i, l in enumerate((.95, 1.15, 1.1, .85)):
+		o = p + f * .028 + sd * (-.028 + .0195 * i); q = sd * (-.022 + .017 * i); a, b, c = o, o + f * .046 * l + q * .8 + up * .006, o + f * .115 * l + q * 2.0 - up * .006; s.limb(a, b, .0115, .0100, GLOVE, RUBBER, k=.008); s.limb(b, c, .0095, .0030, F_, FUR, k=.004)
+		dd = (c - b) / np.linalg.norm(c - b); X = np.cross(dd, up); X /= np.linalg.norm(X); m = (b + c) / 2 + dd * .012; s.add(0, m, [.0165, .0035, .046 * l, 1], F_, FUR, k=.004, R=np.stack([X, np.cross(dd, X) * -1, dd], 1)); s.add(0, m + dd * .02, [.010, .0045, .024 * l, 1], F2, FUR, op=2, soft=.004, k=0, R=np.stack([X, np.cross(dd, X) * -1, dd], 1))
+	o = p - f * .02 - sd * .032; finger(s, [o, o - sd * .022 + f * .02, o - sd * .028 + f * .05], .0125, True, K); return s, (-.04, -.64, -.66), (.49, .04, .04)
 bpy.ops.wm.read_factory_settings(use_empty=True)
-for name, fn in (("radio", radio), ("gauge", gauge), ("thumb", thumb), ("hold", hold), ("zebra", zebra), ("grip", grip), ("sloth", sloth)):
+for name, fn in (("paw", paw), ("wing", wing), ("radio", radio), ("gauge", gauge), ("thumb", thumb), ("hold", hold), ("zebra", zebra), ("grip", grip), ("sloth", sloth)):
 	if ONLY and name not in ONLY: continue
 	s, lo, hi = fn(); v, f = s.mesh(lo, hi, .0042, 9000 if name == "radio" else 6000); (_, v, f, uv, n, _), = finish([(name, s, v, f)], 1024, "hand_" + name, OUT, reach=.01, fine=.0007)
 	bpy.ops.wm.read_factory_settings(use_empty=True); B = lambda p: (p[0], -p[2], p[1]); me = bpy.data.meshes.new(name); me.from_pydata([B(p) for p in v], [], f.tolist()); me.uv_layers.new(name="UVMap"); li = np.zeros(len(me.loops), np.int32); me.loops.foreach_get("vertex_index", li); u = uv[li].copy(); u[:, 1] = 1 - u[:, 1]; me.uv_layers[0].data.foreach_set("uv", u.reshape(-1)); me.polygons.foreach_set("use_smooth", [True] * len(me.polygons)); me.normals_split_custom_set_from_vertices([B(q) for q in n])

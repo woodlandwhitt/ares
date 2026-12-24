@@ -56,11 +56,15 @@ func _ready() -> void:
 	Game.fade(1.0, 0.0)
 	Game.fade(0.0, 1.6)
 
-const CHAPTERS := {"opening": "The press conference", "launch": "Chapter 1", "mars": "Chapter 2", "deck": "Deck C"}
+const CHAPTERS := {"opening": "The press conference", "launch": "Chapter 1", "mars": "Chapter 2", "wreck": "Chapter 3", "deck": "Deck C"}
+var _listing := false
 var _do: Array = []
 
 func _items() -> void:
 	var p := Game.progress
+	_listing = false
+	menu.line = 62.0
+	menu.size_ = 34
 	menu.items = []
 	menu.focus = 0
 	_do = []
@@ -73,6 +77,9 @@ func _items() -> void:
 		set_.visible = true)
 
 func _chapters() -> void:
+	_listing = true
+	menu.line = 47.0
+	menu.size_ = 28
 	menu.items = []
 	_do = []
 	_add("Next Question", "Stay awake. You're on television.", func(): _go("opening"))
@@ -80,6 +87,9 @@ func _chapters() -> void:
 	_add("2: That's a Win", "Crash. Get up. Look confident.", func():
 		Game.progress.done.erase("cyl")
 		_go("mars"))
+	_add("3: Somebody Else's Ship", "Ducts. Dust. A voice.", func():
+		Game.progress.done.erase("rooms")
+		_go("wreck"))
 	_add("Deck C", "The radio, and what it brings", func(): _go("deck"))
 	_add("Back", "", _items)
 	menu.focus = 0
@@ -101,7 +111,7 @@ func _notification(what: int) -> void:
 		if set_ and set_.visible:
 			set_.visible = false
 			menu.visible = true
-		elif menu.items.size() == 5:
+		elif _listing:
 			_items()
 		else:
 			get_tree().quit()
@@ -127,5 +137,7 @@ func _letters() -> void:
 	var w := f.get_string_size("ARES", HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
 	face.draw_rect(Rect2(s.x * 0.070, s.y * 0.345, w * 0.985, 5), Color(Game.ORANGE, a))
 	face.draw_string(Game.font("bold"), Vector2(s.x * 0.070, s.y * 0.418), "HOUR SEVEN", HORIZONTAL_ALIGNMENT_LEFT, -1, int(s.y * 0.062), Color(Game.ORANGE, a))
+	if _listing:
+		return
 	face.draw_string(Game.font("text"), Vector2(s.x * 0.070, s.y * 0.95), "Created by Ian Whittington     WhitCo Productions", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(Game.CREAM, 0.55 * a))
 	face.draw_string(Game.font("mono"), Vector2(s.x * 0.90, s.y * 0.95), "build %d" % int(Game.read_json("res://data/build.json").build), HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Color(Game.CREAM, 0.4 * a))

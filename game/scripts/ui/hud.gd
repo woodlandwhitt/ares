@@ -24,6 +24,11 @@ var lids := 0.0                           # 1 = eyes shut
 var helmet := true                        # false: no rim, no glass, just eyes
 var list: Array = []                      # [[label, value, done], ...]: a checklist, for the crew who keep one
 var action := ""                          # what the USE button does when there's nothing to use
+var warnings: Array = []                  # Nibs: [[text, seconds a blink takes, or 0 for the real one], ...]
+var vitals: Array = []                    # Reg: [[Node3D or place, name, beats a minute, how high], ...]
+var chute := 0.0                          # 1 = under a parachute
+var chute_pull := Vector2.ZERO
+var _cloth: ColorRect
 var ring := -1.0                          # 0 to 1: how far along something held is
 var dial := -1.0                          # 0 to 1 while a radio is being tuned
 var dial_lock := 0.0
@@ -39,6 +44,15 @@ func _ready() -> void:
 	m.shader = load("res://shaders/visor.gdshader")
 	visor.material = m
 	add_child(visor)
+	_cloth = ColorRect.new()
+	_cloth.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_cloth.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var cm := ShaderMaterial.new()
+	cm.shader = load("res://shaders/chute.gdshader")
+	_cloth.material = cm
+	_cloth.visible = false
+	add_child(_cloth)
+	move_child(_cloth, 0)
 	draw_ = Control.new()
 	draw_.set_anchors_preset(Control.PRESET_FULL_RECT)
 	draw_.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -116,6 +130,9 @@ func _process(dt: float) -> void:
 		touch.buttons.use[3] = (player.target != null or action != "") and choices.is_empty()
 		prompt = player.target.label if player.target else ""
 	m.set_shader_parameter("lids", lids)
+	_cloth.visible = chute > 0.01
+	(_cloth.material as ShaderMaterial).set_shader_parameter("amount", chute)
+	(_cloth.material as ShaderMaterial).set_shader_parameter("pull", chute_pull)
 	m.set_shader_parameter("frame", 1.0 if helmet and display > 0.01 else 0.0)
 	draw_.queue_redraw()
 
@@ -134,7 +151,11 @@ func _paint() -> void:
 	# what the visor claims
 	if playing and not list.is_empty():
 		_list(s, mono, bold)
-	if display > 0.01 and playing and helmet:
+	if playing and not warnings.is_empty():
+		_warn(s, mono)
+	if playing and not vitals.is_empty():
+		_beats(s, mono)
+	if display > 0.01 and playing and helmet and not claims.is_empty():
 		var g := Color(Color("ffc46b"), 0.78 * display)
 		var x := s.x * 0.055
 		var y := s.y * 0.105
@@ -231,6 +252,51 @@ func _line(l: Dictionary, y: float, ts: float, s: Vector2, bold: Font, text: Fon
 	if l.click and l.left < 0.75:
 		_text(mono, Vector2(nx + nw + 8, top - 2), "[click]", int(13 * ts), Color(Game.CREAM, 0.85 * a), false, 5)
 	return top - ns * 1.7
+
+const SLOTS := [[0.045, 0.10], [0.045, 0.155], [0.045, 0.21], [0.045, 0.265], [0.045, 0.32], [0.045, 0.375], [0.045, 0.43], [0.36, 0.065], [0.36, 0.115], [0.58, 0.065], [0.70, 0.175], [0.70, 0.23], [0.70, 0.285], [0.70, 0.34]]
+
+## Fourteen warnings. One of them's real, and it isn't blinking.
+func _warn(s: Vector2, mono: Font) -> void:
+	for i in mini(warnings.size(), SLOTS.size()):
+		var w: Array = warnings[i]
+		var on := true if float(w[1]) <= 0.0 else fmod(_t / float(w[1]) + i * 0.37, 1.0) < 0.55
+		if not on:
+			continue
+		var p := Vector2(s.x * SLOTS[i][0], s.y * SLOTS[i][1])
+		var c := Color("ffb84a")
+		c.a = 0.95 if float(w[1]) <= 0.0 else 0.78
+		draw_.draw_colored_polygon(PackedVector2Array([p + Vector2(0, 0), p + Vector2(6, -11), p + Vector2(12, 0)]), c)
+		_text(mono, p + Vector2(18, 0), w[0], 15, c, false, 4)
+
+## Everything has a pulse, as far as Reg's concerned. Some of them are nought.
+func _beats(s: Vector2, mono: Font) -> void:
+	var cam := player.cam
+	for v: Array in vitals:
+		if v[0] is Node and not is_instance_valid(v[0]):
+			continue
+		var at: Vector3 = v[0] if v[0] is Vector3 else (v[0] as Node3D).global_position
+		at.y += float(v[3]) if v.size() > 3 else 0.0
+		var d := cam.global_position.distance_to(at)
+		if d > 9.0 or cam.is_position_behind(at):
+			continue
+		var f := (-cam.global_basis.z).dot((at - cam.global_position).normalized())
+		var a := smoothstep(0.62, 0.86, f) * smoothstep(9.0, 6.5, d)
+		if a < 0.02:
+			continue
+		var p := cam.unproject_position(at) * (s / Vector2(cam.get_viewport().get_visible_rect().size))
+		var bpm := float(v[2])
+		var c := Color(0.62, 0.95, 0.78, a * 0.9) if bpm > 0.0 else Color(0.95, 0.42, 0.32, a * 0.9)
+		var pts := PackedVector2Array()
+		var beat := fmod(_t * bpm / 60.0, 1.0)
+		for i in 25:
+			var x := i / 24.0
+			var h := 0.0
+			if bpm > 0.0:
+				var q := (x - beat) * 7.0
+				h = exp(-q * q * 9.0) * 11.0 - exp(-(q - 0.5) * (q - 0.5) * 14.0) * 5.0
+			pts.append(p + Vector2(-34 + x * 68, -h))
+		draw_.draw_polyline(pts, c, 1.8, true)
+		_text(mono, p + Vector2(0, 20), "%s  %d" % [v[1], int(bpm)], 15, c, true, 4)
 
 ## What needs doing, in the order it was written down.
 func _list(s: Vector2, mono: Font, bold: Font) -> void:

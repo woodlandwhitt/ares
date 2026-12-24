@@ -527,14 +527,13 @@ func _ridge() -> void:
 	await Game.fade(1.0, 0.0)
 	Game.progress.done.mars = true
 	Game.progress.done.erase("cyl")
+	Game.progress.chapter = "wreck"
 	Game.progress.checkpoint = 0
 	Game.save()
 	if Game.testing:
 		return
-	await wait(1.4)
-	Game.fade(0.0, 0.0)
-	await hud.title("END OF CHAPTER TWO", "ARES", 4.6)
-	Game.go("res://scenes/title.tscn", 0, 0.0)
+	await wait(3.0)
+	Game.go("res://scenes/wreck.tscn", 0, 0.0)
 
 # ---- every frame ------------------------------------------------------------------------------------------------------
 

@@ -27,6 +27,7 @@ D.NAMED = {
 D.NAMED.update({
 	"spokes": [{"am_michael": 0.35, "am_eric": 0.35, "am_liam": 0.3}, 1.0, 0.96, "equalizer=f=160:t=q:w=1:g=2.5,equalizer=f=3400:t=q:w=1.2:g=2"],
 	"reporter": [{"af_nova": 0.6, "bf_emma": 0.4}, 1.06, 1.0, ""],
+	"okafor": [{"af_sarah": 0.5, "bf_isabella": 0.3, "af_kore": 0.2}, 0.97, 0.94, ""],
 	"control": [{"am_echo": 0.55, "am_onyx": 0.45}, 1.04, 0.97, ""]})
 D.NAMED["zebra_copy"] = D.NAMED["zebra"]
 # pace, whose way of speaking is borrowed (a woman's, a man's), how much, a filter  |  width of the tune, lean, fall, how long it waits
@@ -58,7 +59,7 @@ M = {
 }
 for k, (a, b) in M.items():
 	D.MOODS[k] = a; D.PLAY[k] = b
-LEAD = {"o20": 1.4, "e05": 0.9, "e15": 1.2, "e29": 1.5, "e46": 0.4, "e55": 0.9, "e57": 1.3, "e53": 0.1, "m10": 1.3, "m26": 1.2, "m28": 2.6, "t5": 1.6, "r5": 1.8}         # Gary takes his time
+LEAD = {"u10": 1.4, "u86": 1.6, "u66": 0.7, "u78": 0.9, "u68": 0.6, "o20": 1.4, "e05": 0.9, "e15": 1.2, "e29": 1.5, "e46": 0.4, "e55": 0.9, "e57": 1.3, "e53": 0.1, "m10": 1.3, "m26": 1.2, "m28": 2.6, "t5": 1.6, "r5": 1.8}         # Gary takes his time
 RUN = {"mood": "calm"}
 D.mood = lambda t: RUN["mood"]
 D.focus.__globals__["SMALL"] |= {"commander", "everybody"}

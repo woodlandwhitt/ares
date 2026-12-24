@@ -204,12 +204,106 @@ zr2|zebra|pa|flat|If this is not Commander Ares, please disregard this message. 
 d17|zebra|crew|flat|You're late. I wrote it down.
 d18|ares|crew|afraid|Which one of you... never mind.
 d19|zebra|crew|hushed|What do you mean, which one?
+# --- Chapter 3: Somebody Else's Ship ---------------------------------------------------------------
+u01|ares|crew|bright|Okay! Who's small, brave, and already packed?
+u02|nibs|crew|afraid|That's three different people.
+u03|zebra|crew|flat|The gap is forty-one centimeters. That's one and a half Nibses.
+u04|nibs|crew|panic|What's the half for?
+u05|reg|crew|calm|Swelling.
+u06|ares|crew|bright|In, find parts, out. It's a hardware store. It just happens to have crashed.
+u07|zebra|crew|flat|There's one outer door. It has three latches, in three rooms. Somebody wanted all three to agree.
+u08|kepler|crew|dreamy|The stars are very low tonight. It's like they're leaning in to listen.
+u09|nibs|crew|panic|Why would you say that? Why would you say that right before?
+u10|gary|crew|slow|I was gonna volunteer.
+u11|buttons|crew|sleepy|If you find a bed, it's mine.
+u12|ares|crew|patient|Nibs. You've got this. Thumbs up.
+u13|nibs|crew|afraid|I'm in. It's dark. It's a duct. I have fourteen warnings, and they're all about the duct.
+u14|zebra|crew|flat|Thirteen of those are you. Which one isn't blinking?
+u15|nibs|crew|panic|None of them! One of them! One of them isn't blinking!
+u16|zebra|crew|flat|Then that's the real one. Read it.
+u17|nibs|crew|glad|I talk when I'm nervous. I also talk when I'm not, but nobody's ever been around for that.
+u18|ares|crew|bright|How's it look in there, Nibs?
+u19|nibs|crew|hushed|Like somebody left in the middle of a sentence.
+u20|nibs|crew|hushed|There's a suit down there. In the hallway. It's standing up.
+u21|ares|crew|bright|Great! Is there anybody in it?
+u22|nibs|crew|afraid|It has very good posture.
+u23|nibs|crew|afraid|The suit's here now. It was back there, and now it's here. It's looking up.
+u24|reg|crew|calm|Perhaps there are two.
+u25|nibs|crew|panic|How is that better? In what way is two better?
+u26|nibs|crew|scream|That was the floor! That was the real one!
+u27|zebra|crew|flat|Read the one that isn't blinking.
+u28|nibs|crew|hushed|Six racks. Six hooks. No suits.
+u29|reg|crew|calm|Six is a sensible crew. We're seven. We have a spare.
+u30|nibs|crew|afraid|I see the latch. It's very high up. Everything's very high up.
+u31|nibs|crew|glad|One! That's one latch!
+u32|nibs|crew|panic|There's a fan. It's on. Why is it on? Who's it on for?
+u33|zebra|crew|flat|Page ninety. The fans stop if something gets stuck in them. It doesn't say what.
+u34|nibs|crew|glad|I packed for this. I packed for all of this.
+u35|nibs|crew|afraid|That was my umbrella. It's a lot of umbrellas now.
+u36|nibs|crew|glad|The will! It held! It's very thick! It's mostly about snacks!
+u37|nibs|crew|panic|It's eating the parachute! It ate the parachute! It's full!
+u38|nibs|crew|hushed|It's a kitchen. The table's set. Nobody ate.
+u39|nibs|crew|afraid|There's notes everywhere. They were all in the same room, and they wrote it down.
+u40|buttons|crew|sleepy|Sounds peaceful.
+u41|nibs|crew|glad|Two! That's two latches!
+u42|nibs|crew|hushed|I'm over the bunks. It's a three meter drop. I have a parachute.
+u43|zebra|crew|flat|Nibs. It's three meters.
+u44|nibs|crew|scream|Deploying!
+u45|nibs|crew|afraid|It got me. The parachute got me.
+u46|nibs|crew|panic|I still have the parachute's parachute! Deploying the parachute's parachute!
+u47|nibs|crew|hushed|Somebody pushed all the beds against the door.
+u48|nibs|crew|afraid|It's welded. From in here. They welded themselves in.
+u49|nibs|crew|glad|Three! It's open! Can I come out now?
+u50|ares|crew|bright|Even better. We're coming in!
+u51|nibs|crew|afraid|That's not better.
+u52|zebra|crew|flat|I've cut the doors. Page one hundred and four. I've waited my whole life for page one hundred and four.
+u53|ares|crew|bright|Reg, have a look around. Tell us something nice.
+u54|reg|crew|calm|I'll tell you something true.
+u55|reg|crew|calm|Six hooks. Six names. Everything put back where it goes. Tidy people.
+u56|reg|crew|calm|The lockers are broken. Broken outward.
+u57|reg|crew|calm|Dust, in a line, to the door. Something was dragged. Or something was learning to walk.
+u58|zebra|crew|flat|All six names are still signed in. Nobody went out.
+u59|reg|crew|calm|All six suits were hung up and locked in. The locks were broken from the inside.
+u60|ares|crew|bright|So, excellent suits.
+u61|reg|crew|calm|Motivated suits.
+u62|reg|crew|calm|Tape over the speaker. Tape over the microphone. Tape over the kettle, which is thorough.
+u63|reg|crew|calm|The game stopped on white's move. White was winning. Nobody walks away from winning.
+u64|reg|crew|calm|This is their page forty. Theirs has one more word than ours.
+u65|zebra|crew|sharp|What's the word?
+u66|reg|crew|calm|To.
+u67|zebra|crew|hushed|To what?
+u68|reg|crew|calm|That's where it's torn.
+u69|buttons|crew|sleepy|I've had arguments. Nobody tapes the kettle.
+u70|reg|crew|calm|They weren't angry. They're holding hands. They stopped talking because something kept answering.
+u71|kepler|crew|dreamy|Maybe it was lonely.
+u72|reg|crew|calm|The weld's on this side. It's good work. Whoever did it wasn't shaking.
+u73|reg|crew|calm|Scratches in the floor. Six beds, moved in a hurry.
+u74|reg|crew|calm|Don't answer it. That's what it says. The handwriting's very steady. That's the worst kind.
+u75|reg|crew|calm|Count them again. I did.
+u76|reg|crew|calm|Six people, holding one door shut. All six of them are in here.
+u77|nibs|crew|afraid|Then who were they keeping out?
+u78|reg|crew|hushed|Each other.
+u79|zebra|crew|flat|There's one more door. End of the hall. This one's welded too.
+u80|reg|crew|calm|It's welded from this side.
+u81|ares|crew|bright|So they locked themselves out! Classic mistake. Open it up!
+u82|nibs|crew|hushed|The light's on. Why's the light on?
+u83|ares|crew|shout|Survivors! There are survivors!
+u84|nibs|crew|glad|There's people! There's people! I brought enough snacks!
+u85|kepler|crew|awe|They sound so close.
+u86|gary|crew|slow|Huh.
+u87|buttons|crew|awake|Somebody's calling us.
+u88|reg|crew|calm|That door was welded to keep something in. And I looked for a heartbeat.
+u89|ares|crew|patient|Reg. Buddy. It said please.
+u90|reg|crew|calm|Yes. How nice.
+u91|nibs|crew|afraid|Reg never says nice.
+y1|okafor|tape|tired|Day thirty-one. Marsh rigged the outer door so it takes three of us to open it. So that none of us can be talked into it.
+y2|okafor|tape|hushed|Day fifty-two. We're all in here. All six. So please, whatever it says, whoever it sounds like. We're in here.
 L1|crewman|tape|tired|Day forty. Somebody keeps leaving the channel open. Everyone says it isn't them. It's a small ship. It's one of us.
 L2|crewman|tape|tired|Day forty-four. Pruitt called me from the hold and asked me to come down. Pruitt was standing next to me.
 L3|crewman|tape|hushed|Day forty-six. We've stopped using the radio. We've stopped saying names. If you find this, don't play it out loud.
 """
 NAMES = {"ares": "ARES", "zebra": "ZEBRA", "nibs": "NIBS", "kepler": "KEPLER", "reg": "REG", "buttons": "BUTTONS", "gary": "GARY",
-	"human": "VOICE", "ship": "SHIP", "zebra_copy": "ZEBRA", "crewman": "RECORDING", "spokes": "SPOKESPERSON", "reporter": "REPORTER", "control": "MISSION CONTROL"}
+	"human": "VOICE", "ship": "SHIP", "zebra_copy": "ZEBRA", "crewman": "RECORDING", "okafor": "RECORDING", "spokes": "SPOKESPERSON", "reporter": "REPORTER", "control": "MISSION CONTROL"}
 out = {}
 for l in S.strip().splitlines():
 	if not l.strip() or l.startswith("#"): continue

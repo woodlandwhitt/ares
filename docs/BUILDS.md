@@ -15,3 +15,9 @@ GitHub signs this build with a new test key. If you installed build 1 from a fil
 Everything in build 2, with one number put right: Zebra's binder has 188 pages. It matters on Deck C.
 
 GitHub signs its builds with a new test key. If you installed build 1 from a file, uninstall it first.
+
+## Build 4
+
+Chapter 3, "Somebody Else's Ship". You're Nibs, in the ducts of the Providence, because you're the only one who fits. Then you're Reg, reading the rooms. Chapter 2 now leads straight into it.
+
+This installs over build 2 or 3.

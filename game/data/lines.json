@@ -1567,6 +1567,750 @@
   "text": "What do you mean, which one?",
   "click": true
  },
+ "u01": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "bright",
+  "text": "Okay! Who's small, brave, and already packed?",
+  "click": true
+ },
+ "u02": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "afraid",
+  "text": "That's three different people.",
+  "click": true
+ },
+ "u03": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "flat",
+  "text": "The gap is forty-one centimeters. That's one and a half Nibses.",
+  "click": true
+ },
+ "u04": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "panic",
+  "text": "What's the half for?",
+  "click": true
+ },
+ "u05": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "crew",
+  "mood": "calm",
+  "text": "Swelling.",
+  "click": true
+ },
+ "u06": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "bright",
+  "text": "In, find parts, out. It's a hardware store. It just happens to have crashed.",
+  "click": true
+ },
+ "u07": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "flat",
+  "text": "There's one outer door. It has three latches, in three rooms. Somebody wanted all three to agree.",
+  "click": true
+ },
+ "u08": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "crew",
+  "mood": "dreamy",
+  "text": "The stars are very low tonight. It's like they're leaning in to listen.",
+  "click": true
+ },
+ "u09": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "panic",
+  "text": "Why would you say that? Why would you say that right before?",
+  "click": true
+ },
+ "u10": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "crew",
+  "mood": "slow",
+  "text": "I was gonna volunteer.",
+  "click": true
+ },
+ "u11": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "crew",
+  "mood": "sleepy",
+  "text": "If you find a bed, it's mine.",
+  "click": true
+ },
+ "u12": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "patient",
+  "text": "Nibs. You've got this. Thumbs up.",
+  "click": true
+ },
+ "u13": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "afraid",
+  "text": "I'm in. It's dark. It's a duct. I have fourteen warnings, and they're all about the duct.",
+  "click": true
+ },
+ "u14": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "flat",
+  "text": "Thirteen of those are you. Which one isn't blinking?",
+  "click": true
+ },
+ "u15": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "panic",
+  "text": "None of them! One of them! One of them isn't blinking!",
+  "click": true
+ },
+ "u16": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "flat",
+  "text": "Then that's the real one. Read it.",
+  "click": true
+ },
+ "u17": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "glad",
+  "text": "I talk when I'm nervous. I also talk when I'm not, but nobody's ever been around for that.",
+  "click": true
+ },
+ "u18": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "bright",
+  "text": "How's it look in there, Nibs?",
+  "click": true
+ },
+ "u19": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "hushed",
+  "text": "Like somebody left in the middle of a sentence.",
+  "click": true
+ },
+ "u20": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "hushed",
+  "text": "There's a suit down there. In the hallway. It's standing up.",
+  "click": true
+ },
+ "u21": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "bright",
+  "text": "Great! Is there anybody in it?",
+  "click": true
+ },
+ "u22": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "afraid",
+  "text": "It has very good posture.",
+  "click": true
+ },
+ "u23": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "afraid",
+  "text": "The suit's here now. It was back there, and now it's here. It's looking up.",
+  "click": true
+ },
+ "u24": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "crew",
+  "mood": "calm",
+  "text": "Perhaps there are two.",
+  "click": true
+ },
+ "u25": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "panic",
+  "text": "How is that better? In what way is two better?",
+  "click": true
+ },
+ "u26": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "scream",
+  "text": "That was the floor! That was the real one!",
+  "click": true
+ },
+ "u27": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "flat",
+  "text": "Read the one that isn't blinking.",
+  "click": true
+ },
+ "u28": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "hushed",
+  "text": "Six racks. Six hooks. No suits.",
+  "click": true
+ },
+ "u29": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "crew",
+  "mood": "calm",
+  "text": "Six is a sensible crew. We're seven. We have a spare.",
+  "click": true
+ },
+ "u30": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "afraid",
+  "text": "I see the latch. It's very high up. Everything's very high up.",
+  "click": true
+ },
+ "u31": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "glad",
+  "text": "One! That's one latch!",
+  "click": true
+ },
+ "u32": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "panic",
+  "text": "There's a fan. It's on. Why is it on? Who's it on for?",
+  "click": true
+ },
+ "u33": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "flat",
+  "text": "Page ninety. The fans stop if something gets stuck in them. It doesn't say what.",
+  "click": true
+ },
+ "u34": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "glad",
+  "text": "I packed for this. I packed for all of this.",
+  "click": true
+ },
+ "u35": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "afraid",
+  "text": "That was my umbrella. It's a lot of umbrellas now.",
+  "click": true
+ },
+ "u36": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "glad",
+  "text": "The will! It held! It's very thick! It's mostly about snacks!",
+  "click": true
+ },
+ "u37": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "panic",
+  "text": "It's eating the parachute! It ate the parachute! It's full!",
+  "click": true
+ },
+ "u38": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "hushed",
+  "text": "It's a kitchen. The table's set. Nobody ate.",
+  "click": true
+ },
+ "u39": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "afraid",
+  "text": "There's notes everywhere. They were all in the same room, and they wrote it down.",
+  "click": true
+ },
+ "u40": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "crew",
+  "mood": "sleepy",
+  "text": "Sounds peaceful.",
+  "click": true
+ },
+ "u41": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "glad",
+  "text": "Two! That's two latches!",
+  "click": true
+ },
+ "u42": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "hushed",
+  "text": "I'm over the bunks. It's a three meter drop. I have a parachute.",
+  "click": true
+ },
+ "u43": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "flat",
+  "text": "Nibs. It's three meters.",
+  "click": true
+ },
+ "u44": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "scream",
+  "text": "Deploying!",
+  "click": true
+ },
+ "u45": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "afraid",
+  "text": "It got me. The parachute got me.",
+  "click": true
+ },
+ "u46": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "panic",
+  "text": "I still have the parachute's parachute! Deploying the parachute's parachute!",
+  "click": true
+ },
+ "u47": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "hushed",
+  "text": "Somebody pushed all the beds against the door.",
+  "click": true
+ },
+ "u48": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "afraid",
+  "text": "It's welded. From in here. They welded themselves in.",
+  "click": true
+ },
+ "u49": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "glad",
+  "text": "Three! It's open! Can I come out now?",
+  "click": true
+ },
+ "u50": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "bright",
+  "text": "Even better. We're coming in!",
+  "click": true
+ },
+ "u51": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "afraid",
+  "text": "That's not better.",
+  "click": true
+ },
+ "u52": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "flat",
+  "text": "I've cut the doors. Page one hundred and four. I've waited my whole life for page one hundred and four.",
+  "click": true
+ },
+ "u53": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "bright",
+  "text": "Reg, have a look around. Tell us something nice.",
+  "click": true
+ },
+ "u54": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "crew",
+  "mood": "calm",
+  "text": "I'll tell you something true.",
+  "click": true
+ },
+ "u55": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "crew",
+  "mood": "calm",
+  "text": "Six hooks. Six names. Everything put back where it goes. Tidy people.",
+  "click": true
+ },
+ "u56": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "crew",
+  "mood": "calm",
+  "text": "The lockers are broken. Broken outward.",
+  "click": true
+ },
+ "u57": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "crew",
+  "mood": "calm",
+  "text": "Dust, in a line, to the door. Something was dragged. Or something was learning to walk.",
+  "click": true
+ },
+ "u58": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "flat",
+  "text": "All six names are still signed in. Nobody went out.",
+  "click": true
+ },
+ "u59": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "crew",
+  "mood": "calm",
+  "text": "All six suits were hung up and locked in. The locks were broken from the inside.",
+  "click": true
+ },
+ "u60": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "bright",
+  "text": "So, excellent suits.",
+  "click": true
+ },
+ "u61": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "crew",
+  "mood": "calm",
+  "text": "Motivated suits.",
+  "click": true
+ },
+ "u62": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "crew",
+  "mood": "calm",
+  "text": "Tape over the speaker. Tape over the microphone. Tape over the kettle, which is thorough.",
+  "click": true
+ },
+ "u63": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "crew",
+  "mood": "calm",
+  "text": "The game stopped on white's move. White was winning. Nobody walks away from winning.",
+  "click": true
+ },
+ "u64": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "crew",
+  "mood": "calm",
+  "text": "This is their page forty. Theirs has one more word than ours.",
+  "click": true
+ },
+ "u65": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "sharp",
+  "text": "What's the word?",
+  "click": true
+ },
+ "u66": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "crew",
+  "mood": "calm",
+  "text": "To.",
+  "click": true
+ },
+ "u67": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "hushed",
+  "text": "To what?",
+  "click": true
+ },
+ "u68": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "crew",
+  "mood": "calm",
+  "text": "That's where it's torn.",
+  "click": true
+ },
+ "u69": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "crew",
+  "mood": "sleepy",
+  "text": "I've had arguments. Nobody tapes the kettle.",
+  "click": true
+ },
+ "u70": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "crew",
+  "mood": "calm",
+  "text": "They weren't angry. They're holding hands. They stopped talking because something kept answering.",
+  "click": true
+ },
+ "u71": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "crew",
+  "mood": "dreamy",
+  "text": "Maybe it was lonely.",
+  "click": true
+ },
+ "u72": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "crew",
+  "mood": "calm",
+  "text": "The weld's on this side. It's good work. Whoever did it wasn't shaking.",
+  "click": true
+ },
+ "u73": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "crew",
+  "mood": "calm",
+  "text": "Scratches in the floor. Six beds, moved in a hurry.",
+  "click": true
+ },
+ "u74": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "crew",
+  "mood": "calm",
+  "text": "Don't answer it. That's what it says. The handwriting's very steady. That's the worst kind.",
+  "click": true
+ },
+ "u75": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "crew",
+  "mood": "calm",
+  "text": "Count them again. I did.",
+  "click": true
+ },
+ "u76": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "crew",
+  "mood": "calm",
+  "text": "Six people, holding one door shut. All six of them are in here.",
+  "click": true
+ },
+ "u77": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "afraid",
+  "text": "Then who were they keeping out?",
+  "click": true
+ },
+ "u78": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "crew",
+  "mood": "hushed",
+  "text": "Each other.",
+  "click": true
+ },
+ "u79": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "flat",
+  "text": "There's one more door. End of the hall. This one's welded too.",
+  "click": true
+ },
+ "u80": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "crew",
+  "mood": "calm",
+  "text": "It's welded from this side.",
+  "click": true
+ },
+ "u81": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "bright",
+  "text": "So they locked themselves out! Classic mistake. Open it up!",
+  "click": true
+ },
+ "u82": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "hushed",
+  "text": "The light's on. Why's the light on?",
+  "click": true
+ },
+ "u83": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "shout",
+  "text": "Survivors! There are survivors!",
+  "click": true
+ },
+ "u84": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "glad",
+  "text": "There's people! There's people! I brought enough snacks!",
+  "click": true
+ },
+ "u85": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "crew",
+  "mood": "awe",
+  "text": "They sound so close.",
+  "click": true
+ },
+ "u86": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "crew",
+  "mood": "slow",
+  "text": "Huh.",
+  "click": true
+ },
+ "u87": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "crew",
+  "mood": "awake",
+  "text": "Somebody's calling us.",
+  "click": true
+ },
+ "u88": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "crew",
+  "mood": "calm",
+  "text": "That door was welded to keep something in. And I looked for a heartbeat.",
+  "click": true
+ },
+ "u89": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "patient",
+  "text": "Reg. Buddy. It said please.",
+  "click": true
+ },
+ "u90": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "crew",
+  "mood": "calm",
+  "text": "Yes. How nice.",
+  "click": true
+ },
+ "u91": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "afraid",
+  "text": "Reg never says nice.",
+  "click": true
+ },
+ "y1": {
+  "who": "okafor",
+  "name": "RECORDING",
+  "ch": "tape",
+  "mood": "tired",
+  "text": "Day thirty-one. Marsh rigged the outer door so it takes three of us to open it. So that none of us can be talked into it.",
+  "click": false
+ },
+ "y2": {
+  "who": "okafor",
+  "name": "RECORDING",
+  "ch": "tape",
+  "mood": "hushed",
+  "text": "Day fifty-two. We're all in here. All six. So please, whatever it says, whoever it sounds like. We're in here.",
+  "click": false
+ },
  "L1": {
   "who": "crewman",
   "name": "RECORDING",

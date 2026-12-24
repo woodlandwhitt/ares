@@ -8,6 +8,7 @@ def L(h): h = h.lstrip("#"); return tuple((int(h[i:i + 2], 16) / 255) ** 2.2 for
 TINS = ("e6dac0", "cfc3a6", "8a8578", "3d3a36", "d9622a", "2f7f7a", "b88a3e", "1c1a19", "b5301c", "d8a234", "28324a", "6a1f22", "8a5a34", "efe9dc", "4f6b4a", "6f7378")
 PAL = [L(c) for c in TINS]
 CREAM, BONE, GREY, DARK, ORANGE, TEAL, BRASS, BLACK, RED, YELLOW, NAVY, WINE, WOOD, WHITE, GREEN, STEEL = range(16)
+def palette(tins): PAL[:] = [L(c) for c in tins]
 MATS = {}; LIGHTS = []; props = []; SC = None; big, small = {}, {}
 def start(seed=3):
 	global SC
@@ -98,7 +99,7 @@ def bake(game, name, sizes, quick=False, spp=64):
 		im = bpy.data.images.new("b", size, size, float_buffer=True); im.colorspace_settings.name = "Non-Color"
 		for s in o.material_slots: nt = s.material.node_tree; nd = nt.nodes.get("bk") or nt.nodes.new("ShaderNodeTexImage"); nd.name = "bk"; nd.image = im; nt.nodes.active = nd
 		bpy.ops.object.select_all(action="DESELECT"); o.select_set(True); bpy.context.view_layer.objects.active = o; SC.cycles.samples = n; bpy.ops.object.bake(type="DIFFUSE", pass_filter={"DIRECT", "INDIRECT"}, margin=6, margin_type="EXTEND", target="IMAGE_TEXTURES", use_clear=True); a = np.array(im.pixels[:], np.float32).reshape(size, size, 4)[..., :3]; bpy.data.images.remove(im); return a
-	def clean(a): x = np.log1p(np.maximum(a, 0) * 40).astype(np.float32); x = cv2.medianBlur(x, 3); x = cv2.bilateralFilter(x, 7, .35, 2.2); x = cv2.GaussianBlur(x, (0, 0), .8); return np.expm1(x) / 40
+	def clean(a): x = np.log1p(np.maximum(a, 0) * 40).astype(np.float32); x = cv2.medianBlur(x, 3); x = cv2.bilateralFilter(x, 7, .35, 2.2); d = cv2.bilateralFilter(cv2.bilateralFilter(x, 13, .55, 5), 13, .4, 5); k = np.clip(1.25 - x.mean(-1, keepdims=True) / .55, 0, 1); x = cv2.GaussianBlur(x + (d - x) * k, (0, 0), .8); return np.expm1(x) / 40      # the darkest corners are the noisiest
 	enc = lambda a: (np.clip(np.sqrt(a / 6), 0, 1) * 255 + .5).astype(np.uint8); q = .2 if quick else 1; N = lambda k: max(4, int(k * q)); has1 = bool(lamps["1"])
 	for o in objs_b:
 		n = sizes[o.name] // (2 if quick else 1); o.data.uv_layers.active = o.data.uv_layers["UV2"]; only("E"); a = clean(tex(o, n, N(spp))); cv2.imwrite("%s/textures/%s_%s.png" % (game, name, o.name), enc(a[::-1, :, ::-1])); print(o.name, n, "E", round(time.time() - t0), "s mean", a.mean().round(3), "max", a.max().round(2), flush=True)

@@ -20,5 +20,8 @@ The show comes first. If the game contradicts this page, the game is wrong.
 - The wreck is the *Providence*; its mission was Frontier Zero; six humans; erased from the record.
 - The Repeater: something under Mars that listens to radio and calls back. Approved by Ian, 23 December 2026.
 - Mission Control cut the link on purpose, by memo.
-- Page 40 ends "to have never been launched."
+- Page 40 ends "to have never been launched." Players learn it a word at a time, chapters 3 to 8. Ian left this to judgment, 23 December 2026.
 - Zebra's binder has exactly 188 pages. Anything that mentions a higher page isn't Zebra.
+- The first crew: Pruitt, Okafor, Marsh, Lindqvist, Hale, Delacroix. Fifty-two days in the quarters.
+- They stopped speaking, sealed themselves into three rooms, and sealed the radio into a fourth from the outside.
+- All six suits were hung up and locked in. The locks were broken from the inside.

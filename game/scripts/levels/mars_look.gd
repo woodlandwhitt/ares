@@ -156,6 +156,19 @@ func set_dusk(v: float) -> void:
 	env.fog_sun_scatter = lerpf(0.10, 0.13, dusk)
 	env.fog_density = lerpf(0.0011, 0.0019, dusk)
 
+## After the sun's gone: starlight, and whatever you brought.
+func set_night() -> void:
+	set_dusk(1.0)
+	sky.set_shader_parameter("night", 1.0)
+	sun.look_at_from_position(Vector3(4.0, 6.0, 5.0), Vector3.ZERO)
+	sun.light_color = Color(0.55, 0.68, 1.0)
+	sun.light_energy = 0.16
+	sun.shadow_enabled = false
+	env.ambient_light_energy = 0.30
+	env.fog_light_color = Color(0.012, 0.015, 0.025)
+	env.fog_sun_scatter = 0.0
+	env.fog_density = 0.006
+
 func _prints() -> void:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)

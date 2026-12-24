@@ -294,6 +294,7 @@ func pilot(cam: Camera3D, x: Array) -> void:
 	var at := Array(x[2].split(",")).map(func(q): return int(q))
 	for i in at[-1] + 1:
 		await get_tree().process_frame
+		if x[0] == "wreck" and "still" in x and l.player: l.player.set_physics_process(false)
 		if "auto" in x and l.stage > 0 and not l.over:
 			if l.energy >= 1.0 and l.lids > 0.9: l.bot = true
 			if l.spent: l.bot = false
@@ -301,10 +302,85 @@ func pilot(cam: Camera3D, x: Array) -> void:
 			for w: String in x.slice(3):                 # "60:player.yaw=1.2"
 				if w.begins_with("%d:" % i):
 					var e := Expression.new()
-					e.parse(w.split(":", true, 1)[1], ["l", "C"])
-					e.execute([l, Controls])
+					e.parse(w.split(":", true, 1)[1], ["l", "C", "S"])
+					e.execute([l, Controls, self])
 					if e.has_execute_failed(): print("bad: ", w, " ", e.get_error_text())
 		if i in at:
 			await RenderingServer.frame_post_draw
 			get_viewport().get_texture().get_image().save_jpg("/tmp/p_%s_%d.jpg" % [x[0], i], 0.9)
 	print("draws ", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME), " tris ", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME), " vram MB ", int(RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_VIDEO_MEM_USED) / 1048576.0))
+
+
+## quarters OUT x y z yaw pitch power exposure: the crew quarters, from anywhere.
+func quarters(cam: Camera3D, x: Array) -> void:
+	for c in get_children():
+		if c != cam:
+			c.queue_free()
+	var b := Baked.new()
+	add_child(b)
+	b.setup("quarters", 1.0, Color(0.86, 0.94, 1.0), float(x[6]), Baked.WRECK, 14.0)
+	b.lights("quarters", 0.2, 4.5)
+	b.set_power(float(x[5]))
+	for k in ["suits", "galley", "bunks", "radio"]:
+		b.parts["vx_cut_" + k].visible = float(x[5]) > 0.0
+		b.parts["vx_door_" + k].visible = float(x[5]) == 0.0
+	var we := WorldEnvironment.new()
+	var e := Environment.new()
+	e.background_mode = Environment.BG_COLOR
+	e.background_color = Color(0.008, 0.009, 0.012)
+	e.tonemap_mode = Environment.TONE_MAPPER_AGX
+	e.tonemap_exposure = 1.25
+	e.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	e.ambient_light_energy = 0.1
+	e.glow_enabled = true
+	e.adjustment_enabled = true
+	e.adjustment_contrast = 1.1
+	we.environment = e
+	add_child(we)
+	var lamp := SpotLight3D.new()
+	lamp.light_energy = 2.2
+	lamp.spot_range = 12.0
+	lamp.spot_angle = 34.0
+	lamp.light_specular = 1.0
+	lamp.position = Vector3(0.1, 0.1, 0)
+	cam.add_child(lamp)
+	cam.position = Vector3(float(x[0]), float(x[1]), float(x[2]))
+	cam.rotation_degrees = Vector3(float(x[4]), float(x[3]), 0)
+	cam.fov = 80
+	cam.near = 0.03
+	get_viewport().msaa_3d = Viewport.MSAA_2X
+	await get_tree().process_frame
+	print("draws ", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME))
+
+
+## night OUT x z up yaw pitch: the wreck after dark.
+func night(cam: Camera3D, x: Array) -> void:
+	for c in get_children():
+		if c != cam:
+			c.queue_free()
+	var m := MarsLook.new()
+	add_child(m)
+	m.setup()
+	m.set_night()
+	cam.position = m.on_ground(float(x[0]), float(x[1]), float(x[2]))
+	cam.rotation_degrees = Vector3(float(x[4]), float(x[3]), 0)
+	cam.far = 6000
+	cam.fov = 75
+	var l := SpotLight3D.new()
+	l.light_energy = 5.0
+	l.spot_range = 40.0
+	l.spot_angle = 32.0
+	cam.add_child(l)
+
+
+func put(l: Node, x: float, y: float, z: float, yaw: float, pitch: float) -> void:
+	l.player.global_position = Vector3(x, y, z)
+	l.player.reset_physics_interpolation()
+	l.player.face(deg_to_rad(yaw), deg_to_rad(pitch))
+
+
+func suit(l: Node, x: float, z: float, yaw: float, g: float) -> void:
+	l._place_suit(Vector3(x, 0, z), yaw)
+	if g > 0.0:
+		l.suit.rotation.x = 0.42
+		l.suit.listen(l.player.cam.global_position, g)

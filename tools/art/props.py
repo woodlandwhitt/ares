@@ -3,7 +3,9 @@ python props.py GAME_DIR MODELS_DIR [only,...]     (needs Blender as a module: p
 import bpy, sys, os, glob, mathutils
 GAME, SRC = sys.argv[1:3]; ONLY = sys.argv[3].split(",") if len(sys.argv) > 3 else []
 #        file          model                      triangles pixels  parts (by a piece of their names)
-LIST = {"tv_camera": ("vintage_video_camera", 5000, 1024, []), "press_camera": ("Camera_01", 3000, 512, []), "binder": ("binder_notebook", 2500, 1024, []), "thermos": ("modified_thermos", 1500, 512, []), "pillow": ("throw_pillows_01", 1600, 512, []), "tv": ("Television_01", 3000, 1024, []),
+LIST = {"chess": ("chess_set", 4500, 1024, []), "ukulele": ("Ukulele_01", 1800, 512, []), "postcards": ("postcard_set_01", 900, 512, []), "duck": ("rubber_duck_toy", 800, 256, []), "spectacles": ("round_spectacles", 1200, 256, []), "baseball": ("baseball_01", 500, 256, []), "photo": ("standing_picture_frame_01", 700, 256, []), "alarm": ("alarm_clock_01", 1500, 512, []),
+	"cans": ("russian_food_cans_01", 2200, 512, []), "pot": ("pot_enamel_01", 1200, 512, []), "suitcase": ("vintage_suitcase", 1500, 512, []), "notepads": ("office_notepads", 900, 512, []), "boombox": ("boombox", 2600, 512, []), "jug": ("metal_jug", 900, 256, []), "kettle": ("vintage_electric_kettle", 1500, 512, []),
+	"tv_camera": ("vintage_video_camera", 5000, 1024, []), "press_camera": ("Camera_01", 3000, 512, []), "binder": ("binder_notebook", 2500, 1024, []), "thermos": ("modified_thermos", 1500, 512, []), "pillow": ("throw_pillows_01", 1600, 512, []), "tv": ("Television_01", 3000, 1024, []),
 	"plant": ("potted_plant_04", 5000, 1024, []), "extinguisher": ("korean_fire_extinguisher_01", 1800, 512, []), "stool": ("metal_stool_02", 1200, 512, []),
 	"stone_a": ("moon_rock_02", 90, 256, []), "stone_b": ("moon_rock_03", 110, 256, []), "stone_c": ("namaqualand_boulder_05", 120, 256, []),
 	"rock_a": ("moon_rock_04", 700, 512, []), "rock_b": ("namaqualand_boulder_05", 900, 512, []), "rock_c": ("moon_rock_07", 700, 512, []),

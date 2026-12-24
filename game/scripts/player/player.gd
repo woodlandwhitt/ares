@@ -29,6 +29,7 @@ var look_scale := 1.0                     # Gary looks at things slowly
 var limit := Vector2.ZERO                 # when strapped in: how far left and right, and up and down, the head goes
 var limit_at := 0.0
 var afloat := false                       # no gravity: the stick goes where you're looking
+var fall_cap := 99.0                      # a parachute
 var roll := 0.0
 var seated := false
 var _ball: CollisionShape3D
@@ -204,7 +205,7 @@ func _physics_process(dt: float) -> void:
 		_fall = 0.0
 	else:
 		_coyote -= dt
-		velocity.y -= g * dt
+		velocity.y = maxf(velocity.y - g * dt, -fall_cap)
 		_fall = velocity.y
 	if free and Controls.tapped("jump") and _coyote > 0.0:
 		velocity.y = who.jump

@@ -277,10 +277,20 @@ func _forty(l: float) -> void:
 		if a > 0.0:
 			_t(f, x, y, words[i], 50, Color(INK, a))
 		x += w + 15
-	# and then somebody put a mug down
+	# and then somebody put a mug down. What the crew have found out since is written over it
 	var c := Vector2(l + 390, y + 26)
 	for i in 60:
 		var s := i / 59.0
 		face.draw_circle(c + Vector2(cos(s * 9.0) * 74.0 * s, sin(s * 7.0) * 34.0), 34.0 + 9.0 * sin(i * 1.3), Color(0.30, 0.17, 0.08, 0.085))
 	face.draw_arc(c + Vector2(-6, 10), 84, 0, TAU, 60, Color(0.25, 0.14, 0.07, 0.55), 8.0, true)
 	face.draw_arc(c + Vector2(-4, 12), 76, 0.6, 4.0, 40, Color(0.25, 0.14, 0.07, 0.30), 5.0, true)
+	var known := int(Game.progress.done.get("words", 0))
+	if known > 0:
+		var h := Vector2(l, y + 96)
+		for i in 5:
+			var t: String = REST[i] if i < known else "____"
+			_t(Game.font("text"), h.x, h.y, t, 40, Color("2b4a8a") if i < known else Color("2b4a8a", 0.35))
+			h.x += Game.font("text").get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, 40).x + 14
+
+## The end of the sentence. It's earned a word at a time, and the last one comes last.
+const REST := ["to", "have", "never", "been", "launched"]
