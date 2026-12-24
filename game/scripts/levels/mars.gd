@@ -92,7 +92,7 @@ func _cast() -> void:
 func _props() -> void:
 	# what fell out of the ship
 	look.set_down("crate", 3.0, -2.2, 0.3, 0.72, 0.05)
-	look.rock("slab", look.on_ground(-4.2, -11.9, -0.12), 0.5, Vector3(1.0, 0.75, 1.0))
+	look.rock("slab", look.on_ground(-6.1, -13.2, -0.12), 0.5, Vector3(1.0, 0.75, 1.0))
 	look.set_loose("toolbox", -6.1, -3.4, 1.2)
 	look.set_down("crate", 4.4, 6.6, 2.2, 0.8, 0.06)
 	look.set_loose("drum", -5.0, 9.2, 0.4)
