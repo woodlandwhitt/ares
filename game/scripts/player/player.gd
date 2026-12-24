@@ -4,6 +4,7 @@ extends CharacterBody3D
 
 signal landed(speed: float)
 signal used(t: Thing)
+signal rescued(at: Vector3)
 
 const CONE := deg_to_rad(40.0)            # how far you can look around while the story has hold of the camera
 
@@ -49,7 +50,17 @@ var _climb: Tween
 var _climbing := false
 var _lean := Vector3.ZERO
 var _dip := 0.0
+var _dip_v := 0.0
 var _foot := 1
+var _soft := NAN                          # how high the eyes think the floor is: it follows the real one, a moment behind
+var _pace := 0.0                          # how fast the body's going, smoothed
+var _rush := 0.0                          # between a walk and a run, 0 to 1
+var _hop := 0.0                           # a jump asked for a moment before the boots came down still counts
+var _aloft := 0.0
+var _safe := Vector3.INF                  # the last good place to stand
+var _safe_t := 0.0
+var _saving := false
+var crowd: Array[Node3D] = []             # the others. You can lean past them, but not through them
 
 func setup(id: String) -> void:
 	who = Game.crew[id]
@@ -65,6 +76,10 @@ func setup(id: String) -> void:
 	collision_mask = 1 | 4
 	floor_max_angle = deg_to_rad(50.0)
 	floor_snap_length = 0.35
+	floor_constant_speed = true
+	wall_min_slide_angle = 0.02                  # slide along a wall you brush against, and don't stick to it
+	max_slides = 6
+	platform_on_leave = CharacterBody3D.PLATFORM_ON_LEAVE_DO_NOTHING
 	head = Node3D.new()
 	head.top_level = true                       # placed every frame, so looking is never a physics tick behind
 	head.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
@@ -79,6 +94,7 @@ func setup(id: String) -> void:
 
 func face(y: float, p := 0.0) -> void:
 	reset_physics_interpolation()
+	_soft = NAN
 	yaw = y
 	pitch = p
 	_loose = Vector2.ZERO
@@ -120,6 +136,7 @@ func _process(dt: float) -> void:
 		pitch = lerpf(pitch, _aim.y, k)
 	if long:
 		_stretch(dt)
+	_level(dt)
 	_bob(dt)
 	_apply()
 	_find()
@@ -130,20 +147,34 @@ func _process(dt: float) -> void:
 func _apply() -> void:
 	rotation.y = yaw + _loose.x
 	var o := get_global_transform_interpolated().origin if is_inside_tree() else Vector3.ZERO
+	if not is_nan(_soft):
+		o.y = _soft
 	head.global_transform = Transform3D(Basis.from_euler(Vector3(clampf(pitch + _loose.y, -1.5, 1.5), yaw + _loose.x, 0)), o + Vector3.UP * (float(who.eye) - duck))
 
+## Steps and stones lift the boots at once and the eyes gradually, the way knees do it.
+func _level(dt: float) -> void:
+	var y := get_global_transform_interpolated().origin.y
+	if is_nan(_soft) or absf(y - _soft) > 1.1 or afloat or seated or slide:
+		_soft = y
+	else:
+		_soft = lerpf(_soft, y, 1.0 - exp(-dt * (15.0 if is_on_floor() or _climbing else 45.0)))
+
 func _bob(dt: float) -> void:
-	var v := Vector2(velocity.x, velocity.z).length()
+	var v := Vector2(velocity.x, velocity.z).length() if is_on_floor() and not _climbing else 0.0
+	_pace = lerpf(_pace, v, 1.0 - exp(-dt * 7.0))
 	var amount := float(Game.settings.bob) * float(who.bob)
 	if is_on_floor() and v > 0.3:
 		var was := _phase
-		_phase += dt * v * (1.55 if v > 3.2 else 1.9)
+		_phase += dt * v * lerpf(1.9, 1.45, smoothstep(1.6, 4.2, v))
 		if int(was / PI) != int(_phase / PI):
 			_foot = -_foot
 			step(v)
-	var y := absf(sin(_phase)) * 0.045 * minf(1.0, v / 2.5)
-	var x := sin(_phase) * 0.022 * minf(1.0, v / 2.5)
-	_dip = lerpf(_dip, 0.0, 1.0 - exp(-dt * 5.0))
+	# a figure of eight, with no corner in it at the bottom of each step
+	var y := (0.5 - 0.5 * cos(_phase * 2.0)) * 0.040 * minf(1.0, _pace / 2.5)
+	var x := sin(_phase) * 0.022 * minf(1.0, _pace / 2.5)
+	var h := minf(dt, 0.05)                         # knees: a soft spring that doesn't bounce
+	_dip_v += (-_dip * 90.0 - _dip_v * 16.0) * h
+	_dip += _dip_v * h
 	shake = maxf(0.0, shake - dt * 1.4)
 	var j := Vector3(randf() - 0.5, randf() - 0.5, 0) * shake * 0.08
 	cam.position = Vector3(x, y - _dip, 0) * amount + j
@@ -152,7 +183,7 @@ func _bob(dt: float) -> void:
 		cam.position += Vector3(sin(t * 0.9) * 0.05 + sin(t * 1.7) * 0.02, sin(t * 1.3) * 0.02, 0) * neck * float(Game.settings.bob)
 	_lean.z = lerpf(_lean.z, -Controls.move().x * 0.012 * amount if free else 0.0, 1.0 - exp(-dt * 6.0))
 	roll = lerpf(roll, -Controls.move().x * 0.10 if afloat and free else 0.0, 1.0 - exp(-dt * 1.6))
-	cam.rotation.z = _lean.z + sin(_phase) * 0.004 * amount + roll
+	cam.rotation.z = _lean.z + sin(_phase) * 0.004 * amount * minf(1.0, _pace) + roll
 
 func step(v: float) -> void:
 	Sfx.at("step_%s_%d" % [surface, randi() % 4], global_position, -13.0 + minf(6.0, v * 1.4), randf_range(0.92, 1.08))
@@ -215,49 +246,167 @@ func _physics_process(dt: float) -> void:
 		return
 	var g := 3.71
 	var m := Controls.move() if free else Vector2.ZERO
-	var run := m.length() > 0.92 and (Controls.held("run") or Controls.on_phone())
-	var top := float(who.run if run else who.walk) * speed_scale * (lerpf(1.0, 0.55, clampf(absf(neck) / 1.6, 0.0, 1.0)) if long else 1.0)
-	var want := (transform.basis * Vector3(m.x, 0, -m.y)) * top
-	want.y = 0
+	var push := m.length()
+	# a thumb gives any speed from a creep to a run; there's no one place on the stick where a walk turns into one
+	var phone := Controls.on_phone()
+	var rush := smoothstep(0.74, 0.97, push) if phone else 0.0
+	if Controls.held("run") and push > 0.1:
+		rush = 1.0
+	_rush = move_toward(_rush, rush, dt * 3.4)
+	if phone and push > 0.001:
+		m = m / push * minf(1.0, push / 0.74)
+	var top := lerpf(float(who.walk), float(who.run), _rush) * speed_scale * (lerpf(1.0, 0.55, clampf(absf(neck) / 1.6, 0.0, 1.0)) if long else 1.0)
+	var want := Basis(Vector3.UP, yaw + _loose.x) * Vector3(m.x, 0, -m.y) * top
+	want = _past(want, dt)
 	var h := Vector3(velocity.x, 0, velocity.z)
-	h = h.lerp(want, 1.0 - exp(-dt * (9.0 if is_on_floor() else 1.3)))
+	var grip := (8.0 if want.length() > h.length() - 0.05 else 10.5) if is_on_floor() else 1.6
+	h = h.lerp(want, 1.0 - exp(-dt * grip))
 	velocity.x = h.x
 	velocity.z = h.z
 	if is_on_floor():
-		_coyote = 0.14
+		_coyote = 0.16
+		_aloft = 0.0
 		if _fall < -2.2:
-			_dip = minf(0.3, -_fall * 0.05)
+			_dip_v += minf(5.2, -_fall * 0.85)
 			Sfx.at("land_%s" % surface, global_position, -8.0 + minf(8.0, -_fall))
 			Controls.buzz(int(minf(60.0, -_fall * 9.0)), 0.6)
 			landed.emit(-_fall)
 		_fall = 0.0
+		_footing(dt)
 	else:
 		_coyote -= dt
+		_aloft += dt
 		velocity.y = maxf(velocity.y - g * dt, -fall_cap)
 		_fall = velocity.y
-	if free and Controls.tapped("jump") and _coyote > 0.0:
+		if _aloft > 0.35 and fall_cap > 90.0:
+			_net()
+	_hop -= dt
+	if free and Controls.tapped("jump"):
+		_hop = 0.14
+	if free and _hop > 0.0 and _coyote > 0.0:
 		velocity.y = who.jump
 		_coyote = 0.0
+		_hop = 0.0
 		Sfx.ui("suit_move", -16.0, randf_range(0.9, 1.1))
 	if free and m.y > 0.35 and (not is_on_floor() or Controls.held("jump")):
 		_try_climb()
 	if not _climbing:
+		var going := Vector3(velocity.x, 0, velocity.z)
 		move_and_slide()
 		# a low lip shouldn't stop a boot
-		if is_on_floor() and is_on_wall() and m.length() > 0.2:
-			_step_up(want, dt)
+		if is_on_floor() and is_on_wall() and push > 0.2:
+			if _step_up(want, dt):
+				velocity.x = going.x
+				velocity.z = going.z
+		_shove(going)
+
+## Remember somewhere solid, with ground on every side of it.
+func _footing(dt: float) -> void:
+	_safe_t -= dt
+	if _safe_t > 0.0:
+		return
+	_safe_t = 0.4
+	for d: Vector3 in [Vector3(0.45, 0, 0), Vector3(-0.45, 0, 0), Vector3(0, 0, 0.45), Vector3(0, 0, -0.45)]:
+		if not _ray(global_position + d + Vector3.UP * 0.5, global_position + d - Vector3.UP * 0.7):
+			return
+	_safe = global_position
+
+## Nobody falls out of the world. If there's nothing at all underneath, it goes dark for a blink and you're back.
+func _net() -> void:
+	if _saving or _safe == Vector3.INF or _ray(global_position + Vector3.UP * 0.2, global_position - Vector3.UP * 400.0):
+		return
+	_saving = true
+	rescued.emit(global_position)
+	Game.fade(1.0, 0.0)
+	global_position = _safe + Vector3.UP * 0.03
+	velocity = Vector3.ZERO
+	_fall = 0.0
+	_aloft = 0.0
+	_soft = NAN
+	reset_physics_interpolation()
+	await get_tree().create_timer(0.12, false).timeout
+	Game.fade(0.0, 0.35)
+	_saving = false
+
+## The others have shoulders. You're eased round them, never stopped dead and never trapped behind one.
+func _past(want: Vector3, _dt: float) -> Vector3:
+	for c in crowd:
+		if not is_instance_valid(c) or not c.is_visible_in_tree():
+			continue
+		var d := global_position - c.global_position
+		if absf(d.y) > 1.2:
+			continue
+		d.y = 0.0
+		var near := float(who.radius) + 0.30
+		var l := d.length()
+		if l > near or l < 0.01:
+			continue
+		var n := d / l
+		var into := want.dot(n)
+		var k := clampf((near - l) / 0.22, 0.0, 1.0)
+		if into < 0.0:
+			var along := want - n * into
+			var side := Vector3(n.z, 0, -n.x)
+			if along.length() < 0.25 * want.length():
+				along = side * (1.0 if want.dot(side) >= 0.0 else -1.0) * want.length() * 0.6
+			want = want.lerp(along, k)
+		want += n * k * 0.7
+	return want
+
+## Loose things move when they're walked into.
+func _shove(going: Vector3) -> void:
+	for i in get_slide_collision_count():
+		var c := get_slide_collision(i)
+		var b := c.get_collider() as RigidBody3D
+		if b == null or b.freeze:
+			continue
+		var n := -c.get_normal()
+		n.y = maxf(0.0, n.y)
+		var by := maxf(0.0, going.dot(n) - b.linear_velocity.dot(n))
+		if by > 0.02:
+			b.sleeping = false
+			b.apply_impulse(n * by * minf(b.mass, 14.0) * 0.55, c.get_position() - b.global_position)
 
 func _ray(a: Vector3, b: Vector3) -> Dictionary:
 	var q := PhysicsRayQueryParameters3D.create(a, b, 1)
 	return get_world_3d().direct_space_state.intersect_ray(q)
 
-func _step_up(want: Vector3, _dt: float) -> void:
+func _step_up(want: Vector3, dt: float) -> bool:
+	if want.length() < 0.05:
+		return false
 	var d := want.normalized() * (float(who.radius) + 0.12)
 	var hit := _ray(global_position + d + Vector3.UP * 0.5, global_position + d - Vector3.UP * 0.05)
 	if hit and hit.normal.y > 0.7:
 		var up: float = hit.position.y - global_position.y
 		if up > 0.03 and up < 0.45:
-			global_position.y += up + 0.02
+			# there has to be room up there, and somewhere to go once you're up
+			var rise := Vector3.UP * (up + 0.02)
+			if test_move(global_transform, rise) or test_move(global_transform.translated(rise), want.normalized() * 0.08):
+				return false
+			global_position += rise + want * dt
+			return true
+	return false
+
+## Is there space for the whole body to go straight up and then over to there? Never through a ceiling, or the top of a door.
+func _room(from: Vector3, to: Vector3) -> bool:
+	var c := CapsuleShape3D.new()
+	c.radius = float(who.radius) * 0.82
+	c.height = maxf(c.radius * 2.0 + 0.01, (_stand.shape as CapsuleShape3D).height * 0.94)
+	var q := PhysicsShapeQueryParameters3D.new()
+	q.shape = c
+	q.collision_mask = 1
+	q.exclude = [get_rid()]
+	var mid := Vector3.UP * (c.height * 0.5 + 0.05)
+	var sp := get_world_3d().direct_space_state
+	# looked at a hand's breadth at a time: a sweep that starts out touching something says nothing about it
+	var top := Vector3(from.x, to.y, from.z)
+	for leg: Array in [[from, top], [top, to]]:
+		var n := maxi(1, ceili((leg[1] as Vector3).distance_to(leg[0]) / 0.12))
+		for i in range(1, n + 1):
+			q.transform = Transform3D(Basis(), (leg[0] as Vector3).lerp(leg[1], float(i) / n) + mid)
+			if not sp.intersect_shape(q, 1).is_empty():
+				return false
+	return true
 
 ## Anything up to chest height can be climbed by walking into it off the ground.
 func _try_climb() -> void:
@@ -280,7 +429,7 @@ func _try_climb() -> void:
 	var rise: float = top.position.y - global_position.y
 	if rise < 0.4 or rise > chest + 0.2:
 		return
-	if _ray(top.position + Vector3.UP * 0.1, top.position + Vector3.UP * (float(who.eye) + minf(neck, 0.0) + 0.1)):
+	if not _room(global_position, top.position + Vector3.UP * 0.03 + f * 0.05):
 		return
 	_climbing = true
 	velocity = Vector3.ZERO

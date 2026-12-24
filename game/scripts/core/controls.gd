@@ -8,6 +8,8 @@ var bot_neck := 0.0
 var touch_active := false
 var bot_move := Vector2.ZERO          # the test player's hands
 var _mouse := Vector2.ZERO
+var _thumb := Vector2.ZERO            # the stick, with the shake taken out
+var _drag := Vector2.ZERO             # turning still owed: touches arrive in lumps, and heads don't turn in lumps
 var _held := {}
 var _tapped := {}
 
@@ -44,17 +46,30 @@ func _input(e: InputEvent) -> void:
 	if e is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		_mouse += (e as InputEventMouseMotion).relative
 
-func _process(_dt: float) -> void:
+func _process(dt: float) -> void:
+	_thumb = _thumb.lerp(touch_move, 1.0 - exp(-minf(dt, 0.1) * 18.0)) if touch_move != Vector2.ZERO else _thumb.lerp(Vector2.ZERO, 1.0 - exp(-minf(dt, 0.1) * 30.0))
+	if _thumb.length() < 0.004:
+		_thumb = Vector2.ZERO
 	for a in _tapped.keys():
 		_tapped[a] -= 1
 		if _tapped[a] < 0:
 			_tapped.erase(a)
 
 func move() -> Vector2:
-	return (Vector2(Input.get_axis("left", "right"), Input.get_axis("back", "forward")) + touch_move + bot_move).limit_length(1.0)
+	return (Vector2(Input.get_axis("left", "right"), Input.get_axis("back", "forward")) + _stick(_thumb) + bot_move).limit_length(1.0)
+
+## A small dead place in the middle, and smooth from there to the edge.
+func _stick(v: Vector2) -> Vector2:
+	var l := v.length()
+	return Vector2.ZERO if l < 0.10 else v / l * minf(1.0, (l - 0.10) / 0.88)
 
 func look(dt: float) -> Vector2:
-	var v := _mouse * 0.0024 + touch_look * 0.0040
+	_drag += touch_look
+	var now := _drag * (1.0 - exp(-minf(dt, 0.1) * 42.0))
+	if _drag.length() < 0.3:
+		now = _drag
+	_drag -= now
+	var v := _mouse * 0.0024 + now * 0.0040
 	v += Vector2(Input.get_axis("look_left", "look_right"), Input.get_axis("look_up", "look_down")) * 2.5 * dt
 	_mouse = Vector2.ZERO
 	touch_look = Vector2.ZERO
@@ -93,6 +108,8 @@ func release_all() -> void:
 	touch_move = Vector2.ZERO
 	touch_look = Vector2.ZERO
 	touch_neck = 0.0
+	_thumb = Vector2.ZERO
+	_drag = Vector2.ZERO
 	_mouse = Vector2.ZERO
 
 func on_phone() -> bool:

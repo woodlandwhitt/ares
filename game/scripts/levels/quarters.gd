@@ -273,18 +273,66 @@ func _prints() -> void:
 		_part(self, _cube(Vector3(0.42, 0.045, 0.006)), tape, a[0], Vector3(0, 0, a[1]))
 	_part(self, _cube(Vector3(0.30, 0.30, 0.10)), _plain(Color(0.3, 0.29, 0.26), 0.7, 0.2), Vector3(14.6, 2.25, -6.98))
 
+## What you can see of Mars from the front door. You can look; the way on is inside.
 func _outside() -> void:
 	outside = Node3D.new()
 	add_child(outside)
-	var g := PlaneMesh.new()
-	g.size = Vector2(60, 60)
-	var m := StandardMaterial3D.new()
-	m.albedo_color = Color(0.30, 0.145, 0.085)
-	m.roughness = 1.0
-	_part(outside, g, m, Vector3(-30.4, -0.12, 0))
-	for a: Array in [["rock_a", Vector3(-3.4, -0.2, -2.2), 1.0], ["rock_b", Vector3(-5.5, -0.2, 3.8), 1.2], ["rock_c", Vector3(-8.0, -0.2, -0.6), 1.3]]:
-		Props.put(outside, a[0], a[1], a[2], a[2])
-	_box(Vector3(-5, -0.3, 1.2), Vector3(9.6, 0.4, 12))
+	var lie := func(x: float, z: float) -> float:
+		var d := Vector2(x + 0.6, z - 1.2).length()
+		return -0.13 + smoothstep(3.0, 22.0, d) * 2.1 + (sin(x * 0.9 + z * 0.5) * 0.05 + sin(z * 1.3 - x * 0.4) * 0.04) * smoothstep(1.5, 5.0, d)
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	const N := 40
+	for j in N + 1:
+		for i in N + 1:
+			var x := -0.45 - pow(float(i) / N, 1.7) * 44.0
+			var z := 1.2 + signf(j - N * 0.5) * pow(absf(j - N * 0.5) / (N * 0.5), 1.5) * 34.0
+			st.set_color(Color(0.0, 0.30, 1.0, 0.0))
+			st.set_uv(Vector2(x, z))
+			st.add_vertex(Vector3(x, lie.call(x, z), z))
+	for j in N:
+		for i in N:
+			var k := j * (N + 1) + i
+			for q: int in [k, k + N + 1, k + 1, k + 1, k + N + 1, k + N + 2]:
+				st.add_index(q)
+	st.generate_normals()
+	var g := ShaderMaterial.new()
+	g.shader = load("res://shaders/ground.gdshader")
+	for k in ["dust", "ripple", "gravel", "strata"]:
+		g.set_shader_parameter(k, load("res://textures/g_%s.png" % k))
+	g.set_shader_parameter("macro", load("res://textures/macro.png"))
+	_part(outside, st.commit(), g)
+	for a: Array in [["boulder_a", -4.4, -1.9, 0.9, 0.5], ["boulder_b", -6.3, 3.9, 1.1, 2.0], ["rock_b", -3.1, 3.3, 0.7, 1.0], ["boulder_d", -10.5, 0.6, 1.5, 0.3], ["rock_a", -3.6, -0.3, 0.45, 2.2], ["boulder_a", -13.0, -6.0, 2.2, 4.0], ["boulder_b", -14.0, 7.0, 2.4, 1.1]]:
+		var i := _part(outside, Props.mesh(a[0]), Props.rock_material(a[0]), Vector3(a[1], lie.call(a[1], a[2]) - 0.12 * a[3], a[2]), Vector3(0, a[4], 0))
+		i.scale = Vector3.ONE * float(a[3])
+	var dome := SphereMesh.new()
+	dome.radius = 90.0
+	dome.height = 180.0
+	var gr := Gradient.new()
+	gr.offsets = PackedFloat32Array([0.0, 0.34, 0.47, 0.5])
+	gr.colors = PackedColorArray([Color(0.010, 0.013, 0.024), Color(0.030, 0.030, 0.042), Color(0.145, 0.092, 0.072), Color(0.20, 0.118, 0.082)])
+	var gt := GradientTexture2D.new()
+	gt.gradient = gr
+	gt.fill_to = Vector2(0, 1)
+	gt.width = 4
+	gt.height = 256
+	var dm := StandardMaterial3D.new()
+	dm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	dm.cull_mode = BaseMaterial3D.CULL_FRONT
+	dm.disable_fog = true
+	dm.albedo_texture = gt
+	_part(outside, dome, dm)
+	var l := SpotLight3D.new()                   # the lamp over the door
+	l.light_color = Color(1.0, 0.80, 0.56)
+	l.light_energy = 3.2
+	l.shadow_enabled = true
+	l.shadow_bias = 0.05
+	l.spot_range = 17.0
+	l.spot_angle = 58.0
+	l.position = Vector3(-0.5, 2.5, 1.2)
+	l.rotation = Vector3(-0.62, PI * 0.5, 0)
+	outside.add_child(l)
+	_box(Vector3(-0.42, 1.6, 1.2), Vector3(0.30, 4.0, 3.0))
 	outside.visible = false
 
 func room_at(p: Vector3) -> String:
