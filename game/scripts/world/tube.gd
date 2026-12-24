@@ -49,6 +49,11 @@ func _ready() -> void:
 	add_child(dawn)
 	var z := 83.6
 	dawn.setup(Vector3(_mid(z), height(_mid(z), z), z), 21.0, 4.2)
+	# the morning's already in the stored light. The sun itself mustn't shine through solid rock
+	for k in set_.parts:
+		(set_.parts[k] as MeshInstance3D).layers = 2
+	for l: DirectionalLight3D in dawn.find_children("*", "DirectionalLight3D", true, false):
+		l.light_cull_mask &= ~2
 
 func height(x: float, z: float) -> float:
 	var g: Dictionary = data.height
