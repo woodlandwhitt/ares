@@ -320,8 +320,12 @@ func _footing(dt: float) -> void:
 
 ## Nobody falls out of the world. If there's nothing at all underneath, it goes dark for a blink and you're back.
 func _net() -> void:
-	if _saving or _safe == Vector3.INF or _ray(global_position + Vector3.UP * 0.2, global_position - Vector3.UP * 400.0):
+	if _saving or _safe == Vector3.INF:
 		return
+	# one look straight down can go through the crack under a door, so look all round
+	for d: Vector3 in [Vector3.ZERO, Vector3(0.3, 0, 0), Vector3(-0.3, 0, 0), Vector3(0, 0, 0.3), Vector3(0, 0, -0.3)]:
+		if _ray(global_position + d + Vector3.UP * 0.2, global_position + d - Vector3.UP * 400.0):
+			return
 	_saving = true
 	rescued.emit(global_position)
 	Game.fade(1.0, 0.0)

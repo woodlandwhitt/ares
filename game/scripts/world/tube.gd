@@ -34,6 +34,15 @@ func _ready() -> void:
 	for k in set_.parts:
 		if String(k).begins_with("lm_rock"):
 			(set_.parts[k] as MeshInstance3D).create_trimesh_collision()
+	for z: float in [-0.35, 83.6]:                          # the ends of it
+		var b := StaticBody3D.new()
+		var c := CollisionShape3D.new()
+		var x := BoxShape3D.new()
+		x.size = Vector3(60, 60, 0.4)
+		c.shape = x
+		b.add_child(c)
+		b.position = Vector3(_mid(z), 0, z)
+		add_child(b)
 	_heads()
 	_lamps()
 	dawn = Dawn.new()

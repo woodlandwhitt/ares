@@ -36,6 +36,7 @@ var _echo: Echo
 var _hand: Node3D
 var _spool: Node3D
 var _walked := 0.0
+var _in_hall := 0.0
 var _wire: MeshInstance3D
 var _wire_im: ImmediateMesh
 var _laid: Array[Vector3] = []
@@ -407,7 +408,8 @@ func _hall(dt: float) -> void:
 		_loops.gust.volume_db = _wind_db
 		_loops.gust.pitch_scale = 0.9 + flight.speed * 0.05
 	_pick_up()
-	if flight.up_time > 62.0 and once("under"):
+	_in_hall += dt
+	if flight.up_time + maxf(0.0, _in_hall - flight.up_time) * 0.6 > 62.0 and once("under"):       # a good long go at it, even if he'd rather walk
 		_under()
 	if player.global_position.z > 52.0 and player.global_position.y > 8.5 and once("window"):
 		chat(["q25"])

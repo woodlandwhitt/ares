@@ -1,7 +1,7 @@
 extends Node
 ## Tries every step a player could take, everywhere they could get to, and says if any of them goes off the edge of the world.
 ## args: [scene checkpoint cell-size reach]. With none, it does every indoor chapter.
-const ALL := [["wreck", 0, 0.24, 30.0], ["wreck", 2, 0.24, 60.0], ["wreck", 3, 0.24, 60.0], ["wreck", 4, 0.24, 60.0], ["wreck", 5, 0.24, 60.0], ["hush", 1, 0.24, 20.0], ["deck", 0, 0.3, 80.0], ["mars", 0, 0.4, 40.0], ["arrival", 0, 0.4, 30.0], ["climb", 0, 0.4, 30.0], ["climb", 2, 0.4, 30.0], ["hush", 2, 0.3, 30.0]]
+const ALL := [["wreck", 0, 0.24, 30.0], ["wreck", 2, 0.24, 60.0], ["wreck", 3, 0.24, 60.0], ["wreck", 4, 0.24, 60.0], ["wreck", 5, 0.24, 60.0], ["hush", 1, 0.24, 20.0], ["deck", 0, 0.3, 80.0], ["mars", 0, 0.4, 40.0], ["arrival", 0, 0.4, 30.0], ["climb", 0, 0.4, 30.0], ["climb", 2, 0.4, 30.0], ["hush", 2, 0.3, 30.0], ["bones", 1, 0.35, 70.0], ["bones", 2, 0.3, 90.0], ["bones", 3, 0.3, 90.0], ["bones", 5, 0.3, 90.0]]
 var bad := 0
 
 func _ready() -> void:
@@ -102,7 +102,7 @@ func _try(scene: String, cp: int, cell: float, reach: float) -> void:
 	p.rescued.connect(func(at: Vector3): fell[0] += 1; print("       fell out at ", at.snapped(Vector3.ONE * 0.01)))
 	var low := 0.0
 	var far2 := Vector3.ZERO
-	seed(7)
+	seed(int(Time.get_ticks_usec()) if "any" in OS.get_cmdline_user_args() else 7)
 	for s in 90:
 		if not is_instance_valid(p) or l.over:
 			break
