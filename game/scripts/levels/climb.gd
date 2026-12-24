@@ -1114,6 +1114,9 @@ func _process(dt: float) -> void:
 	_storm = move_toward(_storm, _storm_to, dt * 0.45)
 	_above = lerpf(_above, smoothstep(0.95, 1.55, player.neck) * (1.0 if stage == 7 else 0.0), 1.0 - exp(-dt * 7.0))
 	if Engine.get_process_frames() % 3 == 0:
+		# on the ledge your shadow has to have a neck. On the dune the sun's nearly flat to the sand, and fine shadows turn into rings
+		look.sun.shadow_bias = 0.04 if stage <= 2 else 0.10
+		look.sun.shadow_normal_bias = 1.6 if stage <= 2 else 4.0
 		if _storm > 0.001:
 			look.set_storm(_storm, _above, player.cam.global_position)
 		else:

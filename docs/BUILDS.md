@@ -39,3 +39,7 @@ This installs over builds 2, 3 and 4.
 This is the first chapter outside Deck C where the suits walk.
 
 This installs over builds 2 to 5.
+
+## Build 7
+
+Build 6, with Kepler's shadow the right shape.

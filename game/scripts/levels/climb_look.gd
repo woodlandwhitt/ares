@@ -46,8 +46,6 @@ static func ab(p: Vector3) -> Vector2:
 func setup() -> void:
 	land = "climb"
 	super()
-	sun.shadow_bias = 0.10
-	sun.shadow_normal_bias = 4.0                                # it's nearly flat to the ground up here
 	for p: Array in data.up:
 		up.append(Vector3(p[0], p[2], p[1]))
 	seg.append(0.0)
