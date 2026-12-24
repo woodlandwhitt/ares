@@ -102,6 +102,35 @@ func _air() -> void:
 	we.environment = env
 	add_child(we)
 
+## What each head sits in: a cup, welded to the top of its post.
+func _cups() -> void:
+	var at: Array[Vector3] = []
+	for a: Array in data.places:
+		at.append(Vector3(a[0], float(a[1]) + float(a[3]) - 0.245, a[2]))
+	for a: Array in data.new:
+		at.append(Vector3(a[0], float(a[1]) + float(a[3]) - 0.335, a[2]))
+	var c := CylinderMesh.new()
+	c.top_radius = 0.143
+	c.bottom_radius = 0.032
+	c.height = 0.09
+	c.radial_segments = 28
+	c.rings = 1
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.mesh = c
+	mm.instance_count = at.size()
+	for i in at.size():
+		mm.set_instance_transform(i, Transform3D(Basis(), at[i]))
+	var mi := MultiMeshInstance3D.new()
+	mi.multimesh = mm
+	var m := StandardMaterial3D.new()
+	m.albedo_color = Color("5a3a28")
+	m.metallic = 0.4
+	m.roughness = 0.6
+	mi.material_override = m
+	mi.layers = 2
+	add_child(mi)
+
 func _heads() -> void:
 	var void_ := load("res://shaders/void_glass.gdshader")
 	var hat := CrewBody.hat("human")
@@ -111,6 +140,7 @@ func _heads() -> void:
 	ball.height = r * 1.99
 	ball.radial_segments = 36
 	ball.rings = 18
+	_cups()
 	for i in data.places.size():
 		var a: Array = data.places[i]
 		var n := Node3D.new()

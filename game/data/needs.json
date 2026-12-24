@@ -29,6 +29,7 @@
 "res://models/crew/reg_suit_orm.png",
 "res://models/crew/nibs_suit_orm.png",
 "res://models/crew/zebra_suit_orm.png",
+"res://textures/studio_lm_main.png",
 "res://props/plant_potted_plant_04_nor_gl_1k.jpg",
 "res://models/crew/kepler_head_col.png",
 "res://models/crew/ares_head_col.png",
@@ -53,7 +54,6 @@
 "res://props/tv.glb",
 "res://models/crew/buttons_head_orm.png",
 "res://models/crew/kepler_head_orm.png",
-"res://textures/studio_lm_main.png",
 "res://models/crew/spokes_head_orm.png",
 "res://textures/g_rubber.png",
 "res://models/crew/nibs_head_orm.png",
@@ -88,7 +88,8 @@
 "res://shaders/ship_big.gdshader",
 "res://shaders/ship_small.gdshader",
 "res://shaders/shaft.gdshader",
-"res://shaders/monitor.gdshader"
+"res://shaders/monitor.gdshader",
+"res://shaders/patch.gdshader"
 ],
 "launch": [
 "res://props/radio.glb",
@@ -109,6 +110,7 @@
 "res://models/crew/buttons_head_nor.png",
 "res://models/crew/kepler_head_nor.png",
 "res://models/crew/gary_head_nor.png",
+"res://textures/cabin_lm_main.png",
 "res://models/crew/nibs_head_nor.png",
 "res://models/hands/hand_zebra_nor.png",
 "res://models/crew/gary_suit_orm.png",
@@ -138,6 +140,7 @@
 "res://models/crew/reg_head_orm.png",
 "res://models/crew/nibs_suit_col.png",
 "res://props/instrument_vintage_spacecraft_instrument_diff_1k.jpg",
+"res://textures/cabin_pw_lm_main.png",
 "res://props/radio_vintage_radio_transceiver_accessories_nor_gl_1k.jpg",
 "res://models/crew/buttons_head_col.png",
 "res://models/crew/gary_head_col.png",
@@ -145,7 +148,6 @@
 "res://textures/planet_mars.jpg",
 "res://models/hands/hand_zebra_orm.png",
 "res://models/crew/nibs_head_col.png",
-"res://textures/cabin_lm_main.png",
 "res://models/crew/gary_head_orm.png",
 "res://props/instrument_vintage_spacecraft_instrument_nor_gl_1k.jpg",
 "res://textures/planet_earth.jpg",
@@ -157,7 +159,6 @@
 "res://props/extinguisher_korean_fire_extinguisher_01_glass_diff_1k.png",
 "res://textures/macro.png",
 "res://models/hands/hand_zebra_col.png",
-"res://textures/cabin_pw_lm_main.png",
 "res://models/hands/hand_grip_col.png",
 "res://props/extinguisher_korean_fire_extinguisher_01_paper_diff_1k.png",
 "res://textures/planet_earth_cloud.jpg",
@@ -195,7 +196,8 @@
 "res://shaders/ship_prop.gdshader",
 "res://shaders/ship_big.gdshader",
 "res://shaders/ship_small.gdshader",
-"res://shaders/halo.gdshader"
+"res://shaders/halo.gdshader",
+"res://shaders/patch.gdshader"
 ],
 "mars": [
 "res://props/radio.glb",
@@ -365,9 +367,10 @@
 "res://shaders/hull.gdshader",
 "res://shaders/visor.gdshader",
 "res://shaders/rock.gdshader",
-"res://shaders/chute.gdshader",
 "res://shaders/print.gdshader",
-"res://shaders/helmet_glass.gdshader"
+"res://shaders/chute.gdshader",
+"res://shaders/helmet_glass.gdshader",
+"res://shaders/patch.gdshader"
 ],
 "wreck": [
 "res://textures/g_gravel.png",
@@ -471,9 +474,10 @@
 "res://shaders/hull.gdshader",
 "res://shaders/visor.gdshader",
 "res://shaders/rock.gdshader",
-"res://shaders/chute.gdshader",
 "res://shaders/print.gdshader",
-"res://shaders/helmet_glass.gdshader"
+"res://shaders/chute.gdshader",
+"res://shaders/helmet_glass.gdshader",
+"res://shaders/patch.gdshader"
 ],
 "arrival": [
 "res://props/compressor.glb",
@@ -640,9 +644,10 @@
 "res://shaders/visor.gdshader",
 "res://shaders/rock.gdshader",
 "res://shaders/canopy.gdshader",
-"res://shaders/chute.gdshader",
 "res://shaders/print.gdshader",
-"res://shaders/helmet_glass.gdshader"
+"res://shaders/chute.gdshader",
+"res://shaders/helmet_glass.gdshader",
+"res://shaders/patch.gdshader"
 ],
 "climb": [
 "res://textures/g_gravel.png",
@@ -765,13 +770,14 @@
 "res://shaders/veil.gdshader",
 "res://shaders/rock.gdshader",
 "res://shaders/canopy.gdshader",
+"res://shaders/print.gdshader",
 "res://shaders/chute.gdshader",
 "res://shaders/gust.gdshader",
-"res://shaders/print.gdshader",
 "res://shaders/helmet_glass.gdshader",
 "res://shaders/dust_devil.gdshader",
 "res://shaders/star.gdshader",
-"res://shaders/lamp.gdshader"
+"res://shaders/lamp.gdshader",
+"res://shaders/patch.gdshader"
 ],
 "hush": [
 "res://props/radio.glb",
@@ -800,6 +806,7 @@
 "res://models/crew/zebra_head_nor.png",
 "res://models/crew/zebra_suit_nor.png",
 "res://models/crew/nibs_suit_nor.png",
+"res://textures/den_lm_main.png",
 "res://models/crew/kepler_head_nor.png",
 "res://models/crew/gary_head_nor.png",
 "res://models/crew/nibs_head_nor.png",
@@ -831,6 +838,7 @@
 "res://textures/g_tread.png",
 "res://textures/g_pad.png",
 "res://models/crew/kepler_suit_col.png",
+"res://textures/den_pw_lm_main.png",
 "res://models/crew/ares_head_orm.png",
 "res://models/crew/gary_suit_col.png",
 "res://models/crew/reg_suit_col.png",
@@ -843,7 +851,6 @@
 "res://props/spire_moon_rock_05_nor_gl_1k.jpg",
 "res://models/crew/nibs_suit_col.png",
 "res://props/instrument_vintage_spacecraft_instrument_diff_1k.jpg",
-"res://textures/den_lm_main.png",
 "res://props/boulder_c_moon_rock_06_nor_gl_1k.jpg",
 "res://models/crew/zebra_head_orm.png",
 "res://props/radio_vintage_radio_transceiver_accessories_nor_gl_1k.jpg",
@@ -863,7 +870,6 @@
 "res://props/boulder_c_moon_rock_06_diff_1k.jpg",
 "res://props/extinguisher_korean_fire_extinguisher_01_glass_diff_1k.png",
 "res://textures/macro.png",
-"res://textures/den_pw_lm_main.png",
 "res://props/spire_moon_rock_05_diff_1k.jpg",
 "res://props/toolbox.glb",
 "res://models/hands/hand_koala_col.png",
@@ -957,13 +963,14 @@
 "res://shaders/visor.gdshader",
 "res://shaders/rock.gdshader",
 "res://shaders/stormpane.gdshader",
+"res://shaders/print.gdshader",
 "res://shaders/chute.gdshader",
 "res://shaders/ship_prop.gdshader",
-"res://shaders/print.gdshader",
 "res://shaders/ship_big.gdshader",
 "res://shaders/void_glass.gdshader",
 "res://shaders/ship_small.gdshader",
-"res://shaders/lamp.gdshader"
+"res://shaders/lamp.gdshader",
+"res://shaders/patch.gdshader"
 ],
 "bones": [
 "res://props/compressor.glb",
@@ -994,6 +1001,7 @@
 "res://models/crew/buttons_head_nor.png",
 "res://models/crew/kepler_head_nor.png",
 "res://models/crew/gary_head_nor.png",
+"res://textures/hall_lm_cargo.png",
 "res://models/crew/nibs_head_nor.png",
 "res://props/boulder_b_namaqualand_boulder_06_nor_gl_1k.jpg",
 "res://props/boulder_c.glb",
@@ -1007,9 +1015,11 @@
 "res://props/boulder_a_namaqualand_boulder_04_nor_gl_1k.jpg",
 "res://props/boulder_a_namaqualand_boulder_04_diff_1k.jpg",
 "res://props/boulder_d_namaqualand_boulder_03_diff_1k.jpg",
+"res://textures/hall_lm_shell_b.png",
 "res://props/boulder_d_namaqualand_boulder_03_nor_gl_1k.jpg",
 "res://props/extinguisher.glb",
 "res://props/compressor_old_military_compressor_arm_1k.jpg",
+"res://textures/hall_lm_shell_a.png",
 "res://models/crew/kepler_head_col.png",
 "res://models/crew/ares_head_col.png",
 "res://props/compressor_old_military_compressor_diff_1k.jpg",
@@ -1047,16 +1057,14 @@
 "res://textures/macro.png",
 "res://props/tool_chest.glb",
 "res://props/cart.glb",
-"res://textures/hall_lm_cargo.png",
 "res://props/toolbox.glb",
 "res://props/suitcase.glb",
 "res://props/extinguisher_korean_fire_extinguisher_01_paper_diff_1k.png",
 "res://props/rack.glb",
 "res://props/bin.glb",
 "res://props/tank.glb",
-"res://textures/hall_lm_shell_b.png",
+"res://textures/hall_lm_floor.png",
 "res://props/stool.glb",
-"res://textures/hall_lm_shell_a.png",
 "res://props/rock_b.glb",
 "res://props/drum.glb",
 "res://fonts/text_bold.ttf",
@@ -1074,7 +1082,6 @@
 "res://props/stool_metal_stool_02_arm_1k.jpg",
 "res://props/tool_chest_metal_tool_chest_arm_1k.jpg",
 "res://props/drum_barrel_03_arm_1k.jpg",
-"res://textures/hall_lm_floor.png",
 "res://props/cart_industrial_storage_cart_arm_1k.jpg",
 "res://fonts/mono.ttf",
 "res://props/extinguisher_korean_fire_extinguisher_01_body_arm_1k.jpg",
@@ -1133,12 +1140,14 @@
 "res://shaders/ship_small.gdshader",
 "res://shaders/shaft.gdshader",
 "res://shaders/icepane.gdshader",
-"res://shaders/dawn.gdshader"
+"res://shaders/dawn.gdshader",
+"res://shaders/patch.gdshader"
 ],
 "deck": [
 "res://props/radio.glb",
 "res://props/crane.glb",
 "res://props/compressor.glb",
+"res://textures/deck_lm_hold.png",
 "res://props/instrument.glb",
 "res://props/tape.glb",
 "res://textures/g_rust.png",
@@ -1149,13 +1158,14 @@
 "res://textures/g_rib.png",
 "res://props/cabinet_b.glb",
 "res://props/cabinet_a.glb",
-"res://textures/deck_lm_hold.png",
 "res://props/compressor_old_military_compressor_diff_1k_3.png",
 "res://textures/g_panel.png",
 "res://models/crew/human_suit_nor.png",
+"res://textures/deck_lm_west.png",
 "res://props/instrument_vintage_spacecraft_instrument_diff_1k_3.png",
 "res://models/crew/nibs_suit_nor.png",
 "res://props/tape_portable_cassette_player_diff_1k_3.png",
+"res://textures/deck_lm_stores.png",
 "res://models/hands/hand_radio_nor.png",
 "res://models/crew/nibs_head_nor.png",
 "res://models/hands/hand_gauge_nor.png",
@@ -1186,7 +1196,6 @@
 "res://models/hands/hand_radio_orm.png",
 "res://models/crew/nibs_suit_col.png",
 "res://props/breaker_power_box_01_nor_gl_1k.jpg",
-"res://textures/deck_lm_west.png",
 "res://props/crane_overhead_crane_diff_1k.jpg",
 "res://props/instrument_vintage_spacecraft_instrument_diff_1k.jpg",
 "res://props/tape_portable_cassette_player_diff_1k.jpg",
@@ -1203,7 +1212,6 @@
 "res://models/hands/hand_hold_orm.png",
 "res://props/compressor_old_military_compressor_nor_gl_1k.jpg",
 "res://props/crane_overhead_crane_trim_diff_1k.jpg",
-"res://textures/deck_lm_stores.png",
 "res://props/tape_portable_cassette_player_nor_gl_1k.jpg",
 "res://textures/deck_power.png",
 "res://props/breaker_power_box_01_diff_1k.jpg",
@@ -1212,6 +1220,7 @@
 "res://models/crew/nibs_head_orm.png",
 "res://models/hands/hand_gauge_col.png",
 "res://models/hands/hand_radio_col.png",
+"res://textures/deck_lm_lobby.png",
 "res://models/hands/hand_thumb_col.png",
 "res://textures/macro.png",
 "res://props/tool_chest.glb",
@@ -1224,7 +1233,6 @@
 "res://props/tank.glb",
 "res://props/medkit.glb",
 "res://props/strip_light.glb",
-"res://textures/deck_lm_lobby.png",
 "res://props/drum.glb",
 "res://fonts/text_bold.ttf",
 "res://fonts/text.ttf",
@@ -1273,7 +1281,8 @@
 "res://shaders/helmet_glass.gdshader",
 "res://shaders/void_glass.gdshader",
 "res://shaders/ship_small.gdshader",
-"res://shaders/shaft.gdshader"
+"res://shaders/shaft.gdshader",
+"res://shaders/patch.gdshader"
 ],
 "title": [
 "res://textures/g_gravel.png",
@@ -1382,6 +1391,7 @@
 "res://shaders/hull.gdshader",
 "res://shaders/rock.gdshader",
 "res://shaders/print.gdshader",
-"res://shaders/helmet_glass.gdshader"
+"res://shaders/helmet_glass.gdshader",
+"res://shaders/patch.gdshader"
 ]
 }

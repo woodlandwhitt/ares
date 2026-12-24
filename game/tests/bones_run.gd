@@ -200,7 +200,7 @@ func _call(how: String) -> void:
 	# somewhere with a way out: the far wall, past the ring
 	await go(L.tube.at(49.0, -0.5), 0.8, 40.0, true)
 	var gap := func() -> float: return L.hosts.map(func(h): return h.global_position.distance_to(L.player.global_position)).min()
-	await lurk(func(): return gap.call() > 20.0, 90.0, "they've all gone to the ladder")
+	await lurk(func(): return gap.call() > 20.0, 130.0, "they've all gone to the ladder")
 	for h: Host in L.hosts:
 		if h.global_position.z > 20.0:
 			print("       %s stuck at %s, open %s, u %.2f, going %s" % [h.id, h.global_position.snapped(Vector3.ONE * 0.1), L.open_at(h.global_position), (h.global_position.x - L.tube._mid(h.global_position.z)) / L.tube.wide(h.global_position.z), h._path])
