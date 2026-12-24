@@ -6,6 +6,8 @@ A cinematic first-person sci-fi adventure for Android, from Ian Whittington's an
 
 **The rule:** while anyone is on the radio, the empty suits walk toward the nearest voice. When the air is quiet, they don't move at all.
 
+**So far:** the press conference, chapters 1 and 2, and Deck C, which is a proof of the rule.
+
 ## What's here
 
 - `game/`: the Godot 4.8 project. Open `game/project.godot`.
@@ -17,6 +19,7 @@ A cinematic first-person sci-fi adventure for Android, from Ian Whittington's an
 
     godot --headless --fixed-fps 60 --path game res://tests/run.tscn -- all 5     # robots play Deck C
     godot --headless --fixed-fps 60 --path game res://tests/mars_run.tscn         # a robot plays chapter 2
+    godot --headless --fixed-fps 60 --path game res://tests/pilot_run.tscn        # a robot plays the press conference and chapter 1
     tools/check.sh                                                               # every script loads
     tools/shot.sh out.jpg tests/stage.tscn crew                                  # a photograph from the phone's renderer
 

@@ -2,7 +2,7 @@
 python ground_tex.py TEX_DIR GAME_DIR"""
 import cv2, numpy as np, sys, os
 SRC, GAME = sys.argv[1:3]
-for out, name, px in (("dust", "moon_dusted_05", 1024), ("ripple", "moon_dusted_02", 1024), ("gravel", "red_laterite_soil_stones", 1024), ("rock", "rock_face_03", 1024), ("strata", "cliff_side", 1024), ("plate", "metal_plate_02", 1024), ("tread", "metal_plate", 512), ("panel", "blue_metal_plate", 1024), ("rubber", "rubber_tiles", 512), ("rust", "rusty_metal_04", 1024), ("grate", "metal_grate_rusty", 512), ("pvc", "weathered_pvc_tank", 1024), ("rib", "painted_metal_shutter", 1024)):
+for out, name, px in (("cloth", "velour_velvet", 512), ("wood", "wood_floor_worn", 1024), ("pad", "fabric_leather_02", 512), ("dust", "moon_dusted_05", 1024), ("ripple", "moon_dusted_02", 1024), ("gravel", "red_laterite_soil_stones", 1024), ("rock", "rock_face_03", 1024), ("strata", "cliff_side", 1024), ("plate", "metal_plate_02", 1024), ("tread", "metal_plate", 512), ("panel", "blue_metal_plate", 1024), ("rubber", "rubber_tiles", 512), ("rust", "rusty_metal_04", 1024), ("grate", "metal_grate_rusty", 512), ("pvc", "weathered_pvc_tank", 1024), ("rib", "painted_metal_shutter", 1024)):
 	if os.path.exists("%s/textures/g_%s.png" % (GAME, out)) and "--all" not in sys.argv: continue
 	d = cv2.imread("%s/%s_diff.jpg" % (SRC, name)).astype(np.float32); n = cv2.imread("%s/%s_nor_gl.jpg" % (SRC, name)); a = cv2.imread("%s/%s_arm.jpg" % (SRC, name))
 	l = cv2.cvtColor(d / 255, cv2.COLOR_BGR2GRAY); l = l / np.maximum(cv2.resize(cv2.GaussianBlur(cv2.resize(l, (128, 128), interpolation=cv2.INTER_AREA), (0, 0), 25, borderType=cv2.BORDER_REFLECT), l.shape[::-1]), .02); l *= .35 + .65 * a[..., 2] / 255.0; l = np.clip((l / l.mean() - 1) * 1.15 * .5 + .5, 0, 1)

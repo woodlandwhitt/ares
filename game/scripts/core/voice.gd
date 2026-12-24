@@ -15,7 +15,7 @@ func _ready() -> void:
 
 ## The buses: Radio is squeezed to a handset's range, Ship is a speaker in a metal room, Outside is thin air.
 func _buses() -> void:
-	for n in ["Music", "World", "Radio", "Ship", "Suit"]:
+	for n in ["Music", "World", "Radio", "Ship", "Suit", "Room", "TV"]:
 		AudioServer.add_bus()
 		var i := AudioServer.bus_count - 1
 		AudioServer.set_bus_name(i, n)
@@ -28,6 +28,12 @@ func _buses() -> void:
 	_fx(s, AudioEffectHighPassFilter.new(), {"cutoff_hz": 420.0})
 	_fx(s, AudioEffectLowPassFilter.new(), {"cutoff_hz": 4200.0})
 	_fx(s, AudioEffectReverb.new(), {"room_size": 0.72, "damping": 0.35, "wet": 0.32, "dry": 0.8, "hipass": 0.2})
+	var o := AudioServer.get_bus_index("Room")
+	_fx(o, AudioEffectLowPassFilter.new(), {"cutoff_hz": 20000.0})
+	_fx(o, AudioEffectReverb.new(), {"room_size": 0.28, "damping": 0.7, "wet": 0.10, "dry": 0.95, "hipass": 0.3})
+	var t := AudioServer.get_bus_index("TV")
+	_fx(t, AudioEffectHighPassFilter.new(), {"cutoff_hz": 300.0})
+	_fx(t, AudioEffectLowPassFilter.new(), {"cutoff_hz": 4300.0})
 	_fx(AudioServer.get_bus_index("World"), AudioEffectLowPassFilter.new(), {"cutoff_hz": 20000.0})
 
 func _fx(bus: int, e: AudioEffect, props: Dictionary) -> void:
@@ -39,6 +45,11 @@ func _fx(bus: int, e: AudioEffect, props: Dictionary) -> void:
 func thin_air(on: bool) -> void:
 	var e := AudioServer.get_bus_effect(AudioServer.get_bus_index("World"), 0) as AudioEffectLowPassFilter
 	create_tween().tween_property(e, "cutoff_hz", 900.0 if on else 20000.0, 1.2)
+
+## Eyes shut, head down: the room goes a long way off. 0 is awake, 1 is asleep.
+func doze(v: float) -> void:
+	var e := AudioServer.get_bus_effect(AudioServer.get_bus_index("Room"), 0) as AudioEffectLowPassFilter
+	e.cutoff_hz = lerpf(20000.0, 420.0, pow(clampf(v, 0.0, 1.0), 0.35))
 
 func stream(id: String) -> AudioStream:
 	var p := "res://voice/%s.ogg" % id
@@ -52,7 +63,7 @@ func length(id: String) -> float:
 func speak(id: String, at: Variant = null, bus := "", quiet := 0.0) -> void:
 	var l: Dictionary = lines[id]
 	if bus == "":
-		bus = {"suit": "Suit", "crew": "Radio", "open": "Radio", "pa": "Ship", "tape": "Ship"}[l.ch]
+		bus = {"suit": "Suit", "crew": "Radio", "open": "Radio", "pa": "Ship", "tape": "Ship", "room": "Room", "tv": "TV"}[l.ch]
 	var secs := length(id)
 	started.emit(l, id, at)
 	var s := stream(id)

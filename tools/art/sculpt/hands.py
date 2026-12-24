@@ -5,14 +5,14 @@ from sculpt import *
 OUT, GAME = sys.argv[1:3]; ONLY = sys.argv[3].split(",") if len(sys.argv) > 3 else None
 CLOTH, GLOVE, TIP, ORANGE, BRASS, CLAW, DARK = "#e6dac0", "#cabd9f", "#c98b34", "#dc5f22", "#b88a3e", "#efe4cc", "#2a2622"
 V = lambda *a: np.array(a, float)
-def sleeve(s, e, w, r0=.078, r1=.058):
+def sleeve(s, e, w, r0=.078, r1=.058, band=None):
 	e, w = np.array(e, float), np.array(w, float); d = (w - e) / np.linalg.norm(w - e); s.limb(e, w - d * .03, r0, r1, CLOTH, FABRIC, k=.01)
 	t = np.array([0, 0, 1.0]); x = np.cross(d, t); x /= np.linalg.norm(x); R = np.stack([x, d, np.cross(x, d)], 1)
 	for i in range(3): s.add(3, w - d * (.05 + .028 * i), [r1 + .004 + i * .001, .0125, 1], CLOTH, FABRIC, k=.012, R=R)
-	s.add(3, w - d * .022, [r1 - .002, .0105, 1], BRASS, METAL, k=.003, R=R); s.add(4, w - d * .15, [r1 * 2, .01, .002], ORANGE, FABRIC, op=2, soft=.003, k=0, R=R); return d, R
-def finger(s, pts, r=.0145, claw=True):
+	s.add(3, w - d * .022, [r1 - .002, .0105, 1], BRASS, METAL, k=.003, R=R); s.add(4, w - d * .15, [r1 * 2, .01, .002], band or ORANGE, FABRIC, op=2, soft=.003, k=0, R=R); return d, R
+def finger(s, pts, r=.0145, claw=True, tip=None):
 	pts = [np.array(p, float) for p in pts]
-	for i, (a, b) in enumerate(zip(pts[:-1], pts[1:])): s.limb(a, b, r * (1.06 - .06 * i), r * (1.0 - .06 * i), TIP if i == len(pts) - 2 else GLOVE, RUBBER, k=.006 if i else .012)
+	for i, (a, b) in enumerate(zip(pts[:-1], pts[1:])): s.limb(a, b, r * (1.06 - .06 * i), r * (1.0 - .06 * i), (tip or TIP) if i == len(pts) - 2 else GLOVE, RUBBER, k=.006 if i else .012)
 	for p in pts[1:-1]: s.ball(p, r * 1.08, GLOVE, RUBBER, k=.005)
 	if claw: d = pts[-1] - pts[-2]; d /= np.linalg.norm(d); c = pts[-1] + d * r * .6; s.limb(c, c + d * .02 + V(0, -.006, 0), .0065, .0012, CLAW, SKIN, k=.0015)
 def radio():
@@ -51,10 +51,31 @@ def hold():
 	s = Shape(); C = V(.17, -.2, -.44); w = C + V(.05, -.07, .02); sleeve(s, (.37, -.56, -.05), w); s.limb(w, C + V(.03, -.03, -.01), .045, .036, GLOVE, RUBBER, k=.02); s.box(C + V(.012, -.024, -.012), (.042, .013, .042), .012, GLOVE, RUBBER, k=.02)
 	for i in range(4): z = -.042 + i * .025; finger(s, [C + V(-.01, -.026, z), C + V(-.055, -.026, z - .002), C + V(-.092, -.012, z - .004), C + V(-.096, .014, z - .004)])
 	finger(s, [C + V(.045, -.02, .02), C + V(.07, .012, .008), C + V(.066, .042, -.006)], .0165); return s, (-.0, -.66, -.62), (.48, .0, .06)
+TEAL, MOSS = "#2f7f7a", "#7d8f4e"
+def zebra():
+	"""Zebra's right hand, flat and open: for breakers, and for sweeping things aside."""
+	s = Shape(); e, w = V(.37, -.50, -.02), V(.17, -.20, -.36); d, R = sleeve(s, e, w, .068, .05, TEAL); f = V(-.10, .22, -.97); f /= np.linalg.norm(f); sd = np.cross(f, V(0, 1, 0)); sd /= np.linalg.norm(sd); up = np.cross(sd, f); s.limb(w - d * .01, w + f * .035, .04, .036, GLOVE, RUBBER, k=.014); p = w + f * .072
+	s.add(2, p, [.04, .017, .042, .016], GLOVE, RUBBER, k=.02, R=np.stack([sd, up, -f], 1))
+	for i, l in enumerate((.92, 1.0, .95, .78)): o = p + f * .032 + sd * (-.031 + .0205 * i); q = sd * (-.012 + .009 * i); finger(s, [o, o + f * .034 * l + q * .6 + up * .003, o + f * .060 * l + q + up * .0, o + f * .083 * l + q * 1.3 - up * .007], .0118, False, TEAL)
+	o = p - f * .025 - sd * .036; finger(s, [o, o - sd * .026 + f * .022 - up * .006, o - sd * .034 + f * .055 - up * .01], .0135, False, TEAL); return s, (-.02, -.62, -.62), (.46, .02, .04)
+def grip():
+	"""Zebra's left hand on the edge of the binder: thumb in front, everything else behind."""
+	s = Shape(); e, w = V(-.44, -.56, -.06), V(-.245, -.275, -.40); d, _ = sleeve(s, e, w, .068, .05, TEAL); c = V(-.215, -.21, -.452); s.limb(w - d * .01, c, .04, .034, GLOVE, RUBBER, k=.02); s.box(c, (.024, .038, .02), .016, GLOVE, RUBBER, k=.018, rot=(-20, 0, -28))
+	for i in range(4): o = c + V(-.008 + .012 * i, .03 - .004 * i, -.012); finger(s, [o, o + V(.03, .030 - .014 * i, -.012), o + V(.062, .034 - .022 * i, -.010)], .0118, False, TEAL)
+	o = c + V(.004, .008, .018); finger(s, [o, o + V(.028, .026, .012), o + V(.058, .040, .004)], .0135, False, TEAL); return s, (-.56, -.68, -.6), (-.08, -.09, .02)
+def sloth():
+	"""Gary's arm: the wrist at the origin, the rest of it going back a long way behind."""
+	s = Shape(); e, w = V(.0, -.05, .82), V(0, 0, 0); d, R = sleeve(s, e, w, .078, .056, MOSS); s.limb(w + V(0, 0, .01), V(0, .0, -.05), .046, .042, GLOVE, RUBBER, k=.014); s.box((0, -.002, -.085), (.046, .024, .045), .022, GLOVE, RUBBER, k=.02)
+	for i in range(5): s.add(3, V(0, -.018 - .0045 * i, .30 + .03 * i), [.064 + .002 * i, .014, 1], CLOTH, FABRIC, k=.012, R=R)
+	for i in range(3):
+		x = (i - 1) * .032; pts = [V(x, .004, -.12), V(x * 1.15, .010, -.158), V(x * 1.2, .0, -.186)]; finger(s, pts, .0165, False, MOSS); q = [V(x * 1.2, -.002, -.192), V(x * 1.22, -.014, -.232), V(x * 1.2, -.048, -.262), V(x * 1.15, -.088, -.268)]
+		for k in range(3): s.limb(q[k], q[k + 1], .0098 - .0024 * k, .0098 - .0024 * (k + 1), CLAW, SKIN, k=.004)
+	return s, (-.12, -.16, -.3), (.12, .12, .84)
 bpy.ops.wm.read_factory_settings(use_empty=True)
-for name, fn in (("radio", radio), ("gauge", gauge), ("thumb", thumb), ("hold", hold)):
+for name, fn in (("radio", radio), ("gauge", gauge), ("thumb", thumb), ("hold", hold), ("zebra", zebra), ("grip", grip), ("sloth", sloth)):
 	if ONLY and name not in ONLY: continue
 	s, lo, hi = fn(); v, f = s.mesh(lo, hi, .0042, 9000 if name == "radio" else 6000); (_, v, f, uv, n, _), = finish([(name, s, v, f)], 1024, "hand_" + name, OUT, reach=.01, fine=.0007)
 	bpy.ops.wm.read_factory_settings(use_empty=True); B = lambda p: (p[0], -p[2], p[1]); me = bpy.data.meshes.new(name); me.from_pydata([B(p) for p in v], [], f.tolist()); me.uv_layers.new(name="UVMap"); li = np.zeros(len(me.loops), np.int32); me.loops.foreach_get("vertex_index", li); u = uv[li].copy(); u[:, 1] = 1 - u[:, 1]; me.uv_layers[0].data.foreach_set("uv", u.reshape(-1)); me.polygons.foreach_set("use_smooth", [True] * len(me.polygons)); me.normals_split_custom_set_from_vertices([B(q) for q in n])
 	o = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(o); bpy.ops.export_scene.gltf(filepath="%s/models/hand_%s.glb" % (GAME, name), export_format="GLB", export_yup=True, export_tangents=True, export_materials="NONE", export_animations=False); print("hand", name, len(f), flush=True)
-import json; q = np.load("/tmp/needle.npy"); json.dump(q.tolist(), open(GAME + "/data/needle.json", "w"))
+import json
+if not ONLY or "gauge" in ONLY: q = np.load("/tmp/needle.npy"); json.dump(q.tolist(), open(GAME + "/data/needle.json", "w"))

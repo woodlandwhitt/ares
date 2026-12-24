@@ -3,9 +3,10 @@ python rig.py PARTS_DIR UAL1.glb UAL2.glb OUT_DIR [who,...]"""
 import bpy, sys, os, pickle, numpy as np
 from mathutils import Vector, Matrix
 SRC, U1, U2, OUT = sys.argv[1:5]; WHO = sys.argv[5].split(",") if len(sys.argv) > 5 else sorted(os.listdir(SRC))
-ANIMS = {"ares": ["Idle_Loop", "Walk_Loop", "Idle_Talking_Loop", "Dance_Loop"], "zebra": ["Idle_Loop", "Walk_Loop", "Idle_Lantern_Loop", "Idle_Talking_Loop"], "kepler": ["Idle_Loop", "Walk_Loop", "Sitting_Idle_Loop"],
-	"buttons": ["Idle_Loop", "Walk_Loop", "Sitting_Idle_Loop"], "reg": ["Idle_Loop", "Walk_Loop", "Fixing_Kneeling", "Idle_FoldArms_Loop"], "nibs": ["Idle_Loop", "Walk_Loop", "Jog_Fwd_Loop", "Idle_No_Loop", "Idle_Talking_Loop"],
-	"gary": ["Idle_Loop", "Walk_Loop"], "human": ["Idle_Loop", "Walk_Loop", "Zombie_Walk_Fwd_Loop", "Zombie_Idle_Loop", "Zombie_Scratch"]}
+SEAT = ["Sitting_Idle_Loop", "Swim_Idle_Loop"]          # strapped in, and adrift
+ANIMS = {"ares": ["Idle_Loop", "Walk_Loop", "Idle_Talking_Loop", "Dance_Loop", "Sitting_Talking_Loop"] + SEAT, "zebra": ["Idle_Loop", "Walk_Loop", "Idle_Lantern_Loop", "Idle_Talking_Loop"] + SEAT, "kepler": ["Idle_Loop", "Walk_Loop"] + SEAT,
+	"buttons": ["Idle_Loop", "Walk_Loop"] + SEAT, "reg": ["Idle_Loop", "Walk_Loop", "Fixing_Kneeling", "Idle_FoldArms_Loop"] + SEAT, "nibs": ["Idle_Loop", "Walk_Loop", "Jog_Fwd_Loop", "Idle_No_Loop", "Idle_Talking_Loop"] + SEAT,
+	"gary": ["Idle_Loop", "Walk_Loop", "Driving_Loop"] + SEAT, "spokes": ["Idle_Loop", "Idle_Talking_Loop"], "human": ["Idle_Loop", "Walk_Loop", "Zombie_Walk_Fwd_Loop", "Zombie_Idle_Loop", "Zombie_Scratch"]}
 B = lambda p: Vector((p[0], -p[2], p[1]))
 def curves(a):
 	for l in a.layers:
@@ -67,9 +68,13 @@ for who in WHO:
 					for k in fc.keyframe_points: k.co.y *= hip_scale; k.handle_left.y *= hip_scale; k.handle_right.y *= hip_scale
 		a.use_fake_user = True; tr = (arm.animation_data or arm.animation_data_create()).nla_tracks.new(); tr.name = a.name; st = tr.strips.new(a.name, 0, a)
 		if a.slots: st.action_slot = a.slots[0]
-	# the body and its helmet are one skin
-	v, f, uv, n, _ = P["body"]; hv, hf, huv, hn, _ = P["helmet"]; names, W = weights(v, J, c, who); hw = np.zeros((len(hv), len(names))); hw[:, names.index("neck_01")] = 1
-	head = np.array(J["head"]); o = mesh("suit", np.concatenate([v * S, hv * HS + head * S]), np.concatenate([f, hf + len(v)]), np.concatenate([uv, huv]), np.concatenate([n, hn]), who + "_suit"); W = np.concatenate([W, hw])
+	# the body and its helmet are one skin; the helmet's corners are marked in red so the game can take it off
+	v, f, uv, n, _ = P["body"]; names, W = weights(v, J, c, who); head = np.array(J["head"]); v = v * S; red = np.zeros(len(v))
+	if "helmet" in P:
+		hv, hf, huv, hn, _ = P["helmet"]; hw = np.zeros((len(hv), len(names))); hw[:, names.index("neck_01")] = 1; f = np.concatenate([f, hf + len(v)]); v = np.concatenate([v, hv * HS + head * S]); uv, n, W, red = np.concatenate([uv, huv]), np.concatenate([n, hn]), np.concatenate([W, hw]), np.concatenate([red, np.ones(len(hv))])
+	o = mesh("suit", v, f, uv, n, who + "_suit")
+	if "helmet" in P:
+		ca = o.data.color_attributes.new("Color", "FLOAT_COLOR", "POINT"); cc = np.zeros((len(v), 4), np.float32); cc[:, 0] = red; cc[:, 3] = 1; ca.data.foreach_set("color", cc.reshape(-1)); o.data.color_attributes.active_color_name = "Color"; o.data.color_attributes.render_color_index = 0
 	for i, nm in enumerate(names):
 		q = np.flatnonzero(W[:, i] > .004)
 		if len(q): g = o.vertex_groups.new(name=nm); [g.add([int(k)], float(W[k, i]), "REPLACE") for k in q]
@@ -78,8 +83,9 @@ for who in WHO:
 		v, f, uv, n, _ = P[part]; o = mesh(nm, v * HS, f, uv, n, who + "_head"); o.parent = arm; o.parent_type = "BONE"; o.parent_bone = "Head"
 		o.matrix_world = Matrix.Translation(B(head * S + np.array(at) * HS)) @ Matrix.Rotation(yaw, 4, "Z"); return o
 	if "skull" in P:
-		pin("skull", "skull", (0, 0, 0)); h = info["hinge"]; P["jaw"] = (P["jaw"][0] - np.array(h, np.float32),) + tuple(P["jaw"][1:]); pin("jaw", "jaw", h); e = info["eye"]; t = np.radians(info["turn"])
-		for sd, q in (("l", 1), ("r", -1)): p = (e[0] * q, e[1], e[2]); pin("eye_" + sd, "eye", p, t * q); pin("lid_" + sd, "lid", p, t * q)
+		pin("skull", "skull", (0, 0, 0)); h = info["hinge"]; e = info.get("eye"); t = np.radians(info.get("turn", 0))
+		if "jaw" in P: P["jaw"] = (P["jaw"][0] - np.array(h, np.float32),) + tuple(P["jaw"][1:]); pin("jaw", "jaw", h)
+		for sd, q in () if e is None else (("l", 1), ("r", -1)): p = (e[0] * q, e[1], e[2]); pin("eye_" + sd, "eye", p, t * q); pin("lid_" + sd, "lid", p, t * q)
 	os.makedirs(OUT, exist_ok=True)
-	bpy.ops.export_scene.gltf(filepath="%s/%s.glb" % (OUT, who), export_format="GLB", export_yup=True, export_animations=True, export_animation_mode="NLA_TRACKS", export_materials="EXPORT", export_image_format="NONE", export_tangents=True, export_def_bones=False, export_optimize_animation_size=True, export_force_sampling=True)
+	bpy.ops.export_scene.gltf(filepath="%s/%s.glb" % (OUT, who), export_format="GLB", export_yup=True, export_animations=True, export_animation_mode="NLA_TRACKS", export_materials="EXPORT", export_image_format="NONE", export_tangents=True, export_def_bones=False, export_optimize_animation_size=True, export_vertex_color="ACTIVE", export_all_vertex_colors=False, export_force_sampling=True)
 	print("rigged", who, round(J["head"][1] * S, 2), os.path.getsize("%s/%s.glb" % (OUT, who)) // 1024, "KB")

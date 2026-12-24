@@ -3,7 +3,9 @@ python props.py GAME_DIR MODELS_DIR [only,...]     (needs Blender as a module: p
 import bpy, sys, os, glob, mathutils
 GAME, SRC = sys.argv[1:3]; ONLY = sys.argv[3].split(",") if len(sys.argv) > 3 else []
 #        file          model                      triangles pixels  parts (by a piece of their names)
-LIST = {"stone_a": ("moon_rock_02", 90, 256, []), "stone_b": ("moon_rock_03", 110, 256, []), "stone_c": ("namaqualand_boulder_05", 120, 256, []),
+LIST = {"tv_camera": ("vintage_video_camera", 5000, 1024, []), "press_camera": ("Camera_01", 3000, 512, []), "binder": ("binder_notebook", 2500, 1024, []), "thermos": ("modified_thermos", 1500, 512, []), "pillow": ("throw_pillows_01", 1600, 512, []), "tv": ("Television_01", 3000, 1024, []),
+	"plant": ("potted_plant_04", 5000, 1024, []), "extinguisher": ("korean_fire_extinguisher_01", 1800, 512, []), "stool": ("metal_stool_02", 1200, 512, []),
+	"stone_a": ("moon_rock_02", 90, 256, []), "stone_b": ("moon_rock_03", 110, 256, []), "stone_c": ("namaqualand_boulder_05", 120, 256, []),
 	"rock_a": ("moon_rock_04", 700, 512, []), "rock_b": ("namaqualand_boulder_05", 900, 512, []), "rock_c": ("moon_rock_07", 700, 512, []),
 	"boulder_a": ("namaqualand_boulder_04", 2600, 1024, []), "boulder_b": ("namaqualand_boulder_06", 2600, 1024, []), "boulder_c": ("moon_rock_06", 2400, 1024, []), "boulder_d": ("namaqualand_boulder_03", 2600, 1024, []),
 	"slab": ("moon_rock_01", 1800, 1024, []), "spire": ("moon_rock_05", 2200, 1024, []), "cliff": ("namaqualand_cliff_02", 6000, 1024, []), "outcrop": ("namaqualand_cliff_01", 5000, 1024, []),

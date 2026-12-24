@@ -9,13 +9,14 @@ uniform float bump = 1.0;
 uniform float exposure = 5.0;
 uniform vec2 power = vec2(0.0);
 uniform float flicker = 1.0;
-const vec3 HIGH_BAY = vec3(1.0, 0.80, 0.55);
+uniform vec3 high_bay = vec3(1.0, 0.80, 0.55);      // the colour of the switched lights
+uniform float age = 1.0;                           // 1 = thirty years on Mars, 0 = left the factory this morning
 varying vec3 gn; varying vec3 wp; varying float lit;
 void surface_(vec2 uv, vec3 paint, float w, vec3 n0, vec3 t0, vec3 b0, mat4 inv_view, out vec3 c, out float rough, out float metal, out vec3 N) {
 	vec4 p = texture(detail, uv * tile), r = texture(rust, uv * 0.31 + 0.2);
 	vec3 m = texture(macro, uv * 0.085).rgb;
-	float chip = smoothstep(0.70, 0.79, m.b * 0.5 + r.b * 0.44 + w * 0.20 - 0.10);
-	vec3 pc = paint * mix(0.68, 1.22, p.b) * mix(1.0, 0.6 + 0.6 * m.g, w);
+	float chip = smoothstep(0.70, 0.79, m.b * 0.5 + r.b * 0.44 + w * 0.20 - 0.10) * age;
+	vec3 pc = paint * mix(0.68, 1.22, p.b) * mix(1.0, 0.6 + 0.6 * m.g, w * (0.35 + 0.65 * age));
 	vec3 bare = mix(vec3(0.13, 0.115, 0.105), vec3(0.24, 0.10, 0.05), smoothstep(0.4, 0.7, r.b)) * mix(0.6, 1.4, r.b);
 	c = mix(pc, bare, chip);
 	rough = clamp(mix(mix(0.46, 0.66, w), 0.55, chip) + (p.a - 0.5) * 0.35 + (m.r - 0.5) * 0.4 - gloss, 0.13, 1.0);
@@ -23,7 +24,7 @@ void surface_(vec2 uv, vec3 paint, float w, vec3 n0, vec3 t0, vec3 b0, mat4 inv_
 	vec2 n = (mix(p.rg, r.rg, chip) * 2.0 - 1.0) * bump;
 	N = normalize(t0 * n.x + b0 * n.y + n0);
 	float up = (inv_view * vec4(N, 0.0)).y;
-	float d = smoothstep(0.55, 1.0, up) * smoothstep(0.42, 0.72, m.r * 0.6 + m.g * 0.4 + (p.b - 0.5) * 0.3);
+	float d = smoothstep(0.55, 1.0, up) * smoothstep(0.42, 0.72, m.r * 0.6 + m.g * 0.4 + (p.b - 0.5) * 0.3) * age;
 	c = mix(c, vec3(0.30, 0.135, 0.07) * mix(0.7, 1.2, m.b), d * 0.7); rough = mix(rough, 0.95, d); metal *= 1.0 - d;
 }
 void light() {

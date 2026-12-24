@@ -21,6 +21,10 @@ var card := {}                           # a full-screen title: {top, big, t}
 var note := ""
 var note_t := 0.0
 var lids := 0.0                           # 1 = eyes shut
+var helmet := true                        # false: no rim, no glass, just eyes
+var list: Array = []                      # [[label, value, done], ...]: a checklist, for the crew who keep one
+var action := ""                          # what the USE button does when there's nothing to use
+var ring := -1.0                          # 0 to 1: how far along something held is
 var dial := -1.0                          # 0 to 1 while a radio is being tuned
 var dial_lock := 0.0
 var _bars := 0.0
@@ -108,10 +112,11 @@ func _process(dt: float) -> void:
 	if player:
 		m.set_shader_parameter("strain", player.strain)
 		m.set_shader_parameter("air", player.air)
-		touch.buttons.use[3] = player.target != null and choices.is_empty()
+		touch.buttons.use[0] = action if action != "" and player.target == null else "USE"
+		touch.buttons.use[3] = (player.target != null or action != "") and choices.is_empty()
 		prompt = player.target.label if player.target else ""
 	m.set_shader_parameter("lids", lids)
-	m.set_shader_parameter("frame", 1.0 if display > 0.01 else 0.0)
+	m.set_shader_parameter("frame", 1.0 if helmet and display > 0.01 else 0.0)
 	draw_.queue_redraw()
 
 func _text(f: Font, p: Vector2, s: String, size: int, c: Color, center := false, outline := 0) -> void:
@@ -127,7 +132,9 @@ func _paint() -> void:
 	var bold := Game.font("bold")
 	var text := Game.font("text")
 	# what the visor claims
-	if display > 0.01 and playing:
+	if playing and not list.is_empty():
+		_list(s, mono, bold)
+	if display > 0.01 and playing and helmet:
 		var g := Color(Color("ffc46b"), 0.78 * display)
 		var x := s.x * 0.055
 		var y := s.y * 0.105
@@ -151,6 +158,10 @@ func _paint() -> void:
 			_text(bold, c + Vector2(0, 40), prompt, 20, Game.CREAM, true, 6)
 		else:
 			draw_.draw_circle(c, 2.0, Color(Game.CREAM, 0.55), true, -1.0, true)
+	if ring >= 0.0:
+		var rc := s * 0.5
+		draw_.draw_arc(rc, 26.0, 0, TAU, 48, Color(Game.CREAM, 0.25), 4.0, true)
+		draw_.draw_arc(rc, 26.0, -PI * 0.5, -PI * 0.5 + TAU * ring, 48, Game.ORANGE, 4.0, true)
 	for i in choices.size():
 		if i < choice_rects.size():
 			var r := choice_rects[i]
@@ -220,6 +231,19 @@ func _line(l: Dictionary, y: float, ts: float, s: Vector2, bold: Font, text: Fon
 	if l.click and l.left < 0.75:
 		_text(mono, Vector2(nx + nw + 8, top - 2), "[click]", int(13 * ts), Color(Game.CREAM, 0.85 * a), false, 5)
 	return top - ns * 1.7
+
+## What needs doing, in the order it was written down.
+func _list(s: Vector2, mono: Font, bold: Font) -> void:
+	var x := s.x * 0.045
+	var y := s.y * 0.085
+	draw_.draw_rect(Rect2(x - 12, y - 20, 236, 14 + list.size() * 24), Color(Game.INK, 0.42))
+	draw_.draw_rect(Rect2(x - 12, y - 20, 3, 14 + list.size() * 24), Color(Game.TEAL, 0.9))
+	for r: Array in list:
+		var done: bool = r[2]
+		draw_.draw_rect(Rect2(x, y - 10, 10, 10), Color(Game.CREAM, 0.8), done, -1.0 if done else 1.5)
+		_text(mono, Vector2(x + 20, y), r[0], 15, Color(Game.CREAM, 0.45 if done else 0.75))
+		_text(bold, Vector2(x + 128, y), str(r[1]), 15, Color(Game.CREAM, 0.45) if done else (Game.RED if r.size() > 3 and r[3] else Game.CREAM))
+		y += 24
 
 ## The mast's tuning dial: a lit window with a needle in it.
 func _dial(s: Vector2, mono: Font) -> void:

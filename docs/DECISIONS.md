@@ -12,3 +12,13 @@ One line for each judgment call, newest last.
 - **Zebra's, Kepler's and Nibs's voices are deliberately in between,** because the show hasn't said. They're blends and can be swapped.
 - **Light is ray-traced once and stored.** Live lights add shine; the helmet lamp is fully live. This is what lets a phone show it.
 - **The Deck C mission is not a chapter.** It proves the rule. Its events aren't canon.
+- **The signing key never went into this repository.** It was taken out of the history before the first push. GitHub builds sign with a throwaway test key until Ian adds his own as a secret.
+- **The cold open starts as a broadcast.** You see what the country was shown, and then you're behind the eyes of the one asleep in it.
+- **The spokesperson still has no face.** The cameras stop at his smile. In the room he has his back to you, and looking up makes your eyes close.
+- **Eyes that won't stay open are the whole mechanic.** Everything odd happens while they're shut, so everyone sees a different press conference.
+- **Page 40 can be read as far as "considered".** After that somebody put a mug down. The rest is Ian's to reveal.
+- **The breaker order is new every time,** and only page 22 has it. The last breaker trips if the vent has clogged again, so you clear it, then hurry.
+- **Story difficulty has endless air and leaves that stay gone.** Crew has just under four minutes, Page 40 has two and a half.
+- **Helmets come off for the press conference and the flight, and go on for the crash.**
+- **Flashbulbs never pass three a second,** and Reduce flashing turns them into glints.
+- **New jokes were written around the pilot's lines.** The pilot's own lines are word for word, apart from "In the event of" and "T minus", written the way they're said.

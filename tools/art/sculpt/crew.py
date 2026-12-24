@@ -13,6 +13,7 @@ C = {
 	"reg": dict(leg=.78, torso=.95, arm=1.05, sh=.95, g=1.0, S=.88, HS=1.05, helm=.24, up=.12, fwd=.07, accent="#9c3f33"),
 	"nibs": dict(leg=.7, torso=1.15, arm=.85, sh=.85, g=.92, S=.4, HS=1.5, helm=.225, up=.16, fwd=.01, accent="#c98a2e"),
 	"gary": dict(leg=.66, torso=1.0, arm=1.28, sh=1.0, g=1.1, S=.78, HS=1.1, helm=.235, up=.15, fwd=.04, accent="#7d8f4e"),
+	"spokes": dict(leg=1.02, torso=1.02, arm=1.0, sh=1.06, g=.96, S=1.04, HS=1.0, helm=.235, up=.16, fwd=.012, accent=ORANGE, plain=True),
 	"human": dict(leg=1.0, torso=1.0, arm=1.0, sh=1.0, g=.98, S=1.03, HS=1.0, helm=.2, up=.15, fwd=.0, accent="#6b2f22"),
 }
 def joints(c):
@@ -102,6 +103,35 @@ def hand(s, w, g, who, A, x0=1.0):
 		if who in ("ares", "gary", "reg"): s.limb(c + [-.002, -.006, 0], c + [-.012, -.036 if who == "ares" else -.055, 0], .0075, .0015, "#efe4cc" if who != "reg" else "#2b2624", SKIN, k=.002, **k)
 	a, b = w + [.055, -.02, .045], w + [.1, -.038, .078]; s.limb(a, b, .019, .016, G, RUBBER, k=.012, **k); s.limb(b, b + [.03, -.012, .004], .016, .013, tip, RUBBER, k=.005, **k)
 	s.ring(w + [.052, -.006, 0], .05 * g, .004, A, RUBBER, k=.002, rot=(0, 0, 90), **k)
+NECK = {"ares": ("#7a3a12", .072), "zebra": ("#efe8da", .062), "buttons": ("#8d9196", .068), "nibs": ("#c39a66", .05), "gary": ("#8b6c49", .062)}
+def neck(h, who, c):
+	"""What shows when the helmet's off."""
+	if who not in NECK: return
+	col, r = NECK[who]; d = -c["up"] / c["HS"]; kw = dict(mat=FUR, pat=1, color2="#16110e", ps=95) if who == "zebra" else dict(mat=FUR, pat=3, ps=30, color2="#4f220a" if who == "ares" else None)
+	h.limb((0, d - .02, -c["fwd"]), (0, -.02, -.02), r * 1.12, r, col, k=.03, **kw)
+SKINC, SKIN2, NAVY, NAVY2, SHIRT = "#c99a78", "#b98566", "#2b3140", "#232836", "#ece9e1"
+def civilian(who, c):
+	"""The spokesperson: a good suit, an orange tie, and nothing you could pick out of a line-up."""
+	J = joints(c); s = Shape(); g = c["g"]; b = lambda n: np.array(J[n], float); hip, knee, ank, sh, el, wr, nk, ch, wa = map(b, ("hip", "knee", "ankle", "sh", "elbow", "wrist", "neck", "chest", "waist")); kw = dict(mirror=True)
+	s.ball((0, hip[1] + .02, -.01), (.155, .12, .115), NAVY, FABRIC, k=.03); s.limb(hip + [-.02, 0, 0], knee + [-.02, 0, 0], .088, .066, NAVY, FABRIC, k=.03, **kw); s.limb(knee + [-.02, 0, 0], ank + [-.02, .03, 0], .066, .06, NAVY, FABRIC, k=.02, **kw)
+	s.ball(ank + [-.02, -.05, .06], (.045, .045, .125), "#17120f", SHELL, k=.01, **kw); s.box(ank + [-.02, -.088, .05], (.046, .012, .13), .008, "#0d0a09", RUBBER, k=.003, **kw)
+	# shirt first, then the jacket cut open over it
+	s.limb((0, wa[1] - .1, .01), (0, nk[1] - .02, -.01), .12, .07, SHIRT, FABRIC, k=.02)
+	J0 = Shape(); J0.limb((0, hip[1] - .06, -.012), (0, ch[1] - .02, -.012), .158, .152, NAVY, FABRIC, k=.0); J0.ball(ch + [0, .04, -.02], (.195, .15, .13), NAVY, FABRIC, k=.05); J0.limb(ch + [-.0, .125, -.035], sh + [-.0, -.005, 0], .062, .068, NAVY, FABRIC, k=.05, **kw)
+	J0.box(ch + [0, .05, .2], (.052, .2, .15), .02, None, FABRIC, op=1, k=.012, rot=(0, 0, 0)); s.P += J0.P
+	s.limb(sh + [-.02, 0, 0], el, .068, .054, NAVY, FABRIC, k=.03, **kw); s.limb(el, wr + [-.03, 0, 0], .054, .043, NAVY, FABRIC, k=.02, **kw); s.tube(wr + [-.025, 0, 0], .037, .014, SHIRT, FABRIC, k=.002, rot=(0, 0, 90), edge=.006, **kw); s.ball(wr + [-.026, -.036, .008], .006, BRASS, METAL, k=.001, **kw)
+	for x in (.05,): s.limb((x + .005, nk[1] - .02, .045), (x - .02, ch[1] - .1, .165), .02, .026, NAVY2, FABRIC, k=.004, **kw); s.limb((x + .03, nk[1] - .06, .07), (x + .04, ch[1] + .03, .14), .02, .02, NAVY2, FABRIC, k=.006, **kw)
+	s.ball((0, ch[1] - .16, .150), .011, "#141009", SHELL, k=.001); s.box((.095, ch[1] + .02, .138), (.03, .008, .008), .003, SHIRT, FABRIC, k=.002, rot=(0, 30, 6)); s.ball((-.08, ch[1] + .05, .148), .010, ORANGE, METAL, k=.001)
+	# the tie
+	s.limb((0, nk[1] - .055, .072), (0, ch[1] + .0, .135), .017, .026, ORANGE, FABRIC, k=.003); s.limb((0, ch[1] + .0, .135), (0, ch[1] - .13, .150), .026, .022, ORANGE, FABRIC, k=.004); s.ball((0, nk[1] - .05, .07), (.02, .018, .016), "#c9521b", FABRIC, k=.003)
+	for i in range(7): s.box((0, nk[1] - .08 - i * .034, .1), (.05, .0035, .09), .001, "#f0c08a", FABRIC, op=2, soft=.002, k=0, rot=(0, 0, 32))
+	s.ring((0, nk[1] - .01, -.01), .066, .013, SHIRT, FABRIC, k=.004, flat=2.0)
+	for x in (-1, 1): s.box((x * .03, nk[1] - .03, .062), (.026, .014, .004), .003, SHIRT, FABRIC, k=.003, rot=(-30, x * 18, x * 28))
+	bare = dict(mirror=True); s.limb(wr + [-.02, 0, 0], wr + [.03, 0, 0], .029, .03, SKINC, RUBBER, k=.01, **bare); s.box(wr + [.062, -.004, 0], (.04, .015, .04), .014, SKINC, RUBBER, k=.018, **bare)
+	for i in range(4):
+		z = .031 - i * .0205; l = [.07, .08, .075, .058][i]; a, b_, e = wr + [.092, -.004, z], wr + [.092 + l * .55, -.012, z * 1.1], wr + [.092 + l * .92, -.034, z * 1.12]; s.limb(a, b_, .0095, .0088, SKINC, RUBBER, k=.005, **bare); s.limb(b_, e, .0088, .0072, SKINC, RUBBER, k=.004, **bare); s.ball(e + [.002, .005, 0], (.007, .003, .005), "#e4c0a6", RUBBER, op=2, soft=.002, k=0, **bare)
+	a, b_ = wr + [.04, -.006, .036], wr + [.078, -.02, .062]; s.limb(a, b_, .0125, .0105, SKINC, RUBBER, k=.008, **bare); s.limb(b_, b_ + [.028, -.012, .004], .0105, .008, SKINC, RUBBER, k=.004, **bare)
+	return s, J
 def eye(r, iris, pupil=.42, size=.6, white="#f3ece0"):
 	s = Shape(); s.ball((0, 0, 0), r, white, GLASS, k=0); s.ball((0, 0, r), r * size, iris, GLASS, op=2, soft=r * .06, k=0); s.ball((0, 0, r), r * size * pupil * 1.25, "#080605", GLASS, op=2, soft=r * .05, k=0)
 	s.ball((r * .28, r * .34, r * .9), r * .16, "#ffffff", GLASS, op=2, soft=r * .05, k=0); return s
@@ -127,6 +157,20 @@ def heads(who):
 				h.limb((q[0] * R0, q[1] * R0 + .01, z0), (q[0] * R1 * f, q[1] * R1 * f + .01, z1), r0, r0 * .32, c, k=.012, color2="#9a4f1a" if row == 0 else "#6e3210", **fur)
 		j.ball((0, -.078, .088), (.04, .02, .045), W, FUR, k=.02); j.limb((0, -.075, .03), (0, -.08, .11), .034, .026, "#e2bf83", FUR, k=.02); j.limb((0, -.09, .1), (0, -.142, .092), .026, .006, D1, FUR, k=.012)
 		return h, j, (0, -.045, .02), [((.043, .04, .094), .0255, "#b5701a", .5, 4)], "#c37f27", .14, 0
+	if who == "spokes":        # from the chin to the smile; above that there's only ever a light in the way
+		sk = dict(mat=RUBBER, pat=4, color2=SKIN2, ps=9); H = "#3b2a1c"
+		h.ball((0, .045, -.008), (.074, .098, .092), SKINC, k=.02, **sk); h.ball((0, -.018, .02), (.06, .066, .062), SKINC, k=.03, **sk); h.ball((.045, -.02, .045), (.026, .03, .026), "#d2a080", RUBBER, k=.025, **m); h.limb((0, -.03, -.03), (0, -.19, -.022), .054, .058, SKINC, RUBBER, k=.03)
+		h.limb((0, .045, .082), (0, .008, .104), .01, .014, SKINC, RUBBER, k=.014); h.ball((.011, .004, .096), (.009, .008, .01), SKINC, RUBBER, k=.006, **m); h.ball((.076, .02, -.01), (.01, .028, .018), SKIN2, RUBBER, k=.008, **m)
+		# the smile. It doesn't move, whatever he's saying
+		h.ball((0, -.074, .050), (.040, .026, .036), SKINC, k=.024, **sk); h.ball((0, -.080, .078), (.017, .013, .012), "#d2a080", RUBBER, k=.014)
+		up_ = lambda x: np.array([x, -.0230 + 4.2 * x * x, .0905 - 11.5 * x * x]); lo_ = lambda x: np.array([x, -.0455 + 13.5 * x * x, .0880 - 11.5 * x * x]); X = np.linspace(-.036, .036, 13)
+		for x0, x1 in zip(X[:-1], X[1:]): m_ = (up_((x0 + x1) / 2) + lo_((x0 + x1) / 2)) / 2; g_ = up_((x0 + x1) / 2)[1] - lo_((x0 + x1) / 2)[1]; h.ball(m_ + [0, 0, .001], (.0045, max(.002, g_ * .42), .010), "#3b1512", RUBBER, op=1, k=.002)
+		for i in range(10): x = -.0275 + i * .0061; c_ = (up_(x) * .58 + lo_(x) * .42); h.box(c_ - [0, 0, .0052], (.00285, max(.003, (up_(x)[1] - lo_(x)[1]) * .42), .003), .0012, "#fbf8f0", GLASS, k=.0006, rot=(0, x * 1100, 0))
+		for f_, r_, k_ in ((up_, .0036, .004), (lo_, .0046, .005)):
+			for x0, x1 in zip(X[:-1], X[1:]): h.limb(f_(x0) + [0, .0015 if f_ is up_ else -.0015, 0], f_(x1) + [0, .0015 if f_ is up_ else -.0015, 0], r_ * (1 - (x0 / .05) ** 2), r_ * (1 - (x1 / .05) ** 2), "#b87562", RUBBER, k=k_)
+		h.limb((.044, -.022, .068), (.050, .004, .064), .0042, .003, SKIN2, RUBBER, k=.007, **m); h.ball((.052, -.002, .05), (.02, .02, .018), SKINC, RUBBER, k=.02, **m)
+		h.ball((0, .085, -.018), (.084, .07, .094), H, FUR, k=.004); h.ball((0, .03, -.05), (.082, .08, .07), H, FUR, k=.01); h.limb((-.04, .118, .055), (.05, .128, .045), .022, .028, "#4a3524", FUR, k=.012); h.limb((.05, .128, .045), (.078, .09, .01), .026, .014, H, FUR, k=.012)
+		return h, None, (0, -.03, .01), None, "#c99a78", 0, 0
 	if who == "zebra":
 		W, B = "#efe8da", "#16110e"; st = dict(mat=FUR, pat=1); P = (0, 0, 0, 1.0)
 		def stripe(sh, *a, ps=95, **k): sh.add(*a, W, k=k.pop("k", .03), color2=B, ps=ps, **st, **k)
@@ -204,14 +248,17 @@ def helmet(who, c, J):
 if __name__ == "__main__":
 	for who, c in C.items():
 		if WHO and who not in WHO: continue
-		d = "%s/%s" % (OUT, who); os.makedirs(d, exist_ok=True); info = {"c": c}
-		s, J = body(who, c); top = J["neck"][1] + .1 + (c["up"] if who == "kepler" else 0); x = J["wrist"][0] + .2
-		v, f = s.mesh((-x, -.03, -.5), (x, top, .4), .0085, 9000 if who != "human" else 7000); hs = helmet(who, c, J); R = c["helm"]
-		hv, hf = hs.mesh((-R * 1.25,) * 3, (R * 1.25,) * 3, .006, 2200)
-		r = finish([("body", s, v, f), ("helmet", hs, hv, hf)], 1024, who + "_suit", d); parts = {p[0]: p[1:] for p in r}
+		d = "%s/%s" % (OUT, who); os.makedirs(d, exist_ok=True); info = {"c": c}; plain = c.get("plain")
+		s, J = (civilian if plain else body)(who, c); top = J["neck"][1] + .1 + (c["up"] if who == "kepler" else 0); x = J["wrist"][0] + .2
+		v, f = s.mesh((-x, -.03, -.5), (x, top, .4), .0085 if not plain else .006, 7000 if who == "human" else 9000); P = [("body", s, v, f)]; R = c["helm"]
+		if not plain: hs = helmet(who, c, J); hv, hf = hs.mesh((-R * 1.25,) * 3, (R * 1.25,) * 3, .006, 2200); P.append(("helmet", hs, hv, hf))
+		r = finish(P, 1024, who + "_suit", d); parts = {p[0]: p[1:] for p in r}
 		if who != "human":
-			h, j, hinge, eyes, lc, shut, lash = heads(who); hv, hf = h.mesh((-.27,) * 3, (.27, .27, .27), .0042, 6500); P = [("skull", h, hv, hf)]
-			jv, jf = j.mesh((-.1, -.2, -.05), (.1, .06, .26), .0035, 900); P.append(("jaw", j, jv, jf)); (ep, er, ic, pu, turn), = eyes
-			e = eye(er, ic, pu); ev, ef = e.mesh((-er * 1.2,) * 3, (er * 1.2,) * 3, er / 9, 420); P.append(("eye", e, ev, ef)); l = lid(er, lc, lash, SKIN if who == "reg" else FUR); lv, lf = l.mesh((-er * 1.8,) * 3, (er * 1.8,) * 3, er / 11, 420 if not lash else 900); P.append(("lid", l, lv, lf))
-			r = finish(P, 1024, who + "_head", d, reach=.012, fine=.0007); parts.update({p[0]: p[1:] for p in r}); info.update(hinge=hinge, eye=ep, eye_r=er, turn=turn, shut=shut)
+			h, j, hinge, eyes, lc, shut, lash = heads(who); neck(h, who, c); hv, hf = h.mesh((-.27,) * 3, (.27, .27, .27), .0042 if not plain else .0024, 6500 if not plain else 9000); P = [("skull", h, hv, hf)]
+			if j: jv, jf = j.mesh((-.1, -.2, -.05), (.1, .06, .26), .0035, 900); P.append(("jaw", j, jv, jf))
+			info.update(hinge=hinge, shut=shut)
+			if eyes:
+				(ep, er, ic, pu, turn), = eyes; info.update(eye=ep, eye_r=er, turn=turn)
+				e = eye(er, ic, pu); ev, ef = e.mesh((-er * 1.2,) * 3, (er * 1.2,) * 3, er / 9, 420); P.append(("eye", e, ev, ef)); l = lid(er, lc, lash, SKIN if who == "reg" else FUR); lv, lf = l.mesh((-er * 1.8,) * 3, (er * 1.8,) * 3, er / 11, 420 if not lash else 900); P.append(("lid", l, lv, lf))
+			r = finish(P, 1024, who + "_head", d, reach=.012, fine=.0007); parts.update({p[0]: p[1:] for p in r})
 		info["J"] = J; pickle.dump((info, parts), open(d + "/parts.pkl", "wb")); print(who, {k: len(p[1]) for k, p in parts.items()}, flush=True)

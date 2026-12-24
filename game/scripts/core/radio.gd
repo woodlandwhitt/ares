@@ -44,8 +44,10 @@ func say(id: String, at: Variant, opts := {}) -> void:
 	if opts.get("mine", false):
 		Game.last_said = id
 	began.emit(t)
-	var world: bool = l.ch in ["pa", "tape"] or opts.get("world", false)
-	if not world:
+	var world: bool = l.ch in ["pa", "tape", "room"] or opts.get("world", false)
+	if opts.get("mine", false) and l.ch == "room":
+		world = false                              # your own voice isn't over there
+	if not world and not l.ch in ["room", "tv"]:
 		Sfx.ui("click_on", -14.0)
 	await Voice.speak(id, at if world else null, opts.get("bus", ""))
 	if l.click and not opts.get("copy", false):

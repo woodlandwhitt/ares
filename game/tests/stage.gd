@@ -238,3 +238,73 @@ func film(cam: Camera3D, x: Array) -> void:
 		if x.size() > 3 and i == int(x[3]):
 			Controls.press("radio")
 			Controls.release("radio")
+
+
+func set_(cam: Camera3D, x: Array) -> void:
+	for c in get_children():
+		if c != cam:
+			c.queue_free()
+	var b := Baked.new()
+	add_child(b)
+	b.setup(x[0], 0.0, Color(1.0, 0.86, 0.68), 2.0 if x[0] == "cabin" else 1.3)
+	b.lights(x[0])
+	b.set_power(float(x[1]))
+	var sp := Space.new()
+	add_child(sp)
+	sp.height = 1.0
+	sp.earth.visible = true
+	sp.earth.position = Vector3(-230, 20, 40)
+	sp.mars.visible = true
+	sp.mars.position = Vector3(20, 0, -420)
+	sp.env.ambient_light_color = Color(0.6, 0.6, 0.65)
+	sp.env.ambient_light_energy = 0.35
+	cam.position = Vector3(float(x[2]), float(x[3]), float(x[4]))
+	cam.rotation_degrees = Vector3(float(x[6]), float(x[5]), 0)
+	cam.fov = 78
+	cam.far = 2000
+	cam.near = 0.03
+	if x.size() > 7:
+		var sj: Dictionary = Game.read_json("res://data/cabin.json")
+		for k: String in sj.seats:
+			if k == x[7]: continue
+			var q: Array = sj.seats[k]
+			var c := CrewBody.make(k, true)
+			b.add_child(c)
+			c.sit(Vector3(q[0], 0.40 * q[2] + 0.22 * q[2], q[1] - 0.10))
+			if k == "kepler": c.neck = 0.85
+			c.twos = false
+	get_viewport().msaa_3d = Viewport.MSAA_2X
+
+
+## pilot OUT opening|launch checkpoint frame,frame,...: run a scene at a few frames a second and keep those frames.
+func pilot(cam: Camera3D, x: Array) -> void:
+	for c in get_children():
+		if c != cam:
+			c.queue_free()
+	cam.current = false
+	Game.settings.quality = 1
+	get_viewport().msaa_3d = Viewport.MSAA_2X
+	get_viewport().scaling_3d_scale = 1.0
+	Game.testing = false
+	Controls.touch_active = true
+	Game.checkpoint = int(x[1])
+	Game.progress.done = {}
+	var l = load("res://scenes/%s.tscn" % x[0]).instantiate()
+	add_child(l)
+	var at := Array(x[2].split(",")).map(func(q): return int(q))
+	for i in at[-1] + 1:
+		await get_tree().process_frame
+		if "auto" in x and l.stage > 0 and not l.over:
+			if l.energy >= 1.0 and l.lids > 0.9: l.bot = true
+			if l.spent: l.bot = false
+		if x.size() > 3:
+			for w: String in x.slice(3):                 # "60:player.yaw=1.2"
+				if w.begins_with("%d:" % i):
+					var e := Expression.new()
+					e.parse(w.split(":", true, 1)[1], ["l", "C"])
+					e.execute([l, Controls])
+					if e.has_execute_failed(): print("bad: ", w, " ", e.get_error_text())
+		if i in at:
+			await RenderingServer.frame_post_draw
+			get_viewport().get_texture().get_image().save_jpg("/tmp/p_%s_%d.jpg" % [x[0], i], 0.9)
+	print("draws ", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME), " tris ", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME), " vram MB ", int(RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_VIDEO_MEM_USED) / 1048576.0))

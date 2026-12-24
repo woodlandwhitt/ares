@@ -12,6 +12,8 @@ func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	menu = Menu.new()
 	menu.items = [["Keep going", ""], ["Where was I?", ""], ["Settings", ""], ["Back to the last checkpoint", ""], ["Leave", "Your place is kept"]]
+	if level.chapter == "opening":
+		menu.items[3] = ["Skip to the launch", ""]
 	if OS.has_feature("dev") or OS.has_feature("editor"):
 		menu.items.append(["Developer", "Test builds only"])
 	menu.at = Vector2(0.09, 0.34)
@@ -54,7 +56,10 @@ func _chosen(i: int) -> void:
 			set_.visible = true
 		3:
 			get_tree().paused = false
-			Game.again()
+			if level.chapter == "opening":
+				Game.go("res://scenes/launch.tscn")
+			else:
+				Game.again()
 		4:
 			Game.save()
 			Game.go("res://scenes/title.tscn")
@@ -75,9 +80,12 @@ func _dev() -> void:
 	d.chosen.connect(func(i: int):
 		match i:
 			0:
-				var top: int = {"mars": 3, "deck": 3}.get(level.chapter, 0)
+				var top: int = {"mars": 3, "deck": 3, "launch": 4}.get(level.chapter, 0)
 				get_tree().paused = false
-				Game.go("res://scenes/%s.tscn" % level.chapter, mini(Game.checkpoint + 1, top), 0.3)
+				if level.chapter == "opening" or (level.chapter == "launch" and Game.checkpoint >= 4):
+					Game.go("res://scenes/%s.tscn" % {"opening": "launch", "launch": "mars"}[level.chapter], 0, 0.3)
+				else:
+					Game.go("res://scenes/%s.tscn" % level.chapter, mini(Game.checkpoint + 1, top), 0.3)
 			1, 2:
 				var k: String = ["no_hosts", "safe"][i - 1]
 				if Game.has_meta(k): Game.remove_meta(k)

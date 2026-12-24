@@ -9,7 +9,7 @@ void fragment() {
 	gn = NORMAL; vec3 c, N; float r, m;
 	surface_(UV, COLOR.rgb, COLOR.a, NORMAL, TANGENT, BINORMAL, INV_VIEW_MATRIX, c, r, m, N);
 	vec3 l = texture(lightmap, UV2).rgb; l = l * l * 6.0 * flicker; vec2 p = texture(power_map, UV2).rg; p = p * p * 6.0;
-	l += HIGH_BAY * dot(p, power);
+	l += high_bay * dot(p, power);
 	lit = smoothstep(0.0, 0.035, dot(l, vec3(0.33)));
 	ALBEDO = c; ROUGHNESS = r; METALLIC = m; SPECULAR = 0.5; NORMAL = N;
 	EMISSION = c * l * exposure * (1.0 - m * 0.5) * mix(0.72, 1.0, texture(detail, UV * tile).b + 0.3);

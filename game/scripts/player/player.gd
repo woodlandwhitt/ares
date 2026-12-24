@@ -25,6 +25,14 @@ var surface := "metal"
 var speed_scale := 1.0
 var shake := 0.0
 var duck := 0.0                           # how far below standing the eyes are
+var look_scale := 1.0                     # Gary looks at things slowly
+var limit := Vector2.ZERO                 # when strapped in: how far left and right, and up and down, the head goes
+var limit_at := 0.0
+var afloat := false                       # no gravity: the stick goes where you're looking
+var roll := 0.0
+var seated := false
+var _ball: CollisionShape3D
+var _stand: CollisionShape3D
 var _aim := Vector2.ZERO
 var _aim_speed := 0.0
 var _loose := Vector2.ZERO
@@ -46,6 +54,7 @@ func setup(id: String) -> void:
 	c.shape = s
 	c.position.y = s.height * 0.5
 	add_child(c)
+	_stand = c
 	collision_layer = 2
 	collision_mask = 1 | 4
 	floor_max_angle = deg_to_rad(50.0)
@@ -89,13 +98,16 @@ func let_go() -> void:
 
 func _process(dt: float) -> void:
 	if looking:
-		var l := Controls.look(dt)
+		var l := Controls.look(dt) * look_scale
 		if scripted:
 			_loose.x = clampf(_loose.x - l.x, -CONE, CONE)
 			_loose.y = clampf(_loose.y - l.y, -CONE, CONE)
 		else:
 			yaw -= l.x
 			pitch = clampf(pitch - l.y, -1.45, 1.45)
+			if limit != Vector2.ZERO:
+				yaw = limit_at + clampf(wrapf(yaw - limit_at, -PI, PI), -limit.x, limit.x)
+				pitch = clampf(pitch, -limit.y, limit.y)
 	if scripted:
 		var k := 1.0 - exp(-dt * _aim_speed * 3.2)
 		yaw = lerp_angle(yaw, _aim.x, k)
@@ -128,14 +140,49 @@ func _bob(dt: float) -> void:
 	var j := Vector3(randf() - 0.5, randf() - 0.5, 0) * shake * 0.08
 	cam.position = Vector3(x, y - _dip, 0) * amount + j
 	_lean.z = lerpf(_lean.z, -Controls.move().x * 0.012 * amount if free else 0.0, 1.0 - exp(-dt * 6.0))
-	cam.rotation.z = _lean.z + sin(_phase) * 0.004 * amount
+	roll = lerpf(roll, -Controls.move().x * 0.10 if afloat and free else 0.0, 1.0 - exp(-dt * 1.6))
+	cam.rotation.z = _lean.z + sin(_phase) * 0.004 * amount + roll
 
 func step(v: float) -> void:
 	Sfx.at("step_%s_%d" % [surface, randi() % 4], global_position, -13.0 + minf(6.0, v * 1.4), randf_range(0.92, 1.08))
 	get_tree().call_group("level", "stepped", global_position, rotation.y, _foot)
 
+## Let go of the floor, or find it again.
+func float_free(on: bool) -> void:
+	afloat = on
+	motion_mode = CharacterBody3D.MOTION_MODE_FLOATING if on else CharacterBody3D.MOTION_MODE_GROUNDED
+	if _ball == null:
+		_ball = CollisionShape3D.new()
+		var s := SphereShape3D.new()
+		s.radius = 0.26
+		_ball.shape = s
+		add_child(_ball)
+	_ball.position.y = float(who.eye) - duck - 0.05
+	_ball.disabled = not on
+	_stand.disabled = on
+	velocity = Vector3.ZERO
+
+func _drift(dt: float) -> void:
+	var m := Controls.move() if free else Vector2.ZERO
+	var b := cam.global_basis
+	var want := (b.x * m.x - b.z * m.y) * 1.15
+	if free and Controls.held("jump"):
+		want.y += 0.7
+	velocity = velocity.lerp(want, 1.0 - exp(-dt * (2.4 if want.length() > 0.05 else 0.9)))
+	var v := velocity
+	move_and_slide()
+	if get_slide_collision_count() > 0:
+		var n := get_slide_collision(0).get_normal()
+		if v.dot(n) < -0.45:
+			Sfx.ui("suit_move", -14.0, randf_range(0.8, 1.0))
+			Controls.buzz(12, 0.3)
+		velocity = v.bounce(n) * 0.35
+
 func _physics_process(dt: float) -> void:
-	if _climbing:
+	if _climbing or seated:
+		return
+	if afloat:
+		_drift(dt)
 		return
 	var g := 3.71
 	var m := Controls.move() if free else Vector2.ZERO

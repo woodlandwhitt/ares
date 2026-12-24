@@ -8,6 +8,7 @@ const STICK := 92.0
 var buttons := {"jump": ["JUMP", Vector2(0.925, 0.80), 52.0, true], "use": ["USE", Vector2(0.925, 0.565), 48.0, false], "radio": ["RADIO", Vector2(0.815, 0.68), 50.0, true],
 	"ability": ["BIG VOICE", Vector2(0.815, 0.90), 42.0, true], "thumb": ["", Vector2(0.72, 0.92), 32.0, false], "pause": ["II", Vector2(0.955, 0.075), 26.0, true]}
 var hud: Hud
+var stick := true                          # false when there's nowhere to go: the whole screen looks around
 var _stick := -1
 var _origin := Vector2.ZERO
 var _pos := Vector2.ZERO
@@ -58,7 +59,7 @@ func _input(e: InputEvent) -> void:
 				_fingers[e.index] = a
 				Controls.press(a)
 				Controls.buzz(10, 0.25)
-			elif left and _stick < 0:
+			elif left and stick and _stick < 0:
 				_stick = e.index
 				_origin = e.position
 				_pos = e.position
@@ -83,7 +84,7 @@ func _input(e: InputEvent) -> void:
 				_origin = _pos - v.normalized() * STICK
 				v = v.normalized() * STICK
 			Controls.touch_move = Vector2(v.x, -v.y) / STICK
-		elif e.index == _look or _fingers.get(e.index, "") in ["jump", "radio", "ability"]:
+		elif e.index == _look or _fingers.get(e.index, "") in ["use", "jump", "radio", "ability"]:
 			Controls.touch_look += e.relative
 		get_viewport().set_input_as_handled()
 
@@ -128,6 +129,6 @@ func _draw() -> void:
 		draw_circle(_origin, STICK, Color(Game.INK, 0.25), true, -1.0, true)
 		draw_circle(_origin, STICK, Color(Game.CREAM, 0.5), false, 2.0, true)
 		draw_circle(_origin + (_pos - _origin).limit_length(STICK), 34, Color(Game.CREAM, 0.6), true, -1.0, true)
-	else:
+	elif stick:
 		var h := Vector2(size.x * (0.87 if bool(Game.settings.left_handed) else 0.13), size.y * 0.74)
 		draw_circle(h, STICK * 0.8, Color(Game.CREAM, 0.16), false, 2.0, true)

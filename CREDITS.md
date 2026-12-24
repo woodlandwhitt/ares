@@ -12,10 +12,18 @@ Everything from someone else is listed here. Anything not listed was made for th
 
 - **Ground and rock:** moon_dusted_02, moon_dusted_05, red_laterite_soil_stones, rock_face_03, cliff_side.
 - **Metal:** metal_plate_02, metal_plate, blue_metal_plate, rubber_tiles, painted_metal_shutter, rusty_metal_04, metal_grate_rusty, weathered_pvc_tank.
+- **Cloth and wood:** velour_velvet, wood_floor_worn, fabric_leather_02.
 - **Rocks:** moon_rock_01 to moon_rock_07, namaqualand_boulder_03 to namaqualand_boulder_06, namaqualand_cliff_01, namaqualand_cliff_02.
-- **Things:** vintage_radio_transceiver, vintage_spacecraft_instrument, portable_cassette_player, old_military_crate, metal_toolbox, metal_tool_chest, mounted_fluorescent_lights, industrial_wall_lamp, steel_frame_shelves_01, utility_box_01, utility_box_02, power_box_01, barrel_03, industrial_storage_cart, medical_box, portable_searchlight, clipboard, old_military_compressor, industrial_pastic_container, worn_metal_rack, overhead_crane, small_lpg_tank.
+- **Things:** vintage_radio_transceiver, vintage_spacecraft_instrument, portable_cassette_player, old_military_crate, metal_toolbox, metal_tool_chest, mounted_fluorescent_lights, industrial_wall_lamp, steel_frame_shelves_01, utility_box_01, utility_box_02, power_box_01, barrel_03, industrial_storage_cart, medical_box, portable_searchlight, clipboard, old_military_compressor, industrial_pastic_container, worn_metal_rack, overhead_crane, small_lpg_tank, vintage_video_camera, Camera_01, binder_notebook, modified_thermos, throw_pillows_01, Television_01, potted_plant_04, korean_fire_extinguisher_01, metal_stool_02.
 
 Fetched by `tools/art/polyhaven.py`, thinned for phones by `tools/art/props.py` and recolored by the game's shaders.
+
+## Planets
+
+- **Earth:** NASA's Blue Marble and Black Marble, public domain, from the copies in the `three-globe` package (Vasco Asturiano, MIT). The clouds are made up.
+- **Mars:** Viking color mosaic MDIM 2.1, USGS Astrogeology Science Center / NASA, public domain. Regraded, with finer detail made up.
+
+NASA and USGS don't endorse this game.
 
 ## Movement
 
@@ -31,4 +39,4 @@ Fetched by `tools/art/polyhaven.py`, thinned for phones by `tools/art/props.py` 
 
 ## Made for this game
 
-The seven crew, their suits, Ares's hands, the first crew's suits, the capsule, the *Providence* inside and out, the terrain, the script, every sound effect and all of the music. The tools that make them are in `tools/`.
+The seven crew, their suits and hands, the spokesperson, the press, the press room, the cabin and its binder, the first crew's suits, the capsule, the *Providence* inside and out, the terrain, the script, every sound effect and all of the music. The tools that make them are in `tools/`.

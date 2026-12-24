@@ -12,7 +12,7 @@ const RED := Color("ff5a3c")
 const LISTENING := Color("c9b8ff")       # the Repeater's color. Nothing else in the game may use it.
 const WHO := {"ares": Color("ffb45e"), "zebra": Color("f2efe6"), "nibs": Color("e8c990"), "kepler": Color("ffd98a"), "reg": Color("e59a8c"),
 	"buttons": Color("a9c7d6"), "gary": Color("b7c98f"), "human": Color("d8d2c4"), "ship": Color("8fd0c4"), "zebra_copy": Color("f2efe6"),
-	"ares_copy": Color("ffb45e"), "crewman": Color("d8d2c4")}
+	"ares_copy": Color("ffb45e"), "crewman": Color("d8d2c4"), "spokes": Color("ff9a5c"), "reporter": Color("d8d2c4"), "control": Color("9fd0ff")}
 
 var settings := {"sensitivity": 1.0, "invert_y": false, "subtitles": true, "text_size": 1.0, "bob": 1.0, "vibration": true, "left_handed": false,
 	"button_size": 1.0, "difficulty": 1, "quality": 1, "volume": 1.0, "music": 0.8, "reduced_flash": false, "gyro": false, "show_fps": false}

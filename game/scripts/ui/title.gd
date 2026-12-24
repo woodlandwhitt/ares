@@ -41,7 +41,7 @@ func _ready() -> void:
 	face.draw.connect(_letters)
 	ui.add_child(face)
 	menu = Menu.new()
-	menu.at = Vector2(0.07, 0.50)
+	menu.at = Vector2(0.07, 0.48)
 	ui.add_child(menu)
 	menu.chosen.connect(_chosen)
 	_items()
@@ -56,39 +56,53 @@ func _ready() -> void:
 	Game.fade(1.0, 0.0)
 	Game.fade(0.0, 1.6)
 
+const CHAPTERS := {"opening": "The press conference", "launch": "Chapter 1", "mars": "Chapter 2", "deck": "Deck C"}
+var _do: Array = []
+
 func _items() -> void:
 	var p := Game.progress
 	menu.items = []
-	if int(p.checkpoint) > 0 and p.chapter in ["mars", "deck"]:
-		menu.items.append(["Continue", "Chapter 2" if p.chapter == "mars" else "Deck C"])
-	menu.items.append(["Chapter 2: That's a Win", "Crash. Get up. Look confident."])
-	menu.items.append(["Deck C", "The radio, and what it brings"])
-	menu.items.append(["Settings", ""])
+	menu.focus = 0
+	_do = []
+	if p.chapter in CHAPTERS and (int(p.checkpoint) > 0 or p.chapter != "opening"):
+		_add("Continue", CHAPTERS[p.chapter], func(): _go(p.chapter, int(p.checkpoint)))
+	_add("Play the pilot", "From the press conference", func(): _go("opening"))
+	_add("Chapters", "", _chapters)
+	_add("Settings", "", func():
+		menu.visible = false
+		set_.visible = true)
+
+func _chapters() -> void:
+	menu.items = []
+	_do = []
+	_add("Next Question", "Stay awake. You're on television.", func(): _go("opening"))
+	_add("1: Go for What Now", "Launch. Leaves. Hour seven.", func(): _go("launch"))
+	_add("2: That's a Win", "Crash. Get up. Look confident.", func():
+		Game.progress.done.erase("cyl")
+		_go("mars"))
+	_add("Deck C", "The radio, and what it brings", func(): _go("deck"))
+	_add("Back", "", _items)
+	menu.focus = 0
+
+func _add(a: String, b: String, f: Callable) -> void:
+	menu.items.append([a, b])
+	_do.append(f)
+
+func _go(scene: String, cp := 0) -> void:
+	_leaving = true
+	Game.go("res://scenes/%s.tscn" % scene, cp, 1.0)
 
 func _chosen(i: int) -> void:
-	if _leaving:
-		return
-	var k := i if menu.items[0][0] == "Continue" else i + 1
-	match k:
-		0:
-			_leaving = true
-			Game.go("res://scenes/%s.tscn" % Game.progress.chapter, int(Game.progress.checkpoint), 1.0)
-		1:
-			_leaving = true
-			Game.progress.done.erase("cyl")
-			Game.go("res://scenes/mars.tscn", 0, 1.0)
-		2:
-			_leaving = true
-			Game.go("res://scenes/deck.tscn", 0, 1.0)
-		3:
-			menu.visible = false
-			set_.visible = true
+	if not _leaving and i < _do.size():
+		_do[i].call()
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
 		if set_ and set_.visible:
 			set_.visible = false
 			menu.visible = true
+		elif menu.items.size() == 5:
+			_items()
 		else:
 			get_tree().quit()
 

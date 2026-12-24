@@ -82,3 +82,48 @@ if not ONLY or "music" in ONLY[0]:
 	# the fanfare that never gets its last note
 	S = 24; P = [(0, strings(36, 23, .5, 4)), (.5, strings(43, 22, .4, 4)), (9.6, strings(51, 13, .32, 4)), (9.6, strings(58, 13, .26, 4))]; P += [(t, brass(m, d, v)) for t, m, d, v in ((1.2, 60, .5, .8), (1.75, 60, .24, .7), (2.0, 67, 1.5, .9), (3.6, 65, .5, .8), (4.1, 64, .24, .75), (4.35, 72, 2.0, 1), (6.5, 71, .5, .85), (7.05, 74, .5, .9), (7.6, 79, 2.6, 1))]; P += [(t, brass(m, d, v)) for t, m, d, v in ((2.0, 55, 1.5, .5), (4.35, 60, 2, .5), (4.35, 64, 2, .45), (7.6, 62, 2.6, .5), (7.6, 67, 2.6, .5), (7.6, 71, 2.6, .45))]; save("music_ridge", wide(tape(mix(P, S), .0022), 4.2, .7), .75, 4)
 print("done")
+# ---- the press conference and the launch
+n = N(14); m = bp(N(14), None, 2.2, 1); m /= np.abs(m).max(); save("rumble", loopable(np.tanh((bp(n, 22, 90) * 3 + bp(n, 90, 420) * .8 + bp(N(14), 420, 2600) * .16) * (.75 + .25 * m) * 1.6), 1.5), .8)
+t = T(9); x = bp(N(9), 24, 160) * np.minimum(t / 2.2, 1) ** 2 * 2 + bp(N(9), 160, 3000) * np.minimum(t / 3.0, 1) ** 3 * .5 + sweep(24, 58, 9) * np.minimum(t / 4, 1) * .5; x *= np.minimum((9 - t) / 2.5, 1); save("ignition", np.tanh(x * 1.4), .9)
+save("cutoff", room(pad(np.sin(2 * np.pi * np.cumsum(52 + 60 * np.exp(-T(1.6) * 12)) / R) * env(int(R * 1.6), .002, .3), bp(N(.5), 100, 2200) * env(int(R * .5), .002, .09), at(sum(np.sin(2 * np.pi * f * T(1.2)) * env(int(R * 1.2), .001, .14) * .2 for f in (211, 347, 612)), .28)), 2.4, .4, 80, 3000), .9)
+# a room full of people trying to be quiet
+def mur(s, k):
+	o = np.zeros(int(R * s))
+	for i in range(k):
+		f0 = rng.uniform(95, 210); tt = T(s); syl = np.clip(bp(N(s), 1.2, 6, 1) / .004, 0, None); syl = np.clip(syl / (np.percentile(syl, 97) + 1e-9), 0, 1) ** 1.5; v = np.sign(np.sin(2 * np.pi * np.cumsum(f0 * (1 + .06 * np.sin(2 * np.pi * rng.uniform(.3, .9) * tt + i))) / R)); f1, f2 = rng.uniform(380, 720), rng.uniform(1000, 1900); o += (bp(v, f1 * .8, f1 * 1.25) + .4 * bp(v, f2 * .85, f2 * 1.15)) * syl * rng.uniform(.3, 1)
+	return o
+save("murmur", loopable(room(mur(13, 16), 1.6, .8)[:int(13 * R)], 1.5), .5, 4)
+def pop(s=.5): return pad(bp(N(.05), 700, 9000) * env(int(R * .05), .0004, .008), at(sweep(2600, 7800, s) * np.sin(np.pi * T(s) / s) ** .5 * .035, .03), np.sin(2 * np.pi * 170 * T(.06)) * env(int(R * .06), .0005, .012) * .5)
+for i in range(3): save("flash_%d" % i, room(pad(pop(.5 + .15 * i), at(bp(N(.03), 1200, 6000) * env(int(R * .03), .0004, .005) * .7, .09)), .8, .25), .7)
+save("feedback", (np.sin(2 * np.pi * 2350 * T(1.1)) + .4 * np.sin(2 * np.pi * 3126 * T(1.1))) * np.minimum(T(1.1) / .35, 1) ** 2 * np.minimum((1.1 - T(1.1)) / .06, 1), .35)
+save("blink", bp(N(.16), 200, 1400) * np.sin(np.pi * T(.16) / .16) ** 2, .3)
+# paper, leaves and a door that shouldn't have been asked
+for i in range(3): s_ = .32 + .05 * i; save("page_%d" % i, bp(N(s_), 1500, 9000) * np.sin(np.pi * T(s_) / s_) ** 1.5 * (1 + 1.6 * np.abs(bp(N(s_), None, 60)) * 14), .45)
+save("burst", room(pad(np.sin(2 * np.pi * np.cumsum(60 + 130 * np.exp(-T(1) * 14)) / R) * env(int(R), .001, .2), bp(N(.3), 200, 5000) * env(int(R * .3), .0008, .05) * 1.2, at(bp(N(2.6), 1400, 8000) * env(int(R * 2.6), .12, .75) * .6, .06), at(sum(np.sin(2 * np.pi * f * T(.9)) * env(int(R * .9), .001, .12) * .2 for f in (260, 431, 877)), .22)), 1.5, .3), .9)
+for i in range(3): save("leaves_%d" % i, bp(N(.42), 1800, 9000) * np.sin(np.pi * T(.42) / .42) ** 1.2 * (.5 + 1.5 * (np.abs(bp(N(.42), None, 34)) * 16)), .4)
+save("choke", pad(dm(2.6, 88) * np.exp(-T(2.6) * .7) * .5, bp(N(2.6), 300, 2400) * np.exp(-T(2.6) * 1.1) * .4) * (1 + .7 * np.sin(2 * np.pi * np.cumsum(14 * np.exp(-T(2.6) * .8)) / R)), .7)
+save("power_down", room(pad(sum(np.sin(2 * np.pi * np.cumsum(f * np.exp(-T(2.4) * 1.5)) / R) * a for f, a in ((220, .6), (331, .3), (110, .8))) * np.minimum((2.4 - T(2.4)) / .8, 1), bp(N(.1), 300, 4000) * env(int(R * .1), .0006, .015)), 1.6, .3), .75)
+save("power_up", room(pad(sum(np.sin(2 * np.pi * np.cumsum(f * (1 - .75 * np.exp(-T(2.6) * 2.2))) / R) * a for f, a in ((110, .8), (165, .4), (220, .35))) * np.minimum(T(2.6) * 4, 1) * np.minimum((2.6 - T(2.6)) / 1.4, 1), at(bp(N(1.6), 200, 3000) * np.sin(np.pi * T(1.6) / 1.6) * .5, .6)), 1.6, .3), .75)
+save("switch", pad(sum(np.sin(2 * np.pi * f * T(.12)) * env(int(R * .12), .0008, .014) for f in (260, 640, 1480)) * .5, bp(N(.05), 600, 7000) * env(int(R * .05), .0004, .008)), .7)
+g = np.zeros(int(R * 2.4))
+for i in range(26): h = sweep(rng.uniform(150, 320), rng.uniform(380, 760), .07) * np.sin(np.pi * T(.07) / .07); k = int(R * (.2 + i * .078)); g[k:k + len(h)] += h * rng.uniform(.3, 1)
+save("coffee", pad(g, bp(N(2.4), 1500, 6000) * np.minimum(T(2.4), 1) * np.minimum((2.4 - T(2.4)) * 2, 1) * .3), .6)
+save("horn", room(sum(bp(np.sign(np.sin(2 * np.pi * f * T(1.1))), 200, 3200) for f in (311, 370)) * np.minimum(T(1.1) * 40, 1) * np.minimum((1.1 - T(1.1)) * 14, 1), 1.0, .3), .8)
+save("alarm", loopable(np.concatenate([pad(np.sin(2 * np.pi * 740 * T(.36)) + .4 * np.sin(2 * np.pi * 1480 * T(.36))) * np.minimum(T(.36) * 60, 1) * np.minimum((.36 - T(.36)) * 30, 1), np.zeros(int(R * .28))] * 6 + [np.zeros(int(R * .1))]), .05), .4)
+save("flip", pad(bp(N(.05), 900, 6000) * env(int(R * .05), .0005, .006), at(bp(N(.05), 500, 3800) * env(int(R * .05), .0004, .009), .06)), .6)
+t = T(9); x = np.tanh((bp(N(9), 30, 200) * 3 + bp(N(9), 200, 4200) * .9) * (.25 + .75 * (t / 9) ** 2) * 1.5) * np.minimum(t * 2, 1); save("entry", x * np.minimum((9 - t) * 20, 1), .85)
+save("crash", room(pad(np.sin(2 * np.pi * np.cumsum(28 + 70 * np.exp(-T(3) * 9)) / R) * env(int(R * 3), .001, .6) * 1.4, bp(N(1.8), 60, 5000) * env(int(R * 1.8), .001, .3), *[at(sum(np.sin(2 * np.pi * f * T(1.2)) * env(int(R * 1.2), .001, .15) for f in rng.uniform(150, 1400, 4)) * .22, d) for d in (.35, .7, 1.05, 1.7, 2.3)], at(bp(N(3.5), 500, 6000) * env(int(R * 3.5), .3, 1.1) * .25, .8)), 3, .4, 60, 3500), .95)
+save("strain", room(bp(np.sign(np.sin(2 * np.pi * np.cumsum(46 + 9 * np.sin(2 * np.pi * .6 * T(2.2)) + 3 * bp(N(2.2), None, 7, 1) / .01) / R)), 120, 1500) * np.sin(np.pi * T(2.2) / 2.2) ** 1.5 * (.4 + .6 * np.sin(2 * np.pi * 21 * T(2.2)) ** 2), 1.2, .35), .5)
+save("purr", loopable(bp(np.sign(np.sin(2 * np.pi * 31 * T(8))) * (.5 + .5 * np.sin(2 * np.pi * .31 * T(8)) ** 2), 60, 500) + bp(N(8), 90, 700) * .3, 1), .3, 3)
+if not ONLY or "music" in ONLY[0] or "music2" in ONLY:
+	# a newsreel that's very sure of itself
+	q = 60 / 118; snare = lambda v=1: pad(bp(N(.16), 1200, 8000) * env(int(R * .16), .0008, .035), np.sin(2 * np.pi * 190 * T(.1)) * env(int(R * .1), .001, .02) * .6) * v; P = []
+	for k, (m, d) in enumerate(((67, 1), (67, .5), (67, .5), (72, 2), (76, 1), (74, .5), (72, .5), (79, 3), (None, 1), (77, 1), (76, .5), (74, .5), (76, 1.5), (72, .5), (74, 1), (71, 1), (72, 4))):
+		b = sum(x[1] for x in ((67, 1), (67, .5), (67, .5), (72, 2), (76, 1), (74, .5), (72, .5), (79, 3), (None, 1), (77, 1), (76, .5), (74, .5), (76, 1.5), (72, .5), (74, 1), (71, 1), (72, 4))[:k]) * q
+		if m: P += [(b, brass(m, d * q * .95, .30)), (b, brass(m - (5 if m in (72, 67) else 4), d * q * .95, .18)), (b, brass(m - 12, d * q * .95, .20))]
+	for b in range(20): P += [(b * q, snare(.16)), (b * q + q * .5, snare(.07))] + ([(b * q + q * .75, snare(.08))] if b % 2 else []); P += [(b * q, bass([48, 43][b % 2] if b < 12 else [43, 50][b % 2] if b < 16 else 48, q * .8, .5))]
+	save("music_news", wide(tape(mix(P, 11.5), .003), 1.4, .25), .7, 4)
+	# weightless: one chord that never has to land
+	S = 48; P = [(0, strings(43, 26, .34, 7)), (2, strings(57, 24, .28, 7)), (4, strings(62, 22, .26, 6)), (6, strings(66, 20, .22, 6)), (22, strings(48, 25, .34, 6)), (22, strings(60, 25, .26, 6)), (24, strings(64, 22, .26, 6)), (26, strings(71, 20, .2, 6))]; P += [(t, vibes(m, 5, .2)) for t, m in ((3, 78), (4.6, 81), (6.2, 85), (10, 90), (13, 86), (14.6, 83), (19, 78), (23, 84), (24.8, 88), (26.6, 91), (31, 95), (34, 91), (38, 86), (41, 79))]; P.append((9, theremin([(74, 4), (78, 2), (81, 5), (None, 2), (79, 3), (76, 6), (None, 2), (83, 4), (79, 2), (76, 6)], .075))); save("music_orbit", wide(tape(mix(P, S)), 3.4, .5), .65, 4)
+	# hour seven: nobody's there
+	S = 40; P = [(0, strings(31, 38, .5, 9)), (3, strings(37, 34, .3, 9)), (9, strings(55, 28, .16, 9)), (14, strings(56, 24, .15, 9)), (20, strings(67, 18, .10, 8))]; P += [(k * 1.0, bp(N(.03), 1800, 6000) * env(int(R * .03), .0004, .004) * .035) for k in range(38)]; P += [(t, vibes(m, 5, .10)) for t, m in ((6, 67), (12, 68), (19, 61), (27, 68), (33, 60))]; save("music_seven", wide(tape(mix(P, S)), 3.6, .55), .55, 4)

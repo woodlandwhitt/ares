@@ -3,12 +3,13 @@ extends Node3D
 ## One of the crew as you see them from outside: the suit, the glass, and a head that blinks, looks and talks.
 ## Bodies move on twos (twelve poses a second) while the world moves every frame, so they feel drawn.
 
-const INFO := {"ares": [0.265, 1.0], "zebra": [0.262, 0.9215], "kepler": [0.262, 1.2544], "buttons": [0.262, 0.7936], "reg": [0.24, 0.924], "nibs": [0.225, 0.6], "gary": [0.235, 0.858], "human": [0.2, 1.03]}
-const LID := {"ares": 0.14, "zebra": 0.38, "kepler": 0.3, "buttons": 0.62, "reg": 0.42, "nibs": -0.06, "gary": 0.5, "human": 0.0}
+const INFO := {"ares": [0.265, 1.0], "zebra": [0.262, 0.9215], "kepler": [0.262, 1.2544], "buttons": [0.262, 0.7936], "reg": [0.24, 0.924], "nibs": [0.225, 0.6], "gary": [0.235, 0.858], "human": [0.2, 1.03], "spokes": [0.2, 1.04]}
+const LID := {"ares": 0.14, "zebra": 0.38, "kepler": 0.3, "buttons": 0.62, "reg": 0.42, "nibs": -0.06, "gary": 0.5, "human": 0.0, "spokes": 0.0}
 const OPEN := {"A": 1.0, "O": 0.8, "E": 0.6, "I": 0.4, "W": 0.35, "K": 0.3, "R": 0.3, "L": 0.35, "T": 0.25, "S": 0.12, "F": 0.08, "M": 0.0, "-": 0.0}
 
 static var _mats := {}
 static var _mouths := {}
+static var _bares := {}
 
 var who := ""
 var anim: AnimationPlayer
@@ -20,6 +21,12 @@ var speed := 1.0
 var twos := true
 var mouth := 0.0
 var glass: MeshInstance3D
+var bare := false                         # helmet off
+var shiver := 0.0                         # Nibs, mostly
+var neck := 0.0                           # Kepler, indoors: how far forward the neck folds
+var adrift := 0.0                         # weightless: how much the whole body wanders
+var _home := Transform3D.IDENTITY
+var _legs := {}                           # held still, for someone who only talks with his hands
 var _jaw: Node3D
 var _eyes: Array[Node3D] = []
 var _lids: Array[Node3D] = []
@@ -55,8 +62,9 @@ static func mat(n: String) -> Material:
 		_mats[n] = m
 	return _mats[n]
 
-static func make(id: String) -> CrewBody:
+static func make(id: String, bare_ := false) -> CrewBody:
 	var b := CrewBody.new()
+	b.bare = bare_
 	b.who = id
 	b.name = id.capitalize()
 	return b
@@ -71,15 +79,46 @@ func _ready() -> void:
 	for m: MeshInstance3D in s.find_children("*", "MeshInstance3D", true, false):
 		m.set_surface_override_material(0, mat(who + ("_suit" if m.name.begins_with("suit") else "_head")))
 		m.visibility_range_end = 220.0
+		if not m.name.begins_with("suit") and (not bare or not m.name.begins_with("skull")) and who != "spokes":
+			m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF      # the helmet's shadow covers it
+		if bare and m.name.begins_with("suit"): m.mesh = _hatless(m)
 		if m.name.begins_with("jaw"): _jaw = m
 		if m.name.begins_with("eye"): _eyes.append(m)
 		if m.name.begins_with("lid"): _lids.append(m)
 	for a in anim.get_animation_list():
 		anim.get_animation(a).loop_mode = Animation.LOOP_LINEAR
 	anim.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
-	_glass()
+	if not bare and who != "spokes":
+		_glass()
 	_t = randf() * 10.0
 	play("Idle")
+	if who == "spokes":
+		anim.advance(0.1)
+		for n in ["pelvis", "thigh_l", "calf_l", "foot_l", "thigh_r", "calf_r", "foot_r"]:
+			var i := skel.find_bone(n)
+			_legs[i] = [skel.get_bone_pose_position(i), skel.get_bone_pose_rotation(i)]
+
+## The suit without its helmet: every triangle whose corners were marked as helmet is left out.
+func _hatless(m: MeshInstance3D) -> Mesh:
+	if _bares.has(who):
+		return _bares[who]
+	var a := m.mesh.surface_get_arrays(0)
+	var out: Mesh = m.mesh
+	if a[Mesh.ARRAY_COLOR] != null:
+		var c: PackedColorArray = a[Mesh.ARRAY_COLOR]
+		var f: PackedInt32Array = a[Mesh.ARRAY_INDEX]
+		var keep := PackedInt32Array()
+		for i in range(0, f.size(), 3):
+			if c[f[i]].r < 0.5:
+				keep.append_array([f[i], f[i + 1], f[i + 2]])
+		a[Mesh.ARRAY_INDEX] = keep
+		a[Mesh.ARRAY_COLOR] = null
+		var n := ArrayMesh.new()
+		n.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a)
+		n.surface_set_material(0, m.mesh.surface_get_material(0))
+		out = n
+	_bares[who] = out
+	return out
 
 func _glass() -> void:
 	var at := BoneAttachment3D.new()
@@ -109,6 +148,23 @@ func play(a: String, sp := 1.0, blend := 0.35) -> void:
 		anim.play(a, blend)
 		anim.seek(randf() * anim.current_animation_length)
 
+## Sit so that the hips are at a place, whatever size the body is.
+func sit(at: Vector3, yaw := 0.0, a := "Sitting_Idle") -> void:
+	play(a, 0.7 + randf() * 0.3, 0.0)
+	anim.advance(0.01)
+	var h := skel.get_bone_global_pose(skel.find_bone("pelvis")).origin
+	rotation = Vector3(0, yaw, 0)
+	position = at - Basis(Vector3.UP, yaw + PI) * h
+	_home = transform
+
+## Come loose. The body turns slowly about its own middle.
+func float_at(at: Vector3, yaw := 0.0) -> void:
+	play("Swim_Idle", 0.35 + randf() * 0.2, 0.8)
+	adrift = 1.0
+	rotation = Vector3(0, yaw, 0)
+	position = at - Basis(Vector3.UP, yaw + PI) * skel.get_bone_global_rest(skel.find_bone("spine_02")).origin
+	_home = transform
+
 func say(id: String) -> void:
 	if _mouths.is_empty():
 		_mouths = Game.read_json("res://voice/mouths.json")
@@ -124,6 +180,13 @@ func _process(dt: float) -> void:
 	var d := _acc
 	_acc = 0.0
 	anim.advance(d * speed)
+	for i: int in _legs:
+		skel.set_bone_pose_position(i, _legs[i][0])
+		skel.set_bone_pose_rotation(i, _legs[i][1])
+	if adrift > 0.0:
+		var pivot := Vector3(0, skel.get_bone_global_rest(skel.find_bone("spine_02")).origin.y, 0)
+		var q := Basis.from_euler(Vector3(sin(_t * 0.23) * 0.22, sin(_t * 0.11) * 0.5, sin(_t * 0.17 + 1.0) * 0.26) * adrift)
+		transform = Transform3D(_home.basis * q, _home.origin + _home.basis * (pivot - q * pivot) + Vector3(sin(_t * 0.31) * 0.06, sin(_t * 0.27 + 2.0) * 0.07, sin(_t * 0.19) * 0.06) * adrift)
 	_blink -= d
 	var shut := clampf(float(LID[who]) + droop, -0.1, 1.0)
 	if _blink < 0.12:
@@ -143,9 +206,18 @@ func _process(dt: float) -> void:
 		var v := global_basis.inverse() * (p - l)
 		want = Vector2(clampf(atan2(-v.x, -v.z), -1.1, 1.1), clampf(atan2(v.y, Vector2(v.x, v.z).length()), -0.6, 0.6))
 	_turn = _turn.lerp(want, 1.0 - exp(-d * (9.0 if who == "nibs" else (1.2 if who == "gary" else 4.0))))
+	if neck != 0.0:
+		var nb := skel.find_bone("neck_01")
+		var np := skel.get_bone_global_pose(nb)
+		np.basis = Basis(Vector3.RIGHT, neck) * np.basis
+		skel.set_bone_global_pose(nb, np)
 	var pose := skel.get_bone_global_pose(_head)
+	if neck != 0.0:
+		pose.basis = Basis(Vector3.RIGHT, -neck * 0.9) * pose.basis
 	pose.basis = Basis(Vector3.UP, _turn.x * 0.75) * Basis(Vector3.RIGHT, -_turn.y * 0.75) * pose.basis
 	skel.set_bone_global_pose(_head, pose)
+	if shiver > 0.0:
+		skel.position = Vector3(randf() - 0.5, 0, randf() - 0.5) * shiver
 	for e in _eyes:
 		e.rotation = Vector3(-_turn.y * 0.5, _turn.x * 0.45, 0)
 	# the mouth follows the sounds

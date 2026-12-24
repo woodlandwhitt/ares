@@ -1,8 +1,87 @@
 #!/usr/bin/env python3
 """The spoken script. Run it to write game/data/lines.json. One line per row: id | who | channel | mood | text.
-channel: suit (inside the helmet, nobody else hears it), crew (the crew's radio), open (the open channel), pa (a ship speaker), tape."""
+channel: suit (inside the helmet, nobody else hears it), room (out loud, helmets off), tv (on the broadcast), crew (the crew's radio), open (the open channel), pa (a ship speaker), tape."""
 import json, os
 S = """
+# --- Cold open: Next Question ---------------------------------------------------------------------
+o01|spokes|tv|smooth|Good morning. In a time of division, this great nation needed a symbol of unity.
+o02|spokes|room|smooth|So we asked ourselves, what says hope more than seven remarkable animals, volunteering to represent Earth, in space?
+o03|spokes|room|smooth|The First Frontier Initiative is a goodwill mission for all mankind. And animalkind. Our lawyers asked me to say animalkind.
+o04|spokes|room|smooth|They have trained for this their entire lives. In one case, for almost a week.
+o05|spokes|room|smooth|The ship is the fastest ever built. It has been thoroughly tested, by which I mean, it exists.
+o06|spokes|room|smooth|There is no risk. There is a form, and the form says there is no risk.
+o07|spokes|room|smooth|And here is our communications officer. Buttons, is there anything you'd like to say to the people of Earth?
+o08|buttons|room|sleepy|Mm. Hello, Earth.
+o09|buttons|room|sleepy|Is this the bathroom?
+o10|buttons|room|sleepy|Five more minutes.
+o11|spokes|room|smooth|Wonderful. Wonderful. We have time for one question.
+o12|reporter|room|sharp|Is it true the crew wasn't given full mission details before signing on?
+o13|spokes|room|smooth|Next question.
+o15|nibs|room|whisper|Buttons. Buttons. You're asleep. You're doing it standing up. How are you doing that?
+o16|ares|room|whisper|Thumbs up, everybody. We practiced this.
+o17|kepler|room|whisper|That light is so pretty. I've been looking right at it.
+o18|reg|room|whisper|He has a good skeleton, that man. You can tell by the hands.
+o19|zebra|room|whisper|Did anybody else read page forty?
+o20|gary|room|slow|Is it lunch?
+# --- Chapter 1: Go for What Now ---------------------------------------------------------------------
+e01|kepler|room|dreamy|I want it on the record that I was told this capsule would be spacious.
+e02|zebra|room|flat|I want it on the record that page forty of our contract says, in the event of mission failure, all personnel are considered...
+e03|ares|room|patient|Zebra. Buddy. Nobody's reading page forty right now.
+e04|nibs|room|panic|I read page forty. I read all the pages. I read the pages that weren't in the binder, which is a smaller number of pages than I expected there to be.
+e05|gary|room|slow|We flying, or what?
+e06|reg|room|calm|I brought sedatives for turbulence. Also for whoever asks too many questions.
+e07|control|crew|control|Ares Actual, you are go for launch in T minus ten.
+e08|buttons|room|sleepy|Go for what now?
+e09|ares|room|bright|This is Ares Actual. The crew is ready to make history.
+e10|buttons|room|sleepy|Mm. History.
+e11|control|crew|control|Ten. Nine. Eight. Seven. Six. Five. Four. Three. Two. One.
+e12|nibs|room|scream|Helmet! Gloves! Boots! Other boots! Parachute! Will! Snacks! Second will!
+e13|ares|room|shout|This is fine! This is exactly how it felt in the simulator!
+e14|zebra|room|shout|We didn't have a simulator!
+e15|gary|room|slow|Yep.
+e16|kepler|room|awe|Look at that. We're really doing it.
+e17|zebra|room|hushed|Yeah. We are.
+e18|ares|room|bright|Look at us. Seven professionals.
+e19|reg|room|calm|Six. One of us fainted. I won't say who.
+e20|nibs|room|panic|It was me! I'm back!
+e21|nibs|room|afraid|Does anybody else hear the closet breathing?
+e22|buttons|room|sleepy|That's my stuff.
+e23|zebra|room|flat|How much stuff?
+e24|buttons|room|sleepy|I need it for work.
+e25|ares|room|bright|Why is it raining salad?
+e26|buttons|room|awake|It's eucalyptus. It's medicinal. Don't waste it.
+e27|zebra|room|sharp|It's in the vent. That's page twenty-two. It's in the vent!
+e28|ship|room|chime|Air circulation has stopped. Please breathe less.
+e29|gary|room|slow|Smells nice.
+e30|reg|room|calm|We have about four minutes of good air. The bad air is also fine, briefly.
+e31|nibs|room|panic|Which breaker? There are six breakers! I counted seven!
+e32|ship|room|chime|That was the coffee maker.
+e33|ship|room|chime|That was the other coffee maker.
+e34|ship|room|chime|Horn.
+e35|ship|room|chime|Air circulation restored. You may resume.
+e36|ares|room|bright|Nice work, Zebra. I loosened it for you.
+e37|zebra|room|flat|We smell like a cough drop.
+e38|reg|room|calm|It's in the suits now. We'll smell like this for the rest of our lives.
+e39|ares|room|bright|That's a long time!
+e40|reg|room|calm|Is it?
+e41|ares|room|brave|Mission Control, Ares Actual. Just wanted to say, thank you for this opportunity. We won't let you down.
+e42|ares|room|patient|Mission Control?
+e43|nibs|room|afraid|That's not the good kind of quiet. I know the good kind of quiet. This isn't it.
+e44|reg|room|calm|Could be a routine blackout.
+e45|zebra|room|sharp|There's no routine blackout in the flight plan. There's no anything in the flight plan past hour six.
+e46|gary|room|slow|Hey, uh. We got a problem.
+e47|ares|room|patient|Gary, we don't have time for...
+e48|gary|room|slow|No, I mean, actual problem. Look.
+e49|buttons|room|awake|Is that...
+e50|ares|room|shout|Brace!
+e51|nibs|room|scream|Brace!
+e54|ares|room|shout|Gary! The big lever! The red one!
+e55|gary|room|slow|I see it.
+e56|nibs|room|scream|Could you see it faster?
+e57|gary|room|slow|Nope.
+e53|gary|room|slow|Got it.
+e58|zebra|room|flat|Page twenty-two. Vent fault. Read it, do it, in that order.
+e59|zebra|room|flat|That's a breaker. Not the breaker. A breaker.
 # --- Chapter 2: That's a Win -----------------------------------------------------------------
 m01|ares|suit|dazed|Okay. Okay. Eyes open. That's step one. Nailed it.
 m02|ares|crew|bright|Everybody who's alive, say something reassuring.
@@ -130,7 +209,7 @@ L2|crewman|tape|tired|Day forty-four. Pruitt called me from the hold and asked m
 L3|crewman|tape|hushed|Day forty-six. We've stopped using the radio. We've stopped saying names. If you find this, don't play it out loud.
 """
 NAMES = {"ares": "ARES", "zebra": "ZEBRA", "nibs": "NIBS", "kepler": "KEPLER", "reg": "REG", "buttons": "BUTTONS", "gary": "GARY",
-	"human": "VOICE", "ship": "SHIP", "zebra_copy": "ZEBRA", "crewman": "RECORDING"}
+	"human": "VOICE", "ship": "SHIP", "zebra_copy": "ZEBRA", "crewman": "RECORDING", "spokes": "SPOKESPERSON", "reporter": "REPORTER", "control": "MISSION CONTROL"}
 out = {}
 for l in S.strip().splitlines():
 	if not l.strip() or l.startswith("#"): continue

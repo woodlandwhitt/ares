@@ -1,4 +1,620 @@
 {
+ "o01": {
+  "who": "spokes",
+  "name": "SPOKESPERSON",
+  "ch": "tv",
+  "mood": "smooth",
+  "text": "Good morning. In a time of division, this great nation needed a symbol of unity.",
+  "click": false
+ },
+ "o02": {
+  "who": "spokes",
+  "name": "SPOKESPERSON",
+  "ch": "room",
+  "mood": "smooth",
+  "text": "So we asked ourselves, what says hope more than seven remarkable animals, volunteering to represent Earth, in space?",
+  "click": false
+ },
+ "o03": {
+  "who": "spokes",
+  "name": "SPOKESPERSON",
+  "ch": "room",
+  "mood": "smooth",
+  "text": "The First Frontier Initiative is a goodwill mission for all mankind. And animalkind. Our lawyers asked me to say animalkind.",
+  "click": false
+ },
+ "o04": {
+  "who": "spokes",
+  "name": "SPOKESPERSON",
+  "ch": "room",
+  "mood": "smooth",
+  "text": "They have trained for this their entire lives. In one case, for almost a week.",
+  "click": false
+ },
+ "o05": {
+  "who": "spokes",
+  "name": "SPOKESPERSON",
+  "ch": "room",
+  "mood": "smooth",
+  "text": "The ship is the fastest ever built. It has been thoroughly tested, by which I mean, it exists.",
+  "click": false
+ },
+ "o06": {
+  "who": "spokes",
+  "name": "SPOKESPERSON",
+  "ch": "room",
+  "mood": "smooth",
+  "text": "There is no risk. There is a form, and the form says there is no risk.",
+  "click": false
+ },
+ "o07": {
+  "who": "spokes",
+  "name": "SPOKESPERSON",
+  "ch": "room",
+  "mood": "smooth",
+  "text": "And here is our communications officer. Buttons, is there anything you'd like to say to the people of Earth?",
+  "click": false
+ },
+ "o08": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "room",
+  "mood": "sleepy",
+  "text": "Mm. Hello, Earth.",
+  "click": false
+ },
+ "o09": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "room",
+  "mood": "sleepy",
+  "text": "Is this the bathroom?",
+  "click": false
+ },
+ "o10": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "room",
+  "mood": "sleepy",
+  "text": "Five more minutes.",
+  "click": false
+ },
+ "o11": {
+  "who": "spokes",
+  "name": "SPOKESPERSON",
+  "ch": "room",
+  "mood": "smooth",
+  "text": "Wonderful. Wonderful. We have time for one question.",
+  "click": false
+ },
+ "o12": {
+  "who": "reporter",
+  "name": "REPORTER",
+  "ch": "room",
+  "mood": "sharp",
+  "text": "Is it true the crew wasn't given full mission details before signing on?",
+  "click": false
+ },
+ "o13": {
+  "who": "spokes",
+  "name": "SPOKESPERSON",
+  "ch": "room",
+  "mood": "smooth",
+  "text": "Next question.",
+  "click": false
+ },
+ "o15": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "room",
+  "mood": "whisper",
+  "text": "Buttons. Buttons. You're asleep. You're doing it standing up. How are you doing that?",
+  "click": false
+ },
+ "o16": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "room",
+  "mood": "whisper",
+  "text": "Thumbs up, everybody. We practiced this.",
+  "click": false
+ },
+ "o17": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "room",
+  "mood": "whisper",
+  "text": "That light is so pretty. I've been looking right at it.",
+  "click": false
+ },
+ "o18": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "room",
+  "mood": "whisper",
+  "text": "He has a good skeleton, that man. You can tell by the hands.",
+  "click": false
+ },
+ "o19": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "room",
+  "mood": "whisper",
+  "text": "Did anybody else read page forty?",
+  "click": false
+ },
+ "o20": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "room",
+  "mood": "slow",
+  "text": "Is it lunch?",
+  "click": false
+ },
+ "e01": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "room",
+  "mood": "dreamy",
+  "text": "I want it on the record that I was told this capsule would be spacious.",
+  "click": false
+ },
+ "e02": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "room",
+  "mood": "flat",
+  "text": "I want it on the record that page forty of our contract says, in the event of mission failure, all personnel are considered...",
+  "click": false
+ },
+ "e03": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "room",
+  "mood": "patient",
+  "text": "Zebra. Buddy. Nobody's reading page forty right now.",
+  "click": false
+ },
+ "e04": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "room",
+  "mood": "panic",
+  "text": "I read page forty. I read all the pages. I read the pages that weren't in the binder, which is a smaller number of pages than I expected there to be.",
+  "click": false
+ },
+ "e05": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "room",
+  "mood": "slow",
+  "text": "We flying, or what?",
+  "click": false
+ },
+ "e06": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "room",
+  "mood": "calm",
+  "text": "I brought sedatives for turbulence. Also for whoever asks too many questions.",
+  "click": false
+ },
+ "e07": {
+  "who": "control",
+  "name": "MISSION CONTROL",
+  "ch": "crew",
+  "mood": "control",
+  "text": "Ares Actual, you are go for launch in T minus ten.",
+  "click": true
+ },
+ "e08": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "room",
+  "mood": "sleepy",
+  "text": "Go for what now?",
+  "click": false
+ },
+ "e09": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "room",
+  "mood": "bright",
+  "text": "This is Ares Actual. The crew is ready to make history.",
+  "click": false
+ },
+ "e10": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "room",
+  "mood": "sleepy",
+  "text": "Mm. History.",
+  "click": false
+ },
+ "e11": {
+  "who": "control",
+  "name": "MISSION CONTROL",
+  "ch": "crew",
+  "mood": "control",
+  "text": "Ten. Nine. Eight. Seven. Six. Five. Four. Three. Two. One.",
+  "click": true
+ },
+ "e12": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "room",
+  "mood": "scream",
+  "text": "Helmet! Gloves! Boots! Other boots! Parachute! Will! Snacks! Second will!",
+  "click": false
+ },
+ "e13": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "room",
+  "mood": "shout",
+  "text": "This is fine! This is exactly how it felt in the simulator!",
+  "click": false
+ },
+ "e14": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "room",
+  "mood": "shout",
+  "text": "We didn't have a simulator!",
+  "click": false
+ },
+ "e15": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "room",
+  "mood": "slow",
+  "text": "Yep.",
+  "click": false
+ },
+ "e16": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "room",
+  "mood": "awe",
+  "text": "Look at that. We're really doing it.",
+  "click": false
+ },
+ "e17": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "room",
+  "mood": "hushed",
+  "text": "Yeah. We are.",
+  "click": false
+ },
+ "e18": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "room",
+  "mood": "bright",
+  "text": "Look at us. Seven professionals.",
+  "click": false
+ },
+ "e19": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "room",
+  "mood": "calm",
+  "text": "Six. One of us fainted. I won't say who.",
+  "click": false
+ },
+ "e20": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "room",
+  "mood": "panic",
+  "text": "It was me! I'm back!",
+  "click": false
+ },
+ "e21": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "room",
+  "mood": "afraid",
+  "text": "Does anybody else hear the closet breathing?",
+  "click": false
+ },
+ "e22": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "room",
+  "mood": "sleepy",
+  "text": "That's my stuff.",
+  "click": false
+ },
+ "e23": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "room",
+  "mood": "flat",
+  "text": "How much stuff?",
+  "click": false
+ },
+ "e24": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "room",
+  "mood": "sleepy",
+  "text": "I need it for work.",
+  "click": false
+ },
+ "e25": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "room",
+  "mood": "bright",
+  "text": "Why is it raining salad?",
+  "click": false
+ },
+ "e26": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "room",
+  "mood": "awake",
+  "text": "It's eucalyptus. It's medicinal. Don't waste it.",
+  "click": false
+ },
+ "e27": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "room",
+  "mood": "sharp",
+  "text": "It's in the vent. That's page twenty-two. It's in the vent!",
+  "click": false
+ },
+ "e28": {
+  "who": "ship",
+  "name": "SHIP",
+  "ch": "room",
+  "mood": "chime",
+  "text": "Air circulation has stopped. Please breathe less.",
+  "click": false
+ },
+ "e29": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "room",
+  "mood": "slow",
+  "text": "Smells nice.",
+  "click": false
+ },
+ "e30": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "room",
+  "mood": "calm",
+  "text": "We have about four minutes of good air. The bad air is also fine, briefly.",
+  "click": false
+ },
+ "e31": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "room",
+  "mood": "panic",
+  "text": "Which breaker? There are six breakers! I counted seven!",
+  "click": false
+ },
+ "e32": {
+  "who": "ship",
+  "name": "SHIP",
+  "ch": "room",
+  "mood": "chime",
+  "text": "That was the coffee maker.",
+  "click": false
+ },
+ "e33": {
+  "who": "ship",
+  "name": "SHIP",
+  "ch": "room",
+  "mood": "chime",
+  "text": "That was the other coffee maker.",
+  "click": false
+ },
+ "e34": {
+  "who": "ship",
+  "name": "SHIP",
+  "ch": "room",
+  "mood": "chime",
+  "text": "Horn.",
+  "click": false
+ },
+ "e35": {
+  "who": "ship",
+  "name": "SHIP",
+  "ch": "room",
+  "mood": "chime",
+  "text": "Air circulation restored. You may resume.",
+  "click": false
+ },
+ "e36": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "room",
+  "mood": "bright",
+  "text": "Nice work, Zebra. I loosened it for you.",
+  "click": false
+ },
+ "e37": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "room",
+  "mood": "flat",
+  "text": "We smell like a cough drop.",
+  "click": false
+ },
+ "e38": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "room",
+  "mood": "calm",
+  "text": "It's in the suits now. We'll smell like this for the rest of our lives.",
+  "click": false
+ },
+ "e39": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "room",
+  "mood": "bright",
+  "text": "That's a long time!",
+  "click": false
+ },
+ "e40": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "room",
+  "mood": "calm",
+  "text": "Is it?",
+  "click": false
+ },
+ "e41": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "room",
+  "mood": "brave",
+  "text": "Mission Control, Ares Actual. Just wanted to say, thank you for this opportunity. We won't let you down.",
+  "click": false
+ },
+ "e42": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "room",
+  "mood": "patient",
+  "text": "Mission Control?",
+  "click": false
+ },
+ "e43": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "room",
+  "mood": "afraid",
+  "text": "That's not the good kind of quiet. I know the good kind of quiet. This isn't it.",
+  "click": false
+ },
+ "e44": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "room",
+  "mood": "calm",
+  "text": "Could be a routine blackout.",
+  "click": false
+ },
+ "e45": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "room",
+  "mood": "sharp",
+  "text": "There's no routine blackout in the flight plan. There's no anything in the flight plan past hour six.",
+  "click": false
+ },
+ "e46": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "room",
+  "mood": "slow",
+  "text": "Hey, uh. We got a problem.",
+  "click": false
+ },
+ "e47": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "room",
+  "mood": "patient",
+  "text": "Gary, we don't have time for...",
+  "click": false
+ },
+ "e48": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "room",
+  "mood": "slow",
+  "text": "No, I mean, actual problem. Look.",
+  "click": false
+ },
+ "e49": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "room",
+  "mood": "awake",
+  "text": "Is that...",
+  "click": false
+ },
+ "e50": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "room",
+  "mood": "shout",
+  "text": "Brace!",
+  "click": false
+ },
+ "e51": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "room",
+  "mood": "scream",
+  "text": "Brace!",
+  "click": false
+ },
+ "e54": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "room",
+  "mood": "shout",
+  "text": "Gary! The big lever! The red one!",
+  "click": false
+ },
+ "e55": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "room",
+  "mood": "slow",
+  "text": "I see it.",
+  "click": false
+ },
+ "e56": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "room",
+  "mood": "scream",
+  "text": "Could you see it faster?",
+  "click": false
+ },
+ "e57": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "room",
+  "mood": "slow",
+  "text": "Nope.",
+  "click": false
+ },
+ "e53": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "room",
+  "mood": "slow",
+  "text": "Got it.",
+  "click": false
+ },
+ "e58": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "room",
+  "mood": "flat",
+  "text": "Page twenty-two. Vent fault. Read it, do it, in that order.",
+  "click": false
+ },
+ "e59": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "room",
+  "mood": "flat",
+  "text": "That's a breaker. Not the breaker. A breaker.",
+  "click": false
+ },
  "m01": {
   "who": "ares",
   "name": "ARES",

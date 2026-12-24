@@ -102,8 +102,8 @@ func pause_now() -> void:
 	if get_tree().paused or over:
 		return
 	_pause = load("res://scripts/ui/pause.gd").new()
-	hud.add_child(_pause)
 	_pause.level = self
+	hud.add_child(_pause)
 
 ## No violence is shown. It goes dark, and it says the last thing you said, in your voice.
 func caught(_by: Node) -> void:

@@ -24,6 +24,10 @@ D.NAMED = {
 	"crewman": [{"am_liam": 0.5, "am_adam": 0.5}, 0.92, 0.97, "highpass=f=260,lowpass=f=3400,acrusher=bits=11:mix=0.1,vibrato=f=0.9:d=0.035"],
 	"ship": [{"af_alloy": 0.5, "af_sarah": 0.5}, 1.0, 1.04, "equalizer=f=1800:t=q:w=1:g=2.5"],
 }
+D.NAMED.update({
+	"spokes": [{"am_michael": 0.35, "am_eric": 0.35, "am_liam": 0.3}, 1.0, 0.96, "equalizer=f=160:t=q:w=1:g=2.5,equalizer=f=3400:t=q:w=1.2:g=2"],
+	"reporter": [{"af_nova": 0.6, "bf_emma": 0.4}, 1.06, 1.0, ""],
+	"control": [{"am_echo": 0.55, "am_onyx": 0.45}, 1.04, 0.97, ""]})
 D.NAMED["zebra_copy"] = D.NAMED["zebra"]
 # pace, whose way of speaking is borrowed (a woman's, a man's), how much, a filter  |  width of the tune, lean, fall, how long it waits
 M = {
@@ -46,11 +50,15 @@ M = {
 	"shout": ([1.02, "af_bella", "am_fenrir", 0.75, "volume=1.25,acompressor=threshold=-20dB:ratio=4"], (1.5, 2.2, 0.4, 0.8)),
 	"plea": ([0.86, "af_nicole", "am_puck", 0.3, ""], (1.1, 1.2, 0.8, 1.8)),
 	"chime": ([1.02, "af_bella", "am_puck", 0.35, ""], (1.35, 1.2, 1.1, 1.1)),
+	"smooth": ([0.96, "af_bella", "am_puck", 0.12, ""], (1.3, 1.5, 1.7, 1.25)),
+	"whisper": ([0.96, "af_nicole", "am_puck", 0.4, "volume=0.7"], (0.95, 1.0, 0.8, 0.9)),
+	"scream": ([1.2, "af_bella", "am_fenrir", 0.85, "volume=1.3,acompressor=threshold=-20dB:ratio=5"], (1.7, 2.4, -0.4, 0.45)),
+	"control": ([1.05, "af_kore", "am_echo", 0.0, ""], (0.85, 0.7, 1.0, 0.8)),
 	"tired": ([0.9, "af_heart", "am_michael", 0.1, "volume=0.9"], (0.8, 0.7, 2.2, 1.4)),
 }
 for k, (a, b) in M.items():
 	D.MOODS[k] = a; D.PLAY[k] = b
-LEAD = {"m10": 1.3, "m26": 1.2, "m28": 2.6, "t5": 1.6, "r5": 1.8}         # Gary takes his time
+LEAD = {"o20": 1.4, "e05": 0.9, "e15": 1.2, "e29": 1.5, "e46": 0.4, "e55": 0.9, "e57": 1.3, "e53": 0.1, "m10": 1.3, "m26": 1.2, "m28": 2.6, "t5": 1.6, "r5": 1.8}         # Gary takes his time
 RUN = {"mood": "calm"}
 D.mood = lambda t: RUN["mood"]
 D.focus.__globals__["SMALL"] |= {"commander", "everybody"}
@@ -93,12 +101,21 @@ def master(a, chain, out):
 		"-ac", "1", "-ar", str(R), "-c:a", "libvorbis", "-q:a", "5", out], input=a.astype(np.float32).tobytes())
 	assert p.returncode == 0, out
 
+def count_down(l):
+	"""One number a second, as they do."""
+	out = np.zeros(int(R * 10.4), np.float32); al = []
+	for k, w in enumerate(l["text"].replace(".", "").split()):
+		RUN["mood"] = l["mood"]; a, g, _, _ = D.record(l["who"], w + "."); n = min(len(a), int(R * .95)); out[k * R:k * R + n] += a[:n]; al += [(c, d) for c, d in g] + [("$", max(0.0, 1 - sum(d for _, d in g)))]
+	return out, al
+
 def work(job):
 	i, l = job
 	out = os.path.join(GAME, "voice", i + ".ogg")
 	rng = np.random.default_rng(abs(hash(i)) % 2 ** 31 if False else int.from_bytes(i.encode(), "big") % 2 ** 31)
 	RUN["mood"] = l["mood"]
-	a, align, _, chain = D.record(l["who"], l["text"].strip("."))if l["who"] == "gary" else D.record(l["who"], l["text"])
+	if i == "e11":
+		a, align = count_down(l); master(a, [], out); return i, D.mouth(align, l["mood"])
+	a, align, _, chain = D.record(l["who"], l["text"])
 	scale = sum(d for _, d in align) / (len(a) / R)      # the times are after any change of pitch; the samples are before
 	raw = [(c, d / scale) for c, d in align]
 	if l["who"] == "zebra_copy":
