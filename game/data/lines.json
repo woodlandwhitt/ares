@@ -4663,6 +4663,678 @@
   "text": "Kepler wants the lamp down.",
   "click": false
  },
+ "q01": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "room",
+  "mood": "hushed",
+  "text": "Okay. Helmets together, everybody. If they're touching, we can talk, and none of it goes on the air.",
+  "click": false
+ },
+ "q02": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "room",
+  "mood": "flat",
+  "text": "Page sixty-one. It's filed under dancing.",
+  "click": false
+ },
+ "q03": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "room",
+  "mood": "hushed",
+  "text": "Reg. There's a door. I need somebody who isn't bothered by what's behind doors.",
+  "click": false
+ },
+ "q04": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "room",
+  "mood": "calm",
+  "text": "I'm very rarely bothered.",
+  "click": false
+ },
+ "q05": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "room",
+  "mood": "whisper",
+  "text": "If you see something, don't tell me. Tell Zebra. Zebra can write it down where I can't see it.",
+  "click": false
+ },
+ "q06": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "room",
+  "mood": "dreamy",
+  "text": "If you see something nice, tell me.",
+  "click": false
+ },
+ "q07": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "room",
+  "mood": "sleepy",
+  "text": "Mm. Whose head is this?",
+  "click": false
+ },
+ "q08": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "room",
+  "mood": "slow",
+  "text": "Take your time.",
+  "click": false
+ },
+ "q09": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "room",
+  "mood": "flat",
+  "text": "There's another ship on the drawings. A small one, for leaving in. It's on the far side of this one.",
+  "click": false
+ },
+ "q10": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "suit",
+  "mood": "calm",
+  "text": "The needle's gone up. That can't be right.",
+  "click": false
+ },
+ "q11": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "suit",
+  "mood": "hushed",
+  "text": "There's air in here.",
+  "click": false
+ },
+ "q12": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "suit",
+  "mood": "calm",
+  "text": "Thirty years old, and nobody's used it.",
+  "click": false
+ },
+ "q13": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "suit",
+  "mood": "hushed",
+  "text": "I haven't had the room since Earth.",
+  "click": false
+ },
+ "q14": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "suit",
+  "mood": "glad",
+  "text": "Oh.",
+  "click": false
+ },
+ "q15": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "suit",
+  "mood": "glad",
+  "text": "Oh, there you are.",
+  "click": false
+ },
+ "q16": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "suit",
+  "mood": "calm",
+  "text": "People ask what vultures are for. It's this.",
+  "click": false
+ },
+ "q17": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "suit",
+  "mood": "glad",
+  "text": "Ha!",
+  "click": false
+ },
+ "q18": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "suit",
+  "mood": "calm",
+  "text": "An interesting bone. It's a rock.",
+  "click": false
+ },
+ "q19": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "suit",
+  "mood": "calm",
+  "text": "A rock. A good one.",
+  "click": false
+ },
+ "q20": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "suit",
+  "mood": "calm",
+  "text": "Also a rock.",
+  "click": false
+ },
+ "q21": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "suit",
+  "mood": "calm",
+  "text": "I have high hopes for this one. No. Rock.",
+  "click": false
+ },
+ "q22": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "suit",
+  "mood": "calm",
+  "text": "Eleven rocks. I'm keeping all of them.",
+  "click": false
+ },
+ "q23": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "suit",
+  "mood": "hushed",
+  "text": "This one isn't a rock. It's a bird. They'd brought a bird with them.",
+  "click": false
+ },
+ "q24": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "suit",
+  "mood": "hushed",
+  "text": "Hello, small one. You'd have liked it in here.",
+  "click": false
+ },
+ "q25": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "suit",
+  "mood": "calm",
+  "text": "There's a ship on the other side, standing up. That's the one for leaving in.",
+  "click": false
+ },
+ "q26": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "suit",
+  "mood": "hushed",
+  "text": "There's somebody talking. Under the floor.",
+  "click": false
+ },
+ "q27": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "suit",
+  "mood": "calm",
+  "text": "No air down there. That's a pity. I was only just getting started.",
+  "click": false
+ },
+ "q28": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "suit",
+  "mood": "hushed",
+  "text": "So this is where they walk to.",
+  "click": false
+ },
+ "q29": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "suit",
+  "mood": "hushed",
+  "text": "Six helmets. All facing one another.",
+  "click": false
+ },
+ "q30": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "suit",
+  "mood": "calm",
+  "text": "They're not all talking at once. They're taking turns.",
+  "click": false
+ },
+ "q31": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "suit",
+  "mood": "hushed",
+  "text": "Every question's got an answer. It's gone through everything they ever said, and found them all answers.",
+  "click": false
+ },
+ "q32": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "suit",
+  "mood": "hushed",
+  "text": "All but the last one.",
+  "click": false
+ },
+ "q33": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "suit",
+  "mood": "hushed",
+  "text": "That's the call. That's where it got the words. She was talking to her children.",
+  "click": false
+ },
+ "q34": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "suit",
+  "mood": "hushed",
+  "text": "Six people stopped talking, all at once. So it came to find out why.",
+  "click": false
+ },
+ "q35": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "suit",
+  "mood": "hushed",
+  "text": "It opened them up. Very carefully. It was looking for where the voices were kept.",
+  "click": false
+ },
+ "q36": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "suit",
+  "mood": "hushed",
+  "text": "And it couldn't find them. So it kept the ones it had.",
+  "click": false
+ },
+ "q37": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "suit",
+  "mood": "calm",
+  "text": "It isn't cruel. It just can't bear it when nobody answers.",
+  "click": false
+ },
+ "q38": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "suit",
+  "mood": "hushed",
+  "text": "It's laid more places. Three. Four. Six more.",
+  "click": false
+ },
+ "q39": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "suit",
+  "mood": "hushed",
+  "text": "One of them's very tall. One of them's on a box.",
+  "click": false
+ },
+ "q40": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "suit",
+  "mood": "calm",
+  "text": "Six more. But there are seven of us.",
+  "click": false
+ },
+ "q41": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "hushed",
+  "text": "Reg. It's been nine minutes. Say something.",
+  "click": true
+ },
+ "q42": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "suit",
+  "mood": "hushed",
+  "text": "They've stopped. They're all facing the ladder. That's where he's standing.",
+  "click": false
+ },
+ "q43": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "crew",
+  "mood": "calm",
+  "text": "I'm here, Commander. I've found out where they go.",
+  "click": true
+ },
+ "q44": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "crew",
+  "mood": "calm",
+  "text": "There's a sort of a tunnel. It plays them old voices, so they never stop walking. It put their helmets in a ring, so they could talk to one another.",
+  "click": true
+ },
+ "q45": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "crew",
+  "mood": "calm",
+  "text": "It opened up the first crew to find out where the voices went. It has laid six more places. They're for us.",
+  "click": true
+ },
+ "q46": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "afraid",
+  "text": "Reg, get out of there. That's an order. That's a real one.",
+  "click": true
+ },
+ "q47": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "crew",
+  "mood": "calm",
+  "text": "One more thing. It isn't angry. I'd like somebody to know that. It's the loneliest thing I ever saw, and it's only ever been talked at.",
+  "click": true
+ },
+ "q48": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "crew",
+  "mood": "calm",
+  "text": "Rocks, Commander. Very interesting ones. Do stop calling.",
+  "click": true
+ },
+ "q49": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "crew",
+  "mood": "calm",
+  "text": "I'm coming up.",
+  "click": true
+ },
+ "q50": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "suit",
+  "mood": "hushed",
+  "text": "It's quite all right. They only want to hear it.",
+  "click": false
+ },
+ "q51": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "suit",
+  "mood": "calm",
+  "text": "Three knocks. That's yes.",
+  "click": false
+ },
+ "q52": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "room",
+  "mood": "flat",
+  "text": "That's a tunnel two hundred and forty feet long, and all of them are in it. And the other ship's at the far end.",
+  "click": false
+ },
+ "q53": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "room",
+  "mood": "flat",
+  "text": "It can't hear a wire. If somebody takes one across, we can talk all we like, and none of it's on the air.",
+  "click": false
+ },
+ "q54": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "room",
+  "mood": "brave",
+  "text": "I'll go. I'm the commander.",
+  "click": false
+ },
+ "q55": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "room",
+  "mood": "calm",
+  "text": "It's laid a place for you, Commander.",
+  "click": false
+ },
+ "q56": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "room",
+  "mood": "flat",
+  "text": "Reg said there were six places. One of them's yours.",
+  "click": false
+ },
+ "q57": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "room",
+  "mood": "slow",
+  "text": "Not for me, though.",
+  "click": false
+ },
+ "q58": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "room",
+  "mood": "quiet",
+  "text": "What?",
+  "click": false
+ },
+ "q59": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "room",
+  "mood": "slow",
+  "text": "Six places. It doesn't know I'm here. By the time I've said anything, everybody's stopped listening.",
+  "click": false
+ },
+ "q60": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "room",
+  "mood": "quiet",
+  "text": "Then nobody talks. Not one word, not from any of us, till Gary's all the way across.",
+  "click": false
+ },
+ "q61": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "room",
+  "mood": "dreamy",
+  "text": "Not even good luck?",
+  "click": false
+ },
+ "q62": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "room",
+  "mood": "awake",
+  "text": "Not even good luck?",
+  "click": false
+ },
+ "q63": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "room",
+  "mood": "quiet",
+  "text": "Not even good luck.",
+  "click": false
+ },
+ "q64": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "suit",
+  "mood": "slow",
+  "text": "Okay.",
+  "click": false
+ },
+ "q65": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "suit",
+  "mood": "slow",
+  "text": "Night.",
+  "click": false
+ },
+ "q66": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "suit",
+  "mood": "slow",
+  "text": "Excuse me.",
+  "click": false
+ },
+ "q67": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "suit",
+  "mood": "slow",
+  "text": "Nobody's sitting there.",
+  "click": false
+ },
+ "q68": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "room",
+  "mood": "quiet",
+  "text": "Gary? It's Ares. This is the wire. Are you there?",
+  "click": false
+ },
+ "q69": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "room",
+  "mood": "slow",
+  "text": "Yep.",
+  "click": false
+ },
+ "q70": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "room",
+  "mood": "glad",
+  "text": "He's there! He's across! Gary's across!",
+  "click": false
+ },
+ "q71": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "room",
+  "mood": "awe",
+  "text": "Oh. It's standing up. It's just been standing there, all this time.",
+  "click": false
+ },
+ "q72": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "room",
+  "mood": "flat",
+  "text": "Page forty's in the door. There's another word on it.",
+  "click": false
+ },
+ "q73": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "room",
+  "mood": "calm",
+  "text": "That's the nicest thing I've ever heard anybody say to a dead man.",
+  "click": false
+ },
+ "q74": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "room",
+  "mood": "slow",
+  "text": "He asked.",
+  "click": false
+ },
+ "q75": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "suit",
+  "mood": "hushed",
+  "text": "They're coming this way. All of them.",
+  "click": false
+ },
+ "q76": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "suit",
+  "mood": "hushed",
+  "text": "Quiet now. They don't know I'm here until I say so.",
+  "click": false
+ },
+ "q77": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "room",
+  "mood": "awake",
+  "text": "What did you find?",
+  "click": false
+ },
+ "q78": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "room",
+  "mood": "calm",
+  "text": "Rocks. And I lied to the Commander about the rocks.",
+  "click": false
+ },
+ "six1": {
+  "who": "crewman",
+  "name": "HALE",
+  "ch": "tape",
+  "mood": "tired",
+  "text": "Lights out. Goodnight, Marsh. Goodnight, Pruitt. Goodnight, everybody. Somebody say it back.",
+  "click": false
+ },
+ "six2": {
+  "who": "marsh",
+  "name": "MARSH",
+  "ch": "tape",
+  "mood": "bright",
+  "text": "Is this on? Dinner's at seven. Who's got the good spoon? I know one of you's got it. Goodnight, then.",
+  "click": false
+ },
+ "six3": {
+  "who": "pruitt",
+  "name": "PRUITT",
+  "ch": "tape",
+  "mood": "calm",
+  "text": "This is Pruitt. All's well. It's your move, Delacroix. It's been your move since Tuesday.",
+  "click": false
+ },
+ "six4": {
+  "who": "delacroix",
+  "name": "DELACROIX",
+  "ch": "tape",
+  "mood": "bright",
+  "text": "I've got it. I've got the good spoon. Don't tell Marsh. I'm in the hold, if anybody wants me.",
+  "click": false
+ },
+ "six5": {
+  "who": "okafor",
+  "name": "OKAFOR",
+  "ch": "tape",
+  "mood": "quiet",
+  "text": "We're all in here. Come and sit down. I saved you a chair.",
+  "click": false
+ },
+ "six6": {
+  "who": "human",
+  "name": "LINDQVIST",
+  "ch": "tape",
+  "mood": "glad",
+  "text": "Hello? Is anyone there? It's me! Please put your brother on. We can hear you. We can hear you both, singing. No, don't go. I've got two more minutes.",
+  "click": false
+ },
  "y1": {
   "who": "okafor",
   "name": "RECORDING",
@@ -4837,5 +5509,176 @@
   "text": "It's me. I'm still talking.",
   "click": false,
   "cut_from": "n99"
+ },
+ "ring1": {
+  "who": "marsh",
+  "name": "MARSH",
+  "ch": "pa",
+  "mood": "cut",
+  "text": "Who's got the good spoon?",
+  "click": false,
+  "cut_from": "six2"
+ },
+ "ring2": {
+  "who": "delacroix",
+  "name": "DELACROIX",
+  "ch": "pa",
+  "mood": "cut",
+  "text": "I've got it.",
+  "click": false,
+  "cut_from": "six4"
+ },
+ "ring3": {
+  "who": "pruitt",
+  "name": "PRUITT",
+  "ch": "pa",
+  "mood": "cut",
+  "text": "It's your move, Delacroix.",
+  "click": false,
+  "cut_from": "six3"
+ },
+ "ring4": {
+  "who": "delacroix",
+  "name": "DELACROIX",
+  "ch": "pa",
+  "mood": "cut",
+  "text": "I'm in the hold, if anybody wants me.",
+  "click": false,
+  "cut_from": "six4"
+ },
+ "ring5": {
+  "who": "human",
+  "name": "LINDQVIST",
+  "ch": "pa",
+  "mood": "cut",
+  "text": "Is anyone there?",
+  "click": false,
+  "cut_from": "six6"
+ },
+ "ring6": {
+  "who": "okafor",
+  "name": "OKAFOR",
+  "ch": "pa",
+  "mood": "cut",
+  "text": "We're all in here.",
+  "click": false,
+  "cut_from": "six5"
+ },
+ "ring7": {
+  "who": "okafor",
+  "name": "OKAFOR",
+  "ch": "pa",
+  "mood": "cut",
+  "text": "Come and sit down.",
+  "click": false,
+  "cut_from": "six5"
+ },
+ "ring8": {
+  "who": "crewman",
+  "name": "HALE",
+  "ch": "pa",
+  "mood": "cut",
+  "text": "Goodnight, everybody.",
+  "click": false,
+  "cut_from": "six1"
+ },
+ "ring9": {
+  "who": "marsh",
+  "name": "MARSH",
+  "ch": "pa",
+  "mood": "cut",
+  "text": "Goodnight, then.",
+  "click": false,
+  "cut_from": "six2"
+ },
+ "ring10": {
+  "who": "crewman",
+  "name": "HALE",
+  "ch": "pa",
+  "mood": "cut",
+  "text": "Somebody say it back.",
+  "click": false,
+  "cut_from": "six1"
+ },
+ "ring11": {
+  "who": "human",
+  "name": "LINDQVIST",
+  "ch": "pa",
+  "mood": "cut",
+  "text": "We can hear you both, singing.",
+  "click": false,
+  "cut_from": "six6"
+ },
+ "ring12": {
+  "who": "pruitt",
+  "name": "PRUITT",
+  "ch": "pa",
+  "mood": "cut",
+  "text": "All's well.",
+  "click": false,
+  "cut_from": "six3"
+ },
+ "ring13": {
+  "who": "ares_copy",
+  "name": "ARES",
+  "ch": "pa",
+  "mood": "cut",
+  "text": "You're doing great.",
+  "click": false,
+  "cut_from": "j39"
+ },
+ "ring14": {
+  "who": "zebra_copy",
+  "name": "ZEBRA",
+  "ch": "pa",
+  "mood": "cut",
+  "text": "I want it on the record.",
+  "click": false,
+  "cut_from": "e02"
+ },
+ "ring15": {
+  "who": "buttons_copy",
+  "name": "BUTTONS",
+  "ch": "pa",
+  "mood": "cut",
+  "text": "Five more minutes.",
+  "click": false,
+  "cut_from": "o10"
+ },
+ "ring16": {
+  "who": "reg_copy",
+  "name": "REG",
+  "ch": "pa",
+  "mood": "cut",
+  "text": "We have a spare.",
+  "click": false,
+  "cut_from": "u29"
+ },
+ "ring17": {
+  "who": "reg_copy",
+  "name": "REG",
+  "ch": "pa",
+  "mood": "cut",
+  "text": "I'm coming up.",
+  "click": false,
+  "cut_from": "q49"
+ },
+ "ring18": {
+  "who": "gary_copy",
+  "name": "GARY",
+  "ch": "pa",
+  "mood": "cut",
+  "text": "Night.",
+  "click": false,
+  "cut_from": "q65"
+ },
+ "ring19": {
+  "who": "ares_copy",
+  "name": "ARES",
+  "ch": "pa",
+  "mood": "cut",
+  "text": "Say something.",
+  "click": false,
+  "cut_from": "q41"
  }
 }

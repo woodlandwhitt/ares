@@ -261,7 +261,10 @@ func set_(cam: Camera3D, x: Array) -> void:
 			c.queue_free()
 	var b := Baked.new()
 	add_child(b)
-	b.setup(x[0], 0.0, Color(1.0, 0.86, 0.68), 2.0 if x[0] == "cabin" else 1.3)
+	b.setup(x[0], 1.0 if x[0] in ["hall", "tube", "quarters"] else 0.0, Color(1.0, 0.86, 0.68), {"cabin": 2.0, "hall": 7.0, "tube": 7.0, "quarters": 5.5}.get(x[0], 1.3), Baked.WRECK if x[0] in ["hall", "tube", "quarters"] else Baked.TINS)
+	if x[0] in ["hall", "tube"]:
+		for i in range(1, 4):
+			cam.set_meta("wide", true)
 	b.lights(x[0])
 	b.set_power(float(x[1]))
 	var sp := Space.new()

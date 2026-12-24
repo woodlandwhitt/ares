@@ -595,6 +595,91 @@ n120|buttons|suit|sleepy|Ares never talks when he's wearing the hand.
 n121|buttons|suit|sleepy|Zebra will stop at ten. Not before.
 n122|buttons|suit|sleepy|Reg can't count and talk.
 n123|buttons|suit|sleepy|Kepler wants the lamp down.
+# --- Chapter 7: Interesting Bones -----------------------------------------------------------------------
+q01|ares|room|hushed|Okay. Helmets together, everybody. If they're touching, we can talk, and none of it goes on the air.
+q02|zebra|room|flat|Page sixty-one. It's filed under dancing.
+q03|ares|room|hushed|Reg. There's a door. I need somebody who isn't bothered by what's behind doors.
+q04|reg|room|calm|I'm very rarely bothered.
+q05|nibs|room|whisper|If you see something, don't tell me. Tell Zebra. Zebra can write it down where I can't see it.
+q06|kepler|room|dreamy|If you see something nice, tell me.
+q07|buttons|room|sleepy|Mm. Whose head is this?
+q08|gary|room|slow|Take your time.
+q09|zebra|room|flat|There's another ship on the drawings. A small one, for leaving in. It's on the far side of this one.
+q10|reg|suit|calm|The needle's gone up. That can't be right.
+q11|reg|suit|hushed|There's air in here.
+q12|reg|suit|calm|Thirty years old, and nobody's used it.
+q13|reg|suit|hushed|I haven't had the room since Earth.
+q14|reg|suit|glad|Oh.
+q15|reg|suit|glad|Oh, there you are.
+q16|reg|suit|calm|People ask what vultures are for. It's this.
+q17|reg|suit|glad|Ha!
+q18|reg|suit|calm|An interesting bone. It's a rock.
+q19|reg|suit|calm|A rock. A good one.
+q20|reg|suit|calm|Also a rock.
+q21|reg|suit|calm|I have high hopes for this one. No. Rock.
+q22|reg|suit|calm|Eleven rocks. I'm keeping all of them.
+q23|reg|suit|hushed|This one isn't a rock. It's a bird. They'd brought a bird with them.
+q24|reg|suit|hushed|Hello, small one. You'd have liked it in here.
+q25|reg|suit|calm|There's a ship on the other side, standing up. That's the one for leaving in.
+q26|reg|suit|hushed|There's somebody talking. Under the floor.
+q27|reg|suit|calm|No air down there. That's a pity. I was only just getting started.
+q28|reg|suit|hushed|So this is where they walk to.
+q29|reg|suit|hushed|Six helmets. All facing one another.
+q30|reg|suit|calm|They're not all talking at once. They're taking turns.
+q31|reg|suit|hushed|Every question's got an answer. It's gone through everything they ever said, and found them all answers.
+q32|reg|suit|hushed|All but the last one.
+q33|reg|suit|hushed|That's the call. That's where it got the words. She was talking to her children.
+q34|reg|suit|hushed|Six people stopped talking, all at once. So it came to find out why.
+q35|reg|suit|hushed|It opened them up. Very carefully. It was looking for where the voices were kept.
+q36|reg|suit|hushed|And it couldn't find them. So it kept the ones it had.
+q37|reg|suit|calm|It isn't cruel. It just can't bear it when nobody answers.
+q38|reg|suit|hushed|It's laid more places. Three. Four. Six more.
+q39|reg|suit|hushed|One of them's very tall. One of them's on a box.
+q40|reg|suit|calm|Six more. But there are seven of us.
+q41|ares|crew|hushed|Reg. It's been nine minutes. Say something.
+q42|reg|suit|hushed|They've stopped. They're all facing the ladder. That's where he's standing.
+q43|reg|crew|calm|I'm here, Commander. I've found out where they go.
+q44|reg|crew|calm|There's a sort of a tunnel. It plays them old voices, so they never stop walking. It put their helmets in a ring, so they could talk to one another.
+q45|reg|crew|calm|It opened up the first crew to find out where the voices went. It has laid six more places. They're for us.
+q46|ares|crew|afraid|Reg, get out of there. That's an order. That's a real one.
+q47|reg|crew|calm|One more thing. It isn't angry. I'd like somebody to know that. It's the loneliest thing I ever saw, and it's only ever been talked at.
+q48|reg|crew|calm|Rocks, Commander. Very interesting ones. Do stop calling.
+q49|reg|crew|calm|I'm coming up.
+q50|reg|suit|hushed|It's quite all right. They only want to hear it.
+q51|reg|suit|calm|Three knocks. That's yes.
+q52|zebra|room|flat|That's a tunnel two hundred and forty feet long, and all of them are in it. And the other ship's at the far end.
+q53|zebra|room|flat|It can't hear a wire. If somebody takes one across, we can talk all we like, and none of it's on the air.
+q54|ares|room|brave|I'll go. I'm the commander.
+q55|reg|room|calm|It's laid a place for you, Commander.
+q56|zebra|room|flat|Reg said there were six places. One of them's yours.
+q57|gary|room|slow|Not for me, though.
+q58|ares|room|quiet|What?
+q59|gary|room|slow|Six places. It doesn't know I'm here. By the time I've said anything, everybody's stopped listening.
+q60|ares|room|quiet|Then nobody talks. Not one word, not from any of us, till Gary's all the way across.
+q61|kepler|room|dreamy|Not even good luck?
+q62|buttons|room|awake|Not even good luck?
+q63|ares|room|quiet|Not even good luck.
+q64|gary|suit|slow|Okay.
+q65|gary|suit|slow|Night.
+q66|gary|suit|slow|Excuse me.
+q67|gary|suit|slow|Nobody's sitting there.
+q68|ares|room|quiet|Gary? It's Ares. This is the wire. Are you there?
+q69|gary|room|slow|Yep.
+q70|ares|room|glad|He's there! He's across! Gary's across!
+q71|kepler|room|awe|Oh. It's standing up. It's just been standing there, all this time.
+q72|zebra|room|flat|Page forty's in the door. There's another word on it.
+q73|reg|room|calm|That's the nicest thing I've ever heard anybody say to a dead man.
+q74|gary|room|slow|He asked.
+q75|reg|suit|hushed|They're coming this way. All of them.
+q76|reg|suit|hushed|Quiet now. They don't know I'm here until I say so.
+q77|buttons|room|awake|What did you find?
+q78|reg|room|calm|Rocks. And I lied to the Commander about the rocks.
+six1|crewman|tape|tired|Lights out. Goodnight, Marsh. Goodnight, Pruitt. Goodnight, everybody. Somebody say it back.
+six2|marsh|tape|bright|Is this on? Dinner's at seven. Who's got the good spoon? I know one of you's got it. Goodnight, then.
+six3|pruitt|tape|calm|This is Pruitt. All's well. It's your move, Delacroix. It's been your move since Tuesday.
+six4|delacroix|tape|bright|I've got it. I've got the good spoon. Don't tell Marsh. I'm in the hold, if anybody wants me.
+six5|okafor|tape|quiet|We're all in here. Come and sit down. I saved you a chair.
+six6|human|tape|glad|Hello? Is anyone there? It's me! Please put your brother on. We can hear you. We can hear you both, singing. No, don't go. I've got two more minutes.
 y1|okafor|tape|tired|Day thirty-one. Marsh rigged the outer door so it takes three of us to open it. So that none of us can be talked into it.
 y2|okafor|tape|hushed|Day fifty-two. We're all in here. All six. So please, whatever it says, whoever it sounds like. We're in here.
 L1|crewman|tape|tired|Day forty. Somebody keeps leaving the channel open. Everyone says it isn't them. It's a small ship. It's one of us.
@@ -602,19 +687,27 @@ L2|crewman|tape|tired|Day forty-four. Pruitt called me from the hold and asked m
 L3|crewman|tape|hushed|Day forty-six. We've stopped using the radio. We've stopped saying names. If you find this, don't play it out loud.
 """
 NAMES = {"ares": "ARES", "zebra": "ZEBRA", "nibs": "NIBS", "kepler": "KEPLER", "reg": "REG", "buttons": "BUTTONS", "gary": "GARY",
-	"human": "VOICE", "ship": "SHIP", "zebra_copy": "ZEBRA", "crewman": "RECORDING", "okafor": "RECORDING", "spokes": "SPOKESPERSON", "reporter": "REPORTER", "control": "MISSION CONTROL"}
+	"human": "VOICE", "ship": "SHIP", "zebra_copy": "ZEBRA", "crewman": "RECORDING", "okafor": "RECORDING", "marsh": "RECORDING", "pruitt": "RECORDING", "delacroix": "RECORDING", "spokes": "SPOKESPERSON", "reporter": "REPORTER", "control": "MISSION CONTROL"}
+WHOSE = {"six1": "HALE", "six2": "MARSH", "six3": "PRUITT", "six4": "DELACROIX", "six5": "OKAFOR", "six6": "LINDQVIST"}      # these six are signed
 out = {}
 for l in S.strip().splitlines():
 	if not l.strip() or l.startswith("#"): continue
 	i, who, ch, mood, text = l.split("|", 4)
 	assert i not in out, i
-	out[i] = {"who": who, "name": NAMES[who], "ch": ch, "mood": mood, "text": text, "click": who not in ("human", "zebra_copy") and ch in ("crew", "open", "pa") and who != "ship"}
+	out[i] = {"who": who, "name": WHOSE.get(i, NAMES[who]), "ch": ch, "mood": mood, "text": text, "click": who not in ("human", "zebra_copy") and ch in ("crew", "open", "pa") and who != "ship"}
 # what the radio says back: pieces of lines the crew has already said, cut out of the recordings themselves
 for i, who, name, text, src in [("x1", "ares_copy", "ARES", "We are... afraid.", "m33"), ("x2", "ares_copy", "ARES", "This is Ares Actual.", "m33"), ("x3", "okafor_copy", "VOICE", "All six.", "y2"), ("x4", "zebra_copy", "ZEBRA", "What do you want?", "g87"),
 	("x5", "ares_copy", "ARES", "Kepler. Keep left. Keep left.", "j43"), ("x6", "ares_copy", "ARES", "Right. You're doing great. Keep going.", "j75"), ("x7", "ares_copy", "ARES", "I can't see you. I'm worried. Come home.", "j77"),
 	("x8", "ares_copy", "ARES", "Left. Left. You're doing great.", "j79"), ("x9", "kepler_copy", "KEPLER", "I'm okay.", "j41"),
 	("x10", "ares_copy", "ARES", "It's Ares. Open the door.", "n17"), ("x11", "kepler_copy", "KEPLER", "I'm okay. I can see camp. I'm okay.", "j47"), ("x12", "nibs_copy", "NIBS", "It's me. Everything's fine. Open the door.", "n99"),
-	("x13", "nibs_copy", "NIBS", "Good night, everybody.", "n99"), ("x14", "ares_copy", "ARES", "Open the door, and just stand in it.", "n17"), ("x15", "nibs_copy", "NIBS", "It's me. I'm still talking.", "n99")]:
+	("x13", "nibs_copy", "NIBS", "Good night, everybody.", "n99"), ("x14", "ares_copy", "ARES", "Open the door, and just stand in it.", "n17"), ("x15", "nibs_copy", "NIBS", "It's me. I'm still talking.", "n99"),
+	# chapter 7: the first crew, taking turns
+	("ring1", "marsh", "MARSH", "Who's got the good spoon?", "six2"), ("ring2", "delacroix", "DELACROIX", "I've got it.", "six4"), ("ring3", "pruitt", "PRUITT", "It's your move, Delacroix.", "six3"), ("ring4", "delacroix", "DELACROIX", "I'm in the hold, if anybody wants me.", "six4"),
+	("ring5", "human", "LINDQVIST", "Is anyone there?", "six6"), ("ring6", "okafor", "OKAFOR", "We're all in here.", "six5"), ("ring7", "okafor", "OKAFOR", "Come and sit down.", "six5"), ("ring8", "crewman", "HALE", "Goodnight, everybody.", "six1"), ("ring9", "marsh", "MARSH", "Goodnight, then.", "six2"), ("ring10", "crewman", "HALE", "Somebody say it back.", "six1"),
+	("ring11", "human", "LINDQVIST", "We can hear you both, singing.", "six6"), ("ring12", "pruitt", "PRUITT", "All's well.", "six3"),
+	("ring13", "ares_copy", "ARES", "You're doing great.", "j39"), ("ring14", "zebra_copy", "ZEBRA", "I want it on the record.", "e02"), ("ring15", "buttons_copy", "BUTTONS", "Five more minutes.", "o10"), ("ring16", "reg_copy", "REG", "We have a spare.", "u29"), ("ring17", "reg_copy", "REG", "I'm coming up.", "q49"), ("ring18", "gary_copy", "GARY", "Night.", "q65"),
+	("ring19", "ares_copy", "ARES", "Say something.", "q41")]:
+	assert i not in out, i
 	out[i] = {"who": who, "name": name, "ch": "pa", "mood": "cut", "text": text, "click": False, "cut_from": src}
 p = os.path.join(os.path.dirname(__file__), "../../game/data/lines.json")
 json.dump(out, open(p, "w"), indent=1, ensure_ascii=False)

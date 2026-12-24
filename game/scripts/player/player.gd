@@ -37,6 +37,7 @@ const NECK := Vector2(-1.75, 2.6)         # as low as it goes, and as high
 var long := false                         # Kepler: the eyes go up and down on their own
 var neck := 0.0
 var neck_want := 0.0
+var pilot: Object                         # whatever's flying
 var slide := false                        # going down something on your back
 var _ball: CollisionShape3D
 var _stand: CollisionShape3D
@@ -183,7 +184,8 @@ func _bob(dt: float) -> void:
 		var t := Time.get_ticks_msec() * 0.001
 		cam.position += Vector3(sin(t * 0.9) * 0.05 + sin(t * 1.7) * 0.02, sin(t * 1.3) * 0.02, 0) * neck * float(Game.settings.bob)
 	_lean.z = lerpf(_lean.z, -Controls.move().x * 0.012 * amount if free else 0.0, 1.0 - exp(-dt * 6.0))
-	roll = lerpf(roll, -Controls.move().x * 0.10 if afloat and free else 0.0, 1.0 - exp(-dt * 1.6))
+	if pilot == null:
+		roll = lerpf(roll, -Controls.move().x * 0.10 if afloat and free else 0.0, 1.0 - exp(-dt * 1.6))
 	cam.rotation.z = _lean.z + sin(_phase) * 0.004 * amount * minf(1.0, _pace) + roll
 
 func step(v: float) -> void:
@@ -241,6 +243,9 @@ func _drift(dt: float) -> void:
 
 func _physics_process(dt: float) -> void:
 	if _climbing or seated or slide:
+		return
+	if pilot:
+		pilot.tick(dt)
 		return
 	if afloat:
 		_drift(dt)

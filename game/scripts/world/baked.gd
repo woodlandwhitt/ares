@@ -50,7 +50,13 @@ func setup(n: String, age := 0.0, tint := Color(1.0, 0.86, 0.68), exposure := 5.
 					q.set_shader_parameter("glow", Color(0.05, 0.3, 0.12))
 			else:
 				var c: Array = SURFACE.get(sn, SURFACE.panel)
-				q.shader = load("res://shaders/ship_big.gdshader" if nm.begins_with("lm_") else "res://shaders/ship_small.gdshader")
+				var cave := nm.begins_with("lm_rock")
+				q.shader = load("res://shaders/cave.gdshader" if cave else ("res://shaders/ship_big.gdshader" if nm.begins_with("lm_") else "res://shaders/ship_small.gdshader"))
+				if cave:
+					for t in ["strata", "gravel", "dust"]:
+						q.set_shader_parameter(t, load("res://textures/g_%s.png" % t))
+				if nm == "vx_lamps":                    # a stand right under its own lamp isn't as bright as the arithmetic says
+					q.set_shader_parameter("exposure", exposure * 0.30)
 				q.set_shader_parameter("detail", load("res://textures/g_%s.png" % c[0]))
 				q.set_shader_parameter("tile", c[1])
 				q.set_shader_parameter("gloss", c[2])

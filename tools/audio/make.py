@@ -189,3 +189,44 @@ if not ONLY or "music" in ONLY[0]:
 	S = 88; q = 1.35; P = []; tune = (76, 74, 72, 67, 69, 72, 76, 74, 72, 71, 67, 64, 65, 69, 72, 76, 79, 77, 76, 72, 74, 71, 67, 72, 76, 74, 72, 67, 69, 72, 74, 76, 77, 76, 72, 69, 67, 71, 74, 72, 72, 72)
 	P += [(1 + i * q + (.18 if i % 4 == 3 else 0), vibes(m, 6, .20 - .05 * (i % 2))) for i, m in enumerate(tune)]
 	P += [(t, strings(m, d, v, 5)) for t, m, d, v in ((7, 48, 14, .22), (9, 55, 13, .15), (19, 45, 13, .22), (21, 57, 12, .14), (31, 41, 13, .24), (32, 57, 13, .15), (33, 60, 12, .12), (43, 43, 13, .24), (44, 59, 12, .15), (45, 62, 12, .12), (54, 48, 20, .30), (55, 55, 19, .22), (56, 64, 18, .18), (58, 67, 16, .14), (70, 41, 16, .22), (72, 60, 14, .14))]; save("music_list", wide(tape(mix(P, S), .003), 3.0, .5), .5, 4)
+# ---- chapter 7: wings, and a wire
+for i in range(3):
+	s_ = .62; t = T(s_); d = np.sin(np.pi * np.clip((t - .10) / .38, 0, 1)) ** 1.6; u = np.sin(np.pi * np.clip(t / .22, 0, 1)) ** 2 * .3
+	x = bp(N(s_), 45, 210 + 25 * i) * d * 3.2 + bp(N(s_), 210, 900) * d * .8 + bp(N(s_), 1400, 6500) * (d * .16 + u * .20) * (1 + 1.2 * np.abs(bp(N(s_), None, 70)) * 14); save("flap_%d" % i, x, .8)
+save("feathers", bp(N(.9), 1300, 8000) * np.sin(np.pi * T(.9) / .9) ** 1.3 * (.35 + 1.6 * np.abs(bp(N(.9), None, 26)) * 18) + bp(N(.9), 200, 900) * np.sin(np.pi * T(.9) / .9) ** 2 * .4, .5)
+if not ONLY or "music7" in ONLY:
+	# what it's like to have the room. In three, because wings are
+	q = 60 / 138; bar = q * 3; ch = [(38, (62, 66, 69, 74)), (43, (62, 67, 71, 74)), (45, (61, 64, 69, 76)), (38, (62, 66, 69, 78)), (47, (62, 66, 71, 74)), (43, (59, 62, 67, 74)), (40, (59, 64, 67, 71)), (45, (61, 64, 67, 73))]; P = []; form = [("i", 1), ("a", 1), ("b", 1), ("a2", 1), ("c", 1), ("a3", 1), ("e", 1)]; tn = 0
+	def arp(c, t, v, up=0): return [(t + k * q * .5 + rng.uniform(0, .008), vibes(c[[0, 1, 2, 3, 2, 1][k]] + up, 1.5, v * (1.15 if k == 0 else rng.uniform(.75, 1)))) for k in range(6)]
+	tune = [[(74, 3), (78, 2), (76, 1)], [(74, 4), (71, 2)], [(73, 3), (76, 2), (81, 1)], [(78, 6)], [(83, 3), (81, 2), (78, 1)], [(79, 4), (74, 2)], [(76, 3), (79, 2), (78, 1)], [(76, 6)]]
+	horn_ = [[(62, 3), (66, 3)], [(67, 4), (66, 1), (64, 1)], [(64, 3), (69, 3)], [(66, 6)], [(71, 3), (69, 3)], [(67, 4), (62, 2)], [(64, 3), (67, 3)], [(69, 6)]]
+	for name, _ in form:
+		for i, (b, c) in enumerate(ch):
+			for h in range(2):
+				t = tn + (i * 2 + h) * bar
+				if name != "e": P += arp(c, t, {"i": .10 + .010 * i, "c": .20}.get(name, .17), 12 if h and i % 2 else 0)
+				if name not in ("i", "c"): P += [(t, bass(b, bar * .8, .75)), (t + q * 2, bass(b + 7, q * .9, .32))]
+				if name in ("a2", "a3", "b"): P += [(t + q * k, bp(N(.10), 5000, 12000) * env(int(R * .10), .003, .022) * (.055 if k == 0 else .03)) for k in range(3)]
+			t = tn + i * 2 * bar; P += [(t, strings(m, 2 * bar + .9, {"i": .05 + .02 * i, "c": .22, "e": .22}.get(name, .19), .5)) for m in c[:3]]; P.append((t, strings(b + 12, 2 * bar + .9, .26, .4)))
+			if name in ("a", "a2", "a3"):
+				k = 0
+				for m, d in tune[i]: P.append((t + k * q, strings(m, d * q + .5, .46 if name != "a" else .36, .16))); P += [(t + k * q, strings(m + 12, d * q + .5, .20, .2))] if name == "a3" else []; k += d
+			if name in ("b", "a3"):
+				k = 0
+				for m, d in horn_[i]: P.append((t + k * q, brass(m, d * q * .97, .62 if name == "b" else .5))); k += d
+		if name == "c": mel = [(None, bar)] + [(m + 12, d * bar / 3) for m, d in ((66, 6), (69, 3), (67, 3), (66, 6), (64, 6), (62, 6), (66, 3), (69, 3), (71, 6), (69, 9))]; P.append((tn, theremin(mel, .13)))
+		if name == "e": P += [(tn + 14 * bar, strings(m, 9, .26, 1.5)) for m in (50, 57, 62, 66, 69, 74)] + [(tn + 14 * bar + k * .22, vibes(m, 5, .20)) for k, m in enumerate((62, 66, 69, 74, 78, 81, 86))]
+		tn += 16 * bar
+	x = mix(P, tn + 8); x[-int(R * 4):] *= np.linspace(1, 0, int(R * 4)) ** 1.5; save("music_flight", wide(x, 3.2, .42), .72, 4, True)
+	# four minutes, at Gary speed. One foot, and in its own time the other
+	S = 262; P = []; st = 60 / 40; ch = [(33, (57, 60, 64)), (33, (57, 60, 64)), (29, (57, 60, 65)), (29, (57, 62, 65)), (36, (55, 60, 64)), (31, (55, 59, 62)), (33, (57, 60, 64)), (28, (56, 59, 64))]; n = int(S / (st * 4))
+	for b in range(n):
+		t = b * st * 4; r, c = ch[b % 8]; k = b * st * 4 / S; ring_ = np.exp(-((t - 122) / 16) ** 2); end = np.clip((t - 190) / 60, 0, 1)
+		if end > .25: r, c = [(36, (60, 64, 67)), (41, (60, 65, 69)), (43, (59, 62, 67)), (36, (60, 64, 72))][b % 4]
+		P += [(t, bass(r, 2.6, .85 * (1 - ring_ * .8))), (t + st * 2, bass(r + (7 if b % 2 else 0), 2.2, .5 * (1 - ring_ * .8)))]
+		P += [(t + st * (1 + 2 * j) + rng.uniform(0, .02), pad(np.sin(2 * np.pi * 62 * T(.2)) * env(int(R * .2), .003, .04) * .5, bp(N(.12), 300, 1500) * env(int(R * .12), .004, .03) * .12) * (1 - ring_)) for j in range(2)]
+		if b > 3 and ring_ < .6: P.append((t + st * [0, 1.5, .5, 2.5][b % 4], vibes(c[b % 3] + 12, 4.5, .15 + .06 * end)))
+		if b % 2 == 0 and b > 5: P += [(t, strings(m, st * 8 + 1.5, (.10 + .10 * k + .16 * end) * (1 - .6 * ring_), 3.0)) for m in c]
+		if end > .3 and b % 2 == 0: P += [(t, strings(c[(b // 2) % 3] + 12, st * 8 + 1, .30 * end, 2.0)), (t, brass(c[0], st * 7, .22 * end, .6))]
+	P.append((40, theremin([(69, st * 3), (None, st), (72, st * 2), (71, st * 2), (69, st * 6), (None, st * 2)], .05))); P.append((156, theremin([(69, st * 2), (72, st * 2), (76, st * 4), (74, st * 2), (72, st * 6)], .06)))
+	x = mix(P, S); x[-int(R * 6):] *= np.linspace(1, 0, int(R * 6)); save("music_walk", wide(tape(x), 3.0, .40), .62, 4, True)

@@ -153,4 +153,30 @@ def mast():
 def cylinder():
 	fresh(); m = Mesh("cylinder"); m.lathe([(.001, 0), (.1, .0), (.125, .03), (.125, .5), (.11, .57), (.05, .62), (.05, .66), (.001, .66)], TEAL, .35, 24); m.lathe([(.127, .1), (.132, .11), (.132, .15), (.127, .16)], CREAM, .3, 24); m.lathe([(.127, .36), (.132, .37), (.132, .44), (.127, .45)], ORANGE, .3, 24)
 	m.lathe([(.055, .66), (.06, .67), (.06, .7), (.03, .72), (.001, .72)], BRASS, .2, 16); m.pipe([(-.09, 0, .6), (-.1, 0, .76), (-.03, 0, .8), (.03, 0, .8), (.1, 0, .76), (.09, 0, .6)], .012, STEEL, .3, 6); m.out(); save("cylinder")
-for f in (capsule, providence, mast, cylinder): f()
+def ascent():
+	"""The little ship for leaving in: a round cabin on a ring of tanks on four long legs. Thirty years, and it's still standing up."""
+	fresh(); m = Mesh("ascent"); W_ = L("#d8cfb8"); G_ = L("#b98a34"); R_ = random.Random(5)
+	# descent half: an eight-sided box wrapped in gold foil, four tanks, a bell
+	for k in range(8):
+		a0, a1 = math.tau * (k - .5) / 8, math.tau * (k + .5) / 8; r = 1.75; c = Vector((math.cos((a0 + a1) / 2), math.sin((a0 + a1) / 2), 0)); m.box(c * 1.56 + Vector((0, 0, 2.35)), (.22, 1.36, 1.05), G_ if k % 2 else W_, .35, (0, 0, (a0 + a1) / 2), .03)
+		m.pipe([Vector((math.cos(a0) * r, math.sin(a0) * r, 1.82)), Vector((math.cos(a0) * r, math.sin(a0) * r, 2.90))], .035, STEEL, .3, 8)
+	m.lathe([(.001, 1.80), (1.70, 1.80), (1.72, 1.86), (.001, 1.88)], DARK, .5, 32); m.lathe([(.001, 2.92), (1.74, 2.92), (1.78, 2.88), (1.74, 2.84), (.001, 2.84)], CREAM, .4, 32)
+	m.lathe([(.16, 1.86), (.20, 1.66), (.40, 1.30), (.62, .92), (.66, .90), (.44, 1.28), (.26, 1.62), (.22, 1.86)], DARK, .5, 32)
+	for k in range(4):                                       # legs
+		a = math.tau * (k + .5) / 4; c = Vector((math.cos(a), math.sin(a), 0)); t = Vector((-c.y, c.x, 0)); foot = c * 3.5 + Vector((0, 0, .12)); m.pipe([c * 1.70 + Vector((0, 0, 2.7)), foot + Vector((0, 0, .10))], .085, W_, .4, 14); m.pipe([c * 2.55 + Vector((0, 0, 1.49)), foot + Vector((0, 0, .10))], .055, STEEL, .3, 12)
+		for s_ in (-1, 1): m.pipe([c * 1.62 + t * s_ * .62 + Vector((0, 0, 1.9)), c * 2.75 + Vector((0, 0, 1.18))], .035, STEEL, .3, 8)
+		m.lathe([(.001, .02), (.42, .02), (.46, .07), (.40, .12), (.10, .20), (.001, .22)], ORANGE, .5, 28, M=Matrix.Translation(c * 3.5))
+	# the cabin
+	m.lathe([(1.10, 2.92), (1.32, 3.05), (1.46, 3.45), (1.48, 3.95), (1.36, 4.45), (1.05, 4.88), (.62, 5.14), (.42, 5.18), (.40, 5.42), (.50, 5.44), (.50, 5.52), (.001, 5.54)], CREAM, .35, 44)
+	m.lathe([(1.485, 3.62), (1.50, 3.64), (1.50, 3.80), (1.485, 3.82)], ORANGE, .3, 44); m.lathe([(1.45, 3.40), (1.475, 3.42), (1.475, 3.47), (1.45, 3.49)], TEAL, .3, 44)
+	for a in (-.42, .42): c = Vector((math.sin(a), math.cos(a), 0)); m.box(c * 1.34 + Vector((0, 0, 4.34)), (.52, .10, .40), DARK, .2, (.42, 0, -a), .04); m.box(c * 1.37 + Vector((0, 0, 4.36)), (.42, .08, .30), L("#1a2430"), .05, (.42, 0, -a), .04)
+	c = Vector((0, 1, 0)); m.box((0, 1.44, 3.42), (.92, .16, 1.16), W_, .3, (0, 0, 0), .05); m.box((0, 1.50, 3.42), (.78, .10, 1.02), CREAM, .35, (0, 0, 0), .05); m.lathe([(.001, 0), (.10, 0), (.10, .03), (.001, .03)], BRASS, .3, 20, M=Matrix.Translation((.24, 1.55, 3.42)) @ Matrix.Rotation(-math.pi / 2, 4, "X"))
+	m.box((0, 1.86, 2.80), (1.0, .72, .06), STEEL, .5, (0, 0, 0), .01)                                                  # a step outside the door, and the way up to it
+	for s_ in (-1, 1): m.pipe([(s_ * .26, 2.18, 2.86), (s_ * .26, 2.92, .10)], .03, BRASS, .4, 8); m.pipe([(s_ * .48, 2.2, 2.82), (s_ * .48, 2.2, 3.7), (s_ * .48, 1.55, 3.9)], .022, BRASS, .4, 8)
+	for i in range(9): t = (i + .5) / 9; m.pipe([(-.26, 2.18 + .74 * t, 2.86 - 2.76 * t), (.26, 2.18 + .74 * t, 2.86 - 2.76 * t)], .02, BRASS, .4, 7)
+	for k in range(4):                                       # what steers it
+		a = math.tau * (k + .5) / 4; c = Vector((math.cos(a), math.sin(a), 0)); m.box(c * 1.52 + Vector((0, 0, 3.20)), (.24, .24, .24), STEEL, .4, (0, 0, a), .03)
+		for d in ((0, 0, 1), (0, 0, -1), (-c.y, c.x, 0), (c.y, -c.x, 0)): d = Vector(d); m.lathe([(.03, .10), (.07, .24), (.078, .24), (.045, .10)], DARK, .4, 14, M=Matrix.Translation(c * 1.56 + Vector((0, 0, 3.20))) @ d.to_track_quat("Z", "X").to_matrix().to_4x4())
+	m.pipe([(.5, -.3, 5.1), (.5, -.3, 6.5)], .018, BRASS, .3, 7); m.lathe([(.001, 0), (.10, .02), (.28, .10), (.34, .16), (.33, .17), (.26, .11), (.001, .03)], W_, .4, 28, M=Matrix.Translation((-.45, -.2, 5.55)) @ Matrix.Rotation(-.7, 4, "X")); m.pipe([(-.45, -.2, 5.1), (-.45, -.2, 5.55)], .025, STEEL, .3, 8)
+	m.out(); save("ascent")
+for f in (capsule, providence, mast, cylinder, ascent): f()

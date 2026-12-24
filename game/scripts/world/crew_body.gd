@@ -168,6 +168,43 @@ func _hatless(m: MeshInstance3D) -> Mesh:
 	_bares[who] = out
 	return out
 
+static var _hats := {}
+
+## Just the helmet, centred on itself, with nobody in it.
+static func hat(id: String) -> Mesh:
+	if _hats.has(id):
+		return _hats[id]
+	var s: Node3D = (load("res://models/crew/%s.glb" % id) as PackedScene).instantiate()
+	var out: Mesh = null
+	for m: MeshInstance3D in s.find_children("suit*", "MeshInstance3D", true, false):
+		var a := m.mesh.surface_get_arrays(0)
+		var c: PackedColorArray = a[Mesh.ARRAY_COLOR]
+		var v: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
+		var f: PackedInt32Array = a[Mesh.ARRAY_INDEX]
+		var keep := PackedInt32Array()
+		var box := AABB()
+		var first := true
+		for i in range(0, f.size(), 3):
+			if c[f[i]].r >= 0.5:
+				keep.append_array([f[i], f[i + 1], f[i + 2]])
+				box = AABB(v[f[i]], Vector3.ZERO) if first else box.expand(v[f[i]])
+				first = false
+		var sk: Skeleton3D = s.find_children("*", "Skeleton3D", true, false)[0]
+		var mid := sk.get_bone_global_rest(sk.find_bone("Head")).origin
+		for i in v.size():
+			v[i] -= mid
+		a[Mesh.ARRAY_VERTEX] = v
+		a[Mesh.ARRAY_INDEX] = keep
+		a[Mesh.ARRAY_COLOR] = null
+		a[Mesh.ARRAY_BONES] = null
+		a[Mesh.ARRAY_WEIGHTS] = null
+		var n := ArrayMesh.new()
+		n.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a)
+		out = n
+	s.free()
+	_hats[id] = out
+	return out
+
 func _patch() -> void:
 	if _blob == null:
 		_blob = PlaneMesh.new()
