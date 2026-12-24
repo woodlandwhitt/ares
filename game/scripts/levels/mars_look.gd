@@ -14,6 +14,7 @@ var _track := 0
 var land := "mars"                      # which stretch of it
 
 func setup() -> void:
+	add_to_group("dust")
 	data = Game.read_json("res://data/%s.json" % land)
 	heights = FileAccess.get_file_as_bytes("res://data/%s_height.bin" % land).to_float32_array()
 	_ground()
@@ -201,8 +202,9 @@ func _light() -> void:
 	sun = DirectionalLight3D.new()
 	sun.shadow_enabled = true
 	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
-	sun.directional_shadow_max_distance = 90.0
-	sun.directional_shadow_split_1 = 0.18
+	sun.directional_shadow_max_distance = 75.0
+	sun.directional_shadow_split_1 = 0.13
+	sun.shadow_blur = 1.2
 	sun.directional_shadow_blend_splits = true
 	sun.shadow_bias = 0.04
 	sun.shadow_normal_bias = 1.6
@@ -224,6 +226,8 @@ func set_dusk(v: float) -> void:
 	env.fog_light_color = Color(0.70, 0.44, 0.27).lerp(Color(0.20, 0.125, 0.10), smoothstep(0.35, 1.0, dusk))
 	env.fog_sun_scatter = lerpf(0.10, 0.13, dusk)
 	env.fog_density = lerpf(0.0011, 0.0019, dusk)
+	for pm in _pm:
+		_sunlit(pm)
 
 ## Early. The sun's low over the other side, and it's blue around it. Then dust comes: 0 is a clear morning, 1 is none at all.
 func set_morning(hour: float, haze := 0.0) -> void:
@@ -243,6 +247,9 @@ func set_morning(hour: float, haze := 0.0) -> void:
 	env.fog_density = lerpf(0.0020, 0.030, haze * haze)
 	env.fog_sky_affect = haze * 0.96
 	env.adjustment_saturation = lerpf(1.0, 0.72, haze)
+	for pm in _pm:
+		_sunlit(pm)
+		pm.set_shader_parameter("strength", lerpf(1.0, 0.55, haze))
 
 ## After the sun's gone: starlight, and whatever you brought.
 func set_night() -> void:
@@ -256,6 +263,9 @@ func set_night() -> void:
 	env.fog_light_color = Color(0.012, 0.015, 0.025)
 	env.fog_sun_scatter = 0.0
 	env.fog_density = 0.006
+	for pm in _pm:
+		_sunlit(pm)
+		pm.set_shader_parameter("strength", 0.6)
 
 func _prints() -> void:
 	var st := SurfaceTool.new()
@@ -276,8 +286,8 @@ func _prints() -> void:
 	q.size = Vector2(0.26, 0.40)
 	q.subdivide_depth = 2
 	tracks.mesh = q
-	tracks.instance_count = 160
-	for i in 160:
+	tracks.instance_count = 240
+	for i in 240:
 		tracks.set_instance_transform(i, Transform3D(Basis().scaled(Vector3.ZERO), Vector3(0, -99, 0)))
 	var ti := MultiMeshInstance3D.new()
 	ti.multimesh = tracks
@@ -286,8 +296,12 @@ func _prints() -> void:
 	ti.custom_aabb = AABB(Vector3(-250, -60, -350), Vector3(500, 120, 500))
 	add_child(ti)
 
+var _pm: Array[ShaderMaterial] = []
+
 func print_material(age: float) -> ShaderMaterial:
 	var pm := ShaderMaterial.new()
+	_pm.append(pm)
+	_sunlit(pm)
 	pm.shader = load("res://shaders/print.gdshader")
 	pm.set_shader_parameter("print", load("res://textures/print.png"))
 	pm.set_shader_parameter("age", age)
@@ -307,7 +321,81 @@ func _print(st: SurfaceTool, x: float, z: float, a: float, w: float, l: float, f
 				st.set_color(Color(1, 1, 1, 1))
 				st.add_vertex(on_ground(p.x, p.z, 0.012))
 
-func track(at: Vector3, yaw: float, foot: int) -> void:
+func _sunlit(pm: ShaderMaterial) -> void:
+	if sun:
+		pm.set_shader_parameter("sun", sun.basis.z)
+
+var _puffs: Array[GPUParticles3D] = []
+var _puff := 0
+
+## Dust, the way it goes up in thin air: in a sheet, further than you'd think, and straight back down with nothing to hold it.
+func puff(at: Vector3, k := 0.4, way := Vector3.ZERO) -> void:
+	if _puffs.is_empty():
+		var g := GradientTexture2D.new()
+		g.fill = GradientTexture2D.FILL_RADIAL
+		g.fill_from = Vector2(0.5, 0.5)
+		g.fill_to = Vector2(1.0, 0.5)
+		var r := Gradient.new()
+		r.offsets = PackedFloat32Array([0.0, 0.5, 1.0])
+		r.colors = PackedColorArray([Color(1, 1, 1, 0.9), Color(1, 1, 1, 0.32), Color(1, 1, 1, 0)])
+		g.gradient = r
+		var m := StandardMaterial3D.new()
+		m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		m.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
+		m.vertex_color_use_as_albedo = true
+		m.albedo_texture = g
+		var q := QuadMesh.new()
+		q.size = Vector2.ONE * 0.15
+		q.material = m
+		var c := CurveTexture.new()
+		var cv := Curve.new()
+		cv.add_point(Vector2(0, 0.45))
+		cv.add_point(Vector2(0.3, 1.0))
+		cv.add_point(Vector2(1, 1.7))
+		cv.max_value = 2.0
+		c.curve = cv
+		var fd := Gradient.new()
+		fd.offsets = PackedFloat32Array([0.0, 0.12, 1.0])
+		fd.colors = PackedColorArray([Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0)])
+		var ft := GradientTexture1D.new()
+		ft.gradient = fd
+		for i in 8:
+			var p := GPUParticles3D.new()
+			p.amount = 18
+			p.lifetime = 1.35
+			p.one_shot = true
+			p.emitting = false
+			p.explosiveness = 0.96
+			p.local_coords = false
+			p.draw_pass_1 = q
+			p.visibility_aabb = AABB(Vector3(-3, -1, -3), Vector3(6, 4, 6))
+			var pm := ParticleProcessMaterial.new()
+			pm.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_SPHERE
+			pm.emission_sphere_radius = 0.09
+			pm.spread = 62.0
+			pm.gravity = Vector3(0, -3.71, 0)
+			pm.scale_min = 0.5
+			pm.scale_max = 1.5
+			pm.scale_curve = c
+			pm.color_ramp = ft
+			p.process_material = pm
+			p.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			add_child(p)
+			_puffs.append(p)
+	var n := _puffs[_puff]
+	_puff = (_puff + 1) % _puffs.size()
+	var pm := n.process_material as ParticleProcessMaterial
+	pm.direction = (Vector3.UP + way * 0.8).normalized()
+	pm.initial_velocity_min = 0.25 + k * 0.5
+	pm.initial_velocity_max = 0.6 + k * 1.7
+	var lit := clampf(sun.light_energy * 0.24, 0.10, 0.80) if sun else 0.5
+	pm.color = Color(0.66 * lit + 0.05, 0.40 * lit + 0.03, 0.26 * lit + 0.02, clampf(0.16 + k * 0.34, 0.0, 0.5))
+	n.amount_ratio = clampf(0.35 + k * 0.65, 0.0, 1.0)
+	n.global_position = at + Vector3.UP * 0.03
+	n.restart()
+
+func track(at: Vector3, yaw: float, foot: int, k := 0.22) -> void:
 	if absf(at.y - height(at.x, at.z)) > 0.25:
 		return
 	var b := Basis(Vector3.UP, yaw)
@@ -317,6 +405,7 @@ func track(at: Vector3, yaw: float, foot: int) -> void:
 	var z := x.cross(n).normalized() * foot
 	tracks.set_instance_transform(_track, Transform3D(Basis(x, n, b.z), on_ground(p.x, p.z, 0.014)))
 	_track = (_track + 1) % tracks.instance_count
+	puff(Vector3(p.x, height(p.x, p.z), p.z), k, b.z * 0.5)
 
 ## The mast stands up straight on ground that doesn't. Each leg is as long as it has to be.
 func _mast() -> void:
@@ -370,6 +459,18 @@ func _mast() -> void:
 	body.add_child(c)
 	add_child(body)
 	body.position = mast.position
+
+## Somebody else's boot, the size of their boot.
+func track_of(at: Vector3, yaw: float, foot: int, k: float, v: float) -> void:
+	if not is_visible_in_tree() or absf(at.y - height(at.x, at.z)) > 0.3 * k + 0.1:
+		return
+	var b := Basis(Vector3.UP, yaw)
+	var n := normal(at.x, at.z)
+	var x := b.x * foot
+	tracks.set_instance_transform(_track, Transform3D(Basis(x * (0.55 + 0.45 * k), n, b.z * (0.45 + 0.55 * k)), on_ground(at.x, at.z, 0.014)))
+	_track = (_track + 1) % tracks.instance_count
+	if v > 0.5:
+		puff(on_ground(at.x, at.z), 0.12 * k * v, b.z * 0.4)
 
 static func hull_material(tile := 0.35, dusty := 1.0) -> ShaderMaterial:
 	var m := ShaderMaterial.new()

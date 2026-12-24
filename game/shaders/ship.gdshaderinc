@@ -12,20 +12,30 @@ uniform float flicker = 1.0;
 uniform vec3 high_bay = vec3(1.0, 0.80, 0.55);      // the colour of the switched lights
 uniform float age = 1.0;                           // 1 = thirty years on Mars, 0 = left the factory this morning
 varying vec3 gn; varying vec3 wp; varying float lit;
-void surface_(vec2 uv, vec3 paint, float w, vec3 n0, vec3 t0, vec3 b0, mat4 inv_view, out vec3 c, out float rough, out float metal, out vec3 N) {
-	vec4 p = texture(detail, uv * tile), r = texture(rust, uv * 0.31 + 0.2);
+void surface_(vec2 uv, vec3 paint, float w, vec3 n0, vec3 t0, vec3 b0, mat4 inv_view, float dist, out vec3 c, out float rough, out float metal, out vec3 N) {
+	float near = smoothstep(3.0, 0.5, dist);                      // the grain of it, once you've got your nose to it
+	vec4 p = texture(detail, uv * tile), q = texture(detail, uv.yx * tile * 6.7 + 0.37), r = texture(rust, uv * 0.31 + 0.2);
 	vec3 m = texture(macro, uv * 0.085).rgb;
 	float chip = smoothstep(0.70, 0.79, m.b * 0.5 + r.b * 0.44 + w * 0.20 - 0.10) * age;
-	vec3 pc = paint * mix(0.68, 1.22, p.b) * mix(1.0, 0.6 + 0.6 * m.g, w * (0.35 + 0.65 * age));
+	vec3 pc = paint * mix(1.0, 0.80 + 0.40 * q.b, near) * mix(0.68, 1.22, p.b) * mix(1.0, 0.6 + 0.6 * m.g, w * (0.35 + 0.65 * age));
 	vec3 bare = mix(vec3(0.13, 0.115, 0.105), vec3(0.24, 0.10, 0.05), smoothstep(0.4, 0.7, r.b)) * mix(0.6, 1.4, r.b);
 	c = mix(pc, bare, chip);
 	rough = clamp(mix(mix(0.46, 0.66, w), 0.55, chip) + (p.a - 0.5) * 0.35 + (m.r - 0.5) * 0.4 - gloss, 0.13, 1.0);
 	metal = chip * 0.5;
-	vec2 n = (mix(p.rg, r.rg, chip) * 2.0 - 1.0) * bump;
+	rough = clamp(rough + (q.a - 0.5) * 0.28 * near, 0.13, 1.0);
+	vec2 n = (mix(p.rg, r.rg, chip) * 2.0 - 1.0) * bump + (q.rg * 2.0 - 1.0) * bump * 0.45 * near;
 	N = normalize(t0 * n.x + b0 * n.y + n0);
 	float up = (inv_view * vec4(N, 0.0)).y;
 	float d = smoothstep(0.55, 1.0, up) * smoothstep(0.42, 0.72, m.r * 0.6 + m.g * 0.4 + (p.b - 0.5) * 0.3) * age;
 	c = mix(c, vec3(0.30, 0.135, 0.07) * mix(0.7, 1.2, m.b), d * 0.7); rough = mix(rough, 0.95, d); metal *= 1.0 - d;
+}
+// What a shiny thing in this room would show you: the room's own light, broken up, and more of it the lower you look.
+vec3 sheen(vec3 l, vec3 N, vec3 V, float rough, mat4 inv_view) {
+	vec3 R = (inv_view * vec4(reflect(-V, N), 0.0)).xyz;
+	float f = 0.035 + 0.65 * pow(1.0 - max(dot(N, V), 0.0), 5.0);
+	float s = (1.0 - rough); s *= s;
+	float room = mix(0.45, 1.6, smoothstep(0.30, 0.75, texture(macro, R.xz * 0.35 + R.y * 0.2).g)) * (0.65 + 0.6 * max(R.y, 0.0));
+	return l * f * s * room * 3.2;
 }
 void light() {
 	vec3 h = normalize(LIGHT + VIEW); float nl = max(dot(NORMAL, LIGHT), 0.0), nh = max(dot(NORMAL, h), 0.0), vh = max(dot(VIEW, h), 0.0);

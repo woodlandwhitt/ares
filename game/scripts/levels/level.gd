@@ -136,8 +136,10 @@ func stepped(_at: Vector3, _face: float, _foot: int) -> void:
 	pass
 
 ## Dust knocked up by something that isn't a boot.
-func puffed(_at: Vector3, _k: float) -> void:
-	pass
+func puffed(at: Vector3, k: float) -> void:
+	var l: Variant = get("look")
+	if l is MarsLook and (l as MarsLook).is_visible_in_tree() and absf(at.y - (l as MarsLook).height(at.x, at.z)) < 0.5:
+		(l as MarsLook).puff(at, k)
 
 func pause_now() -> void:
 	if get_tree().paused or over:

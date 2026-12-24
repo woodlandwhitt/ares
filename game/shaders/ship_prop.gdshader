@@ -12,5 +12,5 @@ void fragment() {
 	vec3 l = COLOR.rgb * COLOR.rgb * 6.0 * flicker + high_bay * COLOR.a * COLOR.a * 6.0 * (power.x + power.y);
 	lit = smoothstep(0.0, 0.035, dot(l, vec3(0.33)));
 	ALBEDO = c; ROUGHNESS = o.g; METALLIC = o.b * 0.8; SPECULAR = 0.5; NORMAL = normalize(TANGENT * n.x + BINORMAL * n.y + NORMAL);
-	EMISSION = c * l * exposure * mix(0.5, 1.0, o.r) + glow * flicker;
+	EMISSION = c * l * exposure * mix(0.5, 1.0, o.r) + glow * flicker + sheen(l * exposure, NORMAL, VIEW, max(o.g, 0.2), INV_VIEW_MATRIX) * mix(vec3(1.0), c * 3.0, o.b);
 }

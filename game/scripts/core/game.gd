@@ -96,7 +96,9 @@ func apply() -> void:
 	_cap = [0.70, 0.85, 1.0][q]
 	vp.scaling_3d_scale = _cap
 	vp.mesh_lod_threshold = [5.0, 3.0, 1.5][q]
-	RenderingServer.directional_shadow_atlas_set_size([1024, 2048, 4096][q], true)
+	RenderingServer.directional_shadow_atlas_set_size([1536, 2560, 4096][q], true)
+	RenderingServer.directional_soft_shadow_filter_set_quality([RenderingServer.SHADOW_QUALITY_SOFT_VERY_LOW, RenderingServer.SHADOW_QUALITY_SOFT_LOW, RenderingServer.SHADOW_QUALITY_SOFT_MEDIUM][q])
+	RenderingServer.positional_soft_shadow_filter_set_quality([RenderingServer.SHADOW_QUALITY_SOFT_VERY_LOW, RenderingServer.SHADOW_QUALITY_SOFT_LOW, RenderingServer.SHADOW_QUALITY_SOFT_MEDIUM][q])
 	Engine.max_fps = 30 if q == 0 else 60
 
 ## Sharpness gives way before smoothness does: a phone that's struggling draws fewer pixels until it isn't.

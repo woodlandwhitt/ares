@@ -319,7 +319,7 @@ func _solid(on: Node3D, size: Vector3) -> void:
 	body.global_transform = Transform3D(on.global_basis.orthonormalized(), on.global_position) * Transform3D(Basis(), Vector3.UP * size.y * 0.5)
 
 func stepped(p: Vector3, face_: float, foot: int) -> void:
-	look.track(p, face_, foot)
+	look.track(p, face_, foot, clampf(Vector2(player.velocity.x, player.velocity.z).length() * 0.13, 0.12, 0.6))
 
 # ---- the morning ------------------------------------------------------------------------------------------------------
 

@@ -1082,7 +1082,7 @@ func ability() -> void:
 	player.neck_want = 0.0 if absf(player.neck_want) > 0.15 else player.NECK.y
 
 func stepped(p: Vector3, face_: float, foot: int) -> void:
-	look.track(p, face_, foot)
+	look.track(p, face_, foot, clampf(Vector2(player.velocity.x, player.velocity.z).length() * 0.13, 0.12, 0.6))
 
 func hint() -> void:
 	match stage:

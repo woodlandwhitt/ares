@@ -13,8 +13,6 @@ var dusk := 0.10
 var tuning := false
 var said := {}
 var things := {}
-var puffs: Array[GPUParticles3D] = []
-var _puff := 0
 var smoke: GPUParticles3D
 var fire: OmniLight3D
 var _breath: Node
@@ -214,23 +212,6 @@ func _dust() -> void:
 	motes.local_coords = false
 	player.add_child(motes)
 	motes.position.y = 1.5
-	# what a boot kicks up: it goes higher than it should, and comes straight down
-	for i in 5:
-		var p: GPUParticles3D = make.call(14, 1.5, 0.16, Color(0.62, 0.40, 0.27, 0.34))
-		p.one_shot = true
-		p.emitting = false
-		p.explosiveness = 0.95
-		p.local_coords = false
-		var q := p.process_material as ParticleProcessMaterial
-		q.direction = Vector3(0, 1, 0)
-		q.spread = 70.0
-		q.initial_velocity_min = 0.3
-		q.initial_velocity_max = 1.1
-		q.gravity = Vector3(0, -2.6, 0)
-		q.scale_min = 0.5
-		q.scale_max = 1.6
-		add_child(p)
-		puffs.append(p)
 	# the fire that's only in the parts we can see
 	smoke = make.call(26, 2.4, 0.5, Color(0.12, 0.10, 0.09, 0.30))
 	var s := smoke.process_material as ParticleProcessMaterial
@@ -252,11 +233,7 @@ func _dust() -> void:
 func stepped(p: Vector3, face_: float, foot: int) -> void:
 	if stage == 0:
 		return
-	look.track(p, face_, foot)
-	var q := puffs[_puff]
-	_puff = (_puff + 1) % puffs.size()
-	q.global_position = p
-	q.restart()
+	look.track(p, face_, foot, clampf(Vector2(player.velocity.x, player.velocity.z).length() * 0.13, 0.12, 0.6))
 
 # ---- waking up --------------------------------------------------------------------------------------------------------
 

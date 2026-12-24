@@ -21,6 +21,8 @@ static var _bares := {}
 static var _facts := {}                   # who + animation -> [lowest it goes, how high the ankles stay, metres a second]
 static var _eye_mats := {}
 static var _ball: SphereMesh
+static var _blob: PlaneMesh
+static var _blob_mat: StandardMaterial3D
 
 var who := ""
 var anim: AnimationPlayer
@@ -69,7 +71,10 @@ var _floor := NAN
 var _floor_at := Vector3.INF
 var _feet := {"l": 0.0, "r": 0.0}
 var _slump := 0.0
+var _lifted := {"l": false, "r": false}
 var perched := false
+var patch: MeshInstance3D                 # where they shut out the light
+var _slope := Vector3.UP
 var _bones := {}
 
 static func mat(n: String) -> Material:
@@ -132,6 +137,8 @@ func _ready() -> void:
 	if not bare and who != "spokes":
 		_glass()
 	_t = randf() * 10.0
+	if who != "human" and who != "spokes":
+		_patch()
 	play("Idle")
 	if who == "spokes":
 		anim.advance(0.1)
@@ -160,6 +167,46 @@ func _hatless(m: MeshInstance3D) -> Mesh:
 		out = n
 	_bares[who] = out
 	return out
+
+func _patch() -> void:
+	if _blob == null:
+		_blob = PlaneMesh.new()
+		_blob.size = Vector2(1.0, 1.0)
+		var g := GradientTexture2D.new()
+		g.fill = GradientTexture2D.FILL_RADIAL
+		g.fill_from = Vector2(0.5, 0.5)
+		g.fill_to = Vector2(1.0, 0.5)
+		var r := Gradient.new()
+		r.offsets = PackedFloat32Array([0.0, 0.35, 1.0])
+		r.colors = PackedColorArray([Color(0, 0, 0, 0.62), Color(0, 0, 0, 0.36), Color(0, 0, 0, 0)])
+		g.gradient = r
+		_blob_mat = StandardMaterial3D.new()
+		_blob_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		_blob_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		_blob_mat.albedo_texture = g
+		_blob_mat.disable_fog = true
+		_blob_mat.render_priority = -1
+	patch = MeshInstance3D.new()
+	patch.mesh = _blob
+	patch.material_override = _blob_mat
+	patch.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	patch.visibility_range_end = 40.0
+	patch.visible = false
+	add_child(patch)
+
+func _shade_floor() -> void:
+	if patch == null:
+		return
+	var y := _floor
+	var here := _root.global_position
+	if perched and is_nan(y):
+		y = _down(here + Vector3.UP * 0.25, 0.0, 0.9)
+		_floor = y
+	patch.visible = not is_nan(y) and visible
+	if patch.visible:
+		var k: float = BODY[who][0]
+		var hip := skel.global_transform * skel.get_bone_global_pose(_bones.pelvis).origin
+		patch.global_transform = Transform3D(Basis(Quaternion(Vector3.UP, _slope)) * Basis.from_scale(Vector3(1.05, 1.0, 1.05) * (0.45 + 0.75 * k)), Vector3(hip.x, y, hip.z) + _slope * 0.014)
 
 func _glass() -> void:
 	var at := BoneAttachment3D.new()
@@ -491,7 +538,10 @@ func _process(dt: float) -> void:
 func _down(at: Vector3, up: float, by: float) -> float:
 	var q := PhysicsRayQueryParameters3D.create(at + Vector3.UP * up, at - Vector3.UP * by, 1)
 	var h := get_world_3d().direct_space_state.intersect_ray(q)
-	return h.position.y if h and h.normal.y > 0.4 else NAN
+	if h and h.normal.y > 0.4:
+		_slope = _slope.slerp(h.normal, 0.3).normalized()
+		return h.position.y
+	return NAN
 
 ## Find the ground, put the body on it, and then put each boot on it.
 func _stand_on(d: float, now: String, tiptoe: float, far: float) -> void:
@@ -510,6 +560,16 @@ func _stand_on(d: float, now: String, tiptoe: float, far: float) -> void:
 		lift = (0.0 if is_nan(_floor) else _floor - here.y) - _low
 	_slump = lerpf(_slump, lift, 1.0 - exp(-d * 14.0)) if absf(_slump - lift) < 0.7 else lift
 	skel.position.y = _slump
+	_shade_floor()
+	if now in STRIDE and _vel > 0.3 and far < 30.0:                  # they leave tracks, same as you
+		for q in ["l", "r"]:
+			var h := skel.get_bone_global_pose(_bones["foot_" + q]).origin.y - 0.104 * k
+			if h < 0.022 * k and _lifted[q]:
+				_lifted[q] = false
+				var w := skel.global_transform * skel.get_bone_global_pose(_bones["foot_" + q]).origin
+				get_tree().call_group("dust", "track_of", w, global_rotation.y - (PI - _root.rotation.y), 1 if q == "r" else -1, k, _vel)
+			elif h > 0.05 * k:
+				_lifted[q] = true
 	if far > 16.0:
 		return
 	_plant(d, "sit" if loose else ("stand" if now != "Fixing_Kneeling" else ""), tiptoe)

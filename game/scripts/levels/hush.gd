@@ -1720,7 +1720,7 @@ func _outside_again() -> void:
 
 func stepped(p: Vector3, face_: float, foot: int) -> void:
 	if not _inside:
-		look.track(p, face_, foot)
+		look.track(p, face_, foot, clampf(Vector2(player.velocity.x, player.velocity.z).length() * 0.13, 0.12, 0.6))
 
 func hint() -> void:
 	match stage:

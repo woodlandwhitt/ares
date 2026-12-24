@@ -8,12 +8,18 @@ for out, name, px in (("cloth", "velour_velvet", 512), ("wood", "wood_floor_worn
 	l = cv2.cvtColor(d / 255, cv2.COLOR_BGR2GRAY); l = l / np.maximum(cv2.resize(cv2.GaussianBlur(cv2.resize(l, (128, 128), interpolation=cv2.INTER_AREA), (0, 0), 25, borderType=cv2.BORDER_REFLECT), l.shape[::-1]), .02); l *= .35 + .65 * a[..., 2] / 255.0; l = np.clip((l / l.mean() - 1) * 1.15 * .5 + .5, 0, 1)
 	im = np.dstack([l * 255, n[..., 1], n[..., 2], a[..., 1]]).astype(np.uint8); cv2.imwrite("%s/textures/g_%s.png" % (GAME, out), cv2.resize(im, (px, px), interpolation=cv2.INTER_AREA))
 # a boot print: an old sole with bars and a heel, pressed into dust. Normal in rg, depth in b, how much of it there is in a
-S = 512; y, x = np.mgrid[0:S, 0:S] / S * 2 - 1; y *= 1.0
-def sole(x, y): w = .30 + .09 * np.cos((y + .35) * 2.6) - .05 * np.exp(-((y - .22) / .2) ** 2); return np.minimum(w - np.abs(x + .03 * np.sin(y * 2.4)), .86 - np.abs(y)) 
-s = sole(x, y); ins = np.clip(s * 26, 0, 1); bars = np.clip(np.sin(y * 46) * 3 + .5, 0, 1) * np.clip((s - .055) * 40, 0, 1) * (np.abs(y - .22) > .09); rim = np.exp(-((s + .035) / .04) ** 2)
-h = -ins * .75 - bars * .35 + rim * .42; rng = np.random.default_rng(1); q = cv2.GaussianBlur(rng.normal(0, 1, (S, S)), (0, 0), 7); h += q / q.std() * .05; h = cv2.GaussianBlur(h, (0, 0), 3.2)
-gy, gx = np.gradient(h); k = 13; nx, ny = -gx * k, gy * k; l = np.sqrt(nx ** 2 + ny ** 2 + 1); a = np.clip((s + .15) * 9, 0, 1)
-cv2.imwrite(GAME + "/textures/print.png", (np.dstack([np.clip(h * .5 + .75, 0, 1), ny / l * .5 + .5, nx / l * .5 + .5, a]) * 255).astype(np.uint8))
+S = 512; y, x = np.mgrid[0:S, 0:S] / S * 2 - 1; rng = np.random.default_rng(1)
+sm = lambda a, b, t: (lambda u: u * u * (3 - 2 * u))(np.clip((t - a) / (b - a), 0, 1))
+def sole(x, y):
+	"""How far inside a boot this is: a round toe, a waist, a round heel, and a bit of a curve to it."""
+	x = x - .045 * np.sin((y + .2) * 1.7); toe = .335 - np.hypot(x, np.maximum(0, np.abs(y + .33) - .20)); heel = .265 - np.hypot(x * 1.02, np.maximum(0, np.abs(y - .56) - .05)); waist = np.where(np.abs(y - .15) < .40, .215 - np.abs(x), -9)
+	k = .05; d = np.logaddexp(np.logaddexp(toe / k, heel / k), waist / k) * k; return d
+soft = lambda sc, amp: (lambda q: q / q.std() * amp)(cv2.GaussianBlur(rng.normal(0, 1, (S, S)), (0, 0), sc))
+s = sole(x, y) + soft(9, .010) + soft(3, .004); ins = sm(-.035, .045, s)
+lug = np.clip(np.sin(y * 40 + np.abs(x) * 9) * 1.6 + .1, 0, 1) * sm(.05, .09, s) * (1 - np.exp(-((y - .20) / .07) ** 4)); rim = np.exp(-((s + .055) / .045) ** 2) * (.7 + soft(22, .35))
+h = -ins * .80 - lug * .30 + rim * .30 + soft(2.2, .035) * (1 - ins * .5); h = cv2.GaussianBlur(h.astype(np.float64), (0, 0), 1.8)
+gy, gx = np.gradient(h); k = 11; nx, ny = -gx * k, gy * k; l = np.sqrt(nx ** 2 + ny ** 2 + 1); a = sm(-.15, -.05, s + soft(14, .02))
+cv2.imwrite(GAME + "/textures/print.png", (np.dstack([np.clip(-h * .8, 0, 1), ny / l * .5 + .5, nx / l * .5 + .5, a]) * 255).astype(np.uint8))
 # noise for large-scale colour: three octaves in three channels, seamless
 r = np.zeros((512, 512, 3), np.float32)
 for c, sc in enumerate((60, 24, 9)):

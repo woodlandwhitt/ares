@@ -272,6 +272,7 @@ func _physics_process(dt: float) -> void:
 			Sfx.at("land_%s" % surface, global_position, -8.0 + minf(8.0, -_fall))
 			Controls.buzz(int(minf(60.0, -_fall * 9.0)), 0.6)
 			landed.emit(-_fall)
+			get_tree().call_group("level", "puffed", global_position, clampf(-_fall * 0.2, 0.3, 1.3))
 		_fall = 0.0
 		_footing(dt)
 	else:
