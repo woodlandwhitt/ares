@@ -57,6 +57,20 @@ One line for each judgment call, newest last.
 - **Page 40's third word is "never".** The antenna's own printer gives it.
 - **In the storm, the wrong voice is always wrong the same way.** It has no click, it's cut from things Ares already said that day, and it's calm. Ares is never calm.
 - **You can lose Kepler.** If you walk to the wrong light, someone still comes home. It's saved, and the later chapters will know.
-- **Nobody is hurt on screen.** The bad ending cuts to black, and then Kepler says he's okay, with no click, and nothing about the view.
+- **Nobody is hurt on screen.** The bad ending cuts to black, and then Kepler says "I'm okay", with no click, and nothing about the view.
 - **The slide forgives rocks and doesn't forgive suits.**
 - **The storm front is built from a few thousand puffs,** piled the way real ones heap up, and lit from behind.
+- **The cabin's on the air because of the contract.** The "comfort loop" broadcasts everything said inside, for the enjoyment of the public. It has no switch, and it's on the same breaker as the air. So inside isn't safe, and the rule about radio still holds.
+- **Buttons can't say "be quiet".** Saying it is talking. Each of them is asked with a thing instead: the foam hand, the clock, a wrist, the lamp. Everything you need is mentioned over dinner.
+- **Ares goes silent when he's wearing the foam hand.** You don't talk in the suit. It's the one thing he learned as a mascot that anybody's ever needed.
+- **Gary answers a question four minutes late,** and it's the most frightening thing he's ever said.
+- **Nibs leaves so that talking can be useful.** The flaw is the plan: the suits follow the list. Nibs reads all of it, and the player presses the button for each line.
+- **One suit doesn't follow.** It's listening to them breathe through the window.
+- **Words are the thing to fight on the way home.** They write themselves across the visor. Hold SHH and stand still to swallow them. Running makes it worse.
+- **The door can be worked out four ways.** The real Nibs doesn't speak, isn't tall enough for the glass, smells of eucalyptus, and knocks when nothing's on the air. The suits can't move when it's quiet, so a knock in silence is a person.
+- **The three voices at the door are always Ares, Kepler and Nibs.** If Kepler came home, two of them are sitting behind you listening to themselves.
+- **Opening to a suit costs a checkpoint. Leaving Nibs outside costs Nibs.** Zebra holds up a note before the second and last chance.
+- **The two minutes are two minutes.** No music, no radio and no buttons. Look at somebody and they'll do something.
+- **If Nibs came in, you're Nibs, who hasn't slept since March, and you fall asleep. If not, you're Buttons, and you can't.**
+- **Page 40's fourth word is "been".** It was folded up behind the loop to stop a rattle.
+- **Doing nothing gets the airlock opened after about two and a half minutes.** On Story it never does.

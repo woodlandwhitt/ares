@@ -80,10 +80,10 @@ func _dev() -> void:
 	d.chosen.connect(func(i: int):
 		match i:
 			0:
-				var top: int = {"mars": 3, "deck": 3, "launch": 4, "wreck": 5, "arrival": 4, "climb": 6}.get(level.chapter, 0)
+				var top: int = {"mars": 3, "deck": 3, "launch": 4, "wreck": 5, "arrival": 4, "climb": 6, "hush": 5}.get(level.chapter, 0)
 				get_tree().paused = false
-				if level.chapter == "opening" or (level.chapter == "launch" and Game.checkpoint >= 4) or (level.chapter == "mars" and Game.checkpoint >= 3) or (level.chapter == "wreck" and Game.checkpoint >= 5) or (level.chapter == "arrival" and Game.checkpoint >= 4):
-					Game.go("res://scenes/%s.tscn" % {"opening": "launch", "launch": "mars", "mars": "wreck", "wreck": "arrival", "arrival": "climb"}[level.chapter], 0, 0.3)
+				if level.chapter == "opening" or (level.chapter == "launch" and Game.checkpoint >= 4) or (level.chapter == "mars" and Game.checkpoint >= 3) or (level.chapter == "wreck" and Game.checkpoint >= 5) or (level.chapter == "arrival" and Game.checkpoint >= 4) or (level.chapter == "climb" and Game.checkpoint >= 6):
+					Game.go("res://scenes/%s.tscn" % {"opening": "launch", "launch": "mars", "mars": "wreck", "wreck": "arrival", "arrival": "climb", "climb": "hush"}[level.chapter], 0, 0.3)
 				else:
 					Game.go("res://scenes/%s.tscn" % level.chapter, mini(Game.checkpoint + 1, top), 0.3)
 			1, 2:

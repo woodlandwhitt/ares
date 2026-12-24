@@ -56,7 +56,7 @@ func _ready() -> void:
 	Game.fade(1.0, 0.0)
 	Game.fade(0.0, 1.6)
 
-const CHAPTERS := {"opening": "The press conference", "launch": "Chapter 1", "mars": "Chapter 2", "wreck": "Chapter 3", "arrival": "Chapter 4", "climb": "Chapter 5", "deck": "Deck C"}
+const CHAPTERS := {"opening": "The press conference", "launch": "Chapter 1", "mars": "Chapter 2", "wreck": "Chapter 3", "arrival": "Chapter 4", "climb": "Chapter 5", "hush": "Chapter 6", "deck": "Deck C"}
 var _listing := false
 var _do: Array = []
 
@@ -78,8 +78,8 @@ func _items() -> void:
 
 func _chapters() -> void:
 	_listing = true
-	menu.line = 39.0
-	menu.size_ = 24
+	menu.line = 35.0
+	menu.size_ = 23
 	menu.items = []
 	_do = []
 	_add("Next Question", "Stay awake. You're on television.", func(): _go("opening"))
@@ -94,6 +94,7 @@ func _chapters() -> void:
 		Game.progress.done.erase("visits")
 		_go("arrival"))
 	_add("5: Has Anyone Looked Left", "A ridge, a star, a storm.", func(): _go("climb"))
+	_add("6: The Good Kind of Quiet", "One lamp, seven friends, no talking.", func(): _go("hush"))
 	_add("Deck C", "The radio, and what it brings", func(): _go("deck"))
 	_add("Back", "", _items)
 	menu.focus = 0

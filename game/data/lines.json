@@ -3679,6 +3679,990 @@
   "text": "Mine smells of you, Buttons. We all do now.",
   "click": true
  },
+ "n01": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "room",
+  "mood": "bright",
+  "text": "Helmets off! Smell that, everybody! That's indoors!",
+  "click": false
+ },
+ "n02": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "room",
+  "mood": "flat",
+  "text": "That's eucalyptus.",
+  "click": false
+ },
+ "n03": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "room",
+  "mood": "bright",
+  "text": "That's indoor eucalyptus!",
+  "click": false
+ },
+ "n04": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "room",
+  "mood": "flat",
+  "text": "Tonight is Meal, Celebratory. It's grey.",
+  "click": false
+ },
+ "n05": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "room",
+  "mood": "calm",
+  "text": "I like it. It tastes like waiting.",
+  "click": false
+ },
+ "n06": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "room",
+  "mood": "panic",
+  "text": "This is nice. Is this nice? What do we do when it's nice? I don't have a list for nice!",
+  "click": false
+ },
+ "n07": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "room",
+  "mood": "slow",
+  "text": "You're in it.",
+  "click": false
+ },
+ "n08": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "room",
+  "mood": "glad",
+  "text": "You brought the hand? You packed the hand?",
+  "click": false
+ },
+ "n09": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "room",
+  "mood": "bright",
+  "text": "Fourteen seasons I wore this hand! And I never said a word! You don't talk when you're wearing the hand. It frightens the little ones.",
+  "click": false
+ },
+ "n10": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "room",
+  "mood": "flat",
+  "text": "I would have paid to see that.",
+  "click": false
+ },
+ "n11": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "room",
+  "mood": "calm",
+  "text": "Hold still, Commander, I'm counting. Fifty-eight. Fifty-nine. There, I've lost it. Nobody can count and talk. I've asked people to try.",
+  "click": false
+ },
+ "n12": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "room",
+  "mood": "flat",
+  "text": "Quiet hours begin at ten. Page ninety-seven. Nobody has ever observed them.",
+  "click": false
+ },
+ "n13": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "room",
+  "mood": "dreamy",
+  "text": "The storm's glowing a little. You can't see it with the lamp on.",
+  "click": false
+ },
+ "n14": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "room",
+  "mood": "patient",
+  "text": "We like the lamp on, buddy.",
+  "click": false
+ },
+ "n15": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "room",
+  "mood": "quiet",
+  "text": "I put out seven.",
+  "click": false
+ },
+ "n16": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "room",
+  "mood": "quiet",
+  "text": "Leave it out.",
+  "click": false
+ },
+ "n17": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "room",
+  "mood": "bright",
+  "text": "You know what I'm doing when we get home? I'm going to walk up to my house, open the door, and just stand in it.",
+  "click": false
+ },
+ "n18": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "room",
+  "mood": "calm",
+  "text": "In the doorway?",
+  "click": false
+ },
+ "n19": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "room",
+  "mood": "bright",
+  "text": "In the doorway! All day long!",
+  "click": false
+ },
+ "n20": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "room",
+  "mood": "sleepy",
+  "text": "Mm. I'm having mine asleep.",
+  "click": false
+ },
+ "n21": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "room",
+  "mood": "bright",
+  "text": "Buttons! You're missing dinner!",
+  "click": false
+ },
+ "n22": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "sleepy",
+  "text": "Something's walking.",
+  "click": false
+ },
+ "n23": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "awake",
+  "text": "It stops when they stop.",
+  "click": false
+ },
+ "n24": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "awake",
+  "text": "That's not the wind.",
+  "click": false
+ },
+ "n25": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "room",
+  "mood": "awake",
+  "text": "There's people outside.",
+  "click": false
+ },
+ "n26": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "room",
+  "mood": "bright",
+  "text": "People? What kind of people?",
+  "click": false
+ },
+ "n27": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "room",
+  "mood": "awake",
+  "text": "The empty kind.",
+  "click": false
+ },
+ "n28": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "room",
+  "mood": "panic",
+  "text": "How many? How many is it? Don't tell me! How many?",
+  "click": false
+ },
+ "n29": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "room",
+  "mood": "flat",
+  "text": "They can't hear us in here. They hear the radio. Nobody's on the radio.",
+  "click": false
+ },
+ "n30": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "room",
+  "mood": "awake",
+  "text": "Then what's that light?",
+  "click": false
+ },
+ "n31": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "room",
+  "mood": "hushed",
+  "text": "That's the comfort loop. Page one hundred and twelve. It puts the cabin on the air, so that the public can enjoy us.",
+  "click": false
+ },
+ "n32": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "room",
+  "mood": "calm",
+  "text": "Since when?",
+  "click": false
+ },
+ "n33": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "room",
+  "mood": "hushed",
+  "text": "Since the launch pad.",
+  "click": false
+ },
+ "n34": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "room",
+  "mood": "panic",
+  "text": "I sing when I'm frightened! I've been singing for two days!",
+  "click": false
+ },
+ "n35": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "room",
+  "mood": "slow",
+  "text": "It was nice.",
+  "click": false
+ },
+ "n36": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "sleepy",
+  "text": "No switch. It just says, this is not a fault.",
+  "click": false
+ },
+ "n37": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "awake",
+  "text": "There's a page folded up behind it, to stop a rattle. It's page forty. It says, been.",
+  "click": false
+ },
+ "n38": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "room",
+  "mood": "flat",
+  "text": "You can't turn it off. It's on the same breaker as the air.",
+  "click": false
+ },
+ "n39": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "room",
+  "mood": "awake",
+  "text": "Then everybody has to stop talking.",
+  "click": false
+ },
+ "n40": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "room",
+  "mood": "shout",
+  "text": "Right! You heard Buttons! Quiet, everybody! Gary! Have you got that? Quiet!",
+  "click": false
+ },
+ "n41": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "room",
+  "mood": "flat",
+  "text": "You're doing it now.",
+  "click": false
+ },
+ "n42": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "room",
+  "mood": "calm",
+  "text": "He's doing it louder.",
+  "click": false
+ },
+ "n43": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "room",
+  "mood": "bright",
+  "text": "I'm being quiet! Is everybody seeing how quiet I'm being?",
+  "click": false
+ },
+ "n44": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "room",
+  "mood": "bright",
+  "text": "Great quiet, everybody! Really great! Keep it going!",
+  "click": false
+ },
+ "n45": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "room",
+  "mood": "bright",
+  "text": "Nobody panic! This isn't panic! This is my regular voice!",
+  "click": false
+ },
+ "n46": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "room",
+  "mood": "bright",
+  "text": "I'll just say one thing about being quiet!",
+  "click": false
+ },
+ "n47": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "room",
+  "mood": "bright",
+  "text": "Should we sing something? To keep the quiet going?",
+  "click": false
+ },
+ "n48": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "room",
+  "mood": "patient",
+  "text": "I'd be fine if I had something to do with my hands.",
+  "click": false
+ },
+ "n49": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "room",
+  "mood": "flat",
+  "text": "Page sixty. In the event of visitors. Step one, offer them a brochure.",
+  "click": false
+ },
+ "n50": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "room",
+  "mood": "flat",
+  "text": "Step two. Do not offer them a second brochure.",
+  "click": false
+ },
+ "n51": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "room",
+  "mood": "flat",
+  "text": "There's quarantine. There's quilts. There's nothing under quiet.",
+  "click": false
+ },
+ "n52": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "room",
+  "mood": "flat",
+  "text": "The manual says to read it aloud. So I'm reading it aloud.",
+  "click": false
+ },
+ "n53": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "room",
+  "mood": "flat",
+  "text": "Quiet hours begin at ten. It isn't ten. I don't make the rules.",
+  "click": false
+ },
+ "n54": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "room",
+  "mood": "flat",
+  "text": "Step five. If the visitors are still there, see step two.",
+  "click": false
+ },
+ "n55": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "room",
+  "mood": "calm",
+  "text": "Everybody's heart is going very fast. It's rather musical.",
+  "click": false
+ },
+ "n56": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "room",
+  "mood": "calm",
+  "text": "Nibs, you're doing two hundred and ten. I didn't know they went up that high.",
+  "click": false
+ },
+ "n57": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "room",
+  "mood": "calm",
+  "text": "Commander, you're perspiring. It's quite normal. It's landing on my foot.",
+  "click": false
+ },
+ "n58": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "room",
+  "mood": "calm",
+  "text": "I'd be quiet if I had somebody to count.",
+  "click": false
+ },
+ "n59": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "room",
+  "mood": "calm",
+  "text": "I'm only saying what I can hear. And I can hear all of you.",
+  "click": false
+ },
+ "n60": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "room",
+  "mood": "dreamy",
+  "text": "It's glowing again. The whole storm. Nobody's looking.",
+  "click": false
+ },
+ "n61": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "room",
+  "mood": "dreamy",
+  "text": "If somebody turned the lamp down, you'd all see it.",
+  "click": false
+ },
+ "n62": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "room",
+  "mood": "dreamy",
+  "text": "There's one right outside. It's got frost on it. It's pretty, if you only look at the frost.",
+  "click": false
+ },
+ "n63": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "room",
+  "mood": "dreamy",
+  "text": "I'd stop, but then who'd tell you?",
+  "click": false
+ },
+ "n64": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "room",
+  "mood": "panic",
+  "text": "Okay! I'm quiet! I'm so quiet! Listen to how quiet I am!",
+  "click": false
+ },
+ "n65": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "room",
+  "mood": "panic",
+  "text": "What if I sneeze? What if I need to sneeze for the rest of my life?",
+  "click": false
+ },
+ "n66": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "room",
+  "mood": "panic",
+  "text": "I've got fourteen warnings, and they all say quiet!",
+  "click": false
+ },
+ "n67": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "room",
+  "mood": "panic",
+  "text": "Is it working? Somebody tell me if it's working! Don't tell me!",
+  "click": false
+ },
+ "n68": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "room",
+  "mood": "panic",
+  "text": "I'm whispering! This is whispering!",
+  "click": false
+ },
+ "n69": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "room",
+  "mood": "panic",
+  "text": "It's not me! It's my mouth! It just goes!",
+  "click": false
+ },
+ "n70": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "room",
+  "mood": "slow",
+  "text": "Got it.",
+  "click": false
+ },
+ "n71": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "room",
+  "mood": "panic",
+  "text": "What if the tape never comes off?",
+  "click": false
+ },
+ "n72": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "room",
+  "mood": "panic",
+  "text": "It came off! The tape came off!",
+  "click": false
+ },
+ "n73": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "room",
+  "mood": "glad",
+  "text": "It's minty! Is it supposed to be this minty?",
+  "click": false
+ },
+ "n74": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "room",
+  "mood": "quiet",
+  "text": "Everybody's looking at me.",
+  "click": false
+ },
+ "n75": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "room",
+  "mood": "quiet",
+  "text": "I can't. I'm sorry. I've tried, and it just comes out.",
+  "click": false
+ },
+ "n76": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "room",
+  "mood": "quiet",
+  "text": "So I'd better go and talk somewhere else.",
+  "click": false
+ },
+ "n77": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "room",
+  "mood": "quiet",
+  "text": "Don't say anything. You can't say anything. That's good. I couldn't do it if you said anything.",
+  "click": false
+ },
+ "n78": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "room",
+  "mood": "quiet",
+  "text": "Can I borrow this? I'll bring it back.",
+  "click": false
+ },
+ "n79": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "hushed",
+  "text": "They're all looking at the door. I'm in the door.",
+  "click": false
+ },
+ "n80": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "hushed",
+  "text": "Talk, and they come. Stop, and they stop. I can do one of those.",
+  "click": false
+ },
+ "n81": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "panic",
+  "text": "Hello! Over here! It's me! I'm the loud one!",
+  "click": true
+ },
+ "n82": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "panic",
+  "text": "I've got a list! It's everything that can go wrong! You'll want to walk while I read it!",
+  "click": true
+ },
+ "n83": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "panic",
+  "text": "Number one. The door falls off. Number two. Somebody knocks, and we open the door.",
+  "click": true
+ },
+ "n84": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "panic",
+  "text": "Number five. Gary falls asleep while he's flying. That already happened. It was fine.",
+  "click": true
+ },
+ "n85": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "panic",
+  "text": "Number nine. We run out of beans. Number ten. We don't run out of beans.",
+  "click": true
+ },
+ "n86": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "brave",
+  "text": "Number fourteen. Somebody gets lost, and everyone says we'll look in the morning.",
+  "click": true
+ },
+ "n87": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "brave",
+  "text": "Number twenty. Ares finds out he's frightened. I think he'd be all right. I think he'd be better.",
+  "click": true
+ },
+ "n88": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "brave",
+  "text": "Number twenty-one. Zebra gets to the last page, and there isn't an answer on it.",
+  "click": true
+ },
+ "n89": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "brave",
+  "text": "Number twenty-six. Reg says I'm fine, and I can tell from how he says it.",
+  "click": true
+ },
+ "n90": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "quiet",
+  "text": "Number thirty. Buttons doesn't wake up. Buttons always wakes up. I check. I check every night.",
+  "click": true
+ },
+ "n91": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "quiet",
+  "text": "Number thirty-three. Kepler wanders off to look at something, and it's worth it.",
+  "click": true
+ },
+ "n92": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "quiet",
+  "text": "Number thirty-three. I said that one out loud, and then it happened.",
+  "click": true
+ },
+ "n93": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "quiet",
+  "text": "Number forty. Everyone's asleep, and nobody needs me to be awake. I wouldn't know how to do it.",
+  "click": true
+ },
+ "n94": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "quiet",
+  "text": "That's the end of the list. I never got to the end before.",
+  "click": true
+ },
+ "n95": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "panic",
+  "text": "Keep up! That's it! Mind the rocks!",
+  "click": true
+ },
+ "n96": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "brave",
+  "text": "You're very good listeners. I don't usually get listeners.",
+  "click": true
+ },
+ "n97": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "panic",
+  "text": "Still there? Of course you're still there! That's the whole trouble!",
+  "click": true
+ },
+ "n98": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "hushed",
+  "text": "This is far enough. Ten seconds. Say something they'd like.",
+  "click": false
+ },
+ "n99": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "tape",
+  "mood": "quiet",
+  "text": "This is Nibs. Everything's fine. I'm talking. I'm still talking. Good night, everybody. Good night.",
+  "click": false
+ },
+ "n100": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "hushed",
+  "text": "They like it. They really like it.",
+  "click": false
+ },
+ "n101": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "hushed",
+  "text": "Now home. And don't say anything. Not one thing. Not even sorry.",
+  "click": false
+ },
+ "n102": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "panic",
+  "text": "What was that?",
+  "click": true
+ },
+ "n103": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "panic",
+  "text": "Sorry! Sorry!",
+  "click": true
+ },
+ "n104": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "panic",
+  "text": "Nope! Nope nope nope!",
+  "click": true
+ },
+ "n105": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "panic",
+  "text": "Is somebody there?",
+  "click": true
+ },
+ "n106": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "hushed",
+  "text": "That's it. That's the end of the tape.",
+  "click": false
+ },
+ "n107": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "hushed",
+  "text": "There's one that didn't come. It's got its head against the window. It's listening to them breathe.",
+  "click": false
+ },
+ "n108": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "awake",
+  "text": "The tape's run out. That was the last of Nibs.",
+  "click": false
+ },
+ "n109": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "awake",
+  "text": "That's Ares. Ares is right behind me.",
+  "click": false
+ },
+ "n110": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "awake",
+  "text": "Nothing. It doesn't smell of anything at all.",
+  "click": false
+ },
+ "n111": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "awake",
+  "text": "Kepler's over by the window. Listening to Kepler.",
+  "click": false
+ },
+ "n112": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "awake",
+  "text": "That's Kepler. But there's nothing in it about how it looks out there.",
+  "click": false
+ },
+ "n113": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "awake",
+  "text": "It's Nibs. And Nibs sounds fine.",
+  "click": false
+ },
+ "n114": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "awake",
+  "text": "Nibs has never sounded fine.",
+  "click": false
+ },
+ "n115": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "awake",
+  "text": "Nobody said anything that time.",
+  "click": false
+ },
+ "n116": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "awake",
+  "text": "Eucalyptus. And tape.",
+  "click": false
+ },
+ "n117": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "awake",
+  "text": "There's nobody in the glass.",
+  "click": false
+ },
+ "n118": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "awake",
+  "text": "It's gone back out.",
+  "click": false
+ },
+ "n119": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "sleepy",
+  "text": "I hear better with my eyes shut.",
+  "click": false
+ },
+ "n120": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "sleepy",
+  "text": "Ares never talks when he's wearing the hand.",
+  "click": false
+ },
+ "n121": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "sleepy",
+  "text": "Zebra will stop at ten. Not before.",
+  "click": false
+ },
+ "n122": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "sleepy",
+  "text": "Reg can't count and talk.",
+  "click": false
+ },
+ "n123": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "sleepy",
+  "text": "Kepler wants the lamp down.",
+  "click": false
+ },
  "y1": {
   "who": "okafor",
   "name": "RECORDING",
@@ -3799,5 +4783,59 @@
   "text": "I'm okay.",
   "click": false,
   "cut_from": "j41"
+ },
+ "x10": {
+  "who": "ares_copy",
+  "name": "ARES",
+  "ch": "pa",
+  "mood": "cut",
+  "text": "It's Ares. Open the door.",
+  "click": false,
+  "cut_from": "n17"
+ },
+ "x11": {
+  "who": "kepler_copy",
+  "name": "KEPLER",
+  "ch": "pa",
+  "mood": "cut",
+  "text": "I'm okay. I can see camp. I'm okay.",
+  "click": false,
+  "cut_from": "j47"
+ },
+ "x12": {
+  "who": "nibs_copy",
+  "name": "NIBS",
+  "ch": "pa",
+  "mood": "cut",
+  "text": "It's me. Everything's fine. Open the door.",
+  "click": false,
+  "cut_from": "n99"
+ },
+ "x13": {
+  "who": "nibs_copy",
+  "name": "NIBS",
+  "ch": "pa",
+  "mood": "cut",
+  "text": "Good night, everybody.",
+  "click": false,
+  "cut_from": "n99"
+ },
+ "x14": {
+  "who": "ares_copy",
+  "name": "ARES",
+  "ch": "pa",
+  "mood": "cut",
+  "text": "Open the door, and just stand in it.",
+  "click": false,
+  "cut_from": "n17"
+ },
+ "x15": {
+  "who": "nibs_copy",
+  "name": "NIBS",
+  "ch": "pa",
+  "mood": "cut",
+  "text": "It's me. I'm still talking.",
+  "click": false,
+  "cut_from": "n99"
  }
 }

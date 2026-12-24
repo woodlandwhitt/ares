@@ -25,6 +25,7 @@ var bare := false                         # helmet off
 var shiver := 0.0                         # Nibs, mostly
 var neck := 0.0                           # Kepler, indoors: how far forward the neck folds
 var adrift := 0.0                         # weightless: how much the whole body wanders
+var aims := {}                            # "l" or "r" -> [which way the upper arm goes, and the lower, how much]: directions as the body sees them
 var _home := Transform3D.IDENTITY
 var _legs := {}                           # held still, for someone who only talks with his hands
 var _jaw: Node3D
@@ -165,6 +166,32 @@ func float_at(at: Vector3, yaw := 0.0) -> void:
 	position = at - Basis(Vector3.UP, yaw + PI) * skel.get_bone_global_rest(skel.find_bone("spine_02")).origin
 	_home = transform
 
+## Point an arm somewhere. x is the body's own right, y up, -z ahead.
+func _reach(k: String, a: Array) -> void:
+	var w := float(a[2])
+	if w <= 0.001:
+		return
+	var up := skel.find_bone("upperarm_" + k)
+	var lo := skel.find_bone("lowerarm_" + k)
+	var hd := skel.find_bone("hand_" + k)
+	for q: Array in [[up, lo, a[0]], [lo, hd, a[1]]]:
+		var p := skel.get_bone_global_pose(q[0])
+		var now := (skel.get_bone_global_pose(q[1]).origin - p.origin).normalized()
+		var want: Vector3 = (Basis(Vector3.UP, PI) * (q[2] as Vector3)).normalized()
+		var turn := Quaternion.IDENTITY.slerp(Quaternion(now, want), w)
+		p.basis = Basis(turn) * p.basis
+		skel.set_bone_global_pose(q[0], p)
+
+## Something to hold, or wear.
+func give(n: Node3D, bone: String, t: Transform3D) -> void:
+	var at := BoneAttachment3D.new()
+	at.bone_name = bone
+	skel.add_child(at)
+	if n.get_parent():
+		n.get_parent().remove_child(n)
+	at.add_child(n)
+	n.transform = t
+
 func say(id: String) -> void:
 	if _mouths.is_empty():
 		_mouths = Game.read_json("res://voice/mouths.json")
@@ -211,6 +238,8 @@ func _process(dt: float) -> void:
 		var np := skel.get_bone_global_pose(nb)
 		np.basis = Basis(Vector3.RIGHT, neck) * np.basis
 		skel.set_bone_global_pose(nb, np)
+	for k: String in aims:
+		_reach(k, aims[k])
 	var pose := skel.get_bone_global_pose(_head)
 	if neck != 0.0:
 		pose.basis = Basis(Vector3.RIGHT, -neck * 0.9) * pose.basis

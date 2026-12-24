@@ -43,3 +43,11 @@ This installs over builds 2 to 5.
 ## Build 7
 
 Build 6, with Kepler's shadow the right shape.
+
+## Build 8
+
+**Chapter 6, "The Good Kind of Quiet".** Everything said in the cabin goes out on the radio, and the suits are coming to hear it. You're Buttons, and you have to ask six friends to stop talking without saying anything. Then you're Nibs, who can't stop, and goes to do it somewhere else. Then there are knocks at the door.
+
+It can end two ways. Kepler's place at the table depends on how your chapter 5 ended. Chapter 5 now leads into it.
+
+This installs over builds 2 to 7.

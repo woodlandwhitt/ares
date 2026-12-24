@@ -28,6 +28,15 @@ var action := ""                          # what the USE button does when there'
 var warnings: Array = []                  # Nibs: [[text, seconds a blink takes, or 0 for the real one], ...]
 var vitals: Array = []                    # Reg: [[Node3D or place, name, beats a minute, how high], ...]
 var lovely: Array = []                    # Kepler: [[place, seen, how far through looking at it, 0 to 1], ...]
+var wave: PackedFloat32Array = []         # Buttons: the last few seconds of the radio, loudest = 1
+var tread := false                        # and something's moving, out in the sand
+var wave_live := false                    # somebody's on the air right now
+var words := ""                           # Nibs: what's about to come out
+var words_calm := false                   # they've stopped pushing
+var words_k := 0.0                        # and how much of it's already in your mouth
+var unwritten := []                       # lines that have been read once already, and are only going round again
+var scent := 0.0                          # Buttons: how much of a smell there is
+var scent_from := Vector2(0.5, 0.6)       # and where on the screen it's coming from
 var chute := 0.0                          # 1 = under a parachute
 var chute_pull := Vector2.ZERO
 var _cloth: ColorRect
@@ -67,6 +76,8 @@ func _ready() -> void:
 	Voice.silenced.connect(func(): for q in subs: q.left = minf(q.left, 0.2))
 
 func _sub(l: Dictionary, id: String, at: Variant) -> void:
+	if id in unwritten:
+		return
 	subs.append({"name": l.name, "color": Game.WHO.get(l.who, Game.CREAM), "text": l.text, "left": Voice.length(id) + 0.7, "at": at, "click": l.click, "suit": l.ch == "suit"})
 	if subs.size() > 3:
 		subs.pop_front()
@@ -171,6 +182,12 @@ func _paint() -> void:
 		_beats(s, mono)
 	if playing and not lovely.is_empty():
 		_beauty(s, mono)
+	if scent > 0.01:
+		_smell(s)
+	if wave.size() > 2:
+		_wave(s, mono)
+	if words != "" and words_k > 0.0:
+		_words(s, text)
 	if display > 0.01 and playing and helmet and not claims.is_empty():
 		var g := Color(Color("ffc46b"), 0.78 * display)
 		var x := s.x * 0.055
@@ -344,6 +361,61 @@ func _beauty(s: Vector2, mono: Font) -> void:
 			draw_.draw_arc(p, r + 6.0, -PI * 0.5, -PI * 0.5 + TAU * float(q[2]), 40, Color(1, 1, 1, 0.95), 3.0, true)
 		if not q[1]:
 			_text(mono, p + Vector2(0, r + 20), "LOVELY", 14, c, true, 4)
+
+## Buttons's display is what the radio's doing. That's the whole of it.
+func _wave(s: Vector2, mono: Font) -> void:
+	var w := s.x * 0.30
+	var x0 := s.x * 0.5 - w * 0.5
+	var y := s.y * 0.925
+	var n := wave.size()
+	var c := Color(0.72, 0.95, 0.80, 0.85)
+	for i in n:
+		var h := maxf(1.2, wave[i] * 26.0)
+		var x := x0 + w * i / float(n - 1)
+		draw_.draw_line(Vector2(x, y - h), Vector2(x, y + h), Color(c, (0.25 + 0.6 * float(i) / n) * c.a), 2.2)
+	if tread:
+		_text(mono, Vector2(x0 - 134, y + 5), "SAND SHIFTING", 14, Color(0.93, 0.66, 0.42, 0.6 + 0.35 * sin(_t * 5.0)), false, 4)
+	if wave_live:
+		draw_.draw_circle(Vector2(x0 + w + 20, y), 6.0, Color(1.0, 0.24, 0.12, 0.65 + 0.35 * sin(_t * 9.0)), true, -1.0, true)
+		_text(mono, Vector2(x0 + w + 34, y + 5), "ON AIR", 14, Color(1.0, 0.55, 0.42, 0.95), false, 4)
+
+## You can feel the whole sentence coming.
+func _words(s: Vector2, f: Font) -> void:
+	var fs := int(25 * float(Game.settings.text_size))
+	var full := f.get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+	var x := s.x * 0.5 - full * 0.5
+	var y := s.y * (0.47 if words_calm else 0.36)
+	var said := int(round(words.length() * clampf(words_k, 0.0, 1.0)))
+	var c := Color("f0c98a") if words_calm else Color("f0c98a").lerp(Game.RED, smoothstep(0.6, 1.0, words_k))
+	for i in words.length():
+		var ch := words[i]
+		var j := Vector2.ZERO
+		if i < said and not words_calm:
+			j = Vector2(sin(_t * 31.0 + i * 1.7), cos(_t * 27.0 + i * 2.3)) * 2.4 * smoothstep(0.35, 1.0, words_k)
+		_text(f, Vector2(x, y) + j, ch, fs, Color(c, 0.95) if i < said else Color(1, 1, 1, 0.16), false, 6 if i < said else 0)
+		x += f.get_string_size(ch, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+
+## A smell, the way a nose sees it: green ribbons, and a few leaves going along with them.
+func _smell(s: Vector2) -> void:
+	var a := scent_from * s
+	var b := Vector2(s.x * 0.5, s.y * 1.02)
+	var side := (b - a).orthogonal().normalized()
+	for k in 7:
+		var pts := PackedVector2Array()
+		var cols := PackedColorArray()
+		for i in 29:
+			var t := i / 28.0
+			var q := a.lerp(b, t) + side * ((k - 3) * (14.0 + 34.0 * sin(t * PI)) + sin(t * 9.0 - _t * 2.6 + k * 1.9) * 16.0 * sin(t * PI))
+			pts.append(q)
+			cols.append(Color(0.60, 0.78, 0.50, scent * 0.34 * sin(t * PI) * (0.55 + 0.45 * sin(t * 7.0 - _t * 3.4 + k))))
+		draw_.draw_polyline_colors(pts, cols, 5.0, true)
+	for k in 6:
+		var t := fmod(_t * 0.30 + k * 0.171, 1.0)
+		var q := a.lerp(b, t) + side * sin(t * 8.0 + k * 2.1) * 52.0 * sin(t * PI)
+		var u := Vector2.from_angle(_t * 1.3 + k * 1.7)
+		var l := u * 13.0
+		var h := u.orthogonal() * 4.2
+		draw_.draw_colored_polygon(PackedVector2Array([q - l, q - l * 0.2 + h, q + l * 0.4 + h * 0.8, q + l, q + l * 0.4 - h * 0.8, q - l * 0.2 - h]), Color(0.50, 0.66, 0.42, scent * 0.8 * sin(t * PI)))
 
 ## What needs doing, in the order it was written down.
 func _list(s: Vector2, mono: Font, bold: Font) -> void:

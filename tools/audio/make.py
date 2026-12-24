@@ -169,3 +169,23 @@ for r in range(3):
 		i = int(R * (.1 + r * .78 + k * .027)); y = (bp(N(.02), 1400, 7000) + .4 * np.sin(2 * np.pi * 320 * T(.02))) * env(int(R * .02), .001, .004); x[i:i + len(y)] += y * (.6 + .4 * ((k * 7 + r) % 3 > 0))
 	y = np.sin(2 * np.pi * 95 * T(.12) + 3 * np.sin(2 * np.pi * 48 * T(.12))) * env(int(R * .12), .01, .05) * .5; i = int(R * (.1 + r * .78 + .63)); x[i:i + len(y)] += y[:max(0, len(x) - i)]
 save("printer", room(pad(x, at(bp(N(.5), 700, 3500) * env(int(R * .5), .05, .12) * .5, 2.05)), .5, .15), .7)
+# ---- chapter 6: sand, a palm on a window, dinner, and a list
+x = np.zeros(int(R * 9)); q = np.random.default_rng(31)
+for w in range(4):                                                   # four of them, none of them in step
+	t0, beat = q.uniform(0, 1), q.uniform(.92, 1.22)
+	for k in range(9):
+		i = int(R * (t0 + k * beat + q.uniform(-.05, .05))); y = pad(bp(N(.55), 260, 2100) * np.sin(np.pi * T(.55) / .55) ** 1.4 * (.6 + .5 * np.abs(bp(N(.55), None, 40)) * 9), at(np.sin(2 * np.pi * 52 * T(.3)) * env(int(R * .3), .02, .06) * .8, .10)) * q.uniform(.4, 1) * (.5 + .16 * w); y = y[:max(0, len(x) - i)]; x[i:i + len(y)] += y
+save("sandwalk", loopable(x, .8), .6)
+save("palm", room(pad(np.sin(2 * np.pi * np.cumsum(118 * np.exp(-T(.5) * 3) + 52) / R) * env(int(R * .5), .003, .07), bp(N(.2), 300, 2600) * env(int(R * .2), .002, .025) * .5, at(bp(np.sin(2 * np.pi * np.cumsum(860 + 90 * np.sin(2 * np.pi * 7 * T(1.1)) - 260 * T(1.1)) / R + 2 * np.sin(2 * np.pi * 61 * T(1.1))), 500, 3400) * np.sin(np.pi * T(1.1) / 1.1) ** 2 * .06, .75)), .7, .3, 90, 3000), .85)
+if not ONLY or "music" in ONLY[0]:
+	# dinner: a trio in the next room that nobody's told to stop
+	S = 96; q = 60 / 76; P = []; ch = ((53, 57, 60, 64), (50, 57, 60, 65), (55, 58, 62, 65), (48, 58, 62, 64), (53, 57, 60, 64), (57, 61, 64, 67), (58, 62, 65, 69), (48, 58, 60, 64)); tune = ((2, 77), (2.67, 76), (4, 72), (10, 74), (10.67, 72), (12, 69), (17, 70), (18, 74), (18.67, 77), (20, 76), (26, 74), (26.67, 72), (28, 67), (33, 69), (34, 72), (34.67, 76), (36, 77), (42, 79), (42.67, 77), (44, 76), (50, 74), (50.67, 77), (52, 81), (57, 79), (58, 76), (60, 72))
+	for r in range(2):
+		for k, c in enumerate(ch):
+			t = (r * 32 + k * 4) * q * 1.0; P += [(t, strings(c[0] - 12 + 12, 4.6 * q, .10, 1.2)), (t, bass(c[0] - 12, 1.8 * q, .42)), (t + 2 * q, bass(c[0] - 12 + (7 if k % 2 else 12), 1.5 * q, .34))]; P += [(t + (1 + .02 * j) * q, vibes(n_, 2.4, .10)) for j, n_ in enumerate(c[1:])] + [(t + (2.67 + .02 * j) * q, vibes(n_, 2.0, .07)) for j, n_ in enumerate(c[1:])]
+			P += [(t + b * q, bp(N(.16), 2600, 9000) * env(int(R * .16), .02, .04) * v) for b, v in ((0, .05), (1, .09), (1.67, .04), (2, .05), (3, .09), (3.67, .04))]
+	P += [(b * q, vibes(m, 3.4, .22)) for b, m in tune] + [((32 + b) * q + .02, vibes(m + (12 if b > 40 else 0), 3.4, .13)) for b, m in tune if b < 30]; save("music_den", wide(tape(mix(P, 55), .003), 1.8, .35), .5, 4)
+	# somebody very small, being very brave: one finger, and the chord turns up late
+	S = 88; q = 1.35; P = []; tune = (76, 74, 72, 67, 69, 72, 76, 74, 72, 71, 67, 64, 65, 69, 72, 76, 79, 77, 76, 72, 74, 71, 67, 72, 76, 74, 72, 67, 69, 72, 74, 76, 77, 76, 72, 69, 67, 71, 74, 72, 72, 72)
+	P += [(1 + i * q + (.18 if i % 4 == 3 else 0), vibes(m, 6, .20 - .05 * (i % 2))) for i, m in enumerate(tune)]
+	P += [(t, strings(m, d, v, 5)) for t, m, d, v in ((7, 48, 14, .22), (9, 55, 13, .15), (19, 45, 13, .22), (21, 57, 12, .14), (31, 41, 13, .24), (32, 57, 13, .15), (33, 60, 12, .12), (43, 43, 13, .24), (44, 59, 12, .15), (45, 62, 12, .12), (54, 48, 20, .30), (55, 55, 19, .22), (56, 64, 18, .18), (58, 67, 16, .14), (70, 41, 16, .22), (72, 60, 14, .14))]; save("music_list", wide(tape(mix(P, S), .003), 3.0, .5), .5, 4)

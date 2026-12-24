@@ -471,6 +471,130 @@ j95|zebra|crew|flat|That's not how it works.
 j96|ares|crew|bright|It's my stretch, Zebra.
 j97|buttons|crew|sleepy|Does anyone else's helmet smell like lunch?
 j98|reg|crew|calm|Mine smells of you, Buttons. We all do now.
+# --- Chapter 6: The Good Kind of Quiet ---------------------------------------------------------------
+n01|ares|room|bright|Helmets off! Smell that, everybody! That's indoors!
+n02|zebra|room|flat|That's eucalyptus.
+n03|ares|room|bright|That's indoor eucalyptus!
+n04|zebra|room|flat|Tonight is Meal, Celebratory. It's grey.
+n05|reg|room|calm|I like it. It tastes like waiting.
+n06|nibs|room|panic|This is nice. Is this nice? What do we do when it's nice? I don't have a list for nice!
+n07|gary|room|slow|You're in it.
+n08|nibs|room|glad|You brought the hand? You packed the hand?
+n09|ares|room|bright|Fourteen seasons I wore this hand! And I never said a word! You don't talk when you're wearing the hand. It frightens the little ones.
+n10|zebra|room|flat|I would have paid to see that.
+n11|reg|room|calm|Hold still, Commander, I'm counting. Fifty-eight. Fifty-nine. There, I've lost it. Nobody can count and talk. I've asked people to try.
+n12|zebra|room|flat|Quiet hours begin at ten. Page ninety-seven. Nobody has ever observed them.
+n13|kepler|room|dreamy|The storm's glowing a little. You can't see it with the lamp on.
+n14|ares|room|patient|We like the lamp on, buddy.
+n15|zebra|room|quiet|I put out seven.
+n16|ares|room|quiet|Leave it out.
+n17|ares|room|bright|You know what I'm doing when we get home? I'm going to walk up to my house, open the door, and just stand in it.
+n18|reg|room|calm|In the doorway?
+n19|ares|room|bright|In the doorway! All day long!
+n20|buttons|room|sleepy|Mm. I'm having mine asleep.
+n21|ares|room|bright|Buttons! You're missing dinner!
+n22|buttons|suit|sleepy|Something's walking.
+n23|buttons|suit|awake|It stops when they stop.
+n24|buttons|suit|awake|That's not the wind.
+n25|buttons|room|awake|There's people outside.
+n26|ares|room|bright|People? What kind of people?
+n27|buttons|room|awake|The empty kind.
+n28|nibs|room|panic|How many? How many is it? Don't tell me! How many?
+n29|zebra|room|flat|They can't hear us in here. They hear the radio. Nobody's on the radio.
+n30|buttons|room|awake|Then what's that light?
+n31|zebra|room|hushed|That's the comfort loop. Page one hundred and twelve. It puts the cabin on the air, so that the public can enjoy us.
+n32|reg|room|calm|Since when?
+n33|zebra|room|hushed|Since the launch pad.
+n34|nibs|room|panic|I sing when I'm frightened! I've been singing for two days!
+n35|gary|room|slow|It was nice.
+n36|buttons|suit|sleepy|No switch. It just says, this is not a fault.
+n37|buttons|suit|awake|There's a page folded up behind it, to stop a rattle. It's page forty. It says, been.
+n38|zebra|room|flat|You can't turn it off. It's on the same breaker as the air.
+n39|buttons|room|awake|Then everybody has to stop talking.
+n40|ares|room|shout|Right! You heard Buttons! Quiet, everybody! Gary! Have you got that? Quiet!
+n41|zebra|room|flat|You're doing it now.
+n42|reg|room|calm|He's doing it louder.
+n43|ares|room|bright|I'm being quiet! Is everybody seeing how quiet I'm being?
+n44|ares|room|bright|Great quiet, everybody! Really great! Keep it going!
+n45|ares|room|bright|Nobody panic! This isn't panic! This is my regular voice!
+n46|ares|room|bright|I'll just say one thing about being quiet!
+n47|ares|room|bright|Should we sing something? To keep the quiet going?
+n48|ares|room|patient|I'd be fine if I had something to do with my hands.
+n49|zebra|room|flat|Page sixty. In the event of visitors. Step one, offer them a brochure.
+n50|zebra|room|flat|Step two. Do not offer them a second brochure.
+n51|zebra|room|flat|There's quarantine. There's quilts. There's nothing under quiet.
+n52|zebra|room|flat|The manual says to read it aloud. So I'm reading it aloud.
+n53|zebra|room|flat|Quiet hours begin at ten. It isn't ten. I don't make the rules.
+n54|zebra|room|flat|Step five. If the visitors are still there, see step two.
+n55|reg|room|calm|Everybody's heart is going very fast. It's rather musical.
+n56|reg|room|calm|Nibs, you're doing two hundred and ten. I didn't know they went up that high.
+n57|reg|room|calm|Commander, you're perspiring. It's quite normal. It's landing on my foot.
+n58|reg|room|calm|I'd be quiet if I had somebody to count.
+n59|reg|room|calm|I'm only saying what I can hear. And I can hear all of you.
+n60|kepler|room|dreamy|It's glowing again. The whole storm. Nobody's looking.
+n61|kepler|room|dreamy|If somebody turned the lamp down, you'd all see it.
+n62|kepler|room|dreamy|There's one right outside. It's got frost on it. It's pretty, if you only look at the frost.
+n63|kepler|room|dreamy|I'd stop, but then who'd tell you?
+n64|nibs|room|panic|Okay! I'm quiet! I'm so quiet! Listen to how quiet I am!
+n65|nibs|room|panic|What if I sneeze? What if I need to sneeze for the rest of my life?
+n66|nibs|room|panic|I've got fourteen warnings, and they all say quiet!
+n67|nibs|room|panic|Is it working? Somebody tell me if it's working! Don't tell me!
+n68|nibs|room|panic|I'm whispering! This is whispering!
+n69|nibs|room|panic|It's not me! It's my mouth! It just goes!
+n70|gary|room|slow|Got it.
+n71|nibs|room|panic|What if the tape never comes off?
+n72|nibs|room|panic|It came off! The tape came off!
+n73|nibs|room|glad|It's minty! Is it supposed to be this minty?
+n74|nibs|room|quiet|Everybody's looking at me.
+n75|nibs|room|quiet|I can't. I'm sorry. I've tried, and it just comes out.
+n76|nibs|room|quiet|So I'd better go and talk somewhere else.
+n77|nibs|room|quiet|Don't say anything. You can't say anything. That's good. I couldn't do it if you said anything.
+n78|nibs|room|quiet|Can I borrow this? I'll bring it back.
+n79|nibs|suit|hushed|They're all looking at the door. I'm in the door.
+n80|nibs|suit|hushed|Talk, and they come. Stop, and they stop. I can do one of those.
+n81|nibs|crew|panic|Hello! Over here! It's me! I'm the loud one!
+n82|nibs|crew|panic|I've got a list! It's everything that can go wrong! You'll want to walk while I read it!
+n83|nibs|crew|panic|Number one. The door falls off. Number two. Somebody knocks, and we open the door.
+n84|nibs|crew|panic|Number five. Gary falls asleep while he's flying. That already happened. It was fine.
+n85|nibs|crew|panic|Number nine. We run out of beans. Number ten. We don't run out of beans.
+n86|nibs|crew|brave|Number fourteen. Somebody gets lost, and everyone says we'll look in the morning.
+n87|nibs|crew|brave|Number twenty. Ares finds out he's frightened. I think he'd be all right. I think he'd be better.
+n88|nibs|crew|brave|Number twenty-one. Zebra gets to the last page, and there isn't an answer on it.
+n89|nibs|crew|brave|Number twenty-six. Reg says I'm fine, and I can tell from how he says it.
+n90|nibs|crew|quiet|Number thirty. Buttons doesn't wake up. Buttons always wakes up. I check. I check every night.
+n91|nibs|crew|quiet|Number thirty-three. Kepler wanders off to look at something, and it's worth it.
+n92|nibs|crew|quiet|Number thirty-three. I said that one out loud, and then it happened.
+n93|nibs|crew|quiet|Number forty. Everyone's asleep, and nobody needs me to be awake. I wouldn't know how to do it.
+n94|nibs|crew|quiet|That's the end of the list. I never got to the end before.
+n95|nibs|crew|panic|Keep up! That's it! Mind the rocks!
+n96|nibs|crew|brave|You're very good listeners. I don't usually get listeners.
+n97|nibs|crew|panic|Still there? Of course you're still there! That's the whole trouble!
+n98|nibs|suit|hushed|This is far enough. Ten seconds. Say something they'd like.
+n99|nibs|tape|quiet|This is Nibs. Everything's fine. I'm talking. I'm still talking. Good night, everybody. Good night.
+n100|nibs|suit|hushed|They like it. They really like it.
+n101|nibs|suit|hushed|Now home. And don't say anything. Not one thing. Not even sorry.
+n102|nibs|crew|panic|What was that?
+n103|nibs|crew|panic|Sorry! Sorry!
+n104|nibs|crew|panic|Nope! Nope nope nope!
+n105|nibs|crew|panic|Is somebody there?
+n106|nibs|suit|hushed|That's it. That's the end of the tape.
+n107|nibs|suit|hushed|There's one that didn't come. It's got its head against the window. It's listening to them breathe.
+n108|buttons|suit|awake|The tape's run out. That was the last of Nibs.
+n109|buttons|suit|awake|That's Ares. Ares is right behind me.
+n110|buttons|suit|awake|Nothing. It doesn't smell of anything at all.
+n111|buttons|suit|awake|Kepler's over by the window. Listening to Kepler.
+n112|buttons|suit|awake|That's Kepler. But there's nothing in it about how it looks out there.
+n113|buttons|suit|awake|It's Nibs. And Nibs sounds fine.
+n114|buttons|suit|awake|Nibs has never sounded fine.
+n115|buttons|suit|awake|Nobody said anything that time.
+n116|buttons|suit|awake|Eucalyptus. And tape.
+n117|buttons|suit|awake|There's nobody in the glass.
+n118|buttons|suit|awake|It's gone back out.
+n119|buttons|suit|sleepy|I hear better with my eyes shut.
+n120|buttons|suit|sleepy|Ares never talks when he's wearing the hand.
+n121|buttons|suit|sleepy|Zebra will stop at ten. Not before.
+n122|buttons|suit|sleepy|Reg can't count and talk.
+n123|buttons|suit|sleepy|Kepler wants the lamp down.
 y1|okafor|tape|tired|Day thirty-one. Marsh rigged the outer door so it takes three of us to open it. So that none of us can be talked into it.
 y2|okafor|tape|hushed|Day fifty-two. We're all in here. All six. So please, whatever it says, whoever it sounds like. We're in here.
 L1|crewman|tape|tired|Day forty. Somebody keeps leaving the channel open. Everyone says it isn't them. It's a small ship. It's one of us.
@@ -488,7 +612,9 @@ for l in S.strip().splitlines():
 # what the radio says back: pieces of lines the crew has already said, cut out of the recordings themselves
 for i, who, name, text, src in [("x1", "ares_copy", "ARES", "We are... afraid.", "m33"), ("x2", "ares_copy", "ARES", "This is Ares Actual.", "m33"), ("x3", "okafor_copy", "VOICE", "All six.", "y2"), ("x4", "zebra_copy", "ZEBRA", "What do you want?", "g87"),
 	("x5", "ares_copy", "ARES", "Kepler. Keep left. Keep left.", "j43"), ("x6", "ares_copy", "ARES", "Right. You're doing great. Keep going.", "j75"), ("x7", "ares_copy", "ARES", "I can't see you. I'm worried. Come home.", "j77"),
-	("x8", "ares_copy", "ARES", "Left. Left. You're doing great.", "j79"), ("x9", "kepler_copy", "KEPLER", "I'm okay.", "j41")]:
+	("x8", "ares_copy", "ARES", "Left. Left. You're doing great.", "j79"), ("x9", "kepler_copy", "KEPLER", "I'm okay.", "j41"),
+	("x10", "ares_copy", "ARES", "It's Ares. Open the door.", "n17"), ("x11", "kepler_copy", "KEPLER", "I'm okay. I can see camp. I'm okay.", "j47"), ("x12", "nibs_copy", "NIBS", "It's me. Everything's fine. Open the door.", "n99"),
+	("x13", "nibs_copy", "NIBS", "Good night, everybody.", "n99"), ("x14", "ares_copy", "ARES", "Open the door, and just stand in it.", "n17"), ("x15", "nibs_copy", "NIBS", "It's me. I'm still talking.", "n99")]:
 	out[i] = {"who": who, "name": name, "ch": "pa", "mood": "cut", "text": text, "click": False, "cut_from": src}
 p = os.path.join(os.path.dirname(__file__), "../../game/data/lines.json")
 json.dump(out, open(p, "w"), indent=1, ensure_ascii=False)

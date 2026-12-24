@@ -898,7 +898,7 @@ func _card() -> void:
 	await wait(2.2)
 	Game.fade(0.0, 0.0)
 	await hud.title("...ALL PERSONNEL ARE CONSIDERED TO HAVE", "NEVER", 4.6)
-	Game.go("res://scenes/title.tscn", 0, 0.0)
+	Game.go("res://scenes/hush.tscn", 0, 0.0)
 
 func _home() -> void:
 	stage = 9

@@ -6,6 +6,7 @@ var suit: CrewBody
 var glow := 0.0
 var _mat: ShaderMaterial
 var _light: OmniLight3D
+var at_glass := false
 var _moving := false
 
 func _ready() -> void:
@@ -53,6 +54,10 @@ func walk(sp: float) -> void:
 
 func reach_out() -> void:
 	suit.set_process(true)
+	if at_glass:                       # there's a window in the way
+		suit.play("Idle", 0.5, 0.5)
+		suit.aims.l = [Vector3(-0.30, 0.55, -0.75), Vector3(-0.05, 0.75, -0.65), minf(1.0, float(suit.aims.get("l", [0, 0, 0.0])[2]) + 0.02)]
+		return
 	suit.play("Zombie_Scratch", 0.55, 0.3)
 
 func freeze() -> void:

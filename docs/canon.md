@@ -33,3 +33,8 @@ The show comes first. If the game contradicts this page, the game is wrong.
 - Calling Earth reaches a recorded message. Its records show no crew at this location.
 - Page 40, so far: "all personnel are considered to have never".
 - By the end of chapter 5 the suits are out of the ship, and all six are walking.
+- The cabin of the Ares has been broadcasting since the launch pad. Nobody has said so.
+- Ares was a mascot for fourteen seasons, and has the hand to prove it.
+- Nibs has not slept since March. Chapter 6 can change that.
+- By the end of chapter 6 they know the rule: talk, and they come.
+- Page 40, so far: "all personnel are considered to have never been".

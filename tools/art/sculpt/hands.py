@@ -61,6 +61,20 @@ def zebra():
 def giraffe():
 	"""Kepler's: a long way from the shoulder, and in no hurry."""
 	global TEAL; keep, TEAL = TEAL, "#d0705e"; s, lo, hi = zebra(); TEAL = keep; return s, lo, hi
+def koala():
+	"""Buttons's right hand, held up flat the way you'd put it on a window. Koalas have two thumbs. The glove has one and a half."""
+	s = Shape(); K = "#5f7f8f"; e, w = V(.35, -.60, -.04), V(.165, -.255, -.365); d, R = sleeve(s, e, w, .066, .05, K); c = V(.135, -.165, -.405); s.limb(w - d * .01, c + V(.004, -.03, .006), .042, .036, GLOVE, RUBBER, k=.016); s.box(c, (.036, .040, .016), .018, GLOVE, RUBBER, k=.02, rot=(8, 0, 8))
+	for i, (x, l) in enumerate(((-.024, .92), (.004, 1.0), (.031, .86))): o = c + V(x, .036, -.004); q = V(-.10 + .13 * i, 1, -.06); q /= np.linalg.norm(q); finger(s, [o, o + q * .034 * l, o + q * .060 * l + V(0, 0, -.004)], .0148, True, K)
+	for y, l, a in ((.010, 1.0, .75), (-.022, .8, .30)): o = c + V(-.034, y, -.002); q = V(-1, a, -.05); q /= np.linalg.norm(q); finger(s, [o, o + q * .028 * l, o + q * .050 * l + V(0, .004, -.004)], .0145, True, K)
+	return s, (-.02, -.68, -.50), (.44, -.02, .04)
+def foam():
+	"""Fourteen seasons old, half a metre tall, and pointing the right way. The wrist's at the origin."""
+	s = Shape(); O, C_ = "#e0612a", "#ecdfc2"; s.tube((0, .05, 0), .098, .055, C_, FABRIC, k=.01, rot=(0, 0, 0)); s.tube((0, .085, 0), .102, .012, O, FABRIC, k=.004); s.box((0, .235, -.005), (.125, .125, .062), .05, O, FABRIC, k=.03)
+	for i in range(4): y = .145 + .060 * i; s.limb((.105, y, .040), (-.075, y, .066), .036, .034, O, FABRIC, k=.006); s.limb((-.075, y, .066), (-.112, y, .030), .034, .032, O, FABRIC, k=.008)
+	s.limb((-.045, .325, .012), (-.062, .43, .006), .052, .050, O, FABRIC, k=.02); s.limb((-.062, .43, .006), (-.040, .525, -.004), .050, .044, O, FABRIC, k=.012)
+	s.box((-.036, .535, .036), (.026, .030, .012), .012, C_, FABRIC, op=2, soft=.004, k=0)
+	for q in ((.09, .16, -.05), (-.05, .30, -.055), (.03, .47, .03)): s.ball(q, .05, "#a8431c", DUST, op=2, soft=.05, k=.3, pat=4, color2=O, ps=40)
+	return s, (-.19, -.03, -.13), (.17, .60, .15)
 def grip():
 	"""Zebra's left hand on the edge of the binder: thumb in front, everything else behind."""
 	s = Shape(); e, w = V(-.44, -.56, -.06), V(-.245, -.275, -.40); d, _ = sleeve(s, e, w, .068, .05, TEAL); c = V(-.215, -.21, -.452); s.limb(w - d * .01, c, .04, .034, GLOVE, RUBBER, k=.02); s.box(c, (.024, .038, .02), .016, GLOVE, RUBBER, k=.018, rot=(-20, 0, -28))
@@ -87,9 +101,9 @@ def wing():
 		dd = (c - b) / np.linalg.norm(c - b); X = np.cross(dd, up); X /= np.linalg.norm(X); m = (b + c) / 2 + dd * .012; s.add(0, m, [.0165, .0035, .046 * l, 1], F_, FUR, k=.004, R=np.stack([X, np.cross(dd, X) * -1, dd], 1)); s.add(0, m + dd * .02, [.010, .0045, .024 * l, 1], F2, FUR, op=2, soft=.004, k=0, R=np.stack([X, np.cross(dd, X) * -1, dd], 1))
 	o = p - f * .02 - sd * .032; finger(s, [o, o - sd * .022 + f * .02, o - sd * .028 + f * .05], .0125, True, K); return s, (-.04, -.64, -.66), (.49, .04, .04)
 bpy.ops.wm.read_factory_settings(use_empty=True)
-for name, fn in (("paw", paw), ("wing", wing), ("radio", radio), ("gauge", gauge), ("thumb", thumb), ("hold", hold), ("zebra", zebra), ("grip", grip), ("sloth", sloth), ("giraffe", giraffe)):
+for name, fn in (("paw", paw), ("wing", wing), ("radio", radio), ("gauge", gauge), ("thumb", thumb), ("hold", hold), ("zebra", zebra), ("grip", grip), ("sloth", sloth), ("giraffe", giraffe), ("koala", koala), ("foam", foam)):
 	if ONLY and name not in ONLY: continue
-	s, lo, hi = fn(); v, f = s.mesh(lo, hi, .0042, 9000 if name == "radio" else 6000); (_, v, f, uv, n, _), = finish([(name, s, v, f)], 1024, "hand_" + name, OUT, reach=.01, fine=.0007)
+	s, lo, hi = fn(); v, f = s.mesh(lo, hi, .0042 if name != "foam" else .0065, 9000 if name == "radio" else (5000 if name == "foam" else 6000)); (_, v, f, uv, n, _), = finish([(name, s, v, f)], 1024, "hand_" + name, OUT, reach=.01, fine=.0007)
 	bpy.ops.wm.read_factory_settings(use_empty=True); B = lambda p: (p[0], -p[2], p[1]); me = bpy.data.meshes.new(name); me.from_pydata([B(p) for p in v], [], f.tolist()); me.uv_layers.new(name="UVMap"); li = np.zeros(len(me.loops), np.int32); me.loops.foreach_get("vertex_index", li); u = uv[li].copy(); u[:, 1] = 1 - u[:, 1]; me.uv_layers[0].data.foreach_set("uv", u.reshape(-1)); me.polygons.foreach_set("use_smooth", [True] * len(me.polygons)); me.normals_split_custom_set_from_vertices([B(q) for q in n])
 	o = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(o); bpy.ops.export_scene.gltf(filepath="%s/models/hand_%s.glb" % (GAME, name), export_format="GLB", export_yup=True, export_tangents=True, export_materials="NONE", export_animations=False); print("hand", name, len(f), flush=True)
 import json
