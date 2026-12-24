@@ -58,6 +58,9 @@ func _draw() -> void:
 	var n := Game.font("text")
 	var x := size.x * at.x
 	var y := size.y * at.y
+	var room := size.y - y - 26.0                    # a long list gets smaller before it leaves the screen
+	var line := minf(self.line, room / maxf(1.0, items.size()))
+	var size_ := int(minf(self.size_, line * 0.66))
 	for i in items.size():
 		var r := Rect2(x - 18, y + i * line, wide, line - 6)
 		rects.append(r)
@@ -67,4 +70,6 @@ func _draw() -> void:
 		draw_string(f, Vector2(x + (8 if on else 0), r.position.y + line * 0.62), items[i][0], HORIZONTAL_ALIGNMENT_LEFT, -1, size_, Game.CREAM if on else Color(Game.CREAM, 0.68))
 		if String(items[i][1]) != "":
 			var w := f.get_string_size(items[i][0], HORIZONTAL_ALIGNMENT_LEFT, -1, size_).x
-			draw_string(n, Vector2(x + w + 24, r.position.y + line * 0.60), items[i][1], HORIZONTAL_ALIGNMENT_LEFT, -1, 19, Color(Game.ORANGE if on else Game.CREAM, 0.9 if on else 0.42))
+			var ns := Fit.size(n, items[i][1], mini(19, size_ - 2), size.x * 0.97 - x - w - 24)
+			Fit.mark(items[i][1], Rect2(x + w + 24, r.position.y + line * 0.60 - ns, Fit.wide(n, items[i][1], ns), ns), Rect2(Vector2.ZERO, size))
+			draw_string(n, Vector2(x + w + 24, r.position.y + line * 0.60), items[i][1], HORIZONTAL_ALIGNMENT_LEFT, -1, ns, Color(Game.ORANGE if on else Game.CREAM, 0.9 if on else 0.42))

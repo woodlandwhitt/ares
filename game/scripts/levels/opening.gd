@@ -482,8 +482,7 @@ func _yours() -> void:
 	if Game.testing:
 		return
 	Sfx.ui("slam", -6.0)
-	await hud.title("", "ARES", 4.2)
-	Game.go("res://scenes/launch.tscn", 0, 0.0)
+	Game.on_to("launch", "", "ARES")
 
 func until_open(secs: float) -> void:
 	var t := 0.0

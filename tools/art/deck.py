@@ -35,18 +35,20 @@ class Part:
 				if s.small: l[s.uv2].uv = ((c + .5) / 16, 0)
 	def box(s, at, size, m, c, w=.4, rot=0.0, bev=0.0, skip=()):
 		b = bmesh.new(); bmesh.ops.create_cube(b, size=1); bmesh.ops.scale(b, vec=size, verts=b.verts)
+		if not bev and min(size) >= .035 and not skip: bev = min(.007, min(size) * .12)
 		if bev: bmesh.ops.bevel(b, geom=b.edges[:], offset=bev, segments=1, affect="EDGES")
 		M = Matrix.Translation(at) @ (rot if isinstance(rot, Matrix) else Matrix.Rotation(rot, 4, "Z")); bmesh.ops.transform(b, matrix=M, verts=b.verts); b.normal_update()
 		for f in list(b.faces):
 			if any(f.normal.dot(Vector(k)) > .9 for k in skip): b.faces.remove(f)
 		me = bpy.data.meshes.new("t"); b.to_mesh(me); b.free(); k = len(s.bm.faces); s.bm.from_mesh(me); bpy.data.meshes.remove(me); s.bm.faces.ensure_lookup_table(); fs = s.bm.faces[k:]; s.dress(fs, m, c, w); return fs
 	def pipe(s, pts, r, m, c, w=.4, seg=8):
-		rows = []
+		rows = []; seg = max(seg, 14 if r > .04 else (10 if r > .018 else 6))
 		for i, p in enumerate(pts):
 			p = Vector(p); d = (Vector(pts[min(i + 1, len(pts) - 1)]) - Vector(pts[max(i - 1, 0)])).normalized(); u = Vector((0, 0, 1)) if abs(d.z) < .9 else Vector((1, 0, 0)); u = (u - d * u.dot(d)).normalized(); v = d.cross(u); rows.append([s.bm.verts.new(p + (u * math.cos(math.tau * k / seg) + v * math.sin(math.tau * k / seg)) * r) for k in range(seg)])
 		fs = []
 		for a, b in zip(rows[:-1], rows[1:]):
 			for k in range(seg): f = s.bm.faces.new([a[k], a[(k + 1) % seg], b[(k + 1) % seg], b[k]]); f.smooth = True; f.normal_update(); fs.append(f)
+		for r_, fl in ((rows[0], True), (rows[-1], False)): r_ = [s.bm.verts.new(q.co) for q in r_]; f = s.bm.faces.new(list(reversed(r_)) if fl else r_); f.normal_update(); fs.append(f)
 		s.dress(fs, m, c, w)
 	def out(s):
 		me = bpy.data.meshes.new(s.name); s.bm.normal_update(); s.bm.to_mesh(me); s.bm.free(); o = bpy.data.objects.new(s.name, me); SC.collection.objects.link(o); [me.materials.append(mat(m)) for m in s.mats]; me.color_attributes.active_color_name = "Color"; me.color_attributes.render_color_index = 0; return o
@@ -167,9 +169,9 @@ q = Q("west"); q.box(B(4.6, .45, 5.6), (3.2, .5, .08), "metal", SAGE, .5, 0, .02
 q.box(B(16.55, .8, 4), (.8, 5.0, .1), "metal", SAGE, .4, 0, .02); q.box(B(16.7, .4, 4), (.5, 4.8, .8), "metal", GREY, .5)
 for i, z in enumerate((2.0, 3.1, 4.2, 5.3)): q.box(B(16.6, 1.25, z), (.5, .85, .72), "metal", [TAN, SAGE][i % 2], .4, 0, .04)
 # med bay beds
-for x in (7.75, 12.2): q.box(B(x, .55, 14.3), (.85, 2.0, .16), "rubber", PALE, .3, 0, .05); q.box(B(x, .25, 14.3), (.6, 1.6, .4), "metal", GREY, .4); q.box(B(x, .7, 15.1), (.6, .34, .1), "rubber", WHITE, .2, 0, .04)
+for x in (7.75, 12.2): q.box(B(x, .55, 14.3), (.85, 2.0, .16), "rubber", PALE, .3, 0, .05); q.box(B(x, .24, 14.3), (.6, 1.6, .48), "metal", GREY, .4); q.box(B(x, .7, 15.1), (.6, .34, .1), "rubber", WHITE, .2, 0, .04)
 # speakers: horns with wire mouths
-for k, (x, z) in J["speakers"].items(): q = Q(zone(int(x), int(min(z, 43)))); q.box(B(x, 2.52, z), (.3, .3, .3), "metal", TAN, .5, .4, .04); q.box(B(x, 2.52, z), (.34, .34, .2), "metal", BLACK, .4, .4, .02)
+for k, (x, z) in J["speakers"].items(): q = Q(zone(int(x), int(min(z, 43)))); q.box(B(x, 2.52, z), (.3, .3, .3), "metal", TAN, .5, .4, .04); q.box(B(x, 2.52, z), (.34, .34, .2), "metal", BLACK, .4, .4, .02); q.pipe([B(x, 2.66, z), B(x, 3.6, z)], .022, "metal", IRON, .4, 7)
 # ---- props from scans
 props = []
 def prop(n, x, y, z, yaw=0, s=1.0, tilt=0):

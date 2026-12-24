@@ -11,7 +11,9 @@ var _wait := 0.0
 var level: Node
 
 func throw_from(at: Vector3, v: Vector3) -> void:
+	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_ON
 	global_position = at
+	reset_physics_interpolation()
 	_v = v
 	_rest = false
 	out = true

@@ -27,6 +27,27 @@ static func put(on: Node, n: String, at: Vector3, yaw := 0.0, size := 1.0, far :
 		m.visibility_range_end = far
 	return s
 
+## How big it is, as it stands, before it's turned or moved.
+static var _sizes := {}
+static func box(n: Node3D) -> AABB:
+	var b := AABB()
+	var first := true
+	for m: Node in n.find_children("*", "MeshInstance3D", true, false) + ([n] if n is MeshInstance3D else []):
+		var t := Transform3D.IDENTITY
+		var p: Node = m
+		while p != n and p is Node3D:
+			t = (p as Node3D).transform * t
+			p = p.get_parent()
+		var a := t * (m as MeshInstance3D).mesh.get_aabb()
+		b = a if first else b.merge(a)
+		first = false
+	return b
+
+## The middle of the top of something, where you'd sit.
+static func top(n: Node3D) -> Vector3:
+	var b := box(n)
+	return n.global_transform * Vector3(b.get_center().x, b.end.y, b.get_center().z)
+
 ## A rock keeps its own scan but wears the planet's colors.
 static func rock_material(n: String) -> ShaderMaterial:
 	if not _rock.has(n):

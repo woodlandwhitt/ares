@@ -30,7 +30,9 @@ func _center(a: String) -> Vector2:
 	var p: Vector2 = buttons[a][1]
 	if bool(Game.settings.left_handed) and p.y > 0.2:
 		p.x = 1.0 - p.x
-	return Vector2(size.x * p.x, size.y * p.y)
+	var r := float(buttons[a][2]) * float(Game.settings.button_size) + 8.0
+	var in_ := Fit.safe(self).grow(4.0)
+	return Vector2(clampf(size.x * p.x, in_.position.x + r, in_.end.x - r), clampf(size.y * p.y, in_.position.y + r, in_.end.y - r))
 
 func _hit(p: Vector2) -> String:
 	var best := ""
@@ -150,6 +152,8 @@ func _draw() -> void:
 			continue
 		var words: PackedStringArray = String(b[0]).split(" ")
 		var fs := int((17.0 if words.size() == 1 else 14.0) * float(Game.settings.button_size))
+		for w in words:
+			fs = Fit.size(f, w, fs, r * 1.66)
 		for i in words.size():
 			var w := f.get_string_size(words[i], HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
 			draw_string(f, c + Vector2(-w * 0.5, fs * 0.36 + (i - (words.size() - 1) * 0.5) * fs), words[i], HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(Game.CREAM, 0.95))

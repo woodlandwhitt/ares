@@ -106,7 +106,7 @@ func _walls() -> void:
 func seat(who: String) -> Array:
 	var r: Array = plan.ring[who]
 	var yaw := deg_to_rad(float(r[3]))
-	return [Vector3(r[0], 0.62 * float(r[2]) - 0.15, r[1]) + Basis(Vector3.UP, yaw) * Vector3(0, 0, -0.10), yaw]
+	return [Vector3(r[0], 0.40 * float(r[2]) - 0.15 + 0.126, r[1]) + Basis(Vector3.UP, yaw) * Vector3(0, 0, -0.05 + 0.05 * float(r[2])), yaw]
 
 func _mat(c: Color, rough := 0.5, metal := 0.0, glow := 0.0) -> StandardMaterial3D:
 	var m := StandardMaterial3D.new()

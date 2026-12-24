@@ -66,9 +66,13 @@ func _stand(id: String, x: float, z: float, yaw: float, a := "Idle", sp := 1.0, 
 		add_child(b)
 		crew[id] = b
 		places[id] = b
-	b.position = look.on_ground(x, z, up)
-	b.rotation.y = yaw
-	b.play(a, sp)
+	if a == "Sitting_Idle":
+		look.sit_down(b, x, z, yaw)
+		b.speed = sp
+	else:
+		b.position = look.on_ground(x, z, up)
+		b.rotation.y = yaw
+		b.play(a, sp)
 	return b
 
 func _cast() -> void:
@@ -89,14 +93,14 @@ func _cast() -> void:
 
 func _props() -> void:
 	# what fell out of the ship
-	Props.put(look, "crate", look.on_ground(2.7, -3.05, -0.05), 0.3, 0.72)
-	look.rock("slab", look.on_ground(-4.2, -11.0, -0.1), 0.5, Vector3(1.0, 0.75, 1.0))
-	Props.put(look, "toolbox", look.on_ground(-6.1, -3.4), 1.2)
-	Props.put(look, "crate", look.on_ground(4.4, 6.6, -0.1), 2.2, 0.8)
-	Props.put(look, "drum", look.on_ground(-5.0, 9.2, 0.25), 0.4).rotation = Vector3(1.4, 0.7, 0)
-	Props.put(look, "bin", look.on_ground(5.8, -2.4, 0.18), 1.9).rotation = Vector3(0.4, 1.9, 0.5)
-	Props.put(look, "medkit", look.on_ground(8.3, -9.9), 0.8, 1.1)
-	Props.put(look, "searchlight", look.on_ground(-7.0, -5.2), 2.9, 1.3)
+	look.set_down("crate", 3.0, -2.2, 0.3, 0.72, 0.05)
+	look.rock("slab", look.on_ground(-4.2, -11.9, -0.12), 0.5, Vector3(1.0, 0.75, 1.0))
+	look.set_loose("toolbox", -6.1, -3.4, 1.2)
+	look.set_down("crate", 4.4, 6.6, 2.2, 0.8, 0.06)
+	look.set_loose("drum", -5.0, 9.2, 0.4)
+	look.set_loose("bin", 5.8, -2.4, 1.9)
+	look.set_loose("medkit", 8.3, -9.9, 0.8, 1.1)
+	look.set_loose("searchlight", -7.0, -5.2, 2.9, 1.3)
 	# what didn't
 	for a: Array in [["instrument", Vector3(-1.02, 1.30, -1.02), 0.82, 1.15, 0.0], ["radio", Vector3(0.98, 0.36, -0.92), -0.7, 1.05, 0.0], ["medkit", Vector3(-0.72, 0.37, -1.12), 0.5, 0.8, 0.0], ["toolbox", Vector3(0.42, 0.37, -1.32), 2.7, 0.8, 0.0], ["clipboard", Vector3(0.12, 0.38, -0.62), 1.1, 1.0, 0.0]]:
 		Props.put(look.capsule, a[0], a[1], a[2], a[3], 14.0)
@@ -533,7 +537,7 @@ func _ridge() -> void:
 	if Game.testing:
 		return
 	await wait(3.0)
-	Game.go("res://scenes/wreck.tscn", 0, 0.0)
+	Game.on_to("wreck")
 
 # ---- every frame ------------------------------------------------------------------------------------------------------
 

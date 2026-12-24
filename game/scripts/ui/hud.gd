@@ -45,6 +45,10 @@ var dial := -1.0                          # 0 to 1 while a radio is being tuned
 var dial_lock := 0.0
 var _bars := 0.0
 var _t := 0.0
+var _safe := Rect2()
+var _low := 9999.0                        # the top of whatever's being said
+var _side := 0.0                          # the bottom of the left-hand column
+var _tags: Array[Rect2] = []              # labels already up, so the next one goes beside them
 
 func _ready() -> void:
 	layer = 10
@@ -83,6 +87,9 @@ func _sub(l: Dictionary, id: String, at: Variant) -> void:
 		subs.pop_front()
 
 func title(top: String, big: String, secs := 3.6) -> void:
+	if Game.passage.waiting:                   # it's already up
+		await Game.passage.arrive(secs)
+		return
 	card = {"top": top, "big": big, "t": 0.0, "secs": secs}
 	Sfx.ui("title_hit", -4.0, 1.0, "Music")
 	await get_tree().create_timer(secs, false).timeout
@@ -115,11 +122,16 @@ func _pick(i: int) -> void:
 func _layout() -> void:
 	choice_rects = []
 	var s := draw_.size
+	var f := Game.font("bold")
 	var h := 56.0
 	var w := 330.0
-	var x := s.x * 0.5 - w * 0.5
+	for c in choices:
+		w = maxf(w, Fit.wide(f, str(c), 21) + 70.0)
+	w = minf(w, s.x * 0.50)
+	var all := choices.size() * (h + 10.0) - 10.0
+	var y := clampf(s.y * 0.40, 60.0, maxf(60.0, minf(_low, s.y * 0.92) - all - 16.0))
 	for i in choices.size():
-		choice_rects.append(Rect2(x, s.y * 0.40 + i * (h + 10.0), w, h))
+		choice_rects.append(Rect2(s.x * 0.5 - w * 0.5, y + i * (h + 10.0), w, h))
 
 func _process(dt: float) -> void:
 	_t += dt
@@ -153,12 +165,42 @@ func _process(dt: float) -> void:
 	m.set_shader_parameter("frame", 1.0 if helmet and display > 0.01 else 0.0)
 	draw_.queue_redraw()
 
+## Every word on the visor goes through here, so none of them can leave the screen.
 func _text(f: Font, p: Vector2, s: String, size: int, c: Color, center := false, outline := 0) -> void:
+	if s == "" or c.a <= 0.004:
+		return
+	var by := _at
+	size = Fit.size(f, s, size, _safe.size.x)
+	var w := Fit.wide(f, s, size)
 	if center:
-		p.x -= f.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x * 0.5
+		p.x -= w * 0.5
+	p.x = clampf(p.x + by.x, _safe.position.x, maxf(_safe.position.x, _safe.end.x - w)) - by.x
+	p.y = clampf(p.y + by.y, _safe.position.y + size * 0.8, _safe.end.y - size * 0.25) - by.y
+	Fit.mark(s, Rect2(p + by - Vector2(0, size * 0.76), Vector2(w, size * 0.95)), _safe)
 	if outline > 0:
 		draw_.draw_string_outline(f, p, s, HORIZONTAL_ALIGNMENT_LEFT, -1, size, outline, Color(0, 0, 0, c.a * 0.75))
 	draw_.draw_string(f, p, s, HORIZONTAL_ALIGNMENT_LEFT, -1, size, c)
+
+var _at := Vector2.ZERO                   # where the pen's been moved to
+
+## A label out in the world finds itself a clear place, or goes without.
+func _tag(p: Vector2, half: Vector2, up := true) -> Vector2:
+	p.x = clampf(p.x, _safe.position.x + half.x, _safe.end.x - half.x)
+	p.y = clampf(p.y, _safe.position.y + half.y, _safe.end.y - half.y)
+	for n in 6:
+		var r := Rect2(p - half, half * 2.0)
+		var hit := false
+		for q in _tags:
+			if q.intersects(r):
+				hit = true
+				p.y = (q.position.y - half.y - 1.0) if up else (q.end.y + half.y + 1.0)
+				break
+		if p.y < _safe.position.y + half.y or p.y > _safe.end.y - half.y:
+			return Vector2.INF
+		if not hit:
+			_tags.append(r)
+			return p
+	return Vector2.INF
 
 ## There's a page in front of you.
 func reading() -> bool:
@@ -173,6 +215,12 @@ func _paint() -> void:
 	var mono := Game.font("mono")
 	var bold := Game.font("bold")
 	var text := Game.font("text")
+	_safe = Fit.safe(draw_)
+	_at = Vector2.ZERO
+	_tags.clear()
+	if not subs.is_empty():
+		_tags.append(Rect2(s.x * 0.2, _low - 8.0, s.x * 0.6, s.y))
+	_side = 0.0
 	# what the visor claims
 	if playing and not list.is_empty():
 		_list(s, mono, bold)
@@ -189,27 +237,35 @@ func _paint() -> void:
 	if words != "" and words_k > 0.0:
 		_words(s, text)
 	if display > 0.01 and playing and helmet and not claims.is_empty():
-		var g := Color(Color("ffc46b"), 0.78 * display)
-		var x := s.x * 0.055
-		var y := s.y * 0.105 + (list.size() * 24.0 + 12.0 if not list.is_empty() else 0.0)       # under the checklist, if there's one
+		var g := Color(Color("ffc46b"), 0.86 * display)
+		var ts := clampf(float(Game.settings.text_size), 1.0, 1.4)
+		var n := int(15 * ts)
+		var x := maxf(s.x * 0.045, _safe.position.x + 12.0)
+		var y := _side + 34.0 if _side > 0.0 else maxf(s.y * 0.105, _safe.position.y + 26.0)      # under the checklist, if there's one
+		var keyw := 0.0
+		var valw := 0.0
+		for k in claims:
+			keyw = maxf(keyw, Fit.wide(mono, k, n))
+			valw = maxf(valw, Fit.wide(mono, str(claims[k]), n))
+		var row := 23.0 * ts
+		# something behind it, or it's only readable against the sky
+		draw_.draw_rect(Rect2(x - 12, y - 21 * ts, keyw + valw + 44, claims.size() * row + 8), Color(Game.INK, 0.42 * display))
 		var i := 0
 		for k in claims:
-			var a := 0.0
-			draw_.draw_set_transform(Vector2(x + i * i * 2.0, y + i * 23.0), a)
-			_text(mono, Vector2.ZERO, k, 15, Color(g, g.a * 0.6))
-			_text(mono, Vector2(74, 0), str(claims[k]), 15, g)
+			_text(mono, Vector2(x + 6, y + i * row), k, n, Color(g, g.a * 0.62))
+			_text(mono, Vector2(x + 6 + keyw + 16, y + i * row), str(claims[k]), n, g)
 			i += 1
-		draw_.draw_set_transform(Vector2.ZERO)
 		# a pennant, because of course there is
-		var p := Vector2(x - 20, y - 12)
-		draw_.draw_colored_polygon(PackedVector2Array([p, p + Vector2(13, 5), p + Vector2(0, 10)]), g)
-		draw_.draw_line(p + Vector2(-1, -2), p + Vector2(-1, 24), g, 1.5)
+		var p := Vector2(x - 12, y - 21 * ts)
+		draw_.draw_line(p, p + Vector2(0, claims.size() * row + 8), g, 2.0)
+		draw_.draw_colored_polygon(PackedVector2Array([p, p + Vector2(11, 5), p + Vector2(0, 10)]), g)
+		_side = y + claims.size() * row - 8.0
 	# the middle of the view
 	if playing and choices.is_empty() and not (reading() and holding.covers(s * 0.5)):
 		var c := s * 0.5
 		if prompt != "":
 			draw_.draw_circle(c, 9.0, Color(Game.CREAM, 0.9), false, 2.0, true)
-			_text(bold, c + Vector2(0, 40), prompt, 20, Game.CREAM, true, 6)
+			_text(bold, c + Vector2(0, 40), prompt, Fit.size(bold, prompt, 20, s.x * 0.5), Game.CREAM, true, 6)
 		else:
 			draw_.draw_circle(c, 2.0, Color(Game.CREAM, 0.55), true, -1.0, true)
 	if ring >= 0.0:
@@ -221,7 +277,7 @@ func _paint() -> void:
 			var r := choice_rects[i]
 			draw_.draw_rect(r, Color(Game.INK, 0.72))
 			draw_.draw_rect(Rect2(r.position, Vector2(4, r.size.y)), Game.ORANGE)
-			_text(bold, r.position + Vector2(22, 36), choices[i], 21, Game.CREAM)
+			_text(bold, r.position + Vector2(22, 36), choices[i], Fit.size(bold, str(choices[i]), 21, r.size.x - 40.0), Game.CREAM)
 			if not Controls.on_phone():
 				_text(mono, r.position + Vector2(r.size.x - 26, 35), str(i + 1), 16, Color(Game.CREAM, 0.5))
 	if dial >= 0.0:
@@ -234,41 +290,37 @@ func _paint() -> void:
 	if card:
 		var a := clampf(card.t / 0.12, 0, 1) * clampf((card.secs - card.t) / 0.5, 0, 1)
 		draw_.draw_rect(Rect2(Vector2.ZERO, s), Color(0.02, 0.015, 0.015, a))
-		_text(mono, Vector2(s.x * 0.5, s.y * 0.40), card.top, 20, Color(Game.ORANGE, a), true)
+		_text(mono, Vector2(s.x * 0.5, s.y * 0.40), card.top, Fit.size(mono, card.top, 20, s.x * 0.8), Color(Game.ORANGE, a), true)
 		var tf := Game.font("title")
 		var fs := 86
-		while tf.get_string_size(card.big, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > s.x * 0.86:
-			fs -= 4
+		fs = Fit.size(tf, card.big, fs, s.x * 0.84)
 		_text(tf, Vector2(s.x * 0.5, s.y * 0.40 + fs * 1.15), card.big, fs, Color(Game.CREAM, a), true)
 	# what's being said
 	if bool(Game.settings.subtitles):
 		var ts := float(Game.settings.text_size)
 		var y := s.y * (0.985 if reading() else 0.86)
 		for i in range(subs.size() - 1, -1, -1):
+			if i < subs.size() - 1 and y < s.y * 0.58:
+				break                                    # the newest matters most, and the middle of the view's for looking through
 			y = _line(subs[i], y, ts, s, bold, text, mono)
-	if note_t > 0.0:
-		var ny := s.y * 0.2
+		_low = y if not subs.is_empty() else s.y * 0.92
+	if note_t > 0.0 and note != "":
+		var na := clampf(note_t, 0, 1)
+		var nl := Fit.lines(text, note, 22, s.x * 0.46)
+		var ny := s.y * 0.17
 		if reading():
 			ny = 30.0
-			_plate(text, Vector2(s.x * 0.5, ny), note, 22, clampf(note_t, 0, 1))
-		_text(text, Vector2(s.x * 0.5, ny), note, 22, Color(Game.CREAM, clampf(note_t, 0, 1)), true, 6)
+			for q in nl.size():
+				_plate(text, Vector2(s.x * 0.5, ny + q * 28), nl[q], 22, na)
+		for q in nl.size():
+			_text(text, Vector2(s.x * 0.5, ny + q * 28), nl[q], 22, Color(Game.CREAM, na), true, 6)
 	if bool(Game.settings.show_fps):
 		_text(mono, Vector2(10, s.y - 10), "%d fps  %d draws  %dk tris" % [Engine.get_frames_per_second(), int(RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME)), int(RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME) / 1000.0)], 14, Game.GREEN)
 
 func _line(l: Dictionary, y: float, ts: float, s: Vector2, bold: Font, text: Font, mono: Font) -> float:
 	var fs := int(22 * ts)
 	var a := clampf(l.left / 0.35, 0, 1)
-	var wide := minf(s.x * 0.58, 860.0)
-	var lines := []
-	var cur := ""
-	for w in String(l.text).split(" "):
-		var tst: String = (cur + " " + w).strip_edges()
-		if text.get_string_size(tst, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > wide:
-			lines.append(cur)
-			cur = w
-		else:
-			cur = tst
-	lines.append(cur)
+	var lines := Fit.lines(text, l.text, fs, minf(s.x * 0.54, 860.0))
 	var h := lines.size() * fs * 1.24
 	var top := y - h
 	if reading():
@@ -289,7 +341,7 @@ func _line(l: Dictionary, y: float, ts: float, s: Vector2, bold: Font, text: Fon
 		var p: Vector3 = l.at if l.at is Vector3 else (l.at.global_position if is_instance_valid(l.at) else Vector3.ZERO)
 		var d := player.to_local(p)
 		var ang := atan2(d.x, -d.z)
-		var c := Vector2(nx - nw - 16, top - 2 - ns * 0.35)
+		var c := Vector2(nx - nw - 16, maxf(top - 2 - ns * 0.35, 12.0))
 		var u := Vector2(sin(ang), -cos(ang))
 		draw_.draw_colored_polygon(PackedVector2Array([c + u * 8, c + u.rotated(2.5) * 6, c + u.rotated(-2.5) * 6]), Color(l.color, a))
 	if l.click and l.left < 0.75:
@@ -309,12 +361,19 @@ func _warn(s: Vector2, mono: Font) -> void:
 		var c := Color("ffb84a")
 		c.a = 0.95 if float(w[1]) <= 0.0 else 0.78
 		draw_.draw_colored_polygon(PackedVector2Array([p + Vector2(0, 0), p + Vector2(6, -11), p + Vector2(12, 0)]), c)
-		_text(mono, p + Vector2(18, 0), w[0], 15, c, false, 4)
+		var next := 9999.0                       # up to whatever's beside it
+		for j in SLOTS.size():
+			if j != i and j < warnings.size() and SLOTS[j][0] > SLOTS[i][0] and absf(SLOTS[j][1] - SLOTS[i][1]) * s.y < 18.0:
+				next = minf(next, s.x * SLOTS[j][0])
+		_text(mono, p + Vector2(18, 0), w[0], Fit.size(mono, str(w[0]), 15, minf(next, s.x * 0.93) - p.x - 34.0), c, false, 4)
 
 ## Everything has a pulse, as far as Reg's concerned. Some of them are nought.
 func _beats(s: Vector2, mono: Font) -> void:
 	var cam := player.cam
-	for v: Array in vitals:
+	var near := vitals.filter(func(q): return not (q[0] is Object) or is_instance_valid(q[0]))
+	var where := func(q: Array) -> float: return cam.global_position.distance_squared_to(q[0] if q[0] is Vector3 else (q[0] as Node3D).global_position)
+	near.sort_custom(func(a, b): return where.call(a) < where.call(b))
+	for v: Array in near:
 		if v[0] is Node and not is_instance_valid(v[0]):
 			continue
 		var at: Vector3 = v[0] if v[0] is Vector3 else (v[0] as Node3D).global_position
@@ -328,6 +387,11 @@ func _beats(s: Vector2, mono: Font) -> void:
 			continue
 		var p := cam.unproject_position(at) * (s / Vector2(cam.get_viewport().get_visible_rect().size))
 		var bpm := float(v[2])
+		var tagged := "%s  %d" % [v[1], int(bpm)]
+		p = _tag(p + Vector2(0, 5), Vector2(maxf(37.0, Fit.wide(mono, tagged, 15) * 0.5 + 3.0), 19.0))
+		if p == Vector2.INF:
+			continue
+		p.y -= 5.0
 		var c := Color(0.62, 0.95, 0.78, a * 0.9) if bpm > 0.0 else Color(0.95, 0.42, 0.32, a * 0.9)
 		var pts := PackedVector2Array()
 		var beat := fmod(_t * bpm / 60.0, 1.0)
@@ -339,7 +403,7 @@ func _beats(s: Vector2, mono: Font) -> void:
 				h = exp(-q * q * 9.0) * 11.0 - exp(-(q - 0.5) * (q - 0.5) * 14.0) * 5.0
 			pts.append(p + Vector2(-34 + x * 68, -h))
 		draw_.draw_polyline(pts, c, 1.8, true)
-		_text(mono, p + Vector2(0, 20), "%s  %d" % [v[1], int(bpm)], 15, c, true, 4)
+		_text(mono, p + Vector2(0, 20), tagged, 15, c, true, 4)
 
 ## Kepler's visor doesn't do objectives. It does this.
 func _beauty(s: Vector2, mono: Font) -> void:
@@ -360,7 +424,9 @@ func _beauty(s: Vector2, mono: Font) -> void:
 		if q[2] > 0.02:
 			draw_.draw_arc(p, r + 6.0, -PI * 0.5, -PI * 0.5 + TAU * float(q[2]), 40, Color(1, 1, 1, 0.95), 3.0, true)
 		if not q[1]:
-			_text(mono, p + Vector2(0, r + 20), "LOVELY", 14, c, true, 4)
+			var lp := _tag(p + Vector2(0, r + 15), Vector2(30, 8), false)
+			if lp != Vector2.INF:
+				_text(mono, lp + Vector2(0, 5), "LOVELY", 14, c, true, 4)
 
 ## Buttons's display is what the radio's doing. That's the whole of it.
 func _wave(s: Vector2, mono: Font) -> void:
@@ -374,7 +440,7 @@ func _wave(s: Vector2, mono: Font) -> void:
 		var x := x0 + w * i / float(n - 1)
 		draw_.draw_line(Vector2(x, y - h), Vector2(x, y + h), Color(c, (0.25 + 0.6 * float(i) / n) * c.a), 2.2)
 	if tread:
-		_text(mono, Vector2(x0 - 134, y + 5), "SAND SHIFTING", 14, Color(0.93, 0.66, 0.42, 0.6 + 0.35 * sin(_t * 5.0)), false, 4)
+		_text(mono, Vector2(x0 - Fit.wide(mono, "SAND SHIFTING", 14) - 16.0, y + 5), "SAND SHIFTING", 14, Color(0.93, 0.66, 0.42, 0.6 + 0.35 * sin(_t * 5.0)), false, 4)
 	if wave_live:
 		draw_.draw_circle(Vector2(x0 + w + 20, y), 6.0, Color(1.0, 0.24, 0.12, 0.65 + 0.35 * sin(_t * 9.0)), true, -1.0, true)
 		_text(mono, Vector2(x0 + w + 34, y + 5), "ON AIR", 14, Color(1.0, 0.55, 0.42, 0.95), false, 4)
@@ -382,18 +448,25 @@ func _wave(s: Vector2, mono: Font) -> void:
 ## You can feel the whole sentence coming.
 func _words(s: Vector2, f: Font) -> void:
 	var fs := int(25 * float(Game.settings.text_size))
-	var full := f.get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
-	var x := s.x * 0.5 - full * 0.5
-	var y := s.y * (0.47 if words_calm else 0.36)
+	var ls := Fit.lines(f, words, fs, s.x * 0.62)
+	var y := s.y * (0.47 if words_calm else 0.36) - (ls.size() - 1) * fs * 0.62
 	var said := int(round(words.length() * clampf(words_k, 0.0, 1.0)))
 	var c := Color("f0c98a") if words_calm else Color("f0c98a").lerp(Game.RED, smoothstep(0.6, 1.0, words_k))
-	for i in words.length():
-		var ch := words[i]
-		var j := Vector2.ZERO
-		if i < said and not words_calm:
-			j = Vector2(sin(_t * 31.0 + i * 1.7), cos(_t * 27.0 + i * 2.3)) * 2.4 * smoothstep(0.35, 1.0, words_k)
-		_text(f, Vector2(x, y) + j, ch, fs, Color(c, 0.95) if i < said else Color(1, 1, 1, 0.16), false, 6 if i < said else 0)
-		x += f.get_string_size(ch, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+	var i := 0
+	for l in ls:
+		var x := s.x * 0.5 - Fit.wide(f, l, fs) * 0.5
+		Fit.mark(l, Rect2(x, y - fs * 0.76, Fit.wide(f, l, fs), fs), _safe)
+		for q in l.length():
+			var ch := l[q]
+			var j := Vector2.ZERO
+			if i < said and not words_calm:
+				j = Vector2(sin(_t * 31.0 + i * 1.7), cos(_t * 27.0 + i * 2.3)) * 2.4 * smoothstep(0.35, 1.0, words_k)
+			draw_.draw_string_outline(f, Vector2(x, y) + j, ch, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, 6 if i < said else 0, Color(0, 0, 0, 0.7))
+			draw_.draw_string(f, Vector2(x, y) + j, ch, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(c, 0.95) if i < said else Color(1, 1, 1, 0.16))
+			x += Fit.wide(f, ch, fs)
+			i += 1
+		i += 1                                       # the space it broke at
+		y += fs * 1.24
 
 ## A smell, the way a nose sees it: green ribbons, and a few leaves going along with them.
 func _smell(s: Vector2) -> void:
@@ -419,16 +492,27 @@ func _smell(s: Vector2) -> void:
 
 ## What needs doing, in the order it was written down.
 func _list(s: Vector2, mono: Font, bold: Font) -> void:
-	var x := s.x * 0.045
-	var y := s.y * 0.085
-	draw_.draw_rect(Rect2(x - 12, y - 20, 236, 14 + list.size() * 24), Color(Game.INK, 0.42))
-	draw_.draw_rect(Rect2(x - 12, y - 20, 3, 14 + list.size() * 24), Color(Game.TEAL, 0.9))
+	var ts := clampf(float(Game.settings.text_size), 1.0, 1.4)
+	var n := int(15 * ts)
+	var row := 24.0 * ts
+	var x := maxf(s.x * 0.045, _safe.position.x + 12.0)
+	var y := maxf(s.y * 0.085, _safe.position.y + 22.0 * ts)
+	var keyw := 0.0
+	var valw := 0.0
+	for r: Array in list:
+		keyw = maxf(keyw, Fit.wide(mono, r[0], n))
+		valw = maxf(valw, Fit.wide(bold, str(r[1]), n))
+	var w := minf(20.0 + keyw + 22.0 + valw + 26.0, s.x * 0.34)
+	draw_.draw_rect(Rect2(x - 12, y - 20 * ts, w, 12 * ts + list.size() * row), Color(Game.INK, 0.52))
+	draw_.draw_rect(Rect2(x - 12, y - 20 * ts, 3, 12 * ts + list.size() * row), Color(Game.TEAL, 0.9))
 	for r: Array in list:
 		var done: bool = r[2]
 		draw_.draw_rect(Rect2(x, y - 10, 10, 10), Color(Game.CREAM, 0.8), done, -1.0 if done else 1.5)
-		_text(mono, Vector2(x + 20, y), r[0], 15, Color(Game.CREAM, 0.45 if done else 0.75))
-		_text(bold, Vector2(x + 128, y), str(r[1]), 15, Color(Game.CREAM, 0.45) if done else (Game.RED if r.size() > 3 and r[3] else Game.CREAM))
-		y += 24
+		_text(mono, Vector2(x + 20, y), r[0], n, Color(Game.CREAM, 0.45 if done else 0.75))
+		var vx := 20.0 + keyw + 22.0
+		_text(bold, Vector2(x + vx, y), str(r[1]), Fit.size(bold, str(r[1]), n, w - vx - 18.0), Color(Game.CREAM, 0.45) if done else (Game.RED if r.size() > 3 and r[3] else Game.CREAM))
+		y += row
+	_side = y - 8.0 * ts
 
 ## The mast's tuning dial: a lit window with a needle in it.
 func _dial(s: Vector2, mono: Font) -> void:
@@ -444,4 +528,4 @@ func _dial(s: Vector2, mono: Font) -> void:
 	var nx := r.position.x + 20 + (w - 40) * dial
 	draw_.draw_line(Vector2(nx, r.position.y + 4), Vector2(nx, r.end.y - 4), Color("c9301c"), 3.0)
 	draw_.draw_rect(Rect2(r.position.x, r.end.y - 5, w * dial_lock, 5), Color("2f7f7a"))
-	_text(Game.font("bold"), Vector2(s.x * 0.5, r.position.y - 20), "Turn the dial. Listen for where the static goes quiet.", 18, Game.CREAM, true, 6)
+	_text(Game.font("bold"), Vector2(s.x * 0.5, r.position.y - 20), "Turn the dial. Listen for where the static goes quiet.", Fit.size(Game.font("bold"), "Turn the dial. Listen for where the static goes quiet.", 18, s.x * 0.56), Game.CREAM, true, 6)

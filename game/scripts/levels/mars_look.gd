@@ -62,13 +62,81 @@ func _ground() -> void:
 	add_child(b)
 	b.position = Vector3(float(data.x0) + (n - 1) * 0.5, 0, float(data.z0) + (n - 1) * 0.5)
 
+## Put something down properly: level with the ground it's on and a little way into it, so no corner of it's in the air.
+func rest(n: Node3D, sink := 0.015, lean := 1.0) -> Node3D:
+	var b := Props.box(n)
+	var k := n.scale
+	var yaw := Basis(Vector3.UP, n.rotation.y)
+	var pts: Array[Vector3] = []
+	for i in 9:
+		pts.append(yaw * (Vector3(b.position.x + b.size.x * (i % 3) * 0.5, 0, b.position.z + b.size.z * (i / 3) * 0.5) * k))
+	# the slope under it: the best plane through nine places
+	var mid := 0.0
+	var gx := 0.0
+	var gz := 0.0
+	var xx := 0.0001
+	var zz := 0.0001
+	var h: Array[float] = []
+	var c := yaw * (Vector3(b.get_center().x, 0, b.get_center().z) * k)
+	for p in pts:
+		h.append(height(n.position.x + p.x, n.position.z + p.z))
+		mid += h[-1] / 9.0
+	for i in 9:
+		var d := pts[i] - c
+		gx += d.x * (h[i] - mid)
+		gz += d.z * (h[i] - mid)
+		xx += d.x * d.x
+		zz += d.z * d.z
+	var up := Vector3(-gx / xx, 1.0, -gz / zz).normalized()
+	up = Vector3.UP.slerp(up, lean).normalized() if up.angle_to(Vector3.UP) > 0.001 else Vector3.UP
+	var tilt := Basis(Quaternion(Vector3.UP, up)) if up.angle_to(Vector3.UP) > 0.001 else Basis()
+	n.basis = tilt * yaw * Basis.from_scale(k)
+	var over := -INF
+	for i in 9:
+		var foot := Vector3(b.position.x + b.size.x * (i % 3) * 0.5, b.position.y, b.position.z + b.size.z * (i / 3) * 0.5)
+		var w := n.basis * foot
+		over = maxf(over, w.y - height(n.position.x + w.x, n.position.z + w.z))
+	n.position.y = -over - sink
+	return n
+
+## A prop on the ground.
+func set_down(n: String, x: float, z: float, yaw := 0.0, size := 1.0, sink := 0.015) -> Node3D:
+	return rest(Props.put(self, n, Vector3(x, 0, z), yaw, size), sink)
+
+## The same, but if you walk into it, it goes.
+func set_loose(n: String, x: float, z: float, yaw := 0.0, size := 1.0) -> Loose:
+	var p := set_down(n, x, z, yaw, size, 0.004)
+	var t := p.transform
+	p.queue_free()
+	return Loose.make(self, n, t)
+
+var seats: Array[Node3D] = []            # things that are the right height to sit on
+
+## Sit somebody down on whatever's there. If nothing is, they've brought a stool.
+func sit_down(b: CrewBody, x: float, z: float, yaw: float, a := "Sitting_Idle") -> void:
+	var on: Node3D = null
+	for s in seats:
+		if is_instance_valid(s) and Vector2(s.global_position.x - x, s.global_position.z - z).length() < 0.75:
+			on = s
+	if on == null:
+		on = set_down("stool", x, z, yaw, clampf(float(CrewBody.BODY[b.who][0]) * 0.92 + 0.06, 0.45, 1.05))
+		seats.append(on)
+	b.perch(Props.top(on), yaw, a)
+
 func _rocks() -> void:
 	for k: String in data.rocks:
 		var bins := {}
 		var small := k.begins_with("stone")
 		var m := Props.mesh(k)
+		var size := m.get_aabb()
 		for r: Array in data.rocks[k]:
 			var t := Transform3D(Basis.from_euler(Vector3(r[4], r[3], r[5])).scaled(Vector3(r[6], r[7], r[8])), Vector3(r[0], r[1], r[2]))
+			if not small:                             # no rock with daylight under it
+				var foot := t * size
+				var low := INF
+				for q: Vector2 in [Vector2.ZERO, Vector2(0.55, 0), Vector2(-0.55, 0), Vector2(0, 0.55), Vector2(0, -0.55)]:
+					low = minf(low, height(foot.get_center().x + q.x * foot.size.x * 0.5, foot.get_center().z + q.y * foot.size.z * 0.5))
+				t.origin.y -= maxf(0.0, foot.position.y - (low - 0.07 * foot.size.y))
 			var key := Vector2i(int(floor(r[0] / 40.0)), int(floor(r[2] / 40.0))) if small else Vector2i(int(floor(r[0] / 110.0)), int(floor(r[2] / 110.0)))
 			if not bins.has(key):
 				var a: Array[Transform3D] = []
@@ -250,6 +318,59 @@ func track(at: Vector3, yaw: float, foot: int) -> void:
 	tracks.set_instance_transform(_track, Transform3D(Basis(x, n, b.z), on_ground(p.x, p.z, 0.014)))
 	_track = (_track + 1) % tracks.instance_count
 
+## The mast stands up straight on ground that doesn't. Each leg is as long as it has to be.
+func _mast() -> void:
+	var paint := hull_material(0.8, 0.25)
+	mast = _place("mast", on_ground(-8, -4.5), Vector3(0, 0.4, 0), paint, false)
+	var leg: MeshInstance3D = mast.find_child("leg", true, false)
+	var foot: MeshInstance3D = mast.find_child("foot", true, false)
+	var rod := CylinderMesh.new()
+	rod.top_radius = 0.012
+	rod.bottom_radius = 0.012
+	rod.height = 1.0
+	rod.radial_segments = 10
+	rod.rings = 1
+	var steel := StandardMaterial3D.new()
+	steel.albedo_color = Color(0.36, 0.35, 0.33)
+	steel.metallic = 0.6
+	steel.roughness = 0.5
+	for k in 3:
+		var out := Basis(Vector3.UP, 0.4) * Vector3(cos(TAU * k / 3.0), 0, -sin(TAU * k / 3.0))
+		var pin := mast.position + out * 0.175 + Vector3.UP * 1.65
+		var at := on_ground(mast.position.x + out.x * 1.12, mast.position.z + out.z * 1.12)
+		var n := normal(at.x, at.z)
+		var f := foot if k == 0 else foot.duplicate() as MeshInstance3D
+		if k > 0:
+			mast.add_child(f)
+		f.global_transform = Transform3D(Basis(Quaternion(Vector3.UP, n)), at + n * 0.004)
+		var ankle := at + n * 0.085
+		var l := leg if k == 0 else leg.duplicate() as MeshInstance3D
+		if k > 0:
+			mast.add_child(l)
+		var y := (pin - ankle).normalized()
+		var x := y.cross(out).normalized()
+		l.global_transform = Transform3D(Basis(x, y * pin.distance_to(ankle), x.cross(y)), pin)
+		# a brace from the lower ring to a third of the way down the leg
+		var a := mast.position + out * 0.12 + Vector3.UP * 0.84
+		var b := pin.lerp(ankle, 0.50)
+		var r := MeshInstance3D.new()
+		r.mesh = rod
+		r.material_override = steel
+		mast.add_child(r)
+		var v := (b - a).normalized()
+		var s := v.cross(Vector3.UP).normalized()
+		r.global_transform = Transform3D(Basis(s, v * a.distance_to(b), s.cross(v)), (a + b) * 0.5)
+	var body := StaticBody3D.new()
+	var c := CollisionShape3D.new()
+	var p := CylinderShape3D.new()
+	p.radius = 0.24
+	p.height = 2.6
+	c.shape = p
+	c.position.y = 1.3
+	body.add_child(c)
+	add_child(body)
+	body.position = mast.position
+
 static func hull_material(tile := 0.35, dusty := 1.0) -> ShaderMaterial:
 	var m := ShaderMaterial.new()
 	m.shader = load("res://shaders/hull.gdshader")
@@ -288,7 +409,7 @@ func _ships() -> void:
 	lamp.omni_range = 5.0
 	lamp.position = Vector3(0, 2.2, 0)
 	capsule.add_child(lamp)
-	mast = _place("mast", on_ground(-8, -4.5), Vector3(0, 0.4, 0.03), hull_material(0.8, 0.25), false)
+	_mast()
 	var y := height(-26, -250)
 	providence = _place("providence", Vector3(-22, y + 5.0, -238), Vector3(0, deg_to_rad(11), deg_to_rad(-2)), hull_material(0.16, 1.15), false)
 	providence.scale = Vector3.ONE * 1.3

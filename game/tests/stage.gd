@@ -47,7 +47,6 @@ func crew(cam: Camera3D, _x: Array) -> void:
 		add_child(b)
 		b.position = Vector3(-3.9 + i * 1.12, 0, 0)
 		b.rotation.y = PI
-		b.twos = false
 		i += 1
 	cam.position = Vector3(0, 1.75, 6.6)
 	cam.look_at(Vector3(0, 1.62, 0))
@@ -60,7 +59,6 @@ func face(cam: Camera3D, x: Array) -> void:
 		add_child(b)
 		b.position = Vector3(i * 0.95 - (x.size() - 1) * 0.475, 0, 0)
 		b.rotation.y = PI + 0.35
-		b.twos = false
 		await get_tree().process_frame
 		var y := b.skel.get_bone_global_rest(b._head).origin.y
 		b.position.y = 1.5 - y
@@ -72,6 +70,24 @@ func face(cam: Camera3D, x: Array) -> void:
 	cam.position = Vector3(0, 1.52, 2.1)
 	cam.look_at(Vector3(0, 1.46, 0))
 	cam.fov = 40 if x.size() > 3 else 30
+
+func heads(cam: Camera3D, x: Array) -> void:
+	var i := 0
+	for w: String in x[0].split(","):
+		var b := CrewBody.make(w, true)
+		add_child(b)
+		b.rotation.y = PI + float(x[1])
+		await get_tree().process_frame
+		var y := b.skel.get_bone_global_rest(b._head).origin.y
+		var k: float = 1.0 / (CrewBody.INFO[w][0] * CrewBody.INFO[w][1]) * 0.24
+		b.scale = Vector3.ONE * k
+		b.position = Vector3((i % 4) * 0.42 - 0.63, 1.5 - y * k - 0.42 * (i / 4), 0)
+		b.gaze = cam
+		b.droop = float(x[2]) if x.size() > 2 else 0.0
+		i += 1
+	cam.position = Vector3(0, 1.32, 1.7)
+	cam.look_at(Vector3(0, 1.32, 0))
+	cam.fov = 31
 
 func mars(cam: Camera3D, x: Array) -> void:
 	for c in get_children():
@@ -208,7 +224,6 @@ func icon(cam: Camera3D, _x: Array) -> void:
 			c.visible = false
 	var b := CrewBody.make("ares")
 	add_child(b)
-	b.twos = false
 	b.rotation.y = PI + 0.42
 	b.gaze = Vector3(0.4, 1.75, 6)
 	cam.position = Vector3(0, 1.62, 1.55)
@@ -272,7 +287,6 @@ func set_(cam: Camera3D, x: Array) -> void:
 			b.add_child(c)
 			c.sit(Vector3(q[0], 0.40 * q[2] + 0.22 * q[2], q[1] - 0.10))
 			if k == "kepler": c.neck = 0.85
-			c.twos = false
 	get_viewport().msaa_3d = Viewport.MSAA_2X
 
 

@@ -37,14 +37,15 @@ class Part:
 				if s.small: l[s.uv2].uv = ((c + .5) / 16, 0)
 	def box(s, at, size, m, c, w=.4, rot=0.0, bev=0.0, skip=(), seg=1):
 		b = bmesh.new(); bmesh.ops.create_cube(b, size=1); bmesh.ops.scale(b, vec=size, verts=b.verts)
+		if not bev and min(size) >= .035 and not skip: bev = min(.007, min(size) * .12)         # nothing made in a factory has a perfect edge
 		if bev: bmesh.ops.bevel(b, geom=b.edges[:], offset=min(bev, min(size) * .45), segments=seg, affect="EDGES")
 		M = Matrix.Translation(at) @ (rot if isinstance(rot, Matrix) else Matrix.Rotation(rot, 4, "Z")); bmesh.ops.transform(b, matrix=M, verts=b.verts); b.normal_update()
 		for f in list(b.faces):
 			if any(f.normal.dot(Vector(k)) > .9 for k in skip): b.faces.remove(f)
 			elif seg > 1: f.smooth = True
 		me = bpy.data.meshes.new("t"); b.to_mesh(me); b.free(); k = len(s.bm.faces); s.bm.from_mesh(me); bpy.data.meshes.remove(me); s.bm.faces.ensure_lookup_table(); fs = s.bm.faces[k:]; s.dress(fs, m, c, w); return fs
-	def pipe(s, pts, r, m, c, w=.4, seg=8, caps=False, r1=None):
-		rows = []; keep = None
+	def pipe(s, pts, r, m, c, w=.4, seg=8, caps=True, r1=None):
+		rows = []; keep = None; seg = max(seg, 14 if r > .04 else (10 if r > .018 else 6))
 		for i, p in enumerate(pts):
 			p = Vector(p); d = (Vector(pts[min(i + 1, len(pts) - 1)]) - Vector(pts[max(i - 1, 0)])).normalized(); u = keep if keep is not None else (Vector((0, 0, 1)) if abs(d.z) < .9 else Vector((1, 0, 0))); u = u - d * u.dot(d)
 			if u.length < .1: u = Vector((0, 0, 1)) if abs(d.z) < .9 else Vector((1, 0, 0)); u = u - d * u.dot(d)
@@ -53,9 +54,17 @@ class Part:
 		for a, b in zip(rows[:-1], rows[1:]):
 			for k in range(seg): f = s.bm.faces.new([a[k], a[(k + 1) % seg], b[(k + 1) % seg], b[k]]); f.smooth = True; f.normal_update(); fs.append(f)
 		if caps:
-			for r_, fl in ((rows[0], True), (rows[-1], False)): f = s.bm.faces.new(list(reversed(r_)) if fl else r_); f.normal_update(); fs.append(f)
+			for r_, fl in ((rows[0], True), (rows[-1], False)): r_ = [s.bm.verts.new(q.co) for q in r_]; f = s.bm.faces.new(list(reversed(r_)) if fl else r_); f.normal_update(); fs.append(f)
 		s.dress(fs, m, c, w); return fs
-	def disc(s, at, n, r, h, m, c, w=.3, seg=16): n = Vector(n).normalized(); return s.pipe([Vector(at), Vector(at) + n * h], r, m, c, w, seg, True)
+	def disc(s, at, n, r, h, m, c, w=.3, seg=16):
+		"""A round thing with a turned edge: side, bevel and face each keep their own shading."""
+		n = Vector(n).normalized(); at = Vector(at); seg = max(seg, 28 if r > .05 else (22 if r > .02 else 12)); e = min(h * .35, r * .16); u = (Vector((0, 0, 1)) if abs(n.z) < .9 else Vector((1, 0, 0))); u = (u - n * u.dot(n)).normalized(); v = n.cross(u); fs = []
+		R = lambda q, y: [s.bm.verts.new(at + n * y + (u * math.cos(math.tau * k / seg) + v * math.sin(math.tau * k / seg)) * q) for k in range(seg)]
+		for (q0, y0), (q1, y1) in (((r, 0), (r, h - e)), ((r, h - e), (r - e, h))):
+			a, b = R(q0, y0), R(q1, y1)
+			for k in range(seg): f = s.bm.faces.new([a[k], a[(k + 1) % seg], b[(k + 1) % seg], b[k]]); f.smooth = True; f.normal_update(); fs.append(f)
+		for q, y, fl in ((r - e, h, False), (r, 0, True)): z = R(q, y); f = s.bm.faces.new(list(reversed(z)) if fl else z); f.normal_update(); fs.append(f)
+		s.dress(fs, m, c, w); return fs
 	def ring(s, at, u, v, R, r, m, c, w=.4, n=36, seg=8, stripe=None):
 		at, u, v = Vector(at), Vector(u), Vector(v); q = [at + (u * math.cos(math.tau * k / n) + v * math.sin(math.tau * k / n)) * R for k in range(n + 1)]
 		if stripe is None: s.pipe(q, r, m, c, w, seg)

@@ -99,7 +99,7 @@ func _cast(bare: bool, without := "zebra") -> void:
 		cabin.add_child(b)
 		crew[k] = b
 		places[k] = b
-		b.sit(cabin.seat(k), 0.0, "Driving" if k == "gary" else "Sitting_Idle")
+		b.perch(cabin.cushion(k), 0.0, "Driving" if k == "gary" else "Sitting_Idle")
 	crew.kepler.neck = 0.88
 	crew.nibs.shiver = 0.006
 	if crew.has("gary"):
@@ -645,7 +645,7 @@ func _crash() -> void:
 	await wait(5.2)
 	await Voice.speak("e53", null, "Suit")
 	await wait(1.6)
-	Game.go("res://scenes/mars.tscn", 0, 0.0)
+	Game.on_to("mars")
 
 # ---- every frame ------------------------------------------------------------------------------------------------------
 

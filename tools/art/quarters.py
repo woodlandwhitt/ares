@@ -52,7 +52,7 @@ def room(zn, x0, z0, x1, z1, wall, floor, doors=(), band=OXBLOOD, h=H, fm="tread
 				elif k < .32: q.pipe([at(a + .3, .4, .06), at(a + .3, h - .25, .06)], .035, "metal", RUST, .7, 7); q.pipe([at(a + .4, .4, .05), at(a + .4, h - .25, .05)], .02, "metal", TAN, .5, 6)
 			solid_wall(side, x0, z0, x1, z1, a, b, base, h)
 		q.box(at(L_ / 2, h - .24, .1), (*sz(L_ - .1, .2), .04), "metal", DARK, .5)
-		for i, (o, r, c) in enumerate(((.05, .024, BLACK), (.10, .03, OXBLOOD), (.16, .02, YELLOW))): q.pipe([at(.05, h - .2 + r, o), at(L_ - .05, h - .2 + r, o)], r, "rubber", c, .4, 6)
+		for i, (o, r, c) in enumerate(((.05, .024, BLACK), (.10, .03, OXBLOOD), (.16, .02, YELLOW))): q.pipe([at(.05, h - .224 + r, o), at(L_ - .05, h - .224 + r, o)], r, "rubber", c, .4, 6)
 	solid(x0 - .2, -.4, z0 - .2, x1 + .2, 0, z1 + .2)
 def solid_wall(side, x0, z0, x1, z1, a, b, base, h):
 	T = .3
@@ -125,7 +125,7 @@ for k in range(5):
 # ---- suit room: six lockers, six hooks, nobody
 q = Q("west"); RACKS = [1.75 + i * 1.12 for i in range(6)]; NAMES = J_ = ["PRUITT", "OKAFOR", "MARSH", "LINDQVIST", "HALE", "DELACROIX"]
 for i, x in enumerate(RACKS):
-	q.box(B(x, 1.05, -6.34), (1.0, .06, 2.1), "metal", GREY, .6); [q.box(B(x + s * .5, 1.05, -6.05), (.05, .62, 2.1), "metal", BONE, .6, bev=.01) for s in (-1, 1)]; q.box(B(x, 2.08, -6.05), (1.04, .64, .06), "metal", BONE, .6); q.box(B(x, .10, -6.05), (1.0, .62, .2), "metal", BONE, .6); q.box(B(x, 1.95, -5.74), (.7, .02, .12), "metal", YELLOW, .4); q.pipe([B(x, 1.86, -6.3), B(x, 1.86, -6.1), B(x, 1.78, -6.06)], .014, "metal", TAN, .3, 6)
+	q.box(B(x, 1.05, -6.34), (1.0, .06, 2.1), "metal", GREY, .6); [q.box(B(x + s * .5, 1.05, -6.05), (.05, .62, 2.1), "metal", BONE, .6, bev=.01) for s in (-1, 1)]; q.box(B(x, 2.08, -6.05), (1.04, .64, .06), "metal", BONE, .6); q.box(B(x, .10, -6.05), (1.0, .62, .2), "metal", BONE, .6); q.box(B(x, 2.02, -5.735), (.7, .02, .14), "metal", YELLOW, .4); q.pipe([B(x, 1.86, -6.3), B(x, 1.86, -6.1), B(x, 1.78, -6.06)], .014, "metal", TAN, .3, 6)
 	# its door, hanging the wrong way: something pushed
 	a = [2.2, 1.7, 2.45, 1.2, 2.0, 1.55][i]; d = Vector((math.cos(a), math.sin(a) * -1, 0)); h_ = B(x - .48, 1.06, -5.73); M = Matrix((d, Vector((0, 0, 1)).cross(d), Vector((0, 0, 1)))).transposed().to_4x4(); q.box(h_ + d * .47, (.94, .03, 1.66), "panel", TAN, .75, M @ Matrix.Rotation([.05, -.03, .09, .02, -.06, .04][i], 4, "Y"), .008); q.pipe([h_ + d * .86 + Vector((0, 0, -.12)), h_ + d * .95 + Vector((0, 0, .03)), h_ + d * .90 + Vector((0, 0, .1))], .012, "metal", IRON, .5, 6)
 	solid(x - .52, 0, -6.6, x + .52, .2, -5.73); solid(x - .52, 2.05, -6.6, x + .52, 2.11, -5.73); solid(x - .53, 0, -6.6, x - .47, 2.1, -5.73)
@@ -165,16 +165,19 @@ for i, (x, z, yw) in enumerate(((25.2, -1.18, 0), (26.4, -1.16, 0), (27.7, -1.19
 q.box(B(28.35, .78, 1.2), (.85, 2.2, .06), "metal", SAGE, .4, 0, .02); q.box(B(28.45, .38, 1.2), (.6, 2.0, .74), "metal", GREY, .5); solid(27.92, 0, .1, 28.8, .81, 2.3)
 q.box(B(28.6, 1.45, 1.2), (.35, 1.9, 1.1), "metal", IRON, .5, 0, .03)
 for i in range(3):
-	z = .55 + i * .65; q.box(B(28.41, 1.62, z), (.02, .5, .42), "metal", BLACK, .2); q.box(B(28.41, 1.18, z), (.02, .5, .3), "metal", TAN, .3); [q.disc(B(28.40, 1.18 + (k % 2) * .12 - .06, z - .16 + (k // 2) * .16), (-1, 0, 0), .028, .025, "metal", [YELLOW, RED, PALE][k % 3], .2, 10) for k in range(6)]
-q.disc(B(27.1, .40, 1.2), (0, 0, 1), .22, .06, "metal", OXBLOOD, .5, 18); q.pipe([B(27.1, .02, 1.2), B(27.1, .4, 1.2)], .035, "metal", GREY, .4, 8); q.disc(B(27.1, 0, 1.2), (0, 0, 1), .24, .03, "metal", IRON, .5, 16); q.box(B(26.86, .82, 1.2), (.05, .4, .5), "metal", OXBLOOD, .5, 0, .02); solid(26.85, 0, .98, 27.32, .46, 1.42)
-for i in range(7): x0, z0 = rnd.uniform(25, 27.5), rnd.uniform(-.9, 3.2); q.pipe([B(28.3 + (x0 - 28.3) * t, .015 + .7 * max(0, 1 - t * 7), 1.2 + (z0 - 1.2) * t + math.sin(t * 7 + i) * .2) for t in np.linspace(0, 1, 14)], .011, "rubber", [BLACK, OXBLOOD, YELLOW][i % 3], .3, 5)
+	z = .55 + i * .65; q.box(B(28.41, 1.62, z), (.02, .5, .42), "metal", BLACK, .2); q.box(B(28.41, 1.18, z), (.02, .5, .3), "metal", TAN, .3); [q.disc(B(28.40, 1.18 + (k % 2) * .12 - .06, z - .16 + (k // 2) * .16), (-1, 0, 0), .034, .006, "metal", IRON, .2, 24) for k in range(6)]; [q.disc(B(28.394, 1.18 + (k % 2) * .12 - .06, z - .16 + (k // 2) * .16), (-1, 0, 0), .026, .024, "metal", [YELLOW, RED, PALE][k % 3], .2, 24) for k in range(6)]; [q.box(B(28.369, 1.18 + (k % 2) * .12 - .06 + .012 * math.cos(k * 1.7), z - .16 + (k // 2) * .16 + .012 * math.sin(k * 1.7)), (.004, .005, .022), "metal", BLACK, .1, Matrix.Rotation(-k * 1.7, 4, "X")) for k in range(6)]
+q.disc(B(27.1, .40, 1.2), (0, 0, 1), .22, .06, "metal", OXBLOOD, .5, 18); q.pipe([B(27.1, .02, 1.2), B(27.1, .4, 1.2)], .035, "metal", GREY, .4, 8); q.disc(B(27.1, 0, 1.2), (0, 0, 1), .24, .03, "metal", IRON, .5, 16); q.box(B(26.86, .82, 1.2), (.05, .4, .5), "metal", OXBLOOD, .5, 0, .02); [q.pipe([B(27.02, .40, 1.2 + s * .1), B(26.88, .44, 1.2 + s * .1), B(26.835, .52, 1.2 + s * .1), B(26.832, .95, 1.2 + s * .1)], .014, "metal", GREY, .4, 7) for s in (-1, 1)]; solid(26.85, 0, .98, 27.32, .46, 1.42)
+for i in range(7):       # out of the back of the desk, down, and away across the floor to wherever they used to go
+	x0, z0 = rnd.uniform(25, 27.5), rnd.uniform(-.9, 3.2); zs = .45 + i * .25; c_ = [BLACK, OXBLOOD, YELLOW][i % 3]; q.disc(B(28.15, .52, zs), (-1, 0, 0), .024, .03, "metal", IRON, .3, 14)
+	way = [B(28.16, .52, zs), B(28.06, .515, zs), B(27.99, .47, zs), B(27.95, .36, zs), B(27.93, .20, zs), B(27.89, .07, zs), B(27.80, .018, zs)] + [B(27.80 + (x0 - 27.80) * t, .013, zs + (z0 - zs) * t + math.sin(t * 7 + i) * .2 * min(1, t * 4)) for t in np.linspace(.08, 1, 13)]
+	q.pipe(way, .011, "rubber", c_, .3, 7); d_ = (way[-1] - way[-2]).normalized(); q.pipe([way[-1], way[-1] + d_ * .05], .017, "metal", GREY, .3, 10); q.pipe([way[-1] + d_ * .05, way[-1] + d_ * .075], .009, "metal", YELLOW, .3, 8)
 # corridor: what they left in it
 q = Q("west"); q.box(B(20.8, .3, .42), (1.3, .6, .6), "metal", TAN, .7, .05, .03); solid(20.1, 0, .1, 21.5, .6, .75)
 q.box(B(8.6, .45, 2.05), (.7, .55, .9), "metal", SAGE, .6, 0, .03); solid(8.25, 0, 1.75, 8.95, .9, 2.35)
 # the outer door's three bolts, and the machine they belong to
 for i, z in enumerate((.45, 1.2, 1.95)): q.box(B(.10, 2.42, z), (.18, .3, .26), "metal", [OXBLOOD, TEAL, YELLOW][i], .5, 0, .02)
 props_ = [("suitcase", (4.4, .0, -1.1), 4, .8), ("toolbox", (3.0, .455, -3.4), 20), ("duck", (6.95, 1.4, -4.75), 200, .55), ("spectacles", (4.3, .46, -3.42), 30), ("tank", (1.35, 0, -1.2), 10), ("drum", (1.5, 0, -2.0), 40),
-	("chess", (13.0, .785, -3.7), 12, .62), ("cans", (12.15, .785, -4.0), 30, 1.2), ("cans", (13.95, .785, -3.42), 200, 1.2), ("notepads", (13.0, .925, -6.55), 4, .5), ("notepads", (12.75, .787, -3.25), 8, .32), ("notepads", (13.35, .787, -4.1), 190, .32), ("kettle", (10.4, .925, -6.6), 200, .95), ("pot", (11.3, .925, -6.62), 30, 1.1), ("jug", (14.6, .925, -6.6), 0, .9), ("boombox", (10.9, 2.03, -6.8), 180, .7), ("postcards", (16.96, 1.45, -2.6), 270, .9), ("tool_chest", (9.9, 0, -5.3), 270), ("bin", (16.6, 0, -1.2), 10),
+	("chess", (13.0, .785, -3.7), 12, .62), ("cans", (12.15, .785, -4.0), 30, 1.2), ("cans", (13.95, .785, -3.42), 200, 1.2), ("notepads", (13.0, .925, -6.55), 4, .5), ("notepads", (12.75, .787, -3.25), 8, .32), ("notepads", (13.35, .787, -4.1), 190, .32), ("kettle", (10.4, .925, -6.6), 200, .95), ("pot", (11.3, .925, -6.62), 30, 1.1), ("jug", (14.6, .925, -6.6), 0, .9), ("boombox", (10.9, 2.03, -6.8), 180, .7), ("postcards", (17.185, 1.45, -2.6), 270, .9), ("tool_chest", (9.9, 0, -5.3), 270), ("bin", (16.6, 0, -1.2), 10),
 	("ukulele", (15.55, 1.1, 4.45), 100, 1.0), ("photo", (15.6, 1.1, 3.95), 200, .9), ("alarm", (15.55, 1.1, 4.15), 250, 1.0), ("baseball", (14.9, .04, 6.9), 0, 1.0), ("pillow", (14.4, 0, 7.9), 30, .7), ("suitcase", (13.9, 0, 8.6), 184, .8), ("medkit", (8.5, .5, 6.75), 70), ("stool", (15.3, 0, 8.4), 20),
 	("radio", (28.15, .81, 1.55), 270, 1.05), ("instrument", (28.25, .81, .55), 270, 1.0), ("boombox", (25.0, 0, -.7), 40, .8), ("notepads", (27.98, .815, 1.0), 80, .3), ("rack", (25.0, 0, 3.2), 180, .85), ("tank", (22.6, 0, .4), 0), ("bin", (7.3, 0, .45), 80), ("cabinet_a", (17.5, 0, .25), 0), ("cabinet_b", (18.6, 0, .25), 0), ("drum", (15.9, 0, 2.0), 0)]
 for a in props_: prop(GAME, *a)

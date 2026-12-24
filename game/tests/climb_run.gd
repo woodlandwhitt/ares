@@ -100,10 +100,16 @@ func _fins() -> void:
 	var h: Node3D = L.hosts[0]
 	var at := h.position
 	var i := 0.0
-	while L.sights < 1 and i < 6.0:
+	var all := 0.0
+	while L.sights < 1 and i < 6.0 and all < 60.0:
 		aim(h.position + Vector3.UP * 1.4)
 		await get_tree().process_frame
-		i += 1.0 / 60.0
+		all += 1.0 / 60.0
+		if L.quiet() and not Radio.busy():
+			i += 1.0 / 60.0
+		else:                                     # somebody had one more thing to say, and it's walking to it
+			i = 0.0
+			at = h.position
 	check(L.sights == 1, "somebody's standing over there, %d metres off" % at.distance_to(L.player.global_position))
 	check(h.position.distance_to(at) < 0.3, "not moving")
 	await until(func(): return "j18" in said and L.quiet(), 40.0, "you've told them")
@@ -251,11 +257,15 @@ func _down() -> void:
 		# steer for the middle of the widest gap ahead
 		var best := 0.0
 		var bs := -1e9
-		for k in 15:
-			var x := -7.0 + k
-			var s := -absf(x - L.lean) * 0.12
-			for q in [Vector2(-3.6, 40), Vector2(3.4, 51), Vector2(-0.6, 64), Vector2(5.2, 74), Vector2(-5.4, 82)] + L.hosts.filter(func(h): return h.visible).map(func(h): return ClimbLook.ab(h.position)):
-				if q.y > L.slid - 1.0 and q.y < L.slid + 18.0: s -= 6.0 * exp(-pow((q.x - x) / 1.7, 2.0)) * (1.0 - (q.y - L.slid) / 22.0)
+		for k in 31:
+			var x := -7.5 + k * 0.5
+			var room := 9.0
+			for q: Array in [[Vector2(-3.6, 40), 1.9], [Vector2(3.4, 51), 1.9], [Vector2(-0.6, 64), 1.9], [Vector2(5.2, 74), 1.9], [Vector2(-5.4, 82), 1.9]] + L.hosts.filter(func(h): return h.visible).map(func(h): return [ClimbLook.ab(h.position), 1.6]):
+				var gap: float = q[0].y - L.slid
+				if gap > -1.2 and gap < 24.0:
+					var there: float = L.lean + clampf(x - L.lean, -gap * 0.45 - 0.4, gap * 0.45 + 0.4)       # where you could be by then
+					room = minf(room, (absf(q[0].x - there) - q[1]) * (1.0 + gap * 0.05))
+			var s := minf(room, 2.5) - absf(x - L.lean) * 0.03 - absf(x) * 0.01
 			if s > bs:
 				bs = s
 				best = x
@@ -263,6 +273,8 @@ func _down() -> void:
 		await get_tree().process_frame
 		t += 1.0 / 60.0
 	Controls.bot_move = Vector2.ZERO
+	if L.over:
+		print("       at %.1f, %.1f with %s" % [L.lean, L.slid, L.hosts.filter(func(h): return h.visible).map(func(h): return ClimbLook.ab(h.position).round())])
 	check(L.stage == 7 and not L.over, "down in one piece (%.0fs)" % t)
 
 func _home() -> void:

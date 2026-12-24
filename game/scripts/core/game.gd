@@ -27,12 +27,17 @@ var _cap := 1.0                          # the sharpest this setting allows
 var _slow := 0.0
 var _fast := 0.0
 var _fade: ColorRect
+var soft_until := 0                       # while the way in is still clearing, nothing else gets to go black
+var passage: Passage
 var _layer: CanvasLayer
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	testing = DisplayServer.get_name() == "headless"
+	Fit.checking = OS.has_environment("ARES_TEXT")
 	_load()
+	if Fit.checking and OS.has_environment("ARES_TEXT_SIZE"):
+		settings.text_size = float(OS.get_environment("ARES_TEXT_SIZE"))
 	for id in ["ares", "kepler", "zebra", "buttons", "reg", "nibs", "gary"]:
 		crew[id] = read_json("res://data/crew/%s.json" % id)
 	_layer = CanvasLayer.new()
@@ -43,6 +48,8 @@ func _ready() -> void:
 	_fade.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_layer.add_child(_fade)
+	passage = Passage.new()
+	add_child(passage)
 	apply()
 
 static func read_json(p: String) -> Variant:
@@ -118,6 +125,9 @@ func heard(id: String) -> void:
 		progress.heard.append(id)
 
 func fade(to: float, secs := 0.6, color := Color.BLACK) -> void:
+	if Time.get_ticks_msec() < soft_until:
+		_fade.color.a = 0.0
+		return
 	var c := Color(color, _fade.color.a)
 	_fade.color = c
 	if secs <= 0.0:
@@ -132,15 +142,32 @@ func reach(chapter: String, point: int) -> void:
 	progress.chapter = chapter
 	progress.checkpoint = checkpoint
 	save()
+	if checkpoint >= int(Passage.LAST.get(chapter, 99)):
+		passage.prepare(Passage.NEXT[chapter])
 
 func go(scene: String, at := 0, secs := 0.7) -> void:
 	checkpoint = at
+	passage.prepare(scene.get_file().get_basename())
 	await fade(1.0, secs)
+	var t := 0.0
+	while not passage.ready_() and t < 25.0:                   # it's black, and it's coming off the disk: the screen isn't frozen
+		await get_tree().process_frame
+		t += get_process_delta_time()
+	swap(scene)
+
+func swap(scene: String) -> void:
 	Radio.clear()
 	Voice.stop_all()
 	Controls.release_all()
 	get_tree().paused = false
 	get_tree().change_scene_to_file(scene)
+
+## On to the next chapter, without letting go of the player's hand.
+func on_to(chapter: String, line := "", word := "") -> void:
+	progress.chapter = chapter
+	progress.checkpoint = 0
+	save()
+	passage.cross(chapter, line, word)
 
 func again() -> void:
 	returning = true
@@ -150,6 +177,8 @@ func again() -> void:
 	get_tree().reload_current_scene()
 
 func _notification(what: int) -> void:
+	if what == NOTIFICATION_PREDELETE and Fit.checking:
+		print("text: %d words placed" % Fit.count)
 	if what == NOTIFICATION_APPLICATION_PAUSED or what == NOTIFICATION_APPLICATION_FOCUS_OUT:
 		save()
 		if not testing and get_tree() and get_tree().current_scene and get_tree().current_scene.has_method("pause_now") and OS.has_feature("mobile"):

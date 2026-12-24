@@ -264,6 +264,12 @@ var _last_tap := 0
 # ---- printing ---------------------------------------------------------------------------------------------------------
 
 func _t(f: Font, x: float, y: float, s: String, n: int, c := INK, w := -1.0, al := HORIZONTAL_ALIGNMENT_LEFT) -> void:
+	if w > 0.0:
+		n = Fit.size(f, s, n, w)
+	if Fit.checking and x >= 0.0 and x < W:
+		var q := Fit.wide(f, s, n)
+		var x0 := x + (((w - q) * 0.5) if al == HORIZONTAL_ALIGNMENT_CENTER and w > 0.0 else 0.0)
+		Fit.mark("page: " + s, Rect2(x0, y - n * 0.74, q, n * 0.9), Rect2(12, 12, W * 0.5 - 16, H - 24) if x < W * 0.5 - 4 else Rect2(W * 0.5 + 4, 12, W * 0.5 - 16, H - 24))
 	face.draw_string(f, Vector2(x, y), s, al, w, n, c, TextServer.JUSTIFICATION_KASHIDA | TextServer.JUSTIFICATION_WORD_BOUND, TextServer.DIRECTION_AUTO, TextServer.ORIENTATION_HORIZONTAL, clampf(_crisp * get_viewport().get_screen_transform().get_scale().x, 0.5, 4.0))
 
 func _para(x: float, y: float, w: float, s: String, n: int, c := INK, f: Font = null) -> float:

@@ -900,9 +900,11 @@ func _open_last() -> void:
 	var dial := OmniLight3D.new()
 	dial.light_color = Color(1.0, 0.62, 0.25)
 	dial.omni_range = 4.0
-	dial.light_energy = 1.3
+	dial.light_energy = 0.55
+	dial.omni_attenuation = 0.6
+	dial.light_specular = 0.3
 	add_child(dial)
-	dial.position = Vector3(27.7, 1.35, 1.5)
+	dial.position = Vector3(27.3, 1.55, 1.5)
 	await wait(1.6)
 	var at := Vector3(28.1, 1.15, 1.5)
 	loop_("static", "static", -20.0, "Ship")
@@ -981,9 +983,7 @@ func _tell(v: int) -> void:
 	await wait(1.8)
 	await Voice.speak("p03", null, "Ship")
 	await wait(2.0)
-	Game.fade(0.0, 0.0)
-	await hud.title("...ALL PERSONNEL ARE CONSIDERED", "TO", 4.6)
-	Game.go("res://scenes/arrival.tscn", 0, 0.0)
+	Game.on_to("arrival", "...ALL PERSONNEL ARE CONSIDERED", "TO")
 
 # ---- every frame ------------------------------------------------------------------------------------------------------
 

@@ -242,7 +242,7 @@ func _cast(nibs := true) -> void:
 		var b := CrewBody.make(k, true)
 		den.add_child(b)
 		var s := den.seat(k)
-		b.sit(s[0], s[1])
+		b.perch(s[0], s[1])
 		crew[k] = b
 		places[k] = b
 	if home:
@@ -271,7 +271,7 @@ func _nibs_body(bare: bool) -> CrewBody:
 		crew.nibs.queue_free()
 	var b := CrewBody.make("nibs", bare)
 	den.add_child(b)
-	b.sit(STOOL + Vector3(0, 0.05, 0.05), 0.07)
+	b.perch(Vector3(-0.08, 0.288, 1.30), 0.07)
 	b.shiver = 0.004
 	crew.nibs = b
 	places.nibs = b
@@ -1548,7 +1548,7 @@ func _silence() -> void:
 		player.duck = -0.02
 		var b := CrewBody.make("buttons", true)
 		den.add_child(b)
-		b.sit(Vector3(-0.50, 0.42, 1.52), -0.35)
+		b.perch(Vector3(-1.02, 0.045, 1.86), -0.35)
 		b.droop = 1.0
 		crew.buttons = b
 		_layer(b, 2)
@@ -1644,9 +1644,7 @@ func _finish() -> void:
 	if Game.testing:
 		return
 	await wait(3.6)
-	Game.fade(0.0, 0.0)
-	await hud.title("...ALL PERSONNEL ARE CONSIDERED TO HAVE NEVER", "BEEN", 4.6)
-	Game.go("res://scenes/title.tscn", 0, 0.0)
+	Game.on_to("bones", "...ALL PERSONNEL ARE CONSIDERED TO HAVE NEVER", "BEEN")
 
 # ---- picking it up again ----------------------------------------------------------------------------------------------
 

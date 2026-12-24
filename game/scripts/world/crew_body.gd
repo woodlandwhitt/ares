@@ -1,15 +1,26 @@
 class_name CrewBody
 extends Node3D
 ## One of the crew as you see them from outside: the suit, the glass, and a head that blinks, looks and talks.
-## Bodies move on twos (twelve poses a second) while the world moves every frame, so they feel drawn.
+## Whatever a level does with a body (put it here, turn it there, slide it across the floor), what you see is somebody
+## doing it on two legs: turns and starts are eased, strides match the ground covered, and boots are put down on things.
 
 const INFO := {"ares": [0.265, 1.0], "zebra": [0.262, 0.9215], "kepler": [0.262, 1.2544], "buttons": [0.262, 0.7936], "reg": [0.24, 0.924], "nibs": [0.225, 0.6], "gary": [0.235, 0.858], "human": [0.2, 1.03], "spokes": [0.2, 1.04]}
 const LID := {"ares": 0.14, "zebra": 0.38, "kepler": 0.3, "buttons": 0.62, "reg": 0.42, "nibs": -0.06, "gary": 0.5, "human": 0.0, "spokes": 0.0}
+const BODY := {"ares": [1.0, 1.14], "zebra": [0.97, 0.92], "kepler": [1.12, 0.95], "buttons": [0.62, 1.22], "reg": [0.88, 1.0], "nibs": [0.4, 0.92], "gary": [0.78, 1.1], "human": [1.03, 0.98], "spokes": [1.04, 0.96]}      # size, girth
+# iris, the ring round it, how big it is, how big the pupil is, how wide the pupil is for its height, how much bigger than life
+const EYES := {"ares": [Color("c98a1e"), Color("5a2c08"), 0.70, 0.40, 1.0, 1.24], "zebra": [Color("6b4423"), Color("1c0f07"), 0.74, 0.50, 1.35, 1.28], "kepler": [Color("7a4d22"), Color("2a1408"), 0.72, 0.50, 1.3, 1.12],
+	"buttons": [Color("a8692c"), Color("3a1d0a"), 0.72, 0.42, 1.0, 1.30], "reg": [Color("e0b83a"), Color("6e3a10"), 0.66, 0.34, 1.0, 1.26], "nibs": [Color("8a5526"), Color("2c1508"), 0.74, 0.44, 1.0, 1.10], "gary": [Color("5d4128"), Color("1e110a"), 0.76, 0.52, 1.0, 1.24]}
+const STILL := ["Idle", "Idle_Talking", "Idle_Lantern", "Idle_FoldArms", "Idle_No", "Zombie_Idle"]
+const STRIDE := ["Walk", "Jog_Fwd", "Zombie_Walk_Fwd"]
+const LOOSE := ["Swim_Idle", "Sitting_Idle", "Sitting_Talking", "Driving", "Dance"]        # not standing on anything
 const OPEN := {"A": 1.0, "O": 0.8, "E": 0.6, "I": 0.4, "W": 0.35, "K": 0.3, "R": 0.3, "L": 0.35, "T": 0.25, "S": 0.12, "F": 0.08, "M": 0.0, "-": 0.0}
 
 static var _mats := {}
 static var _mouths := {}
 static var _bares := {}
+static var _facts := {}                   # who + animation -> [lowest it goes, how high the ankles stay, metres a second]
+static var _eye_mats := {}
+static var _ball: SphereMesh
 
 var who := ""
 var anim: AnimationPlayer
@@ -18,7 +29,7 @@ var lids := LID
 var droop := 0.0                          # extra eyelid, 0 to 1
 var gaze: Variant = null                  # Node3D or Vector3 to look at
 var speed := 1.0
-var twos := true
+var smooth := true                        # false while something else is steering every frame
 var mouth := 0.0
 var glass: MeshInstance3D
 var bare := false                         # helmet off
@@ -38,6 +49,28 @@ var _track := ""
 var _track_t := 0.0
 var _head := -1
 var _turn := Vector2.ZERO
+var _look := Vector2.ZERO                 # the eyes: quicker than the head
+var _dart := Vector2.ZERO
+var _dart_t := 0.0
+var _under: Array[Node3D] = []            # the lower lids
+var _rest := {}                           # eyes and lids, as they were made
+var _root: Node3D
+var _was := Vector3.INF                   # where the level had it last
+var _ease := Vector3.ZERO                 # how far behind that it's still seen to be
+var _ease_v := Vector3.ZERO
+var _yaw := 0.0
+var _seen := Vector3.INF
+var _vel := 0.0
+var _hold := 0.0
+var _over := ""                           # an animation the legs have asked for
+var _base := "Idle"
+var _low := 0.0
+var _floor := NAN
+var _floor_at := Vector3.INF
+var _feet := {"l": 0.0, "r": 0.0}
+var _slump := 0.0
+var perched := false
+var _bones := {}
 
 static func mat(n: String) -> Material:
 	if not _mats.has(n):
@@ -73,6 +106,9 @@ static func make(id: String, bare_ := false) -> CrewBody:
 func _ready() -> void:
 	var s: Node3D = (load("res://models/crew/%s.glb" % who) as PackedScene).instantiate()
 	add_child(s)
+	_root = s
+	add_to_group("crew")
+	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF      # it does its own, better
 	s.rotation.y = PI                     # Godot's forward is -z
 	anim = s.find_child("AnimationPlayer", true, false)
 	skel = s.find_children("*", "Skeleton3D", true, false)[0]
@@ -89,6 +125,10 @@ func _ready() -> void:
 	for a in anim.get_animation_list():
 		anim.get_animation(a).loop_mode = Animation.LOOP_LINEAR
 	anim.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
+	for n in ["pelvis", "thigh_l", "calf_l", "foot_l", "ball_l", "thigh_r", "calf_r", "foot_r", "ball_r", "spine_02"]:
+		_bones[n] = skel.find_bone(n)
+	_sight()
+	_learn()
 	if not bare and who != "spokes":
 		_glass()
 	_t = randf() * 10.0
@@ -145,9 +185,95 @@ func _glass() -> void:
 func play(a: String, sp := 1.0, blend := 0.35) -> void:
 	speed = sp
 	a = a.trim_suffix("_Loop")
-	if anim.has_animation(a) and anim.current_animation != a:
+	if not anim.has_animation(a):
+		return
+	_base = a
+	_over = ""
+	perched = perched and a in LOOSE
+	_run(a, blend)
+
+func _run(a: String, blend: float) -> void:
+	if anim.current_animation != a:
 		anim.play(a, blend)
 		anim.seek(randf() * anim.current_animation_length)
+
+## Watch each animation once, and write down how low the body goes, how high the ankles stay, and how fast a stride is.
+func _learn() -> void:
+	if _facts.has(who):
+		return
+	_facts[who] = {}
+	var k: float = BODY[who][0]
+	for a in anim.get_animation_list():
+		if a == "RESET" or a in LOOSE:
+			continue
+		var n := 24
+		var len_ := anim.get_animation(a).length
+		anim.play(a)
+		var low := 9.0
+		var ankle := 9.0
+		var at := {"l": [], "r": []}
+		for i in n:
+			anim.seek(len_ * i / n, true)
+			for q in ["l", "r"]:
+				var f := skel.get_bone_global_pose(_bones["foot_" + q]).origin
+				at[q].append(f)
+				ankle = minf(ankle, f.y - 0.104 * k)
+				low = minf(low, minf(f.y - 0.104 * k, minf(skel.get_bone_global_pose(_bones["ball_" + q]).origin.y - 0.02 * k, skel.get_bone_global_pose(_bones["calf_" + q]).origin.y - 0.085 * k * float(BODY[who][1]))))
+		var sp := 0.0
+		var sn := 0.0
+		for q in ["l", "r"]:
+			var lo := 9.0
+			for v: Vector3 in at[q]:
+				lo = minf(lo, v.y)
+			for i in n:
+				var u: Vector3 = at[q][i]
+				var w: Vector3 = at[q][(i + 1) % n]
+				if maxf(u.y, w.y) < lo + 0.03 * k:
+					sp += absf(w.z - u.z) / (len_ / n)
+					sn += 1.0
+		_facts[who][a] = [low, ankle, sp / sn if sn > 0.0 else 1.0]
+	anim.stop()
+
+## Eyes that are wet, with a shape to them, and a lid above and below.
+func _sight() -> void:
+	if not EYES.has(who) or _eyes.is_empty():
+		return
+	if _ball == null:
+		_ball = SphereMesh.new()
+		_ball.radius = 1.0
+		_ball.height = 2.0
+		_ball.radial_segments = 28
+		_ball.rings = 18
+	var k: Array = EYES[who]
+	if not _eye_mats.has(who):
+		var m := ShaderMaterial.new()
+		m.shader = load("res://shaders/eye.gdshader")
+		m.set_shader_parameter("iris", k[0])
+		m.set_shader_parameter("ring", k[1])
+		m.set_shader_parameter("size", k[2])
+		m.set_shader_parameter("pupil", k[3])
+		m.set_shader_parameter("wide", k[4])
+		_eye_mats[who] = m
+	for e: MeshInstance3D in _eyes:
+		var r := e.mesh.get_aabb().size.x * 0.5
+		e.mesh = _ball
+		e.set_surface_override_material(0, null)
+		e.material_override = _eye_mats[who]
+		e.basis = e.basis.orthonormalized().scaled_local(Vector3.ONE * r * float(k[5]))
+		_rest[e] = e.basis
+	var more: Array[Node3D] = []
+	for l: MeshInstance3D in _lids:
+		l.basis = l.basis.scaled_local(Vector3.ONE * float(k[5]))
+		_rest[l] = l.basis
+		var u := MeshInstance3D.new()
+		u.mesh = l.mesh
+		u.set_surface_override_material(0, l.get_surface_override_material(0))
+		u.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		l.get_parent().add_child(u)
+		u.transform = l.transform
+		_rest[u] = l.basis * Basis(Vector3.BACK, PI)
+		more.append(u)
+	_under = more
 
 ## Sit so that the hips are at a place, whatever size the body is.
 func sit(at: Vector3, yaw := 0.0, a := "Sitting_Idle") -> void:
@@ -157,6 +283,11 @@ func sit(at: Vector3, yaw := 0.0, a := "Sitting_Idle") -> void:
 	rotation = Vector3(0, yaw, 0)
 	position = at - Basis(Vector3.UP, yaw + PI) * h
 	_home = transform
+
+## Sit on something: `top` is the middle of the seat, right on its surface.
+func perch(top: Vector3, yaw := 0.0, a := "Sitting_Idle") -> void:
+	sit(top + Vector3.UP * 0.108 * float(BODY[who][0]) * float(BODY[who][1]), yaw, a)
+	perched = true
 
 ## Come loose. The body turns slowly about its own middle.
 func float_at(at: Vector3, yaw := 0.0) -> void:
@@ -198,15 +329,78 @@ func say(id: String) -> void:
 	_track = _mouths.get(id, "")
 	_track_t = 0.0
 
+## Something moved this body. Was it a step, or did the story pick it up and put it down somewhere else?
+func _travel(d: float) -> void:
+	var p := position
+	if _was == Vector3.INF or not smooth or d > 0.3:
+		_was = p
+		_ease = Vector3.ZERO
+		_ease_v = Vector3.ZERO
+		_yaw = rotation.y
+	var by := p - _was
+	_was = p
+	if by.length() > 1.4:                         # put down somewhere else
+		_ease = Vector3.ZERO
+		_ease_v = Vector3.ZERO
+		_yaw = rotation.y
+		_floor = NAN
+		_seen = Vector3.INF
+	else:
+		_ease -= by
+	# a soft spring: starts and stops take a moment, the way they do for anyone with weight
+	var w := 11.0
+	var e := exp(-w * d)
+	var j := (_ease_v + _ease * w) * d
+	_ease_v = (_ease_v - j * w) * e
+	_ease = (_ease + j) * e
+	var upright := absf(rotation.x) < 0.05 and absf(rotation.z) < 0.05
+	var off := wrapf(rotation.y - _yaw, -PI, PI)
+	_yaw += off * (1.0 - exp(-d * (2.2 if who == "gary" else 6.5)))
+	off = wrapf(rotation.y - _yaw, -PI, PI)
+	if not upright:
+		off = 0.0
+		_yaw = rotation.y
+	_root.basis = Basis(Vector3.UP, PI - off)
+	_root.position = basis.inverse() * _ease if upright else Vector3.ZERO
+	# how fast is it really going?
+	var at := global_position
+	var v := 0.0
+	if _seen != Vector3.INF and _seen.distance_to(at) < 1.4:
+		v = Vector2(at.x - _seen.x, at.z - _seen.z).length() / maxf(d, 0.001)
+	_seen = at
+	_vel = lerpf(_vel, v, 1.0 - exp(-d * 9.0))
+	var want := ""
+	if _base in STILL and anim.has_animation("Walk"):
+		if _vel > 0.28 or (_over != "" and _vel > 0.12) or absf(off) > 0.5 or (_over != "" and absf(off) > 0.12):
+			want = "Walk"
+	elif _base in ["Walk", "Jog_Fwd"]:
+		_hold = _hold + d if _vel < 0.05 else 0.0
+		if _hold > 0.25:
+			want = "Idle"
+	if want != _over:
+		_over = want
+		_run(want if want != "" else _base, 0.28)
+
 func _process(dt: float) -> void:
 	_t += dt
 	_acc += dt
-	var tick := 1.0 / 12.0 if twos else 0.0
-	if _acc < tick:
+	# full speed near the camera; far away, or behind you, nobody can tell
+	var cam := get_viewport().get_camera_3d()
+	var far := cam.global_position.distance_to(global_position) if cam else 0.0
+	if _acc < (0.0 if far < 28.0 else (0.03 if far < 70.0 else 0.08)):
 		return
 	var d := _acc
 	_acc = 0.0
-	anim.advance(d * speed)
+	if adrift <= 0.0:
+		_travel(d)
+	var now := anim.current_animation
+	var rate := speed
+	var fact: Array = (_facts.get(who, {}) as Dictionary).get(now, [0.0, 0.0, 1.0])
+	if now in STRIDE:
+		rate = clampf(_vel / maxf(0.2, fact[2]), 0.35 if absf(wrapf(rotation.y - _yaw, -PI, PI)) < 0.1 else 0.8, 2.6)
+	elif _over != "":
+		rate = 1.0
+	anim.advance(d * rate)
 	for i: int in _legs:
 		skel.set_bone_pose_position(i, _legs[i][0])
 		skel.set_bone_pose_rotation(i, _legs[i][1])
@@ -214,25 +408,35 @@ func _process(dt: float) -> void:
 		var pivot := Vector3(0, skel.get_bone_global_rest(skel.find_bone("spine_02")).origin.y, 0)
 		var q := Basis.from_euler(Vector3(sin(_t * 0.23) * 0.22, sin(_t * 0.11) * 0.5, sin(_t * 0.17 + 1.0) * 0.26) * adrift)
 		transform = Transform3D(_home.basis * q, _home.origin + _home.basis * (pivot - q * pivot) + Vector3(sin(_t * 0.31) * 0.06, sin(_t * 0.27 + 2.0) * 0.07, sin(_t * 0.19) * 0.06) * adrift)
+	elif who != "spokes" and far < 40.0:
+		_low = lerpf(_low, 0.0 if now in LOOSE else float(fact[0]), 1.0 - exp(-d * 9.0))
+		_stand_on(d, now, float(fact[1]) - float(fact[0]), far)
 	_blink -= d
 	var shut := clampf(float(LID[who]) + droop, -0.1, 1.0)
-	if _blink < 0.12:
-		shut = 1.0
+	var closing := 0.0
+	if _blink < 0.20:                             # down fast, up slower
+		closing = smoothstep(0.20, 0.13, _blink) * (1.0 - smoothstep(0.10, 0.0, _blink))
 		if _blink < 0.0:
-			_blink = randf_range(1.6, 5.5) * (0.5 if who == "nibs" else (2.5 if who == "gary" else 1.0))
-	for l in _lids:
-		l.rotation.x = 0.0
-		l.rotate_object_local(Vector3.RIGHT, lerpf(-1.25, 0.55, shut))
-	# where it's looking, a little with the eyes and the rest with the neck
+			_blink = 0.32 if randf() < 0.16 else randf_range(1.6, 5.5) * (0.5 if who == "nibs" else (2.5 if who == "gary" else 1.0))
+	shut = lerpf(shut, 1.0, closing)
+	# where it's looking: the eyes get there first, and the head comes round after them
 	var want := Vector2(sin(_t * 0.4) * 0.12, sin(_t * 0.27) * 0.05)
 	if who == "nibs":
 		want = Vector2(signf(sin(_t * 1.7)) * 0.5, sin(_t * 3.1) * 0.12)
 	if gaze != null and (gaze is Vector3 or is_instance_valid(gaze)):
 		var p: Vector3 = gaze if gaze is Vector3 else gaze.global_position
 		var l := (skel.global_transform * skel.get_bone_global_pose(_head)).origin
-		var v := global_basis.inverse() * (p - l)
+		var v := Basis(Vector3.UP, -(global_rotation.y + _root.rotation.y - PI)) * (p - l) if adrift <= 0.0 else global_basis.inverse() * (p - l)
 		want = Vector2(clampf(atan2(-v.x, -v.z), -1.1, 1.1), clampf(atan2(v.y, Vector2(v.x, v.z).length()), -0.6, 0.6))
-	_turn = _turn.lerp(want, 1.0 - exp(-d * (9.0 if who == "nibs" else (1.2 if who == "gary" else 4.0))))
+	if mouth > 0.02:                              # nobody holds their head still while they talk
+		want += Vector2(sin(_t * 2.3) * 0.05, sin(_t * 3.7) * 0.05 + mouth * 0.05)
+	_turn = _turn.lerp(want, 1.0 - exp(-d * (8.0 if who == "nibs" else (1.1 if who == "gary" else 3.6))))
+	_dart_t -= d
+	if _dart_t < 0.0:
+		_dart_t = randf_range(0.5, 2.6) * (0.4 if who == "nibs" else (2.0 if who == "gary" else 1.0))
+		_dart = Vector2(randf_range(-0.10, 0.10), randf_range(-0.05, 0.05)) if randf() < 0.75 else Vector2(randf_range(-0.30, 0.30), randf_range(-0.12, 0.08))
+	var glance := Vector2(clampf(want.x - _turn.x * 0.75, -0.55, 0.55), clampf(want.y - _turn.y * 0.75, -0.35, 0.35)) + _dart * (0.45 if gaze != null else 1.0)
+	_look = _look.lerp(glance, 1.0 - exp(-d * (30.0 if who != "gary" else 5.0)))
 	if neck != 0.0:
 		var nb := skel.find_bone("neck_01")
 		var np := skel.get_bone_global_pose(nb)
@@ -247,8 +451,23 @@ func _process(dt: float) -> void:
 	skel.set_bone_global_pose(_head, pose)
 	if shiver > 0.0:
 		skel.position = Vector3(randf() - 0.5, 0, randf() - 0.5) * shiver
-	for e in _eyes:
-		e.rotation = Vector3(-_turn.y * 0.5, _turn.x * 0.45, 0)
+	if _rest.is_empty():
+		for l in _lids:
+			l.rotation.x = 0.0
+			l.rotate_object_local(Vector3.RIGHT, lerpf(-1.25, 0.55, shut))
+		for e in _eyes:
+			e.rotation = Vector3(-_turn.y * 0.5, _turn.x * 0.45, 0)
+	else:
+		var toe := 0.05                            # both looking at the same thing
+		for i in _eyes.size():
+			var e := _eyes[i]
+			e.basis = _rest[e] * Basis.from_euler(Vector3(-_look.y, _look.x - toe * signf(e.position.x), 0))
+		# lids ride with the eye: looking down half closes them
+		var ride := -_look.y * 0.55
+		for l in _lids:
+			l.basis = _rest[l] * Basis(Vector3.RIGHT, lerpf(-1.05, 0.62, clampf(shut, -0.15, 1.0)) + ride * (1.0 - closing))
+		for u in _under:
+			u.basis = _rest[u] * Basis(Vector3.RIGHT, lerpf(-1.22, -0.55, maxf(closing, droop * 0.5)) - ride * 0.4 * (1.0 - closing))
 	# the mouth follows the sounds
 	var open := 0.0
 	if _track.length() > 1:
@@ -266,3 +485,98 @@ func _process(dt: float) -> void:
 	mouth = lerpf(mouth, open, 0.75)
 	if _jaw:
 		_jaw.rotation = Vector3(mouth * 0.34, 0, 0)
+
+# ---- legs -------------------------------------------------------------------------------------------------------------
+
+func _down(at: Vector3, up: float, by: float) -> float:
+	var q := PhysicsRayQueryParameters3D.create(at + Vector3.UP * up, at - Vector3.UP * by, 1)
+	var h := get_world_3d().direct_space_state.intersect_ray(q)
+	return h.position.y if h and h.normal.y > 0.4 else NAN
+
+## Find the ground, put the body on it, and then put each boot on it.
+func _stand_on(d: float, now: String, tiptoe: float, far: float) -> void:
+	var k: float = BODY[who][0]
+	var here := _root.global_position
+	var loose := now in LOOSE
+	if absf(rotation.x) > 0.05 or absf(rotation.z) > 0.05:         # lying down
+		_floor = NAN
+		_plant(d, "", 0.0)
+		return
+	if not loose and (_floor_at == Vector3.INF or Vector2(here.x - _floor_at.x, here.z - _floor_at.z).length() > 0.02 or absf(here.y - _floor_at.y) > 0.02):
+		_floor_at = here
+		_floor = _down(here, 0.55 * minf(1.0, k + 0.2), 0.6)
+	var lift := 0.0
+	if not loose:
+		lift = (0.0 if is_nan(_floor) else _floor - here.y) - _low
+	_slump = lerpf(_slump, lift, 1.0 - exp(-d * 14.0)) if absf(_slump - lift) < 0.7 else lift
+	skel.position.y = _slump
+	if far > 16.0:
+		return
+	_plant(d, "sit" if loose else ("stand" if now != "Fixing_Kneeling" else ""), tiptoe)
+
+## Two boots, two bends, and a pair of hips that drop when the ground on one side does.
+func _plant(d: float, how: String, tiptoe: float) -> void:
+	var k: float = BODY[who][0]
+	var sole := 0.104 * k
+	var t := skel.global_transform
+	var goal := {}
+	var drop := 0.0
+	for q in ["l", "r"]:
+		var f := skel.get_bone_global_pose(_bones["foot_" + q]).origin
+		var w := t * f
+		var off := 0.0
+		if how == "stand":
+			var y := _down(w, 0.45 * k + 0.1, 0.35)
+			if not is_nan(y) and not is_nan(_floor):
+				off = clampf(y - _floor, -0.22 * k - 0.04, 0.32 * k + 0.05)
+		elif how == "sit":
+			var y := _down(w, 0.42 * k + 0.12, 0.16)
+			if not is_nan(y):
+				off = clampf(y + sole - w.y, -0.12, 0.45 * k)
+		_feet[q] = lerpf(_feet[q], off, 1.0 - exp(-d * 13.0))
+		goal[q] = f + Vector3.UP * (float(_feet[q]) - (tiptoe if how == "stand" else 0.0))
+		drop = minf(drop, float(_feet[q]))
+	if absf(_feet.l) < 0.003 and absf(_feet.r) < 0.003 and tiptoe < 0.004:
+		return
+	if how == "stand" and drop < -0.002:
+		var pb: int = _bones.pelvis
+		var pp := skel.get_bone_global_pose(pb)
+		pp.origin.y += drop
+		skel.set_bone_global_pose(pb, pp)
+	for q in ["l", "r"]:
+		_leg(q, goal[q])
+
+## The turn that takes one direction to another.
+static func _swing(from: Vector3, to: Vector3) -> Basis:
+	var a := from.normalized()
+	var b := to.normalized()
+	var x := a.cross(b)
+	var l := x.length()
+	if l < 0.00002 or not is_finite(l):
+		return Basis()
+	return Basis(x / l, atan2(l, a.dot(b)))
+
+func _leg(q: String, to: Vector3) -> void:
+	var a := skel.get_bone_global_pose(_bones["thigh_" + q])
+	var b := skel.get_bone_global_pose(_bones["calf_" + q])
+	var c := skel.get_bone_global_pose(_bones["foot_" + q])
+	var l1 := a.origin.distance_to(b.origin)
+	var l2 := b.origin.distance_to(c.origin)
+	var v := to - a.origin
+	var l := clampf(v.length(), absf(l1 - l2) + 0.01, (l1 + l2) * 0.9995)
+	var dir := v.normalized()
+	var x := (l1 * l1 - l2 * l2 + l * l) / (2.0 * l)
+	var h := sqrt(maxf(0.0, l1 * l1 - x * x))
+	var bend := b.origin - a.origin
+	bend -= dir * bend.dot(dir)
+	if bend.length() < 0.004:
+		bend = Vector3(0, 0, 1) - dir * dir.z                # knees go forward
+	var knee := a.origin + dir * x + bend.normalized() * h
+	var foot := a.origin + dir * l
+	var a2 := Transform3D(_swing(b.origin - a.origin, knee - a.origin) * a.basis, a.origin)
+	var b2 := Transform3D(_swing(c.origin - b.origin, foot - knee) * b.basis, knee)
+	if not a2.is_finite() or not b2.is_finite():
+		return
+	skel.set_bone_global_pose(_bones["thigh_" + q], a2.orthonormalized())
+	skel.set_bone_global_pose(_bones["calf_" + q], b2.orthonormalized())
+	skel.set_bone_global_pose(_bones["foot_" + q], Transform3D(c.basis, foot))

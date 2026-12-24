@@ -115,16 +115,21 @@ func _stand(id: String, x: float, z: float, yaw: float, a := "Idle", sp := 1.0) 
 		add_child(b)
 		crew[id] = b
 		places[id] = b
-	b.position = look.on_ground(x, z, {"gary": 0.34, "nibs": 0.0, "buttons": 0.32}.get(id, 0.0) if a == "Sitting_Idle" else 0.0)
-	b.rotation.y = yaw
-	b.play(a, sp)
+	if a == "Sitting_Idle":
+		look.sit_down(b, x, z, yaw)
+		b.speed = sp
+	else:
+		b.position = look.on_ground(x, z)
+		b.rotation.y = yaw
+		b.play(a, sp)
 	return b
 
 func _cast() -> void:
 	for k: String in CAMP:
 		var c: Array = CAMP[k]
 		_stand(k, c[0], c[1], c[2], c[3], c[4])
-	crew.nibs.position.y += 0.62                     # on a crate, on watch
+	var box: Node3D = crates[0]
+	crew.nibs.position = Props.top(box)              # on a crate, on watch
 	crew.buttons.droop = 0.4
 
 func _build() -> void:
@@ -141,6 +146,26 @@ func _build() -> void:
 	for k in ["canopy", "poles"]:
 		look.add_child(camp[k])
 		camp[k].position.y = look.height(0.0, -5.0)
+	# a line from the top of each pole to a peg, and a plate where the pole goes in. The ground's where it is
+	var base: float = look.height(0.0, -5.0)
+	var line := StandardMaterial3D.new()
+	line.albedo_color = Color("d9ccae")
+	line.roughness = 0.9
+	var iron := StandardMaterial3D.new()
+	iron.albedo_color = Color(0.40, 0.39, 0.37)
+	iron.metallic = 0.7
+	iron.roughness = 0.45
+	for a: Array in [[5.3, 3.15, -9.6], [-5.3, 2.95, -9.6], [6.9, 2.5, -3.2], [-6.7, 2.35, -3.2], [0.0, 0.0, -5.1]]:
+		var x: float = a[0]
+		var z: float = a[2]
+		var pad := _stick(Vector3.ZERO, Vector3.UP * 0.035, 0.12, iron, 20)
+		pad.transform = Transform3D(Basis(Quaternion(Vector3.UP, look.normal(x, z))), look.on_ground(x, z, 0.004))
+		if x == 0.0:
+			continue
+		var e := look.on_ground(x * 1.42, z + (-2.0 if z < -5.0 else 0.9))
+		var away := (Vector3(x, 0, z) - Vector3(e.x, 0, e.z)).normalized()
+		_stick(e + away * 0.05 - Vector3.UP * 0.25, e - away * 0.03 + Vector3.UP * 0.20, 0.018, iron, 10)
+		_stick(e - away * 0.025 + Vector3.UP * 0.17, Vector3(x, base + float(a[1]), z), 0.007, line, 6)
 	# what the sun does to orange cloth
 	var glow := OmniLight3D.new()
 	glow.light_color = Color(1.0, 0.62, 0.34)
@@ -154,16 +179,19 @@ func _build() -> void:
 	var at := look.on_ground(4.55, -6.1)
 	var rig := Node3D.new()
 	add_child(rig)
+	at.y = minf(look.height(4.55 + 0.31, -6.1 + 0.54), look.height(4.55 - 0.31, -6.1 - 0.54))        # its two feet; the posts go down as far as they need to
 	rig.position = at
 	rig.rotation.y = -1.05
 	camp.rig = rig
 	rig.add_child(camp.panel)
-	Props.put(rig, "compressor", Vector3(0.1, 0.0, -0.62), 0.0, 1.0)
+	var pump := rig.to_global(Vector3(0.1, 0.0, -0.62))
+	camp.pump = look.set_down("compressor", pump.x, pump.z, -1.05, 1.0, 0.04)
 	for x in [-0.82, 0.92]:
 		var t := (load("res://models/cylinder.glb") as PackedScene).instantiate() as Node3D
 		rig.add_child(t)
-		t.position = Vector3(x, 0.0, -0.35)
 		t.scale = Vector3.ONE * 1.15
+		var stand := rig.to_global(Vector3(x, 0.0, -0.35))
+		t.global_position = look.on_ground(stand.x, stand.z, -0.03)
 		(t.find_children("*", "MeshInstance3D", true, false)[0] as MeshInstance3D).material_override = MarsLook.hull_material(1.2, 0.3)
 	var dial := MeshInstance3D.new()
 	var q := QuadMesh.new()
@@ -188,6 +216,8 @@ func _build() -> void:
 		l.outline_size = 0
 		l.shaded = true
 		l.double_sided = false
+		l.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+		l.render_priority = 1
 		rig.add_child(l)
 		l.position = Vector3(w[1], w[2], 0.036)
 	var names := ["red", "white", "yellow"]
@@ -208,11 +238,12 @@ func _build() -> void:
 	rig.add_child(body)
 	# the cargo: five crates, and a pile of leaves
 	for c: Array in [[-2.3, -8.9, 0.3, 0.86, 0.0], [-3.4, -8.2, 1.5, 0.8, 0.0], [2.5, -9.7, 2.3, 0.9, 0.0], [-3.7, -4.9, 0.7, 0.62, -0.06], [3.3, -9.3, 0.5, 0.75, 0.0]]:
-		var k := Props.put(look, "crate", look.on_ground(c[0], c[1], c[4] - 0.03), c[2], c[3])
+		var k := look.set_down("crate", c[0], c[1], c[2], c[3], 0.03)
 		crates.append(k)
-		_solid(k, Vector3(1.0, 0.72, 0.62) * float(c[3]))
+		var size := Props.box(k).size * float(c[3])
+		_solid(k, size)
 	for a: Array in [["toolbox", 3.6, -4.9, 1.2, 1.0], ["drum", -5.6, -7.0, 0.4, 0.9], ["searchlight", -4.4, -9.6, 2.4, 1.2], ["medkit", 6.5, -9.0, 0.8, 1.1], ["thermos", -3.05, -5.3, 0.2, 1.2], ["ukulele", -4.5, -5.7, 1.1, 1.0], ["jug", 1.2, -9.8, 0.4, 1.0], ["bin", 5.6, -3.0, 1.9, 0.9], ["cans", 0.9, -5.0, 0.4, 1.1], ["pot", 0.45, -5.35, 1.4, 1.1]]:
-		Props.put(look, a[0], look.on_ground(a[1], a[2], -0.01), a[3], a[4])
+		look.set_loose(a[0], a[1], a[2], a[3], a[4])
 	# the box, and what it's under
 	var b := Node3D.new()
 	add_child(b)
@@ -233,7 +264,8 @@ func _build() -> void:
 		l.outline_size = 0
 		l.shaded = true
 		l.double_sided = false
-		l.alpha_cut = Label3D.ALPHA_CUT_DISCARD
+		l.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+		l.render_priority = 1
 		(camp.lid if side[1] != 0.0 else camp.case).add_child(l)
 		l.position = side[0]
 		l.rotation.x = side[1]
@@ -260,6 +292,22 @@ func _build() -> void:
 	things.sit = Thing.put(self, look.on_ground(-3.0, -5.6, 0.5), "Sit down and write", _write, 2.4)
 	things.sit.on = false
 
+## A straight round thing from here to there.
+func _stick(a: Vector3, b: Vector3, r: float, m: Material, n := 10) -> MeshInstance3D:
+	var c := CylinderMesh.new()
+	c.top_radius = r
+	c.bottom_radius = r
+	c.height = a.distance_to(b)
+	c.radial_segments = n
+	c.rings = 1
+	var i := MeshInstance3D.new()
+	i.mesh = c
+	i.material_override = m
+	look.add_child(i)
+	var y := (b - a).normalized()
+	i.transform = Transform3D(Basis(Quaternion(Vector3.UP, y)) if y.y < 0.9999 else Basis(), (a + b) * 0.5)
+	return i
+
 func _solid(on: Node3D, size: Vector3) -> void:
 	var body := StaticBody3D.new()
 	var shape := CollisionShape3D.new()
@@ -268,8 +316,7 @@ func _solid(on: Node3D, size: Vector3) -> void:
 	shape.shape = bs
 	add_child(body)
 	body.add_child(shape)
-	body.global_position = on.global_position + Vector3.UP * size.y * 0.5
-	body.rotation.y = on.rotation.y
+	body.global_transform = Transform3D(on.global_basis.orthonormalized(), on.global_position) * Transform3D(Basis(), Vector3.UP * size.y * 0.5)
 
 func stepped(p: Vector3, face_: float, foot: int) -> void:
 	look.track(p, face_, foot)
@@ -968,9 +1015,7 @@ func _end() -> void:
 	if Game.testing:
 		return
 	await wait(2.6)
-	Game.fade(0.0, 0.0)
-	await hud.title("...ALL PERSONNEL ARE CONSIDERED TO", "HAVE", 4.6)
-	Game.go("res://scenes/climb.tscn", 0, 0.0)
+	Game.on_to("climb", "...ALL PERSONNEL ARE CONSIDERED TO", "HAVE")
 
 func _skip_to(cp: int) -> void:
 	Game.fade(1.0, 0.0)

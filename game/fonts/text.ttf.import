@@ -14,7 +14,7 @@ dest_files=["res://.godot/imported/text.ttf-24741c0781751617354348a1aec9fe1b.fon
 
 Rendering=null
 antialiasing=1
-generate_mipmaps=false
+generate_mipmaps=true
 disable_embedded_bitmaps=true
 multichannel_signed_distance_field=false
 msdf_pixel_range=8

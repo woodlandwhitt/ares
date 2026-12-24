@@ -52,6 +52,8 @@ def desk(x, t, o=0): n = Vector((0, S0[0] - S1[0], 0)); y, z = S0[0] + (S1[0] - 
 nn = B(0, .58, .26).normalized(); du = Vector((1, 0, 0)); dv = nn.cross(du); RD = Matrix((du, dv, nn)).transposed().to_4x4()
 p.face([desk(-1.42, 0), desk(1.42, 0), desk(1.42, 1), desk(-1.42, 1)], "panel", GREY, .3, nn); p.face([desk(-1.42, 1), desk(1.42, 1), B(1.42, .3, -1.98), B(-1.42, .3, -1.98)], "panel", CREAM, .3, B(0, 0, 1)); q.pipe([desk(-1.44, 1), desk(1.44, 1)], .028, "rubber", ORANGE, .2, 8)
 for s in (-1, 1): p.face([desk(s * 1.42, 0), desk(s * 1.42, 1), B(s * 1.42, .3, -1.98), B(s * 1.42, .3, -2.44)], "panel", CREAM, .3, (s, 0, 0))
+p.face([B(-1.42, .3, -1.98), B(1.42, .3, -1.98), B(1.42, .3, -2.44), B(-1.42, .3, -2.44)], "metal", DARK, .4, (0, 0, -1)); [q.box(B(x, .155, -2.24), (.16, .44, .33), "metal", STEEL, .4, 0, .02) for x in (-1.30, 0, 1.30)]; q.box(B(0, .15, -2.44), (2.7, .06, .32), "metal", DARK, .4)
+for x, z, w, d_, y in ((.9, -2.16, .26, .20, .98), (-1.18, -2.2, .26, .20, .93), (1.24, -2.2, .26, .20, .93), (.17, -2.27, .11, .11, .92)): q.box(B(x, y - .08, z), (w, d_, .162), "metal", DARK, .3, 0, .012)
 for i in range(26):
 	for j in range(7):
 		x, t = -1.32 + i * .1056, .1 + j * .135; r = rnd.random()
@@ -67,7 +69,7 @@ q.box(desk(0, .5, .02), (.24, .5, .05), "metal", ORANGE, .2, RD, .01); q.box(des
 # seats
 def seat(x, z, s=1.0, c=ORANGE, head=True, low=0.0, shell=STEEL):
 	y = .40 * s - low; q.box(B(x, y / 2, z), (.16, .2, y), "metal", STEEL, .3, 0, .02); q.box(B(x, .03, z), (.4 * s, .46 * s, .06), "metal", DARK, .3, 0, .015); q.box(B(x, y + .03, z - .05), (.50 * s, .60 * s, .07), "metal", shell, .2, 0, .025); q.box(B(x, y + .09, z - .05), (.44 * s, .56 * s, .08), "pad", c, .2, 0, .035, (), 2)
-	T = Matrix.Rotation(math.radians(-9), 4, "X"); h = .72 * s; k = B(x, y + .10 + h / 2, z + .29 * s); q.box(k + T @ Vector((0, -.05, 0)), (.50 * s, .05, h + .06), "metal", shell, .2, T, .03); q.box(k, (.42 * s, .08, h), "pad", c, .2, T, .035, (), 2)
+	T = Matrix.Rotation(math.radians(-9), 4, "X"); h = .72 * s; k = B(x, y + .055 + h / 2, z + .272 * s); [q.box(B(x + e * .17 * s, y + .06, z + .25 * s), (.05, .10, .16), "metal", DARK, .3, 0, .01) for e in (-1, 1)]; q.box(k + T @ Vector((0, -.05, 0)), (.50 * s, .05, h + .06), "metal", shell, .2, T, .03); q.box(k, (.42 * s, .08, h), "pad", c, .2, T, .035, (), 2)
 	for e in (-1, 1): q.box(k + T @ Vector((e * .215 * s, .03, 0)), (.05, .1, h * .9), "pad", DARK, .2, T, .02); q.box(B(x + e * .27 * s, y + .24, z + .02), (.05, .34 * s, .035), "rubber", DARK, .2, 0, .012); q.pipe([B(x + e * .27 * s, y + .05, z + .1), B(x + e * .27 * s, y + .23, z + .1)], .014, "metal", STEEL, .2, 6)
 	if head: q.box(k + T @ Vector((0, .02, h / 2 + .10)), (.27 * s, .10, .16 * s), "pad", c, .2, T, .035, (), 2); [q.pipe([k + T @ Vector((e * .07, -.02, h / 2 - .03)), k + T @ Vector((e * .07, .0, h / 2 + .06))], .01, "metal", STEEL, .2, 6) for e in (-1, 1)]
 SEATS = {"gary": (-.56, -1.12, .95), "ares": (.56, -1.12, 1.05), "zebra": (-1.22, .02, 1.0), "nibs": (0, .02, .8), "kepler": (1.22, .02, 1.08), "reg": (-.45, 1.22, .92), "buttons": (.55, 1.22, .85)}
@@ -134,7 +136,7 @@ for s in (-1, 1):                                                               
 		if s > 0: [q.pipe([B(s * 2.0, .85 + i * .13, z - .35), B(s * 1.86, .83 + i * .13, z), B(s * 2.0, .85 + i * .13, z + .35)], .006, "rubber", YELLOW, .2, 4) for i in range(7)]; [q.pipe([B(s * (2.0 - .14 * math.cos((i / 6 - .5) * math.pi)), .83, z - .35 + i * .117), B(s * (2.0 - .14 * math.cos((i / 6 - .5) * math.pi)), 1.64, z - .35 + i * .117)], .006, "rubber", YELLOW, .2, 4) for i in range(7)]
 # bits of a week's packing
 for k, (x, y, z, sx, sy, sz, c) in enumerate(((2.0, 1.25, 1.55, .22, .5, .4, TEAL), (2.0, 1.25, 1.0, .2, .4, .3, CREAM), (-1.85, .3, -1.6, .3, .5, .3, ORANGE), (1.85, .3, -1.6, .3, .5, .34, CREAM), (1.8, .28, 1.2, .34, .6, .3, BONE), (-1.8, .28, .85, .3, .5, .28, YELLOW))): q.box(B(x, y, z), (sx, sy, sz), "metal", c, .3, 0, .03); q.box(B(x, y, z), (sx + .012, .04, sz + .012), "rubber", DARK, .2); q.box(B(x, y, z + sy * .3), (sx + .012, .03, sz + .012), "rubber", DARK, .2)
-for a in (("extinguisher", (1.62, .22, 2.35), 200, .85), ("radio", (.9, .98, -2.16), 0, .62), ("instrument", (-1.18, .93, -2.2), 10, .72), ("instrument", (1.24, .93, -2.2), -12, .72), ("medkit", (-1.68, .44, 1.62), 80, .9), ("thermos", (.17, .92, -2.27), 40, .7), ("pillow", (.95, .58, 1.18), 80, .55)): prop(GAME, *a)
+for a in (("extinguisher", (1.62, .22, 2.35), 200, .85), ("radio", (.9, .98, -2.16), 0, .62), ("instrument", (-1.18, .93, -2.2), 10, .72), ("instrument", (1.24, .93, -2.2), -12, .72), ("medkit", (-1.68, .44, 1.62), 80, .9), ("thermos", (.17, .92, -2.27), 40, .7), *((("pillow", (.95, .58, 1.18), 80, .55),) if not NIGHT else ())): prop(GAME, *a)
 TABLE = (.0, .1)
 RING = {"ares": (1.16, -.72, 1.05, 125, ORANGE), "gary": (.02, -1.32, .95, 180, ORANGE), "kepler": (-1.10, -.92, 1.08, -12, TEAL), "zebra": (-1.16, .80, 1.0, -59, ORANGE), "reg": (1.16, .62, .92, 66, ORANGE)}         # the seats, unbolted: where, how big, which way
 if NIGHT:
@@ -157,7 +159,7 @@ if NIGHT:
 	lid = Q("lid"); lid.box(B(f - .008, ly - .02, lz + .11), (.014, .22, .32), "panel", CREAM, .25, 0, .006); [lid.disc(B(f - .015, ly - .02 + dy, lz + .11 + dz), (-1, 0, 0), .009, .006, "metal", BRASS, .2, 8) for dy in (-.14, .14) for dz in (-.09, .09)]
 	q.box(F(.76, 2.21, Z0 + .05), (.56, .10, .20), "metal", DARK, .25, 0, .02)                                                                                                                                       # ON AIR
 	hx, hz = 1.96, -1.42; q.pipe([B(2.12, 1.62, hz), B(hx, 1.62, hz), B(hx - .03, 1.66, hz)], .012, "metal", BRASS, .2, 7)                                                                                            # the hook for the hand
-	for a in (("suitcase", (-.45, .02, 2.32), 5, .9), ("ukulele", (1.40, .06, -1.68), 100, .9), ("toolbox", (1.36, .02, 1.5), 80, .85), ("kettle", (.18, .40, .06), 40, .5), ("cans", (-1.2, .02, -1.74), 20, .9), ("pillow", (-1.25, .06, 2.1), 20, .8), ("postcards", (2.06, 1.35, -1.55), 90, 1.0)): prop(GAME, *a)
+	for a in (("suitcase", (-.45, .02, 2.32), 5, .9), ("ukulele", (1.40, .06, -1.68), 100, .9), ("toolbox", (1.36, .02, 1.5), 80, .85), ("kettle", (.18, .40, .06), 40, .5), ("cans", (-1.2, .02, -1.74), 20, .9), ("pillow", (-1.25, .06, 2.1), 20, .8), ("postcards", (1.918, 1.35, -1.55), 90, 1.0)): prop(GAME, *a)
 # light
 WARM, COLD, REDC, EARTH, GRN, AMB = (1, .86, .68), (.8, .9, 1), (1, .09, .03), (.42, .66, 1), (.45, 1, .62), (1, .6, .25)
 if not NIGHT:

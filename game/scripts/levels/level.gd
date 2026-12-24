@@ -18,6 +18,7 @@ var _qrun := false
 func base(id := "ares") -> void:
 	add_to_group("level")
 	process_mode = Node.PROCESS_MODE_PAUSABLE
+	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF       # what the story moves, it moves every frame
 	player = Player.new()
 	add_child(player)
 	player.setup(id)
@@ -90,6 +91,12 @@ func silence() -> void:
 
 func _process(dt: float) -> void:
 	idle += dt
+	if player and is_instance_valid(player) and int(idle * 4.0) != int((idle - dt) * 4.0):
+		var near: Array[Node3D] = []
+		for c: CrewBody in get_tree().get_nodes_in_group("crew"):
+			if c.is_visible_in_tree() and not c.perched and c.scale.x > 0.5 and c.global_position.distance_to(player.global_position) < 4.0:
+				near.append(c)
+		player.crowd = near
 	if over:
 		return
 	if Controls.tapped("pause"):
@@ -126,6 +133,10 @@ func hint() -> void:
 	pass
 
 func stepped(_at: Vector3, _face: float, _foot: int) -> void:
+	pass
+
+## Dust knocked up by something that isn't a boot.
+func puffed(_at: Vector3, _k: float) -> void:
 	pass
 
 func pause_now() -> void:

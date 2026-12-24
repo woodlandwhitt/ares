@@ -256,20 +256,20 @@ func _paper(n: String, at: Vector3, size: Vector2, turn: Vector3, uv := [1, 1, 0
 func _prints() -> void:
 	var up := Vector3(-PI * 0.5, 0, 0)
 	for i in 6:
-		_paper("names", Vector3(float(data.racks[i]), 2.23, -5.72), Vector2(0.62, 0.104), Vector3.ZERO, [1, 6, i], 0.10)
+		_paper("names", Vector3(float(data.racks[i]), 2.02, -5.7235), Vector2(0.62, 0.104), Vector3.ZERO, [1, 6, i], 0.04)
 	# the galley: they wrote everything down
-	var notes := [[Vector3(12.55, 1.42, -6.60), Vector3(0, 0, 0.05), 0], [Vector3(12.85, 1.30, -6.60), Vector3(0, 0, -0.08), 1], [Vector3(13.3, 1.40, -6.60), Vector3(0, 0, 0.04), 2], [Vector3(16.35, 1.45, -6.185), Vector3(0, 0, -0.05), 3], [Vector3(16.62, 1.25, -6.185), Vector3(0, 0, 0.07), 5],
+	var notes := [[Vector3(12.55, 1.80, -6.5985), Vector3(0, 0, 0.05), 0], [Vector3(12.88, 1.68, -6.5985), Vector3(0, 0, -0.08), 1], [Vector3(13.42, 1.78, -6.5985), Vector3(0, 0, 0.04), 2], [Vector3(16.35, 1.45, -6.1935), Vector3(0, 0, -0.05), 3], [Vector3(16.62, 1.25, -6.1935), Vector3(0, 0, 0.07), 5],
 		[Vector3(12.2, 0.792, -3.45), up + Vector3(0, 0.5, 0), 4], [Vector3(13.75, 0.792, -4.05), up + Vector3(0, 2.7, 0), 6], [Vector3(12.45, 0.792, -4.1), up + Vector3(0, 3.0, 0), 1], [Vector3(13.4, 0.792, -3.3), up + Vector3(0, -0.2, 0), 7], [Vector3(11.0, 0.932, -6.5), up + Vector3(0, 0.3, 0), 2]]
 	for n: Array in notes:
-		_paper("notes", n[0], Vector2(0.17, 0.17), n[1], [4, 2, n[2]], 0.10)
-	_paper("page40", Vector3(14.75, 1.42, -0.612), Vector2(0.34, 0.34), Vector3(0, PI, 0), [1, 1, 0], 0.14)
+		_paper("notes", n[0], Vector2(0.17, 0.17), n[1], [4, 2, n[2]], 0.03)
+	_paper("page40", Vector3(14.75, 1.42, -0.612), Vector2(0.34, 0.34), Vector3(0, PI, 0), [1, 1, 0], 0.05)
 	_paper("dont", Vector3(12.2, 2.20, 8.985), Vector2(3.3, 0.72), Vector3(0, PI, 0))
 	_paper("isnt", Vector3(15.985, 1.62, 6.9), Vector2(1.7, 0.62), Vector3(0, -PI * 0.5, 0.05))
 	_paper("days", Vector3(8.015, 1.35, 7.9), Vector2(0.9, 0.45), Vector3(0, PI * 0.5, 0))
 	_paper("drag", Vector3(4.5, 0.012, -2.7), Vector2(1.5, 4.6), up)
 	# tape, over anything that could speak
 	var tape := _plain(Color(0.42, 0.40, 0.36), 0.5)
-	for a: Array in [[Vector3(10.4, 1.10, -6.50), 0.5], [Vector3(10.4, 1.05, -6.49), -0.6], [Vector3(10.9, 2.22, -6.66), 0.2], [Vector3(10.9, 2.28, -6.66), -0.3], [Vector3(14.6, 2.25, -6.93), 0.6], [Vector3(14.6, 2.25, -6.92), -0.6]]:
+	for a: Array in [[Vector3(10.4, 1.10, -6.50), 0.5], [Vector3(10.4, 1.05, -6.49), -0.6], [Vector3(10.9, 2.17, -6.745), 0.2], [Vector3(10.9, 2.23, -6.744), -0.3], [Vector3(14.6, 2.25, -6.93), 0.6], [Vector3(14.6, 2.25, -6.92), -0.6]]:
 		_part(self, _cube(Vector3(0.42, 0.045, 0.006)), tape, a[0], Vector3(0, 0, a[1]))
 	_part(self, _cube(Vector3(0.30, 0.30, 0.10)), _plain(Color(0.3, 0.29, 0.26), 0.7, 0.2), Vector3(14.6, 2.25, -6.98))
 

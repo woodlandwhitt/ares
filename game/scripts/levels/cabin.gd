@@ -26,6 +26,11 @@ func seat(who: String) -> Vector3:
 	var s: Array = data.seats[who]
 	return Vector3(s[0], 0.62 * float(s[2]), float(s[1]) - 0.12)
 
+## The top of the cushion.
+func cushion(who: String) -> Vector3:
+	var s: Array = data.seats[who]
+	return Vector3(s[0], 0.40 * float(s[2]) + 0.126, float(s[1]) - 0.05 + 0.05 * float(s[2]))
+
 func _ready() -> void:
 	set_ = Baked.new()
 	add_child(set_)

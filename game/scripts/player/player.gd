@@ -72,8 +72,9 @@ func setup(id: String) -> void:
 	c.position.y = s.height * 0.5
 	add_child(c)
 	_stand = c
+	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_ON
 	collision_layer = 2
-	collision_mask = 1 | 4
+	collision_mask = 1 | 4 | 8
 	floor_max_angle = deg_to_rad(50.0)
 	floor_snap_length = 0.35
 	floor_constant_speed = true

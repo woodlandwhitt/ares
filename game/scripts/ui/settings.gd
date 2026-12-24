@@ -75,12 +75,15 @@ func _draw() -> void:
 		draw_rect(r, Color(1, 0.95, 0.85, 0.09 if i == focus else 0.045))
 		if i == focus:
 			draw_rect(Rect2(r.position, Vector2(4, r.size.y)), Game.ORANGE)
-		draw_string(b, r.position + Vector2(18, r.size.y * 0.64), ROWS[i][1], HORIZONTAL_ALIGNMENT_LEFT, -1, 23, Game.CREAM)
+		var rs := int(minf(23.0, r.size.y * 0.52))
+		draw_string(b, r.position + Vector2(18, r.size.y * 0.5 + rs * 0.36), ROWS[i][1], HORIZONTAL_ALIGNMENT_LEFT, -1, rs, Game.CREAM)
 		var v: Variant = Game.settings[ROWS[i][0]]
 		var s: String = ROWS[i][2][int(v)] if ROWS[i][2][0] is String else (("On" if v else "Off") if v is bool else "%d%%" % int(round(float(v) * 100)))
-		var sw := b.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, 23).x
-		draw_string(b, Vector2(r.end.x - sw - 18, r.position.y + r.size.y * 0.64), s, HORIZONTAL_ALIGNMENT_LEFT, -1, 23, Color("ffb45e"))
+		rs = Fit.size(b, s, rs, r.size.x - Fit.wide(b, ROWS[i][1], rs) - 52.0)
+		var sw := Fit.wide(b, s, rs)
+		Fit.mark(s, Rect2(r.end.x - sw - 18, r.position.y + r.size.y * 0.5 - rs * 0.5, sw, rs), r)
+		draw_string(b, Vector2(r.end.x - sw - 18, r.position.y + r.size.y * 0.5 + rs * 0.36), s, HORIZONTAL_ALIGNMENT_LEFT, -1, rs, Color("ffb45e"))
 	back = Rect2(size.x * 0.06, size.y - 76, 190, 54)
 	draw_rect(back, Color(Game.ORANGE, 1.0 if focus == ROWS.size() else 0.8))
 	draw_string(b, back.position + Vector2(26, 36), "Done", HORIZONTAL_ALIGNMENT_LEFT, -1, 26, Game.INK)
-	draw_string(t, Vector2(size.x * 0.06 + 220, size.y - 42), NOTE.difficulty[int(Game.settings.difficulty)], HORIZONTAL_ALIGNMENT_LEFT, -1, 20, Color(Game.CREAM, 0.7))
+	draw_string(t, Vector2(size.x * 0.06 + 220, size.y - 42), NOTE.difficulty[int(Game.settings.difficulty)], HORIZONTAL_ALIGNMENT_LEFT, -1, Fit.size(t, NOTE.difficulty[int(Game.settings.difficulty)], 20, size.x * 0.88 - 240), Color(Game.CREAM, 0.7))

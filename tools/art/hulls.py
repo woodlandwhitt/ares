@@ -78,7 +78,7 @@ def capsule():
 	for a, w_ in ((-1.2, .5), (-.55, .55), (-1.85, .5), (2.7, .45), (.45, .45)):
 		c = Vector((math.cos(a), math.sin(a), 0)); m.box(c * 1.42 + Vector((0, 0, 1.25)), (.24, w_, .5), L("#b9ad8d"), .3, (0, -.18, a), .03)
 		for k in range(4): m.box(c * 1.28 + Vector((-math.sin(a), math.cos(a), 0)) * (-.16 + k * .105) + Vector((0, 0, 1.18 + .16 * (k % 2))), (.03, .06, .06), [ORANGE, BRASS, TEAL, CREAM][k], .1, (0, -.18, a), .008)
-	for a in (-1.2, -2.2, -.2): c = Vector((math.cos(a), math.sin(a), 0)) * .72; m.box(c + Vector((0, 0, .52)), (.5, .48, .12), L("#7a3a1c"), .4, (0, 0, a), .05); m.box(c * 1.32 + Vector((0, 0, .86)), (.12, .46, .62), L("#7a3a1c"), .4, (0, -.25, a), .05)
+	for a in (-1.2, -2.2, -.2): c = Vector((math.cos(a), math.sin(a), 0)) * .72; m.box(c + Vector((0, 0, .41)), (.30, .30, .16), L("#5a5148"), .5, (0, 0, a), .02); m.box(c * 1.27 + Vector((0, 0, .60)), (.07, .30, .20), L("#5a5148"), .5, (0, -.25, a), .015); m.box(c + Vector((0, 0, .52)), (.5, .48, .12), L("#7a3a1c"), .4, (0, 0, a), .05); m.box(c * 1.32 + Vector((0, 0, .86)), (.12, .46, .62), L("#7a3a1c"), .4, (0, -.25, a), .05)
 	o = m.out()
 	# the hatch on its own hinge, thrown open
 	m = Mesh("hatch"); d = [(r(h), h) for h in (.38, .8, 1.2, 1.6, 2.02)]
@@ -123,13 +123,33 @@ def providence():
 	for i in range(9): x = rnd.uniform(2, 11); m.pipe([(x, rnd.uniform(-5, 5), rnd.uniform(-1, 5)), (x + rnd.uniform(-2, 2), rnd.uniform(-7, 7), -1)], .16, L("#4b443c"), .9, 6)
 	m.out(); save("providence")
 def mast():
-	fresh(); m = Mesh("mast"); H = 5.2
-	for k in range(3): a = math.tau * k / 3; m.pipe([(math.cos(a) * 1.05, math.sin(a) * 1.05, 0), (math.cos(a) * .12, math.sin(a) * .12, 1.7)], .035, STEEL, .3, 6); m.box((math.cos(a) * 1.05, math.sin(a) * 1.05, .02), (.26, .26, .05), ORANGE, .4, (0, 0, a), .01)
-	m.pipe([(0, 0, .3), (0, 0, 2.4)], .06, CREAM, .3, 10); m.pipe([(0, 0, 2.3), (0, 0, 4.0)], .042, STEEL, .2, 8); m.pipe([(0, 0, 3.9), (0, 0, H)], .025, BRASS, .2, 8)
-	for i, h in enumerate((3.0, 3.5, 4.0, 4.5, 4.9)): w = .75 - i * .11; m.pipe([(-w, 0, h), (w, 0, h)], .012, BRASS, .1, 5)
-	m.box((0, -.2, 1.15), (.5, .3, .42), CREAM, .35, (0, 0, 0), .05); m.box((0, -.36, 1.17), (.4, .02, .3), DARK, .2, (0, 0, 0), .01); m.box((-.12, -.375, 1.22), (.12, .015, .12), L("#1d3a30"), .0, (0, 0, 0), .005)
-	for i in range(3): m.lathe([(.001, 0), (.028, 0), (.026, .03), (.001, .03)], [ORANGE, BRASS, CREAM][i], .1, 14, M=Matrix.Translation((.04 + i * .065, -.375, 1.12)) @ Matrix.Rotation(math.pi / 2, 4, "X"))
-	m.box((0, 0, .32), (.42, .42, .2), L("#8f8672"), .4, (0, 0, .5), .04); m.out(); save("mast")
+	"""A pole, a collar, and three legs you can move: the game stretches each one to wherever the ground is."""
+	fresh(); m = Mesh("mast"); H = 5.2; GREY_ = L("#8f8672")
+	m.pipe([(0, 0, .22), (0, 0, 2.4)], .06, CREAM, .3, 16); m.pipe([(0, 0, 2.3), (0, 0, 4.0)], .042, STEEL, .2, 14); m.pipe([(0, 0, 3.9), (0, 0, H)], .025, BRASS, .2, 12)
+	m.lathe([(.001, .20), (.075, .20), (.085, .23), (.085, .30), (.062, .34)], DARK, .4, 20)                                              # the foot of the pole, a hand off the ground
+	m.lathe([(.062, 1.56), (.115, 1.58), (.13, 1.62), (.13, 1.70), (.115, 1.74), (.062, 1.77)], BRASS, .25, 24)                              # the collar the legs hang from
+	m.lathe([(.062, .80), (.095, .815), (.095, .865), (.062, .88)], STEEL, .3, 20)                                                         # and the ring the braces meet at
+	for h_, r_ in ((2.32, .072), (3.92, .055)): m.lathe([(.03, h_ - .05), (r_, h_ - .04), (r_, h_ + .04), (.03, h_ + .05)], BRASS, .25, 18)
+	for k in range(3):
+		a = math.tau * k / 3; c = Vector((math.cos(a), math.sin(a), 0)); t = Vector((-c.y, c.x, 0))
+		for s_ in (-1, 1): m.box(c * .155 + t * s_ * .042 + Vector((0, 0, 1.655)), (.10, .014, .085), BRASS, .3, (0, 0, a), .008)              # a fork, with a pin through it
+		m.pipe([c * .175 + t * .062 + Vector((0, 0, 1.65)), c * .175 - t * .062 + Vector((0, 0, 1.65))], .013, STEEL, .3, 8)
+		for s_ in (-1, 1): m.box(c * .11 + t * s_ * .026 + Vector((0, 0, .84)), (.06, .010, .05), STEEL, .3, (0, 0, a), .004)
+	for i, h in enumerate((3.0, 3.5, 4.0, 4.5, 4.9)):
+		w = .75 - i * .11; m.pipe([(-w, 0, h), (w, 0, h)], .012, BRASS, .1, 8); m.box((0, 0, h), (.07, .07, .06), DARK, .3, (0, 0, 0), .012)
+		for s_ in (-1, 1): m.lathe([(.001, -.012), (.018, -.012), (.018, .012), (.001, .012)], ORANGE, .1, 10, M=Matrix.Translation((s_ * w, 0, h)) @ Matrix.Rotation(math.pi / 2, 4, "Y"))
+	# the set itself, strapped to the pole
+	m.box((0, -.225, 1.15), (.5, .27, .42), CREAM, .35, (0, 0, 0), .04); m.box((0, -.365, 1.17), (.4, .02, .3), DARK, .2, (0, 0, 0), .01); m.box((-.12, -.38, 1.22), (.12, .015, .12), L("#1d3a30"), .0, (0, 0, 0), .005)
+	for z in (1.03, 1.27): m.box((0, -.03, z), (.17, .17, .05), STEEL, .4, (0, 0, 0), .012); m.box((0, -.225, z + .0), (.512, .282, .028), DARK, .4, (0, 0, 0), .006)
+	for i in range(3): m.lathe([(.001, 0), (.028, 0), (.026, .03), (.001, .03)], [ORANGE, BRASS, CREAM][i], .1, 18, M=Matrix.Translation((.04 + i * .065, -.375, 1.12)) @ Matrix.Rotation(math.pi / 2, 4, "X"))
+	for i in range(6): m.box((-.17 + i * .012, -.379, 1.075), (.005, .012, .06), BRASS, .2)
+	m.pipe([(.19, -.2, .96), (.21, -.16, .80), (.12, -.08, .62), (.068, -.03, .50), (.066, 0, .30)], .014, DARK, .2, 8)                    # the lead, clipped down the pole
+	m.pipe([(-.15, -.2, 1.35), (-.17, -.12, 1.50), (-.07, -.055, 1.85), (-.055, -.04, 2.6), (-.04, -.03, 3.0)], .010, L("#7a2e1c"), .2, 7)
+	m.out()
+	# one leg, a metre long, hanging from its pin toward -z in Blender: the game turns it and stretches it
+	g = Mesh("leg"); g.pipe([(0, 0, 0), (0, 0, -.55)], .030, STEEL, .3, 12); g.pipe([(0, 0, -.48), (0, 0, -1.0)], .022, L("#9a958c"), .25, 12); g.lathe([(.022, -.50), (.040, -.51), (.040, -.56), (.022, -.57)], ORANGE, .3, 14); g.lathe([(.001, .022), (.026, .02), (.034, 0), (.03, -.04)], BRASS, .3, 14); g.out()
+	f = Mesh("foot"); f.lathe([(.001, .075), (.022, .075), (.036, .05), (.036, .03), (.125, .018), (.135, .0), (.13, -.03), (.001, -.03)], ORANGE, .45, 26); f.pipe([(0, 0, .02), (0, 0, .10)], .016, STEEL, .2, 10); f.out()
+	save("mast")
 def cylinder():
 	fresh(); m = Mesh("cylinder"); m.lathe([(.001, 0), (.1, .0), (.125, .03), (.125, .5), (.11, .57), (.05, .62), (.05, .66), (.001, .66)], TEAL, .35, 24); m.lathe([(.127, .1), (.132, .11), (.132, .15), (.127, .16)], CREAM, .3, 24); m.lathe([(.127, .36), (.132, .37), (.132, .44), (.127, .45)], ORANGE, .3, 24)
 	m.lathe([(.055, .66), (.06, .67), (.06, .7), (.03, .72), (.001, .72)], BRASS, .2, 16); m.pipe([(-.09, 0, .6), (-.1, 0, .76), (-.03, 0, .8), (.03, 0, .8), (.1, 0, .76), (.09, 0, .6)], .012, STEEL, .3, 6); m.out(); save("cylinder")

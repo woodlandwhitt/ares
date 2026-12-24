@@ -27,6 +27,7 @@ var _was: Radio.Tx
 
 func _ready() -> void:
 	add_to_group("hosts")
+	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_ON
 	_solid = AnimatableBody3D.new()
 	_solid.sync_to_physics = false
 	_solid.collision_layer = 4
