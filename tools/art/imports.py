@@ -11,7 +11,7 @@ for d in ("models", "textures", "props", "decals"):
 			s = open(p).read(); o = s
 			lie = "1" if re.search(r"(_nor_gl|_nor_gl_[0-9]k|_nor)\.(png|jpg)\.import$", f) else "2"
 			light = bool(re.match(r"(deck|cabin|studio|quarters|den|hall|tube)_(lm|pw|power)", f))            # stored light: no blocks, no small copies
-			for k, v in (("compress/mode", "0" if light or f.startswith("macro") else "2"), ("mipmaps/generate", "false" if light else "true"), ("compress/high_quality", "true" if f.startswith("g_") or "_nor" in f else "false"), ("detect_3d/compress_to", "0"), ("compress/normal_map", lie),
+			for k, v in (("compress/mode", "0" if light or f.startswith("macro") else "2"), ("mipmaps/generate", "false" if light else "true"), ("compress/high_quality", "true" if f.startswith("g_") or "_nor" in f else "false"), ("detect_3d/compress_to", "0"), ("process/fix_alpha_border", "false" if light else "true"), ("compress/normal_map", lie),
 					("mipmaps/preserve_alpha_test_coverage", "true" if f.startswith("hair_") else "false")):
 				s = re.sub(r"(?m)^%s=.*$" % re.escape(k), "%s=%s" % (k, v), s)
 			if s != o:

@@ -23,7 +23,7 @@ void fragment() {
 	vec3 c = mix(rock, sand, k); N = normalize(mix(N, SN, k));
 	float rough = mix(mix(0.86, 0.55, smoothstep(0.55, 0.85, m.g) * (1.0 - k)), 0.96, k);
 	N = normalize((VIEW_MATRIX * vec4(N, 0.0)).xyz); gn = NORMAL;
-	vec3 l = texture(lightmap, UV2).rgb; l = l * l * 6.0 * flicker;
+	vec4 l4 = texture(lightmap, UV2); vec3 l = l4.rgb * l4.a; l = l * l * 6.0 * flicker;
 	lit = smoothstep(0.0, 0.03, dot(l, vec3(0.33)));
 	ALBEDO = c; ROUGHNESS = rough; METALLIC = 0.0; SPECULAR = 0.4; NORMAL = N;
 	EMISSION = c * l * exposure * mix(0.62, 1.12, b) + sheen(l * exposure, N, VIEW, rough, INV_VIEW_MATRIX) * 0.8;

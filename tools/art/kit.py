@@ -93,7 +93,7 @@ def prop(game, n, at, yaw=0, s=1.0, tilt=0, roll=0):
 		if o.type != "MESH": continue
 		o.matrix_world = Matrix.Translation(B(*at)) @ Matrix.Rotation(math.radians(yaw), 4, "Z") @ Matrix.Rotation(math.radians(tilt), 4, "X") @ Matrix.Rotation(math.radians(roll), 4, "Y") @ Matrix.Scale(s, 4) @ o.matrix_world; o.name = "pr_%s_%d" % (n, len(props)); o.data.name = o.name; props.append((o, n))
 def bake(game, name, sizes, quick=False, spp=64):
-	"""Works out the light and writes models/<name>.glb, textures/<name>_{part,pw_part}.png and data/<name>_lights.json."""
+	"""Works out the light and writes models/<name>.glb, textures/<name>_{part,pw_part}.png and data/<name>_lights.json. Run finelight.py afterwards."""
 	t0 = time.time(); objs_b = [p.out() for p in big.values()] + list(READY); objs_s = [p.out() for p in small.values()]; print("built", {o.name: len(o.data.polygons) for o in objs_b + objs_s}, "scans", len(props), sum(len(o.data.polygons) for o, _ in props), flush=True)
 	SC.render.engine = "CYCLES"; SC.cycles.device = "CPU"; SC.cycles.max_bounces = 6; SC.cycles.diffuse_bounces = 5; SC.cycles.glossy_bounces = 0; SC.cycles.transmission_bounces = 0; SC.cycles.use_adaptive_sampling = False; SC.cycles.sample_clamp_indirect = 4; SC.render.threads_mode = "AUTO"
 	wd = bpy.data.worlds.new("w"); SC.world = wd; wd.use_nodes = True; wd.node_tree.nodes["Background"].inputs[0].default_value = (0, 0, 0, 1); lamps = {"E": [], "1": []}
