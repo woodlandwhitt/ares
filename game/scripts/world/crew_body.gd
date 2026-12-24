@@ -22,7 +22,7 @@ static var _facts := {}                   # who + animation -> [lowest it goes, 
 static var _eye_mats := {}
 static var _ball: SphereMesh
 static var _blob: PlaneMesh
-static var _blob_mat: StandardMaterial3D
+static var _blob_mat: ShaderMaterial
 
 var who := ""
 var anim: AnimationPlayer
@@ -209,19 +209,9 @@ func _patch() -> void:
 	if _blob == null:
 		_blob = PlaneMesh.new()
 		_blob.size = Vector2(1.0, 1.0)
-		var g := GradientTexture2D.new()
-		g.fill = GradientTexture2D.FILL_RADIAL
-		g.fill_from = Vector2(0.5, 0.5)
-		g.fill_to = Vector2(1.0, 0.5)
-		var r := Gradient.new()
-		r.offsets = PackedFloat32Array([0.0, 0.35, 1.0])
-		r.colors = PackedColorArray([Color(0, 0, 0, 0.62), Color(0, 0, 0, 0.36), Color(0, 0, 0, 0)])
-		g.gradient = r
-		_blob_mat = StandardMaterial3D.new()
-		_blob_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-		_blob_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-		_blob_mat.albedo_texture = g
-		_blob_mat.disable_fog = true
+		_blob_mat = ShaderMaterial.new()
+		_blob_mat.shader = load("res://shaders/patch.gdshader")
+		_blob_mat.set_shader_parameter("dark", 0.82)
 		_blob_mat.render_priority = -1
 	patch = MeshInstance3D.new()
 	patch.mesh = _blob
@@ -243,7 +233,7 @@ func _shade_floor() -> void:
 	if patch.visible:
 		var k: float = BODY[who][0]
 		var hip := skel.global_transform * skel.get_bone_global_pose(_bones.pelvis).origin
-		patch.global_transform = Transform3D(Basis(Quaternion(Vector3.UP, _slope)) * Basis.from_scale(Vector3(1.05, 1.0, 1.05) * (0.45 + 0.75 * k)), Vector3(hip.x, y, hip.z) + _slope * 0.014)
+		patch.global_transform = Transform3D(Basis(Quaternion(Vector3.UP, _slope)) * Basis.from_scale(Vector3(1.05, 1.0, 1.05) * (0.45 + 0.75 * k)), Vector3(hip.x, y, hip.z) + _slope * 0.022)
 
 func _glass() -> void:
 	var at := BoneAttachment3D.new()

@@ -32,7 +32,7 @@ void surface_(vec2 uv, vec3 paint, float w, vec3 n0, vec3 t0, vec3 b0, mat4 inv_
 // What a shiny thing in this room would show you: the room's own light, broken up, and more of it the lower you look.
 vec3 sheen(vec3 l, vec3 N, vec3 V, float rough, mat4 inv_view) {
 	vec3 R = (inv_view * vec4(reflect(-V, N), 0.0)).xyz;
-	float f = 0.035 + 0.65 * pow(1.0 - max(dot(N, V), 0.0), 5.0);
+	float f = 0.035 + 0.42 * pow(1.0 - max(dot(N, V), 0.0), 5.0);
 	float s = (1.0 - rough); s *= s;
 	float room = mix(0.45, 1.6, smoothstep(0.30, 0.75, texture(macro, R.xz * 0.35 + R.y * 0.2).g)) * (0.65 + 0.6 * max(R.y, 0.0));
 	return l * f * s * room * 3.2;

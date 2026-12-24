@@ -3,7 +3,7 @@ render_mode cull_disabled, diffuse_burley, specular_schlick_ggx;
 // Turkey vulture: black-brown on top with a bronze sheen, silver underneath, and every feather with its own shaft and barbs.
 uniform float lift = 0.0;        // how hard the air's pushing up on it
 uniform float flutter = 0.0;
-uniform float fade = 0.0;
+uniform float flip = 0.0;        // the left wing is the right one mirrored, which turns its faces inside out
 varying vec4 vc; varying float under;
 void vertex() {
 	vc = COLOR;
@@ -14,10 +14,11 @@ void vertex() {
 }
 void fragment() {
 	float u = UV.x, v = UV.y;
-	bool below = !FRONT_FACING;
+	bool below = FRONT_FACING != (flip > 0.5);
+	if (flip > 0.5) NORMAL = -NORMAL;
 	vec3 top = mix(vec3(0.040, 0.026, 0.021), vec3(0.115, 0.072, 0.050), smoothstep(0.2, 0.75, vc.r));
 	top *= mix(0.75, 1.3, vc.b);
-	top = mix(top, vec3(0.20, 0.13, 0.09), smoothstep(0.80, 1.0, v) * 0.35 * step(0.2, vc.r));        // worn pale at the tips
+	top = mix(top, vec3(0.27, 0.185, 0.125), smoothstep(0.62, 1.0, v) * 0.55 * step(0.2, vc.r));        // worn pale at the tips
 	vec3 silver = vec3(0.34, 0.325, 0.31) * mix(0.8, 1.1, vc.b);
 	vec3 c = below && vc.r < 0.30 ? silver : top;
 	float s = abs(u - 0.38);

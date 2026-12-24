@@ -401,3 +401,34 @@ func suit(l: Node, x: float, z: float, yaw: float, g: float) -> void:
 	if g > 0.0:
 		l.suit.rotation.x = 0.42
 		l.suit.listen(l.player.cam.global_position, g)
+
+
+## garyhand OUT: Gary's hand with the spool on it, a few ways.
+func garyhand(cam: Camera3D, _x: Array) -> void:
+	cam.position = Vector3(0, 1.4, 0)
+	cam.fov = 68
+	var L = load("res://scripts/levels/bones.gd").new()
+	var hand: MeshInstance3D = L._model("sloth", true)
+	cam.add_child(hand)
+	var sp: Node3D = L.spool()
+	cam.add_child(sp)
+	var n := 0
+	for v: Array in [[Vector3(-0.25, -0.17, -0.42), Vector3(0.10, -0.45, 0.0), Vector3(0.10, -0.115, -0.16)], [Vector3(-0.22, -0.20, -0.46), Vector3(0.35, -0.55, 0.15), Vector3(0.09, -0.10, -0.17)], [Vector3(-0.27, -0.16, -0.38), Vector3(-0.1, -0.35, -0.2), Vector3(0.08, -0.14, -0.17)], [Vector3(-0.24, -0.15, -0.44), Vector3(0.45, -0.35, 0.3), Vector3(0.06, -0.12, -0.18)]]:
+		hand.position = v[0]
+		hand.rotation = v[1]
+		hand.scale = Vector3(-1, 1, 1)
+		sp.position = v[0] + v[2]
+		for i in 4:
+			await get_tree().process_frame
+		await RenderingServer.frame_post_draw
+		get_viewport().get_texture().get_image().save_jpg("/tmp/p_gh_%d.jpg" % n, 0.9)
+		n += 1
+	L.free()
+
+func red(l: Node) -> void:
+	for b: CrewBody in l.crew.values():
+		var m := StandardMaterial3D.new()
+		m.albedo_color = Color.RED
+		m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		print(b.who, " ", b.patch.is_visible_in_tree(), " ", b.patch.global_transform, " ", b.patch.mesh, " layers ", b.patch.layers, " parent ", b.patch.get_parent(), " interp ", b.patch.physics_interpolation_mode)
+		b.patch.material_override = m

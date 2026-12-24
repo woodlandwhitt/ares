@@ -35,6 +35,7 @@ var _horn := 0
 var _echo: Echo
 var _hand: Node3D
 var _spool: Node3D
+var _walked := 0.0
 var _wire: MeshInstance3D
 var _wire_im: ImmediateMesh
 var _laid: Array[Vector3] = []
@@ -896,14 +897,14 @@ func _round_the_hatch() -> void:
 	player.free = false
 	player.look_scale = 0.62
 	var mid := Vector3(hall.data.hatch[0], 0, hall.data.hatch[1])
-	var spots := {"ares": 0.0, "zebra": 0.75, "buttons": -0.78, "reg": 1.50, "kepler": -1.52, "nibs": 2.12}
+	var spots := {"ares": [0.26, 2.3], "zebra": [0.84, 2.35], "buttons": [-0.24, 2.1], "reg": [1.42, 2.1], "kepler": [-0.70, 3.3], "nibs": [-1.40, 2.0]}
 	for k: String in spots:
 		if not _here(k):
 			continue
-		var a: float = spots[k]
+		var a: float = spots[k][0]
 		var b := CrewBody.make(k, true)               # there's air. They've all got their helmets off
 		add_child(b)
-		b.position = mid + Vector3(sin(a) * 2.5, 0.0, cos(a) * 2.5 + (0.3 if k == "kepler" else 0.0))
+		b.position = mid + Vector3(sin(a), 0.0, cos(a)) * float(spots[k][1])
 		b.rotation.y = atan2(b.position.x - mid.x, b.position.z - mid.z)
 		b.play({"zebra": "Idle_Lantern", "reg": "Idle_FoldArms"}.get(k, "Idle"), 0.8)
 		b.gaze = player.cam if k == "ares" else null
@@ -913,7 +914,8 @@ func _round_the_hatch() -> void:
 		crew.nibs.shiver = 0.005
 	crew.buttons.droop = 0.2
 	player.global_position = mid + Vector3(0.15, 0.03, -2.35)
-	player.face(PI, 0.10)
+	player.face(PI, 0.08)
+	player.cam.fov = 60.0                              # close, the way it is when everybody's in one ring
 	player.limit = Vector2(1.5, 0.7)
 	player.limit_at = PI
 	loop_("hall", "hum", -30.0, "Ship")
@@ -968,6 +970,7 @@ func _round_the_hatch() -> void:
 	for k in _loops.keys():
 		hush_(k, 0.2)
 	player.limit = Vector2.ZERO
+	player.cam.fov = player.who.fov
 	_clear_crew()
 	_across()
 
@@ -999,7 +1002,8 @@ func _across() -> void:
 	_headlamp(1.3, 12.0)
 	_hand = _model("sloth", true)
 	player.cam.add_child(_hand)
-	_hand.position = Vector3(0, -0.02, 0)
+	_hand.position = Vector3(-0.25, -0.17, -0.42)
+	_hand.rotation = Vector3(0.10, -0.45, 0.0)
 	_make_wire()
 	for z: float in [19.0, 34.0, 50.0, 66.0]:
 		var p := tube.at(z, 0.0)
@@ -1068,29 +1072,81 @@ func _make_wire() -> void:
 	_wire.custom_aabb = AABB(Vector3(-14, -2, -2), Vector3(28, 16, 90))
 	add_child(_wire)
 	_laid = [tube.at(0.6) + Vector3.UP * 3.0, tube.at(0.9) + Vector3.UP * 0.02]
-	_spool = Node3D.new()
+	_spool = spool()
 	player.cam.add_child(_spool)
-	_spool.position = Vector3(-0.30, -0.34, -0.52)
-	_spool.rotation = Vector3(0.3, 0.5, 0.2)
+	_spool.position = Vector3(-0.15, -0.285, -0.58)               # off his claws
+
+## A drum of wire with a bar through it, hung off two claws.
+static func spool() -> Node3D:
+	var it := Node3D.new()
 	var orange := StandardMaterial3D.new()
-	orange.albedo_color = Color("d9622a")
-	orange.roughness = 0.5
+	orange.albedo_color = Color("c8541f")
+	orange.roughness = 0.55
+	orange.normal_enabled = true
+	orange.normal_texture = _coils()
+	orange.uv1_scale = Vector3(1, 2.2, 1)
 	var steel := StandardMaterial3D.new()
-	steel.albedo_color = Color("6f6a60")
-	steel.metallic = 0.6
-	steel.roughness = 0.45
-	for a: Array in [[0.105, 0.012, -0.055, steel], [0.105, 0.012, 0.055, steel], [0.082, 0.10, 0.0, orange], [0.018, 0.19, 0.0, steel]]:
+	steel.albedo_color = Color("8a8378")
+	steel.metallic = 0.7
+	steel.roughness = 0.42
+	var wood := StandardMaterial3D.new()
+	wood.albedo_color = Color("7d5a34")
+	wood.roughness = 0.8
+	var drum := Node3D.new()                              # the part that turns
+	drum.name = "drum"
+	drum.rotation.z = PI / 2
+	it.add_child(drum)
+	for a: Array in [[0.078, 0.010, -0.050, wood], [0.078, 0.010, 0.050, wood], [0.081, 0.004, -0.050, steel], [0.081, 0.004, 0.050, steel], [0.060, 0.092, 0.0, orange], [0.009, 0.165, 0.0, steel], [0.016, 0.118, 0.0, steel]]:
 		var c := CylinderMesh.new()
 		c.top_radius = a[0]
 		c.bottom_radius = a[0]
 		c.height = a[1]
-		c.radial_segments = 28
+		c.radial_segments = 40
+		c.rings = 1
 		var i := MeshInstance3D.new()
 		i.mesh = c
 		i.material_override = a[3]
 		i.position.y = a[2]
 		i.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		_spool.add_child(i)
+		drum.add_child(i)
+	for sx: float in [-0.050, 0.050]:                       # three holes in each cheek, so you can see it turn
+		for q in 3:
+			var c := CylinderMesh.new()
+			c.top_radius = 0.013
+			c.bottom_radius = 0.013
+			c.height = 0.0125
+			c.radial_segments = 16
+			var i := MeshInstance3D.new()
+			i.mesh = c
+			i.material_override = steel
+			i.position = Vector3(cos(q * TAU / 3) * 0.045, sx, sin(q * TAU / 3) * 0.045)
+			i.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			drum.add_child(i)
+	# the wire handle, up over the top
+	var r := 0.0032
+	var pts := [Vector3(-0.080, 0, 0), Vector3(-0.080, 0.075, 0), Vector3(-0.060, 0.106, 0), Vector3(0.060, 0.106, 0), Vector3(0.080, 0.075, 0), Vector3(0.080, 0, 0)]
+	for k in 5:
+		var c := CylinderMesh.new()
+		c.top_radius = r
+		c.bottom_radius = r
+		c.height = pts[k].distance_to(pts[k + 1]) + r
+		c.radial_segments = 10
+		var i := MeshInstance3D.new()
+		i.mesh = c
+		i.material_override = steel
+		i.position = (pts[k] + pts[k + 1]) / 2.0
+		i.rotation.z = -atan2(pts[k + 1].x - pts[k].x, pts[k + 1].y - pts[k].y)
+		i.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		it.add_child(i)
+	return it
+
+static func _coils() -> Texture2D:
+	var im := Image.create(4, 256, false, Image.FORMAT_RGB8)
+	for y in 256:
+		var v := cos(y / 256.0 * TAU * 12.0)
+		for x in 4:
+			im.set_pixel(x, y, Color(0.5, 0.5 + 0.42 * v, 0.5 + 0.5 * sqrt(maxf(0.0, 1.0 - v * v * 0.7))))
+	return ImageTexture.create_from_image(im)
 
 func _hang(k: String, at: Vector3) -> void:
 	if _busy:
@@ -1194,7 +1250,11 @@ func _gary(dt: float) -> void:
 	_string()
 	_nose_to_nose(dt)
 	if _spool:
-		_spool.get_child(2).rotate_y(player.velocity.length() * dt * 4.0)
+		# it hangs, so it swings a bit as he goes
+		var sw := sin(_walked * 3.1) * 0.10 * clampf(player.velocity.length(), 0.0, 1.0)
+		_walked += player.velocity.length() * dt
+		_spool.rotation = _spool.rotation.lerp(Vector3(sw - player.pitch * 0.6, 0.0, sw * 0.4), 1.0 - exp(-dt * 7.0))
+		_spool.get_node("drum").rotate_object_local(Vector3.UP, player.velocity.length() * dt * 5.0)
 	if _silence > 0.0:
 		_silence -= dt
 		if _silence <= 0.0:
