@@ -195,7 +195,7 @@ func _print() -> void:
 			_t(Game.font("title"), r, 300, "CREW", 92, INK, 520, HORIZONTAL_ALIGNMENT_CENTER)
 			_t(Game.font("title"), r, 392, "BINDER", 92, INK, 520, HORIZONTAL_ALIGNMENT_CENTER)
 			_t(b, r, 470, "THE FIRST FRONTIER INITIATIVE", 34, Color("c4541f"), 520, HORIZONTAL_ALIGNMENT_CENTER)
-			_t(mono, r, 530, "212 pages. You have 47.", 26, INK, 520, HORIZONTAL_ALIGNMENT_CENTER)
+			_t(Game.font("text"), r, 560, "188 pages. I counted twice.  -Z", 32, Color("2b4a8a"), 520, HORIZONTAL_ALIGNMENT_CENTER)
 		1:
 			_head(l, 2, "WELCOME, VOLUNTEER")
 			_para(l, 190, 520, "By opening this binder you confirm that you volunteered.\n \nIf you do not remember volunteering, that is normal. Please see page 3.", 34)
@@ -249,11 +249,12 @@ func _print() -> void:
 			_para(r, 190, 520, "PULL.", 60)
 			_para(r, 300, 520, "Not push. We have had calls.", 34)
 		8:
-			_t(mono, l, 380, "Pages 62 to 211 have been", 28, Color(INK, 0.7), 520, HORIZONTAL_ALIGNMENT_CENTER)
-			_t(mono, l, 420, "summarised as follows:", 28, Color(INK, 0.7), 520, HORIZONTAL_ALIGNMENT_CENTER)
-			_t(b, l, 500, "Good luck.", 50, INK, 520, HORIZONTAL_ALIGNMENT_CENTER)
-			_head(r, 212, "AFTER HOUR SIX")
+			_head(l, 62, "AN APOLOGY")
+			_para(l, 190, 520, "The Initiative apologizes for page 61.\n \nPages 63 to 187 can be summarized as follows:", 34)
+			_t(b, l, 540, "Good luck.", 50, INK, 520, HORIZONTAL_ALIGNMENT_CENTER)
+			_head(r, 188, "AFTER HOUR SIX")
 			_para(r, 190, 520, "This page left blank on purpose.", 34, Color(INK, 0.55))
+			_para(r, 640, 520, "Last page. 188. There isn't another one.  -Z", 32, Color("2b4a8a"))
 
 ## The contract. It comes into focus a word at a time, and never all the way.
 func _forty(l: float) -> void:

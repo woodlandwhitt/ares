@@ -21,3 +21,4 @@ The show comes first. If the game contradicts this page, the game is wrong.
 - The Repeater: something under Mars that listens to radio and calls back. Approved by Ian, 23 December 2026.
 - Mission Control cut the link on purpose, by memo.
 - Page 40 ends "to have never been launched."
+- Zebra's binder has exactly 188 pages. Anything that mentions a higher page isn't Zebra.

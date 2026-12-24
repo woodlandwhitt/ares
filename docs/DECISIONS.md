@@ -22,3 +22,4 @@ One line for each judgment call, newest last.
 - **Helmets come off for the press conference and the flight, and go on for the crash.**
 - **Flashbulbs never pass three a second,** and Reduce flashing turns them into glints.
 - **New jokes were written around the pilot's lines.** The pilot's own lines are word for word, apart from "In the event of" and "T minus", written the way they're said.
+- **The binder has 188 pages, and says so.** On Deck C the thing using Zebra's voice quotes page 212. The cover and the last page plant the real number an hour earlier.

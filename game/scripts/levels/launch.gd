@@ -1,7 +1,7 @@
 extends Level
 ## Chapter 1, "Go for What Now". You're Zebra, who has read the binder, until you're Gary, who is flying.
 
-const START := 21540.0 - 3540.0            # what the clock says as the engines cut: five hours in, near enough
+const START := 532.0                       # what the clock says once the engines have cut: eight minutes and fifty-two seconds
 
 var cabin: Cabin
 var binder: Binder
@@ -229,9 +229,11 @@ func _cutoff() -> void:
 	Controls.buzz(90, 1.0)
 	hush_("engine", 0.25)
 	player.look_scale = 1.0
-	create_tween().tween_property(player.cam, "fov", float(player.who.fov), 1.4).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	Game.fade(1.0, 0.06)
+	player.cam.fov = float(player.who.fov)
 	cabin.clock_t = START
-	await wait(1.8)
+	cabin.vibration = 0.0
+	await wait(1.7)
 	_adrift()
 
 # ---- weightless -------------------------------------------------------------------------------------------------------
