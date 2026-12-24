@@ -306,6 +306,30 @@ func _physics_process(dt: float) -> void:
 				velocity.x = going.x
 				velocity.z = going.z
 		_shove(going)
+		_squeeze(want, dt)
+
+## A thing you've kicked into a corner never pens you in. Lean on it for a moment and you get past.
+var _pinned := 0.0
+var _passing: Array[RigidBody3D] = []
+
+func _squeeze(want: Vector3, dt: float) -> void:
+	var v := get_real_velocity()
+	v.y = 0.0
+	_pinned = _pinned + dt if want.length() > 0.4 and v.length() < want.length() * 0.35 else maxf(0.0, _pinned - dt * 3.0)
+	if _pinned > 0.3:
+		for i in get_slide_collision_count():
+			var b := get_slide_collision(i).get_collider() as RigidBody3D
+			if b and not b in _passing:
+				add_collision_exception_with(b)
+				_passing.append(b)
+				b.sleeping = false
+				b.apply_central_impulse((b.global_position - global_position).normalized() * b.mass * 0.7 + Vector3.UP * b.mass * 0.5)
+	for b: RigidBody3D in _passing.duplicate():
+		if not is_instance_valid(b):
+			_passing.erase(b)
+		elif b.global_position.distance_to(global_position + Vector3.UP * 0.4) > 1.5:
+			remove_collision_exception_with(b)
+			_passing.erase(b)
 
 ## Remember somewhere solid, with ground on every side of it.
 func _footing(dt: float) -> void:

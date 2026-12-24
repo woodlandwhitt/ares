@@ -150,6 +150,11 @@ func _apart(honest: bool) -> void:
 		aim(L.things["to_" + k].global_position)
 		await get_tree().process_frame
 		await get_tree().process_frame
+		if not (ok and L.player.target == L.things["to_" + k]):
+			print("       at %s, wants %s, on %s, target %s" % [L.player.global_position, L.things["to_" + k].global_position, L.things["to_" + k].on, L.player.target.global_position if L.player.target else null], " ", L.player.target.label if L.player.target and "label" in L.player.target else "", " ok ", ok, " climbing ", L.player._climbing, " ground ", L.look.height(L.player.global_position.x, L.player.global_position.z))
+			for i in L.player.get_slide_collision_count():
+				var c: KinematicCollision3D = L.player.get_slide_collision(i)
+				print("       touching ", c.get_collider().get_parent().name, "/", c.get_collider().name, " ", c.get_collider().global_position, " normal ", c.get_normal(), " at ", c.get_position())
 		check(ok and L.player.target == L.things["to_" + k], "reached %s" % k)
 		L._visit(k)
 		if k == "ares":

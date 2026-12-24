@@ -63,7 +63,7 @@ This installs over builds 2 to 7.
 - Photos, notes and papers lie flat on what they're stuck to.
 - Each chapter dissolves into the next while it loads.
 - No text runs off the screen or over other text, at any text size.
-- You can kick small things about. Dust and boot prints on Mars, better light and closer detail in every room.
+- You can kick small things about, and they can't pen you in. Dust and boot prints on Mars, better light and closer detail in every room.
 
 **Chapter 7, "Interesting Bones".** You're Reg. There's a hall at the back of the *Providence* with the air still in it, and he's a vulture who hasn't had the room since Earth. FLAP to fly. Then there's a hatch in the floor, and down there you can see what the suits walk to. After that you're Gary, and it's a long way to the other side. It can end more than one way. Chapter 6 now leads into it.
 
