@@ -11,9 +11,12 @@ var walking := false
 var wake := 0.0                         # the moment between hearing and moving
 var glow := 0.0
 var id := ""
+var hears := 45.0                       # metres. Outdoors there's nothing in the way
+var pace := 1.0                         # sand is slower going than a deck
 var zone := Rect2()                     # the part of the ship it can get to
 var body: Node3D
 var stuck := 0.0
+var speaking := false                   # it's the one doing the talking
 var _path: PackedVector3Array
 var _next := 0
 var _goal := Vector3.INF
@@ -39,8 +42,8 @@ func _ready() -> void:
 	_turn = rotation.y
 
 func _physics_process(dt: float) -> void:
-	var t: Radio.Tx = Radio.nearest(global_position, 45.0) if awake and not Game.has_meta("no_hosts") else null
-	glow = move_toward(glow, 1.0 if t else 0.0, dt * (5.0 if t else 1.2))
+	var t: Radio.Tx = Radio.nearest(global_position, hears) if awake and not Game.has_meta("no_hosts") else null
+	glow = move_toward(glow, 1.0 if t or speaking else 0.0, dt * (5.0 if t or speaking else 1.2))
 	if t == null:
 		_was = null
 		wake = 0.0
@@ -72,7 +75,7 @@ func _physics_process(dt: float) -> void:
 		var p := _path[_next]
 		var d := Vector3(p.x - global_position.x, 0, p.z - global_position.z)
 		# the longer it hears a voice, the surer it gets of it: short words are safer than long ones
-		var sp := float(Game.difficulty().host) * minf(1.9, 1.0 + 0.13 * maxf(0.0, wake - 1.0))
+		var sp := pace * float(Game.difficulty().host) * minf(1.9, 1.0 + 0.13 * maxf(0.0, wake - 1.0))
 		if d.length() < 0.18:
 			_next += 1
 		else:

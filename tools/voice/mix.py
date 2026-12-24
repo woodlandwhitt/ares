@@ -67,7 +67,7 @@ MASTER = "highpass=f=60,acompressor=threshold=-22dB:ratio=2:attack=8:release=160
 CHAIN = {"ares": "equalizer=f=130:t=q:w=0.9:g=2.5", "gary": "equalizer=f=95:t=q:w=1:g=3", "reg": "equalizer=f=160:t=q:w=1:g=1.5", "ship": "equalizer=f=1800:t=q:w=1:g=2.5",
 	"crewman": "highpass=f=240,lowpass=f=3600,acrusher=bits=11:mix=0.08,vibrato=f=0.9:d=0.03", "okafor": "highpass=f=240,lowpass=f=3600,acrusher=bits=11:mix=0.08,vibrato=f=0.8:d=0.03"}
 LOUD = {"shout": 1.2, "scream": 1.25, "hushed": .8, "whisper": .72, "afraid": .88, "quiet": .82, "awe": .85, "dazed": .82, "sleepy": .9, "tired": .88, "sharp": 1.1}
-LEAD = {"u10": 1.4, "u86": 1.6, "u66": 0.7, "u78": 0.9, "u68": 0.6, "o20": 1.4, "e05": 0.9, "e15": 1.2, "e29": 1.5, "e46": 0.4, "e55": 0.9, "e57": 1.3, "e53": 0.1, "m10": 1.3, "m26": 1.2, "m28": 2.6, "t5": 1.6, "r5": 1.8, "g23": 1.0, "g39": 1.0, "g57": 0.6, "g58": 0.8, "g90": 1.0}     # Gary takes his time
+LEAD = {"u10": 1.4, "u86": 1.6, "u66": 0.7, "u78": 0.9, "u68": 0.6, "o20": 1.4, "e05": 0.9, "e15": 1.2, "e29": 1.5, "e46": 0.4, "e55": 0.9, "e57": 1.3, "e53": 0.1, "m10": 1.3, "m26": 1.2, "m28": 2.6, "t5": 1.6, "r5": 1.8, "g23": 1.0, "g39": 1.0, "g57": 0.6, "g58": 0.8, "g90": 1.0, "j19": .8, "j21": 1.0, "j50": 1.2}     # Gary takes his time
 def write(i, a, l, w):
 	d = LOUD.get(l["mood"], 1.0); f = ",".join([x for x in (CHAIN.get(w, ""), MASTER, "volume=%.2f" % d) if x])
 	p = subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "pipe:0", "-af", f, "-ac", "1", "-ar", str(OUT), "-c:a", "libvorbis", "-q:a", "4", GAME + "/voice/%s.ogg" % i], input=a.astype(np.float32).tobytes()); assert p.returncode == 0, i
@@ -95,10 +95,31 @@ def cut_up(a, al, rng):
 	out = []
 	for w, s, e, _ in al: x = cut(a, s, e, .02, .04); x = resample(x, int(len(x) / 2 ** (rng.choice([-1.6, -.8, 0, .7, 1.5]) / 12))).astype(np.float32) * rng.uniform(.75, 1.1); out += [x, np.zeros(int(SR * rng.choice([0, .015, .05, .09])), np.float32)]
 	return np.concatenate(out)
+GREAT = ("j39", "YOU'RE DOING GREAT")
+COPIES = {                                                  # what the Repeater says in chapter 5: only words he's already said that day, in the wrong order
+	"x5": [("j38", "KEPLER"), .38, ("j43", "KEEP LEFT"), .30, ("j43", "KEEP LEFT")],
+	"x6": [("j75", "RIGHT"), .42, GREAT, .36, ("j43", "KEEP GOING")],
+	"x7": [("j77", "I CAN'T SEE YOU"), .5, ("j77", "I'M"), .02, ("j77", "WORRIED"), .55, ("j77", "COME"), .07, ("j01", "HOME")],
+	"x8": [("j79", "LEFT"), .32, ("j43", "LEFT"), .42, GREAT],
+	"x9": [("j41", "I'M OKAY")]}
+def copies():
+	done = {}
+	for x, bits in COPIES.items():
+		if ONLY and x not in ONLY and not any(b[0] in ONLY for b in bits if isinstance(b, tuple)): continue
+		out = []
+		for b in bits:
+			if not isinstance(b, tuple): out.append(np.zeros(int(b * SR), np.float32)); continue
+			i, words = b[0], b[1].split()
+			if i not in done: a = trim(load(best(i, L[i]))); done[i] = (a / max(1e-3, float(np.sqrt((a[np.abs(a) > .02] ** 2).mean()))) * .12, align(a, L[i]["text"]))
+			a, al = done[i]; got = [w[0] for w in al]; j = next((n for n in range(len(got)) if got[n:n + len(words)] == words), None)
+			if j is None: print("can't find", words, "in", i, got); break
+			nxt = al[j + len(words)][1] if j + len(words) < len(al) else 1e9; e = al[j + len(words) - 1][2]
+			out.append(cut(a, al[j][1], e, .02, min(.10, max(.02, nxt - e - .01))))
+		else: write(x, np.concatenate(out), {"mood": "cut"}, "copy"); print("cut", x)
 if __name__ == "__main__":
 	mp = GAME + "/voice/mouths.json"; M = json.load(open(mp)) if ONLY and os.path.exists(mp) else {}; weak = []; pick = {}
 	for i, l in L.items():
-		if ONLY and i not in ONLY: continue
+		if ONLY and i not in ONLY or i in COPIES: continue
 		w = P.base(l["who"]); rng = np.random.default_rng(int.from_bytes(i.encode(), "big") % 2 ** 31)
 		if i == "e11":                                     # one number a second, as they do
 			a = np.zeros(int(SR * 10.4), np.float32); al = []
@@ -120,6 +141,7 @@ if __name__ == "__main__":
 		if i == "g87" and al: write("x4", cut_up(a, al, rng), {"mood": "cut"}, "copy")
 		lead = LEAD.get(i, 0.0); pre = ding() if w == "ship" else np.zeros(int(lead * SR), np.float32); lead = len(pre) / SR; a = np.concatenate([pre, a * (.9 if w == "ship" else 1)]); al = [(q, s + lead, e + lead, [(c, z + lead) for c, z in ls]) for q, s, e, ls in al]
 		write(i, a, l, w); M[i] = mouth(al, len(a) / SR, l["mood"])
+	copies()
 	json.dump({k: M[k] for k in L if k in M}, open(mp, "w"), indent=0, ensure_ascii=False)
 	json.dump(pick, open(os.path.join(TAKES, "picked.json"), "w"), indent=0)
 	low = sorted((score(k, L[i]), i) for i, k in pick.items()); print("lowest:", ",".join(i for _, i in low[:70]))

@@ -34,7 +34,7 @@ var _closed_on_air := 0.0
 var _flash_t := 0.6
 var _frame := 0
 var _pic := 0
-var _said := false
+var _spoken := false
 var bot := false                          # a test is holding the button
 var bone: Node3D
 
@@ -418,7 +418,7 @@ func _broadcast() -> void:
 
 func _say_and_pan() -> void:
 	await say("o02")
-	_said = true
+	_spoken = true
 
 # ---- your eyes --------------------------------------------------------------------------------------------------------
 
@@ -431,7 +431,7 @@ func _yours() -> void:
 	if not Game.testing:
 		_purr = Sfx.loop("purr", self, -15.0, "Suit")
 	hud.tell("Hold EYES to open your eyes" if Controls.on_phone() else "Hold E to open your eyes", 9.0)
-	while not _said:
+	while not _spoken:
 		await get_tree().process_frame
 	await until_open(9.0)
 	for id: String in ["o03", "o04", "o05", "o06"]:

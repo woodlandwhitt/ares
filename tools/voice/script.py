@@ -373,6 +373,104 @@ g88|zebra|crew|hushed|That was me. That was just now.
 g89|buttons|crew|awake|It's practicing.
 g90|gary|crew|slow|It's off.
 g92|zebra|suit|hushed|No. Listen to the voice, not the words.
+# --- Chapter 5: Has Anyone Looked Left -----------------------------------------------------------------
+j01|ares|crew|bright|Okay, Kepler! Big job! Up the ridge, find their antenna, point it at Earth, and call home!
+j02|kepler|crew|dreamy|Which one's Earth?
+j03|zebra|crew|flat|That's why we're sending the navigator.
+j04|kepler|crew|dreamy|Oh. Right. That's me.
+j05|nibs|crew|panic|Stay on the radio! The whole time! I want to hear you the whole time!
+j06|kepler|crew|dreamy|Okay. I'll tell you everything I see.
+j07|kepler|crew|dreamy|The parachute's all lit up from inside. You look like a lantern.
+j08|buttons|crew|sleepy|Mm. It's warm in the lantern.
+j09|reg|crew|calm|Kepler, if you pass any interesting bones, do pick them up.
+j10|kepler|crew|dreamy|How will I know if they're interesting?
+j11|reg|crew|calm|You'll want to keep them.
+j12|kepler|suit|dreamy|Everyone keeps looking at the ground. The good part's up here.
+j13|kepler|crew|dreamy|There's somebody standing over there. On the rise.
+j14|ares|crew|bright|Is it one of us?
+j15|zebra|crew|flat|Everyone's here. I just counted.
+j16|kepler|crew|dreamy|They're very still. Maybe they're looking at the sunset.
+j17|nibs|crew|afraid|Is it waving? Please say it's waving.
+j18|kepler|crew|dreamy|No. Just standing.
+j19|gary|crew|slow|I like sunsets.
+j20|ares|crew|bright|Since when?
+j21|gary|crew|slow|They take their time.
+j22|kepler|crew|dreamy|This one's blue, Gary. The whole middle of it's blue.
+j23|kepler|crew|dreamy|There's frost in the shadows. It only comes out when nobody's standing on it.
+j24|kepler|crew|dreamy|There are two of them now.
+j25|zebra|crew|sharp|Two what?
+j26|kepler|crew|dreamy|Two people standing. The first one's closer. I didn't see it walk.
+j27|zebra|crew|hushed|Kepler. Were you looking at it the whole time?
+j28|kepler|crew|dreamy|No. I was telling you about the frost.
+j29|kepler|suit|dreamy|Everything on this planet was built by somebody short.
+j30|crewman|tape|bright|Marker one. If you can hear this, you're not lost.
+j31|crewman|tape|bright|Marker two. Okafor hung the spoons. Don't take the spoons.
+j32|crewman|tape|bright|Marker three. Watch the edge. Lovely view, though.
+j33|crewman|tape|hushed|Marker four. I changed this one. Don't talk up here. Just don't talk.
+j34|kepler|crew|dreamy|Somebody hung spoons on the marker. So it wouldn't be lonely.
+j35|kepler|crew|dreamy|There's a dust devil down on the flat. It's dancing. It doesn't know anyone's looking.
+j36|kepler|crew|dreamy|First star. It's blue. It's right over camp.
+j37|kepler|crew|dreamy|There goes the little moon. It's always in such a hurry.
+j38|ares|crew|bright|Kepler! Check in! How are we doing up there?
+j39|ares|crew|bright|Kepler? You're doing great! Say something so I know you're doing great!
+j40|nibs|crew|panic|Why isn't Kepler talking? Kepler always talks! Kepler talks in the airlock!
+j41|kepler|crew|hushed|I'm okay.
+j42|kepler|crew|dreamy|It's so pretty up here. You should see the edges of things.
+j43|ares|crew|bright|There we go! Keep going! Keep left, or keep right, or whatever it is!
+j44|kepler|crew|awe|Has anyone looked left?
+j45|ares|crew|bright|There's a rock on our left. What have you got?
+j46|kepler|crew|awe|The sun's going down, and it's blue. All the way round it. Like somebody left a window open.
+j47|kepler|crew|awe|I can see camp. You're one little orange light. You look like the only thing that's home.
+j48|kepler|crew|awe|I can see the big ship. It's so dark. It's like a hole somebody cut in the picture.
+j49|buttons|crew|sleepy|Mm. Keep going. I've got my eyes closed.
+j50|gary|crew|slow|Tell it slower.
+j51|nibs|crew|hushed|I'd like to see it. I'd like to see it if somebody held on to me.
+j52|kepler|crew|dreamy|I'll hold on to you, Nibs. Next time.
+j53|zebra|crew|flat|There'll be a star chart on the antenna. Earth won't be on it.
+j54|kepler|crew|dreamy|Why not?
+j55|zebra|crew|flat|Earth moves. Stars don't. Find the one that isn't on the chart.
+j56|kepler|suit|dreamy|No. That one's on the chart. It's always been there.
+j57|kepler|crew|awe|There. That's everybody. That's everybody there ever was.
+j58|ares|crew|bright|Mission Control! This is Ares Actual! We are doing great! Please come and get us!
+j60|spokes|open|smooth|Thank you for calling the First Frontier Initiative. Our records show no crew at this location.
+j61|spokes|open|smooth|If you believe you are a crew, please hang up, and try again from Earth.
+j62|nibs|crew|hushed|Did it say there's no crew?
+j63|kepler|crew|hushed|It's printing something. Vehicle, Ares Actual. Status, never. Then it runs out of paper.
+j64|zebra|crew|hushed|Never what?
+j65|kepler|crew|hushed|Zebra? There are four of them down there. They stopped when I stopped.
+j66|zebra|crew|hushed|Stopped what?
+j67|kepler|crew|hushed|Walking.
+j68|zebra|crew|hushed|Kepler. Don't say anything else.
+j69|kepler|crew|hushed|Okay.
+j70|zebra|crew|sharp|There's a storm coming in. Get down from there. Don't answer me.
+j71|ares|crew|bright|Is there a way down? Is it a slide? Tell me it's not a slide!
+j72|kepler|suit|awe|It's a slide.
+j73|ares|crew|bright|Kepler! It's Ares! We've got every light we own turned on! Walk at us!
+j74|kepler|suit|awe|It's quiet up here. There's Earth. It's still right over camp.
+j75|ares|crew|bright|Is there a big rock in front of you? Go right! Right at the big rock! You can't miss it!
+j76|ares|crew|bright|Now left! Zebra says left! I also said left!
+j77|ares|crew|bright|I can't see you! Come to the loud one! That's me! I'm not worried! I'm not worried at all!
+j78|kepler|crew|hushed|Has anyone looked left?
+j79|ares|crew|bright|Left? There's nothing on the left! It's dust! It's very nice dust!
+j80|kepler|suit|hushed|That's not Ares.
+j81|ares|crew|bright|There you are! I knew it! I wasn't worried! Was I worried?
+j82|zebra|crew|flat|He hasn't put that lamp down once.
+j83|nibs|crew|glad|You're back! You're so tall! I forgot how tall you were!
+j84|kepler|crew|hushed|They move when we talk.
+j85|ares|crew|hushed|When who talks?
+j86|zebra|crew|hushed|Any of us.
+j87|ares|crew|bright|Kepler? We've got the lights on! You can't miss it!
+j88|nibs|crew|glad|Kepler! You're okay!
+j89|zebra|crew|hushed|There wasn't a click.
+j90|buttons|crew|awake|Kepler didn't say anything about the view.
+j91|nibs|crew|panic|Kepler, are you wearing your tether?
+j92|kepler|crew|dreamy|What would I tie it to?
+j93|nibs|crew|panic|I don't know! Mars!
+j94|ares|crew|bright|When we get home, I'm doing the seventh inning stretch for a whole inning.
+j95|zebra|crew|flat|That's not how it works.
+j96|ares|crew|bright|It's my stretch, Zebra.
+j97|buttons|crew|sleepy|Does anyone else's helmet smell like lunch?
+j98|reg|crew|calm|Mine smells of you, Buttons. We all do now.
 y1|okafor|tape|tired|Day thirty-one. Marsh rigged the outer door so it takes three of us to open it. So that none of us can be talked into it.
 y2|okafor|tape|hushed|Day fifty-two. We're all in here. All six. So please, whatever it says, whoever it sounds like. We're in here.
 L1|crewman|tape|tired|Day forty. Somebody keeps leaving the channel open. Everyone says it isn't them. It's a small ship. It's one of us.
@@ -388,7 +486,9 @@ for l in S.strip().splitlines():
 	assert i not in out, i
 	out[i] = {"who": who, "name": NAMES[who], "ch": ch, "mood": mood, "text": text, "click": who not in ("human", "zebra_copy") and ch in ("crew", "open", "pa") and who != "ship"}
 # what the radio says back: pieces of lines the crew has already said, cut out of the recordings themselves
-for i, who, name, text, src in [("x1", "ares_copy", "ARES", "We are... afraid.", "m33"), ("x2", "ares_copy", "ARES", "This is Ares Actual.", "m33"), ("x3", "okafor_copy", "VOICE", "All six.", "y2"), ("x4", "zebra_copy", "ZEBRA", "What do you want?", "g87")]:
+for i, who, name, text, src in [("x1", "ares_copy", "ARES", "We are... afraid.", "m33"), ("x2", "ares_copy", "ARES", "This is Ares Actual.", "m33"), ("x3", "okafor_copy", "VOICE", "All six.", "y2"), ("x4", "zebra_copy", "ZEBRA", "What do you want?", "g87"),
+	("x5", "ares_copy", "ARES", "Kepler. Keep left. Keep left.", "j43"), ("x6", "ares_copy", "ARES", "Right. You're doing great. Keep going.", "j75"), ("x7", "ares_copy", "ARES", "I can't see you. I'm worried. Come home.", "j77"),
+	("x8", "ares_copy", "ARES", "Left. Left. You're doing great.", "j79"), ("x9", "kepler_copy", "KEPLER", "I'm okay.", "j41")]:
 	out[i] = {"who": who, "name": name, "ch": "pa", "mood": "cut", "text": text, "click": False, "cut_from": src}
 p = os.path.join(os.path.dirname(__file__), "../../game/data/lines.json")
 json.dump(out, open(p, "w"), indent=1, ensure_ascii=False)

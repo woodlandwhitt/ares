@@ -29,3 +29,7 @@ The show comes first. If the game contradicts this page, the game is wrong.
 - The box marked OPEN ON ARRIVAL held a letter, the odds (0.8 percent), a photograph, the vital signs, the call, and the signed page 40.
 - The call repeats every nineteen minutes, all night. It says please. It never says a name.
 - The mast was switched off. They heard "Don't go" anyway.
+- The first crew kept an antenna on the ridge, with a trail of talking markers, a star chart, and a mobile made of spoons.
+- Calling Earth reaches a recorded message. Its records show no crew at this location.
+- Page 40, so far: "all personnel are considered to have never".
+- By the end of chapter 5 the suits are out of the ship, and all six are walking.

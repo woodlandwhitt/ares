@@ -3,6 +3,8 @@ extends Node
 
 var touch_move := Vector2.ZERO        # from the stick: x right, y forward
 var touch_look := Vector2.ZERO        # pixels dragged since it was last read
+var touch_neck := 0.0                 # pixels dragged up on the neck slider since it was last read
+var bot_neck := 0.0
 var touch_active := false
 var bot_move := Vector2.ZERO          # the test player's hands
 var _mouse := Vector2.ZERO
@@ -13,6 +15,7 @@ const AXES := {"forward": [KEY_W, JOY_AXIS_LEFT_Y, -1], "back": [KEY_S, JOY_AXIS
 	"look_up": [KEY_UP, JOY_AXIS_RIGHT_Y, -1], "look_down": [KEY_DOWN, JOY_AXIS_RIGHT_Y, 1], "look_left": [KEY_LEFT, JOY_AXIS_RIGHT_X, -1], "look_right": [KEY_RIGHT, JOY_AXIS_RIGHT_X, 1]}
 const BUTTONS := {"jump": [KEY_SPACE, JOY_BUTTON_A], "use": [KEY_E, JOY_BUTTON_X], "radio": [KEY_R, JOY_BUTTON_Y], "ability": [KEY_F, JOY_BUTTON_B],
 	"run": [KEY_SHIFT, JOY_BUTTON_LEFT_STICK], "thumb": [KEY_T, JOY_BUTTON_DPAD_UP], "pause": [KEY_ESCAPE, JOY_BUTTON_START], "hint": [KEY_H, JOY_BUTTON_DPAD_DOWN],
+	"neck_up": [KEY_Q, JOY_BUTTON_RIGHT_SHOULDER], "neck_down": [KEY_Z, JOY_BUTTON_RIGHT_STICK],
 	"pick1": [KEY_1, JOY_BUTTON_DPAD_LEFT], "pick2": [KEY_2, JOY_BUTTON_LEFT_SHOULDER], "pick3": [KEY_3, JOY_BUTTON_DPAD_RIGHT]}
 
 func _ready() -> void:
@@ -62,6 +65,12 @@ func look(dt: float) -> Vector2:
 		v.y = -v.y
 	return v * float(Game.settings.sensitivity)
 
+## Metres of neck asked for this frame.
+func neck(dt: float) -> float:
+	var v := touch_neck * 0.0125 + (Input.get_axis("neck_down", "neck_up") + bot_neck) * 2.6 * dt
+	touch_neck = 0.0
+	return v
+
 func held(a: String) -> bool:
 	return Input.is_action_pressed(a) or _held.get(a, false)
 
@@ -83,6 +92,7 @@ func release_all() -> void:
 	_tapped.clear()
 	touch_move = Vector2.ZERO
 	touch_look = Vector2.ZERO
+	touch_neck = 0.0
 	_mouse = Vector2.ZERO
 
 func on_phone() -> bool:

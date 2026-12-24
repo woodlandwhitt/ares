@@ -30,7 +30,6 @@ var hour := 0.0
 var question := 0
 var bot := false
 var held_off := 0.0
-var _said := {}
 var _was := Vector2.ZERO
 var _swept := Vector2.ZERO
 var _sweep := 0.0
@@ -39,8 +38,6 @@ var _leaf_snd := 0.0
 var _turning := false
 var _stare := 0.0
 var _busy := false
-var _q: Array = []
-var _qrun := false
 var _call := 26.0
 var _calls := 0
 var _wrong := 0
@@ -108,32 +105,6 @@ func _hand(n: String) -> MeshInstance3D:
 	m.material_override = Arms._mat(n)
 	m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	return m
-
-func once(k: String) -> bool:
-	if _said.has(k):
-		return false
-	_said[k] = true
-	return true
-
-## Lines that wait their turn.
-func chat(ids: Array) -> void:
-	_q.append_array(ids)
-	if not _qrun:
-		_talkers()
-
-func _talkers() -> void:
-	_qrun = true
-	while not _q.is_empty() and not over:
-		await say(_q.pop_front())
-		await wait(0.3)
-	_qrun = false
-
-func quiet() -> bool:
-	return not _qrun and _q.is_empty()
-
-func settled() -> void:
-	while not quiet() and not over:
-		await get_tree().process_frame
 
 # ---- the camp ---------------------------------------------------------------------------------------------------------
 
@@ -991,6 +962,7 @@ func _end() -> void:
 	_loop_off("breath", 0.0)
 	Game.progress.done.arrival = true
 	Game.progress.done.erase("visits")
+	Game.progress.chapter = "climb"
 	Game.progress.checkpoint = 0
 	Game.save()
 	if Game.testing:
@@ -998,7 +970,7 @@ func _end() -> void:
 	await wait(2.6)
 	Game.fade(0.0, 0.0)
 	await hud.title("...ALL PERSONNEL ARE CONSIDERED TO", "HAVE", 4.6)
-	Game.go("res://scenes/title.tscn", 0, 0.0)
+	Game.go("res://scenes/climb.tscn", 0, 0.0)
 
 func _skip_to(cp: int) -> void:
 	Game.fade(1.0, 0.0)

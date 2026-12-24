@@ -14,11 +14,12 @@ varying vec3 wp; varying vec3 wn; varying vec4 vc;
 void vertex() { wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz; wn = NORMAL; vc = COLOR; }
 void fragment() {
 	float dist = length(VERTEX);
-	vec3 m1 = texture(macro, wp.xz * 0.0043).rgb, m2 = texture(macro, wp.zx * 0.031 + 0.37).rgb;
-	float near = smoothstep(42.0, 6.0, dist);
+	float near = smoothstep(42.0, 6.0, dist), far = smoothstep(40.0, 170.0, dist);
+	vec3 m1 = texture(macro, wp.xz * 0.0043, far * 4.5).rgb, m2 = texture(macro, wp.zx * 0.031 + 0.37, far * 2.0).rgb;
+	m2 = mix(m2, vec3(0.5) + (m1.gbr - 0.5) * 0.35 + (m2 - 0.5) * 0.18, far);          // from a long way up, patches run together
 	vec4 a = mix(texture(ripple, wp.xz * 0.115), texture(dust, mat2(vec2(0.8, 0.6), vec2(-0.6, 0.8)) * wp.xz * 0.43), 0.35 + 0.3 * near);
 	vec4 g = texture(gravel, wp.xz * 0.36);
-	float grit = smoothstep(0.35, 0.65, vc.g + (g.b - 0.5) * 0.9 + (m2.g - 0.5) * 0.7);
+	float grit = smoothstep(0.35 - 0.2 * far, 0.65 + 0.2 * far, mix(vc.g, 0.42, far * 0.8) + (g.b - 0.5) * 0.9 + (m2.g - 0.5) * 0.7);
 	vec2 n = mix(a.rg, g.rg, grit) * 2.0 - 1.0;
 	n *= mix(0.55, 1.15, near);
 	vec3 col = mix(red, pale, smoothstep(0.25, 0.8, m1.r * 0.65 + m2.r * 0.35 + (m2.b - 0.5) * 0.25));

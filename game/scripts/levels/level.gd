@@ -11,6 +11,9 @@ var _pause: Control
 var _choosing := false
 var idle := 0.0
 var _talk := 0
+var _said := {}
+var _q: Array = []
+var _qrun := false
 
 func base(id := "ares") -> void:
 	add_to_group("level")
@@ -51,6 +54,33 @@ func talk(ids: Array, gap := 0.35) -> void:
 			return
 		await say(id)
 		await wait(gap)
+
+## True the first time it's asked.
+func once(k: String) -> bool:
+	if _said.has(k):
+		return false
+	_said[k] = true
+	return true
+
+## Lines that wait their turn.
+func chat(ids: Array) -> void:
+	_q.append_array(ids)
+	if not _qrun:
+		_talkers()
+
+func _talkers() -> void:
+	_qrun = true
+	while not _q.is_empty() and not over:
+		await say(_q.pop_front())
+		await wait(0.3)
+	_qrun = false
+
+func quiet() -> bool:
+	return not _qrun and _q.is_empty()
+
+func settled() -> void:
+	while not quiet() and not over:
+		await get_tree().process_frame
 
 ## Everyone stops, including whoever was about to answer.
 func silence() -> void:

@@ -8,6 +8,8 @@ const STICK := 92.0
 var buttons := {"jump": ["JUMP", Vector2(0.925, 0.80), 52.0, true], "use": ["USE", Vector2(0.925, 0.565), 48.0, false], "radio": ["RADIO", Vector2(0.815, 0.68), 50.0, true],
 	"ability": ["BIG VOICE", Vector2(0.815, 0.90), 42.0, true], "thumb": ["", Vector2(0.72, 0.92), 32.0, false], "pause": ["II", Vector2(0.955, 0.075), 26.0, true]}
 var hud: Hud
+var neck := false                          # Kepler: the ability button is a slider, up for up
+var _slid := 0.0
 var stick := true                          # false when there's nowhere to go: the whole screen looks around
 var _stick := -1
 var _origin := Vector2.ZERO
@@ -59,7 +61,11 @@ func _input(e: InputEvent) -> void:
 				_fingers[e.index] = "held"
 				get_viewport().set_input_as_handled()
 				return
-			if a != "":
+			if a == "ability" and neck:
+				_fingers[e.index] = "neck"
+				_slid = 0.0
+				Controls.buzz(10, 0.25)
+			elif a != "":
 				_fingers[e.index] = a
 				Controls.press(a)
 				Controls.buzz(10, 0.25)
@@ -75,6 +81,11 @@ func _input(e: InputEvent) -> void:
 				if hud.holding:
 					hud.holding.touch(e)
 				_fingers.erase(e.index)
+			if _fingers.get(e.index, "") == "neck":
+				if _slid < 12.0:                      # a tap: all the way up, or back to normal
+					Controls.press("ability")
+					Controls.release("ability")
+				_fingers.erase(e.index)
 			if _fingers.has(e.index):
 				Controls.release(_fingers[e.index])
 				_fingers.erase(e.index)
@@ -88,6 +99,9 @@ func _input(e: InputEvent) -> void:
 		if _fingers.get(e.index, "") == "held":
 			if hud.holding:
 				hud.holding.touch(e)
+		elif _fingers.get(e.index, "") == "neck":
+			_slid += absf(e.relative.y)
+			Controls.touch_neck -= e.relative.y
 		elif e.index == _stick:
 			_pos = e.position
 			var v := _pos - _origin
@@ -123,7 +137,10 @@ func _draw() -> void:
 			continue
 		var c := _center(a)
 		var r := float(b[2]) * float(Game.settings.button_size)
-		var lit: bool = a in _fingers.values()
+		var lit: bool = a in _fingers.values() or (a == "ability" and "neck" in _fingers.values())
+		if a == "ability" and neck and hud.player:
+			_slider(c, r, lit)
+			continue
 		draw_circle(c, r, Color(Game.INK, 0.62 if lit else 0.32), true, -1.0, true)
 		draw_circle(c, r, Color(Game.ORANGE if lit else Game.CREAM, 0.8), false, 2.0, true)
 		if a == "thumb":
@@ -143,3 +160,22 @@ func _draw() -> void:
 	elif stick:
 		var h := Vector2(size.x * (0.87 if bool(Game.settings.left_handed) else 0.13), size.y * 0.74)
 		draw_circle(h, STICK * 0.8, Color(Game.CREAM, 0.16), false, 2.0, true)
+
+## Kepler's neck: a rail with a giraffe's worth of travel on it.
+func _slider(c: Vector2, r: float, lit: bool) -> void:
+	var f := Game.font("bold")
+	var p := hud.player
+	var up := r * 2.6
+	var down := r * 1.2
+	var k := p.neck / p.NECK.y if p.neck > 0.0 else -p.neck / p.NECK.x
+	var at := c + Vector2(0, -k * up if k > 0.0 else -k * down)
+	draw_line(c + Vector2(0, -up), c + Vector2(0, down), Color(Game.INK, 0.35), 14.0, true)
+	draw_line(c + Vector2(0, -up), c + Vector2(0, down), Color(Game.CREAM, 0.35), 2.0, true)
+	for s in [-1.0, 1.0]:
+		var e := c + Vector2(0, -up - 12 if s < 0 else down + 12)
+		draw_colored_polygon(PackedVector2Array([e + Vector2(0, s * 9), e + Vector2(-8, 0), e + Vector2(8, 0)]), Color(Game.CREAM, 0.6))
+	draw_circle(at, r * 0.86, Color(Game.INK, 0.75 if lit else 0.5), true, -1.0, true)
+	draw_circle(at, r * 0.86, Color(Game.ORANGE if lit else Game.CREAM, 0.9), false, 2.0, true)
+	var fs := int(17.0 * float(Game.settings.button_size))
+	var w := f.get_string_size("NECK", HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+	draw_string(f, at + Vector2(-w * 0.5, fs * 0.36), "NECK", HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(Game.CREAM, 0.95))

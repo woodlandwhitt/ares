@@ -4,6 +4,7 @@ extends Node
 
 signal started(line: Dictionary, id: String, at: Variant)
 signal finished(id: String)
+signal silenced                            # everybody, all at once
 
 var lines: Dictionary
 var _busy := {}                 # id -> players speaking it
@@ -101,3 +102,4 @@ func stop_all() -> void:
 		if is_instance_valid(p):
 			p.queue_free()
 	_busy.clear()
+	silenced.emit()

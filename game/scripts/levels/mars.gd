@@ -19,7 +19,7 @@ var smoke: GPUParticles3D
 var fire: OmniLight3D
 var _breath: Node
 var _hiss: Node
-var chat := 40.0
+var small_talk := 40.0
 var falling := false
 var thumb_t := 0.0
 
@@ -595,9 +595,9 @@ func _process(dt: float) -> void:
 	if stage == 3:
 		_on_trail(p)
 	elif stage in [1, 2] and not Radio.busy():
-		chat -= dt
-		if chat <= 0.0 and hud.playing and player.free:
-			chat = randf_range(26.0, 40.0)
+		small_talk -= dt
+		if small_talk <= 0.0 and hud.playing and player.free:
+			small_talk = randf_range(26.0, 40.0)
 			_small_talk()
 	_near_crew(p)
 

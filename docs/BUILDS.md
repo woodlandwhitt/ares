@@ -31,3 +31,11 @@ This installs over build 2 or 3.
 **Chapter 4, "Open on Arrival".** You're Zebra, it's the next morning, and the radio's been asking all night. Chapter 3 now leads into it.
 
 This installs over builds 2, 3 and 4.
+
+## Build 6
+
+**Chapter 5, "Has Anyone Looked Left".** You're Kepler, and you're the only one tall enough to see over things. Drag NECK up to look over a wall, down to duck. Up the ridge, past the suits, to the first crew's antenna, to find Earth and call home. Then down the quick way, with a storm coming in. It can end two ways. Chapter 4 now leads into it.
+
+This is the first chapter outside Deck C where the suits walk.
+
+This installs over builds 2 to 5.

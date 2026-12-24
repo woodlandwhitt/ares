@@ -11,10 +11,11 @@ var dusk := 0.0
 var ground: Node3D
 var tracks: MultiMesh
 var _track := 0
+var land := "mars"                      # which stretch of it
 
 func setup() -> void:
-	data = Game.read_json("res://data/mars.json")
-	heights = FileAccess.get_file_as_bytes("res://data/mars_height.bin").to_float32_array()
+	data = Game.read_json("res://data/%s.json" % land)
+	heights = FileAccess.get_file_as_bytes("res://data/%s_height.bin" % land).to_float32_array()
 	_ground()
 	_rocks()
 	_light()
@@ -38,7 +39,7 @@ func normal(x: float, z: float) -> Vector3:
 	return Vector3(height(x - 0.6, z) - height(x + 0.6, z), 1.2, height(x, z - 0.6) - height(x, z + 0.6)).normalized()
 
 func _ground() -> void:
-	ground = (load("res://models/mars_ground.glb") as PackedScene).instantiate()
+	ground = (load("res://models/%s_ground.glb" % land) as PackedScene).instantiate()
 	add_child(ground)
 	var m := ShaderMaterial.new()
 	m.shader = load("res://shaders/ground.gdshader")

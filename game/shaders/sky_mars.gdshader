@@ -3,6 +3,7 @@ shader_type sky;
 uniform vec3 sun = vec3(-0.7, 0.3, -0.6);
 uniform float dusk = 0.0;
 uniform float night = 0.0;
+uniform float few = 0.0;                       // 1 = leave the big stars to somebody else
 uniform sampler2D macro : filter_linear_mipmap, repeat_enable;
 float hash(vec3 p) { p = fract(p * 0.3183 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
 void sky() {
@@ -20,7 +21,7 @@ void sky() {
 		col += vec3(9.0, 8.8, 8.2) * smoothstep(0.999955, 0.999975, c) * mix(1.0, 0.7, dusk) * (1.0 - night);
 		if (dusk > 0.2 && d.y > 0.0) {
 			vec3 q = d * 210.0; vec3 i = floor(q); float r = hash(i); vec3 f = fract(q) - 0.5;
-			col += vec3(0.9, 0.92, 1.0) * step(0.9965, r) * smoothstep(0.32, 0.0, length(f)) * smoothstep(0.12, 0.7, d.y) * (dusk - 0.2) * 1.4 * fract(r * 7919.0) * (1.0 + night * 1.6);
+			col += vec3(0.9, 0.92, 1.0) * step(0.9965, r) * smoothstep(0.32, 0.0, length(f)) * smoothstep(0.12, 0.7, d.y) * (dusk - 0.2) * 1.4 * fract(r * 7919.0) * (1.0 + night * 1.6) * (1.0 - few * 0.72);
 			vec3 q2 = d * 96.0; vec3 i2 = floor(q2); float r2 = hash(i2 + 5.0); col += vec3(1.0, 0.95, 0.86) * step(0.9975, r2) * smoothstep(0.20, 0.0, length(fract(q2) - 0.5)) * smoothstep(0.02, 0.2, d.y) * night * 2.4;
 		}
 		vec3 p = normalize(vec3(0.42 - fract(TIME * 0.0004) * 0.5, 0.62, -0.62)); float pm = length((d - p) * vec3(1.0, 1.25, 1.0));

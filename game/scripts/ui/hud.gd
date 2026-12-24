@@ -27,6 +27,7 @@ var holding: Object                       # something in your hands that takes f
 var action := ""                          # what the USE button does when there's nothing to use
 var warnings: Array = []                  # Nibs: [[text, seconds a blink takes, or 0 for the real one], ...]
 var vitals: Array = []                    # Reg: [[Node3D or place, name, beats a minute, how high], ...]
+var lovely: Array = []                    # Kepler: [[place, seen, how far through looking at it, 0 to 1], ...]
 var chute := 0.0                          # 1 = under a parachute
 var chute_pull := Vector2.ZERO
 var _cloth: ColorRect
@@ -63,6 +64,7 @@ func _ready() -> void:
 	touch.hud = self
 	add_child(touch)
 	Voice.started.connect(_sub)
+	Voice.silenced.connect(func(): for q in subs: q.left = minf(q.left, 0.2))
 
 func _sub(l: Dictionary, id: String, at: Variant) -> void:
 	subs.append({"name": l.name, "color": Game.WHO.get(l.who, Game.CREAM), "text": l.text, "left": Voice.length(id) + 0.7, "at": at, "click": l.click, "suit": l.ch == "suit"})
@@ -167,6 +169,8 @@ func _paint() -> void:
 		_warn(s, mono)
 	if playing and not vitals.is_empty():
 		_beats(s, mono)
+	if playing and not lovely.is_empty():
+		_beauty(s, mono)
 	if display > 0.01 and playing and helmet and not claims.is_empty():
 		var g := Color(Color("ffc46b"), 0.78 * display)
 		var x := s.x * 0.055
@@ -319,6 +323,27 @@ func _beats(s: Vector2, mono: Font) -> void:
 			pts.append(p + Vector2(-34 + x * 68, -h))
 		draw_.draw_polyline(pts, c, 1.8, true)
 		_text(mono, p + Vector2(0, 20), "%s  %d" % [v[1], int(bpm)], 15, c, true, 4)
+
+## Kepler's visor doesn't do objectives. It does this.
+func _beauty(s: Vector2, mono: Font) -> void:
+	var cam := player.cam
+	var v := Vector2(cam.get_viewport().get_visible_rect().size)
+	for q: Array in lovely:
+		if cam.is_position_behind(q[0]):
+			continue
+		var p := cam.unproject_position(q[0]) * (s / v)
+		if not Rect2(Vector2.ZERO, s).grow(-20).has_point(p):
+			continue
+		var d := (p - s * 0.5).length() / s.y
+		var a := 0.42 + 0.5 * smoothstep(0.55, 0.1, d)
+		var c := Color(0.80, 0.90, 1.0, a) if not q[1] else Color(0.95, 0.80, 0.62, a * 0.5)
+		var r := 15.0 + sin(_t * 1.6 + p.x * 0.01) * 1.5
+		for i in 6:
+			draw_.draw_arc(p, r, i * TAU / 6.0 + _t * 0.12, i * TAU / 6.0 + 0.62 + _t * 0.12, 8, c, 2.0, true)
+		if q[2] > 0.02:
+			draw_.draw_arc(p, r + 6.0, -PI * 0.5, -PI * 0.5 + TAU * float(q[2]), 40, Color(1, 1, 1, 0.95), 3.0, true)
+		if not q[1]:
+			_text(mono, p + Vector2(0, r + 20), "LOVELY", 14, c, true, 4)
 
 ## What needs doing, in the order it was written down.
 func _list(s: Vector2, mono: Font, bold: Font) -> void:

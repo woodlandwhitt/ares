@@ -32,6 +32,11 @@ var afloat := false                       # no gravity: the stick goes where you
 var fall_cap := 99.0                      # a parachute
 var roll := 0.0
 var seated := false
+const NECK := Vector2(-1.75, 2.6)         # as low as it goes, and as high
+var long := false                         # Kepler: the eyes go up and down on their own
+var neck := 0.0
+var neck_want := 0.0
+var slide := false                        # going down something on your back
 var _ball: CollisionShape3D
 var _stand: CollisionShape3D
 var _aim := Vector2.ZERO
@@ -113,6 +118,8 @@ func _process(dt: float) -> void:
 		var k := 1.0 - exp(-dt * _aim_speed * 3.2)
 		yaw = lerp_angle(yaw, _aim.x, k)
 		pitch = lerpf(pitch, _aim.y, k)
+	if long:
+		_stretch(dt)
 	_bob(dt)
 	_apply()
 	_find()
@@ -140,6 +147,9 @@ func _bob(dt: float) -> void:
 	shake = maxf(0.0, shake - dt * 1.4)
 	var j := Vector3(randf() - 0.5, randf() - 0.5, 0) * shake * 0.08
 	cam.position = Vector3(x, y - _dip, 0) * amount + j
+	if long and neck > 0.2:                        # it's a long way up, and it isn't stiff
+		var t := Time.get_ticks_msec() * 0.001
+		cam.position += Vector3(sin(t * 0.9) * 0.05 + sin(t * 1.7) * 0.02, sin(t * 1.3) * 0.02, 0) * neck * float(Game.settings.bob)
 	_lean.z = lerpf(_lean.z, -Controls.move().x * 0.012 * amount if free else 0.0, 1.0 - exp(-dt * 6.0))
 	roll = lerpf(roll, -Controls.move().x * 0.10 if afloat and free else 0.0, 1.0 - exp(-dt * 1.6))
 	cam.rotation.z = _lean.z + sin(_phase) * 0.004 * amount + roll
@@ -147,6 +157,24 @@ func _bob(dt: float) -> void:
 func step(v: float) -> void:
 	Sfx.at("step_%s_%d" % [surface, randi() % 4], global_position, -13.0 + minf(6.0, v * 1.4), randf_range(0.92, 1.08))
 	get_tree().call_group("level", "stepped", global_position, rotation.y, _foot)
+
+## Up over a wall, or down under an arch. It won't go up through anything.
+func _stretch(dt: float) -> void:
+	if looking and not scripted:
+		neck_want = clampf(neck_want + Controls.neck(dt), NECK.x, NECK.y)
+	var go := neck_want
+	if go > neck + 0.01:
+		var e := global_position + Vector3.UP * (float(who.eye) + neck)
+		if _ray(e - Vector3.UP * 0.1, e + Vector3.UP * 0.42):
+			go = neck
+			neck_want = minf(neck_want, neck + 0.05)
+	neck = lerpf(neck, go, 1.0 - exp(-dt * (4.2 if go > neck else 6.0)))
+	duck = -neck
+	var h := float(who.eye) + minf(neck, 0.0) + 0.14
+	var s := _stand.shape as CapsuleShape3D
+	if absf(s.height - h) > 0.02:
+		s.height = h
+		_stand.position.y = h * 0.5
 
 ## Let go of the floor, or find it again.
 func float_free(on: bool) -> void:
@@ -180,7 +208,7 @@ func _drift(dt: float) -> void:
 		velocity = v.bounce(n) * 0.35
 
 func _physics_process(dt: float) -> void:
-	if _climbing or seated:
+	if _climbing or seated or slide:
 		return
 	if afloat:
 		_drift(dt)
@@ -188,7 +216,7 @@ func _physics_process(dt: float) -> void:
 	var g := 3.71
 	var m := Controls.move() if free else Vector2.ZERO
 	var run := m.length() > 0.92 and (Controls.held("run") or Controls.on_phone())
-	var top := float(who.run if run else who.walk) * speed_scale
+	var top := float(who.run if run else who.walk) * speed_scale * (lerpf(1.0, 0.55, clampf(absf(neck) / 1.6, 0.0, 1.0)) if long else 1.0)
 	var want := (transform.basis * Vector3(m.x, 0, -m.y)) * top
 	want.y = 0
 	var h := Vector3(velocity.x, 0, velocity.z)
@@ -235,20 +263,24 @@ func _step_up(want: Vector3, _dt: float) -> void:
 func _try_climb() -> void:
 	var f := -transform.basis.z
 	var r := float(who.radius)
-	var chest := float(who.eye) * 0.92
+	var chest := (float(who.eye) + minf(neck, 0.0)) * 0.92
 	var wall := _ray(global_position + Vector3.UP * 0.35, global_position + Vector3.UP * 0.35 + f * (r + 0.35))
 	if not wall:
 		wall = _ray(global_position + Vector3.UP * chest * 0.7, global_position + Vector3.UP * chest * 0.7 + f * (r + 0.35))
 	if not wall or wall.normal.y > 0.6:
 		return
-	var over: Vector3 = wall.position + f * 0.3
-	var top := _ray(Vector3(over.x, global_position.y + chest + 0.25, over.z), Vector3(over.x, global_position.y + 0.3, over.z))
+	var top := {}
+	for reach in ([0.3, 0.7, 1.1, 1.5] if long else [0.3]):          # a long body can get a boot further in
+		var over: Vector3 = wall.position + f * reach
+		top = _ray(Vector3(over.x, global_position.y + chest + 0.25, over.z), Vector3(over.x, global_position.y + 0.3, over.z))
+		if top and top.normal.y >= 0.6 and top.position.y - global_position.y > 0.4:
+			break
 	if not top or top.normal.y < 0.6:
 		return
 	var rise: float = top.position.y - global_position.y
 	if rise < 0.4 or rise > chest + 0.2:
 		return
-	if _ray(top.position + Vector3.UP * 0.1, top.position + Vector3.UP * (float(who.eye) + 0.1)):
+	if _ray(top.position + Vector3.UP * 0.1, top.position + Vector3.UP * (float(who.eye) + minf(neck, 0.0) + 0.1)):
 		return
 	_climbing = true
 	velocity = Vector3.ZERO

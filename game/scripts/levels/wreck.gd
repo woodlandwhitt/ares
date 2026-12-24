@@ -25,9 +25,6 @@ var asking := ""                          # the room there's a question about
 var ruled := {}                           # answers already got wrong
 var told := -1
 var bot := false
-var _q: Array = []
-var _qrun := false
-var _said := {}
 var _hand_y := -0.5
 var _show_hand := 0.0
 var _safe := ["", ""]                     # which lane holds, at each fork
@@ -75,22 +72,6 @@ func hush_(k: String, secs := 0.8) -> void:
 		t.tween_property(p, "volume_db", -60.0, secs)
 		t.tween_callback(p.queue_free)
 	_loops.erase(k)
-
-## Lines that wait their turn.
-func chat(ids: Array) -> void:
-	_q.append_array(ids)
-	if not _qrun:
-		_talkers()
-
-func _talkers() -> void:
-	_qrun = true
-	while not _q.is_empty() and not over:
-		await say(_q.pop_front())
-		await wait(0.3)
-	_qrun = false
-
-func quiet() -> bool:
-	return not _qrun and _q.is_empty()
 
 func _hands(n: String) -> void:
 	if hand:
@@ -1047,12 +1028,6 @@ func _company(dt: float) -> void:
 		n.play("Jog_Fwd", 1.2)
 	else:
 		n.play("Idle_Talking", 1.4)
-
-func once(k: String) -> bool:
-	if _said.has(k):
-		return false
-	_said[k] = true
-	return true
 
 func _crawl() -> void:
 	var p := player.global_position

@@ -2903,6 +2903,782 @@
   "text": "No. Listen to the voice, not the words.",
   "click": false
  },
+ "j01": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "bright",
+  "text": "Okay, Kepler! Big job! Up the ridge, find their antenna, point it at Earth, and call home!",
+  "click": true
+ },
+ "j02": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "crew",
+  "mood": "dreamy",
+  "text": "Which one's Earth?",
+  "click": true
+ },
+ "j03": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "flat",
+  "text": "That's why we're sending the navigator.",
+  "click": true
+ },
+ "j04": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "crew",
+  "mood": "dreamy",
+  "text": "Oh. Right. That's me.",
+  "click": true
+ },
+ "j05": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "panic",
+  "text": "Stay on the radio! The whole time! I want to hear you the whole time!",
+  "click": true
+ },
+ "j06": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "crew",
+  "mood": "dreamy",
+  "text": "Okay. I'll tell you everything I see.",
+  "click": true
+ },
+ "j07": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "crew",
+  "mood": "dreamy",
+  "text": "The parachute's all lit up from inside. You look like a lantern.",
+  "click": true
+ },
+ "j08": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "crew",
+  "mood": "sleepy",
+  "text": "Mm. It's warm in the lantern.",
+  "click": true
+ },
+ "j09": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "crew",
+  "mood": "calm",
+  "text": "Kepler, if you pass any interesting bones, do pick them up.",
+  "click": true
+ },
+ "j10": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "crew",
+  "mood": "dreamy",
+  "text": "How will I know if they're interesting?",
+  "click": true
+ },
+ "j11": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "crew",
+  "mood": "calm",
+  "text": "You'll want to keep them.",
+  "click": true
+ },
+ "j12": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "suit",
+  "mood": "dreamy",
+  "text": "Everyone keeps looking at the ground. The good part's up here.",
+  "click": false
+ },
+ "j13": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "crew",
+  "mood": "dreamy",
+  "text": "There's somebody standing over there. On the rise.",
+  "click": true
+ },
+ "j14": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "bright",
+  "text": "Is it one of us?",
+  "click": true
+ },
+ "j15": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "flat",
+  "text": "Everyone's here. I just counted.",
+  "click": true
+ },
+ "j16": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "crew",
+  "mood": "dreamy",
+  "text": "They're very still. Maybe they're looking at the sunset.",
+  "click": true
+ },
+ "j17": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "afraid",
+  "text": "Is it waving? Please say it's waving.",
+  "click": true
+ },
+ "j18": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "crew",
+  "mood": "dreamy",
+  "text": "No. Just standing.",
+  "click": true
+ },
+ "j19": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "crew",
+  "mood": "slow",
+  "text": "I like sunsets.",
+  "click": true
+ },
+ "j20": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "bright",
+  "text": "Since when?",
+  "click": true
+ },
+ "j21": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "crew",
+  "mood": "slow",
+  "text": "They take their time.",
+  "click": true
+ },
+ "j22": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "crew",
+  "mood": "dreamy",
+  "text": "This one's blue, Gary. The whole middle of it's blue.",
+  "click": true
+ },
+ "j23": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "crew",
+  "mood": "dreamy",
+  "text": "There's frost in the shadows. It only comes out when nobody's standing on it.",
+  "click": true
+ },
+ "j24": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "crew",
+  "mood": "dreamy",
+  "text": "There are two of them now.",
+  "click": true
+ },
+ "j25": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "sharp",
+  "text": "Two what?",
+  "click": true
+ },
+ "j26": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "crew",
+  "mood": "dreamy",
+  "text": "Two people standing. The first one's closer. I didn't see it walk.",
+  "click": true
+ },
+ "j27": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "hushed",
+  "text": "Kepler. Were you looking at it the whole time?",
+  "click": true
+ },
+ "j28": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "crew",
+  "mood": "dreamy",
+  "text": "No. I was telling you about the frost.",
+  "click": true
+ },
+ "j29": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "suit",
+  "mood": "dreamy",
+  "text": "Everything on this planet was built by somebody short.",
+  "click": false
+ },
+ "j30": {
+  "who": "crewman",
+  "name": "RECORDING",
+  "ch": "tape",
+  "mood": "bright",
+  "text": "Marker one. If you can hear this, you're not lost.",
+  "click": false
+ },
+ "j31": {
+  "who": "crewman",
+  "name": "RECORDING",
+  "ch": "tape",
+  "mood": "bright",
+  "text": "Marker two. Okafor hung the spoons. Don't take the spoons.",
+  "click": false
+ },
+ "j32": {
+  "who": "crewman",
+  "name": "RECORDING",
+  "ch": "tape",
+  "mood": "bright",
+  "text": "Marker three. Watch the edge. Lovely view, though.",
+  "click": false
+ },
+ "j33": {
+  "who": "crewman",
+  "name": "RECORDING",
+  "ch": "tape",
+  "mood": "hushed",
+  "text": "Marker four. I changed this one. Don't talk up here. Just don't talk.",
+  "click": false
+ },
+ "j34": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "crew",
+  "mood": "dreamy",
+  "text": "Somebody hung spoons on the marker. So it wouldn't be lonely.",
+  "click": true
+ },
+ "j35": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "crew",
+  "mood": "dreamy",
+  "text": "There's a dust devil down on the flat. It's dancing. It doesn't know anyone's looking.",
+  "click": true
+ },
+ "j36": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "crew",
+  "mood": "dreamy",
+  "text": "First star. It's blue. It's right over camp.",
+  "click": true
+ },
+ "j37": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "crew",
+  "mood": "dreamy",
+  "text": "There goes the little moon. It's always in such a hurry.",
+  "click": true
+ },
+ "j38": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "bright",
+  "text": "Kepler! Check in! How are we doing up there?",
+  "click": true
+ },
+ "j39": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "bright",
+  "text": "Kepler? You're doing great! Say something so I know you're doing great!",
+  "click": true
+ },
+ "j40": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "panic",
+  "text": "Why isn't Kepler talking? Kepler always talks! Kepler talks in the airlock!",
+  "click": true
+ },
+ "j41": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "crew",
+  "mood": "hushed",
+  "text": "I'm okay.",
+  "click": true
+ },
+ "j42": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "crew",
+  "mood": "dreamy",
+  "text": "It's so pretty up here. You should see the edges of things.",
+  "click": true
+ },
+ "j43": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "bright",
+  "text": "There we go! Keep going! Keep left, or keep right, or whatever it is!",
+  "click": true
+ },
+ "j44": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "crew",
+  "mood": "awe",
+  "text": "Has anyone looked left?",
+  "click": true
+ },
+ "j45": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "bright",
+  "text": "There's a rock on our left. What have you got?",
+  "click": true
+ },
+ "j46": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "crew",
+  "mood": "awe",
+  "text": "The sun's going down, and it's blue. All the way round it. Like somebody left a window open.",
+  "click": true
+ },
+ "j47": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "crew",
+  "mood": "awe",
+  "text": "I can see camp. You're one little orange light. You look like the only thing that's home.",
+  "click": true
+ },
+ "j48": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "crew",
+  "mood": "awe",
+  "text": "I can see the big ship. It's so dark. It's like a hole somebody cut in the picture.",
+  "click": true
+ },
+ "j49": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "crew",
+  "mood": "sleepy",
+  "text": "Mm. Keep going. I've got my eyes closed.",
+  "click": true
+ },
+ "j50": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "crew",
+  "mood": "slow",
+  "text": "Tell it slower.",
+  "click": true
+ },
+ "j51": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "hushed",
+  "text": "I'd like to see it. I'd like to see it if somebody held on to me.",
+  "click": true
+ },
+ "j52": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "crew",
+  "mood": "dreamy",
+  "text": "I'll hold on to you, Nibs. Next time.",
+  "click": true
+ },
+ "j53": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "flat",
+  "text": "There'll be a star chart on the antenna. Earth won't be on it.",
+  "click": true
+ },
+ "j54": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "crew",
+  "mood": "dreamy",
+  "text": "Why not?",
+  "click": true
+ },
+ "j55": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "flat",
+  "text": "Earth moves. Stars don't. Find the one that isn't on the chart.",
+  "click": true
+ },
+ "j56": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "suit",
+  "mood": "dreamy",
+  "text": "No. That one's on the chart. It's always been there.",
+  "click": false
+ },
+ "j57": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "crew",
+  "mood": "awe",
+  "text": "There. That's everybody. That's everybody there ever was.",
+  "click": true
+ },
+ "j58": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "bright",
+  "text": "Mission Control! This is Ares Actual! We are doing great! Please come and get us!",
+  "click": true
+ },
+ "j60": {
+  "who": "spokes",
+  "name": "SPOKESPERSON",
+  "ch": "open",
+  "mood": "smooth",
+  "text": "Thank you for calling the First Frontier Initiative. Our records show no crew at this location.",
+  "click": true
+ },
+ "j61": {
+  "who": "spokes",
+  "name": "SPOKESPERSON",
+  "ch": "open",
+  "mood": "smooth",
+  "text": "If you believe you are a crew, please hang up, and try again from Earth.",
+  "click": true
+ },
+ "j62": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "hushed",
+  "text": "Did it say there's no crew?",
+  "click": true
+ },
+ "j63": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "crew",
+  "mood": "hushed",
+  "text": "It's printing something. Vehicle, Ares Actual. Status, never. Then it runs out of paper.",
+  "click": true
+ },
+ "j64": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "hushed",
+  "text": "Never what?",
+  "click": true
+ },
+ "j65": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "crew",
+  "mood": "hushed",
+  "text": "Zebra? There are four of them down there. They stopped when I stopped.",
+  "click": true
+ },
+ "j66": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "hushed",
+  "text": "Stopped what?",
+  "click": true
+ },
+ "j67": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "crew",
+  "mood": "hushed",
+  "text": "Walking.",
+  "click": true
+ },
+ "j68": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "hushed",
+  "text": "Kepler. Don't say anything else.",
+  "click": true
+ },
+ "j69": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "crew",
+  "mood": "hushed",
+  "text": "Okay.",
+  "click": true
+ },
+ "j70": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "sharp",
+  "text": "There's a storm coming in. Get down from there. Don't answer me.",
+  "click": true
+ },
+ "j71": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "bright",
+  "text": "Is there a way down? Is it a slide? Tell me it's not a slide!",
+  "click": true
+ },
+ "j72": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "suit",
+  "mood": "awe",
+  "text": "It's a slide.",
+  "click": false
+ },
+ "j73": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "bright",
+  "text": "Kepler! It's Ares! We've got every light we own turned on! Walk at us!",
+  "click": true
+ },
+ "j74": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "suit",
+  "mood": "awe",
+  "text": "It's quiet up here. There's Earth. It's still right over camp.",
+  "click": false
+ },
+ "j75": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "bright",
+  "text": "Is there a big rock in front of you? Go right! Right at the big rock! You can't miss it!",
+  "click": true
+ },
+ "j76": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "bright",
+  "text": "Now left! Zebra says left! I also said left!",
+  "click": true
+ },
+ "j77": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "bright",
+  "text": "I can't see you! Come to the loud one! That's me! I'm not worried! I'm not worried at all!",
+  "click": true
+ },
+ "j78": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "crew",
+  "mood": "hushed",
+  "text": "Has anyone looked left?",
+  "click": true
+ },
+ "j79": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "bright",
+  "text": "Left? There's nothing on the left! It's dust! It's very nice dust!",
+  "click": true
+ },
+ "j80": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "suit",
+  "mood": "hushed",
+  "text": "That's not Ares.",
+  "click": false
+ },
+ "j81": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "bright",
+  "text": "There you are! I knew it! I wasn't worried! Was I worried?",
+  "click": true
+ },
+ "j82": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "flat",
+  "text": "He hasn't put that lamp down once.",
+  "click": true
+ },
+ "j83": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "glad",
+  "text": "You're back! You're so tall! I forgot how tall you were!",
+  "click": true
+ },
+ "j84": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "crew",
+  "mood": "hushed",
+  "text": "They move when we talk.",
+  "click": true
+ },
+ "j85": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "hushed",
+  "text": "When who talks?",
+  "click": true
+ },
+ "j86": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "hushed",
+  "text": "Any of us.",
+  "click": true
+ },
+ "j87": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "bright",
+  "text": "Kepler? We've got the lights on! You can't miss it!",
+  "click": true
+ },
+ "j88": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "glad",
+  "text": "Kepler! You're okay!",
+  "click": true
+ },
+ "j89": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "hushed",
+  "text": "There wasn't a click.",
+  "click": true
+ },
+ "j90": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "crew",
+  "mood": "awake",
+  "text": "Kepler didn't say anything about the view.",
+  "click": true
+ },
+ "j91": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "panic",
+  "text": "Kepler, are you wearing your tether?",
+  "click": true
+ },
+ "j92": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "crew",
+  "mood": "dreamy",
+  "text": "What would I tie it to?",
+  "click": true
+ },
+ "j93": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "panic",
+  "text": "I don't know! Mars!",
+  "click": true
+ },
+ "j94": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "bright",
+  "text": "When we get home, I'm doing the seventh inning stretch for a whole inning.",
+  "click": true
+ },
+ "j95": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "flat",
+  "text": "That's not how it works.",
+  "click": true
+ },
+ "j96": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "bright",
+  "text": "It's my stretch, Zebra.",
+  "click": true
+ },
+ "j97": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "crew",
+  "mood": "sleepy",
+  "text": "Does anyone else's helmet smell like lunch?",
+  "click": true
+ },
+ "j98": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "crew",
+  "mood": "calm",
+  "text": "Mine smells of you, Buttons. We all do now.",
+  "click": true
+ },
  "y1": {
   "who": "okafor",
   "name": "RECORDING",
@@ -2978,5 +3754,50 @@
   "text": "What do you want?",
   "click": false,
   "cut_from": "g87"
+ },
+ "x5": {
+  "who": "ares_copy",
+  "name": "ARES",
+  "ch": "pa",
+  "mood": "cut",
+  "text": "Kepler. Keep left. Keep left.",
+  "click": false,
+  "cut_from": "j43"
+ },
+ "x6": {
+  "who": "ares_copy",
+  "name": "ARES",
+  "ch": "pa",
+  "mood": "cut",
+  "text": "Right. You're doing great. Keep going.",
+  "click": false,
+  "cut_from": "j75"
+ },
+ "x7": {
+  "who": "ares_copy",
+  "name": "ARES",
+  "ch": "pa",
+  "mood": "cut",
+  "text": "I can't see you. I'm worried. Come home.",
+  "click": false,
+  "cut_from": "j77"
+ },
+ "x8": {
+  "who": "ares_copy",
+  "name": "ARES",
+  "ch": "pa",
+  "mood": "cut",
+  "text": "Left. Left. You're doing great.",
+  "click": false,
+  "cut_from": "j79"
+ },
+ "x9": {
+  "who": "kepler_copy",
+  "name": "KEPLER",
+  "ch": "pa",
+  "mood": "cut",
+  "text": "I'm okay.",
+  "click": false,
+  "cut_from": "j41"
  }
 }

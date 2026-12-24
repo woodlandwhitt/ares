@@ -58,6 +58,9 @@ def zebra():
 	s.add(2, p, [.04, .017, .042, .016], GLOVE, RUBBER, k=.02, R=np.stack([sd, up, -f], 1))
 	for i, l in enumerate((.92, 1.0, .95, .78)): o = p + f * .032 + sd * (-.031 + .0205 * i); q = sd * (-.012 + .009 * i); finger(s, [o, o + f * .034 * l + q * .6 + up * .003, o + f * .060 * l + q + up * .0, o + f * .083 * l + q * 1.3 - up * .007], .0118, False, TEAL)
 	o = p - f * .025 - sd * .036; finger(s, [o, o - sd * .026 + f * .022 - up * .006, o - sd * .034 + f * .055 - up * .01], .0135, False, TEAL); return s, (-.02, -.62, -.62), (.46, .02, .04)
+def giraffe():
+	"""Kepler's: a long way from the shoulder, and in no hurry."""
+	global TEAL; keep, TEAL = TEAL, "#d0705e"; s, lo, hi = zebra(); TEAL = keep; return s, lo, hi
 def grip():
 	"""Zebra's left hand on the edge of the binder: thumb in front, everything else behind."""
 	s = Shape(); e, w = V(-.44, -.56, -.06), V(-.245, -.275, -.40); d, _ = sleeve(s, e, w, .068, .05, TEAL); c = V(-.215, -.21, -.452); s.limb(w - d * .01, c, .04, .034, GLOVE, RUBBER, k=.02); s.box(c, (.024, .038, .02), .016, GLOVE, RUBBER, k=.018, rot=(-20, 0, -28))
@@ -84,7 +87,7 @@ def wing():
 		dd = (c - b) / np.linalg.norm(c - b); X = np.cross(dd, up); X /= np.linalg.norm(X); m = (b + c) / 2 + dd * .012; s.add(0, m, [.0165, .0035, .046 * l, 1], F_, FUR, k=.004, R=np.stack([X, np.cross(dd, X) * -1, dd], 1)); s.add(0, m + dd * .02, [.010, .0045, .024 * l, 1], F2, FUR, op=2, soft=.004, k=0, R=np.stack([X, np.cross(dd, X) * -1, dd], 1))
 	o = p - f * .02 - sd * .032; finger(s, [o, o - sd * .022 + f * .02, o - sd * .028 + f * .05], .0125, True, K); return s, (-.04, -.64, -.66), (.49, .04, .04)
 bpy.ops.wm.read_factory_settings(use_empty=True)
-for name, fn in (("paw", paw), ("wing", wing), ("radio", radio), ("gauge", gauge), ("thumb", thumb), ("hold", hold), ("zebra", zebra), ("grip", grip), ("sloth", sloth)):
+for name, fn in (("paw", paw), ("wing", wing), ("radio", radio), ("gauge", gauge), ("thumb", thumb), ("hold", hold), ("zebra", zebra), ("grip", grip), ("sloth", sloth), ("giraffe", giraffe)):
 	if ONLY and name not in ONLY: continue
 	s, lo, hi = fn(); v, f = s.mesh(lo, hi, .0042, 9000 if name == "radio" else 6000); (_, v, f, uv, n, _), = finish([(name, s, v, f)], 1024, "hand_" + name, OUT, reach=.01, fine=.0007)
 	bpy.ops.wm.read_factory_settings(use_empty=True); B = lambda p: (p[0], -p[2], p[1]); me = bpy.data.meshes.new(name); me.from_pydata([B(p) for p in v], [], f.tolist()); me.uv_layers.new(name="UVMap"); li = np.zeros(len(me.loops), np.int32); me.loops.foreach_get("vertex_index", li); u = uv[li].copy(); u[:, 1] = 1 - u[:, 1]; me.uv_layers[0].data.foreach_set("uv", u.reshape(-1)); me.polygons.foreach_set("use_smooth", [True] * len(me.polygons)); me.normals_split_custom_set_from_vertices([B(q) for q in n])

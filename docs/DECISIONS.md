@@ -47,3 +47,16 @@ One line for each judgment call, newest last.
 - **Checking a voice means finding where it heard that.** Everything the radio says back is cut from a recording the crew already made. The last answer is Zebra's own question.
 - **Page 40's second word is "have".** It's on the signed copy in the box, with the rest blacked out.
 - **The signed vital signs name the first crew,** the same six as chapter 3.
+- **Kepler's neck is the whole chapter.** Up to see over, down to duck, and in the storm it's the only thing above the dust. It's one slider under your thumb, and a tap puts it away.
+- **The good parts are optional and marked "lovely".** Look at one for a moment and Kepler tells everyone. Telling them is also what makes the suits walk. The game counts how many you told.
+- **The rule holds outdoors.** Every line said aloud moves the nearest suits, including the crew's jokes and the first crew's own trail markers. Nothing walks because the story needs it to.
+- **On the ledge you can set off a marker to draw a suit out of the narrow part.** Nobody says so.
+- **At the top, the suits in the valley really have been walking since you started describing the sunset.** How close they are depends on how much was said.
+- **Earth is the star that isn't on the chart.** The first crew drew it from that same desk, and it's the only bright one they left off.
+- **The first crew named the stars,** on a chart signed by Pruitt: the Kettle, Marsh's Dog, Okafor's Hat, the Long Walk Home.
+- **Page 40's third word is "never".** The antenna's own printer gives it.
+- **In the storm, the wrong voice is always wrong the same way.** It has no click, it's cut from things Ares already said that day, and it's calm. Ares is never calm.
+- **You can lose Kepler.** If you walk to the wrong light, someone still comes home. It's saved, and the later chapters will know.
+- **Nobody is hurt on screen.** The bad ending cuts to black, and then Kepler says he's okay, with no click, and nothing about the view.
+- **The slide forgives rocks and doesn't forgive suits.**
+- **The storm front is built from a few thousand puffs,** piled the way real ones heap up, and lit from behind.
