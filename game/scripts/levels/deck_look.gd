@@ -276,7 +276,7 @@ func _loose() -> void:
 	g.position = Vector3(9.5, 1.65, 3.5)
 	var gm := ShaderMaterial.new()
 	gm.shader = load("res://shaders/helmet_glass.gdshader")
-	gm.set_shader_parameter("dust", 0.5)
+	gm.set_shader_parameter("dust", 0.10)
 	g.material_override = gm
 	add_child(g)
 	var lever := MeshInstance3D.new()        # the shutter's lever: long, and very orange

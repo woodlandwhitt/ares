@@ -8,7 +8,7 @@ for out, name, px in (("cloth", "velour_velvet", 512), ("wood", "wood_floor_worn
 	l = cv2.cvtColor(d / 255, cv2.COLOR_BGR2GRAY); l = l / np.maximum(cv2.resize(cv2.GaussianBlur(cv2.resize(l, (128, 128), interpolation=cv2.INTER_AREA), (0, 0), 25, borderType=cv2.BORDER_REFLECT), l.shape[::-1]), .02); l *= .35 + .65 * a[..., 2] / 255.0; l = np.clip((l / l.mean() - 1) * 1.15 * .5 + .5, 0, 1)
 	im = np.dstack([l * 255, n[..., 1], n[..., 2], a[..., 1]]).astype(np.uint8); cv2.imwrite("%s/textures/g_%s.png" % (GAME, out), cv2.resize(im, (px, px), interpolation=cv2.INTER_AREA))
 # a boot print: an old sole with bars and a heel, pressed into dust. Normal in rg, depth in b, how much of it there is in a
-S = 512; y, x = np.mgrid[0:S, 0:S] / S * 2 - 1; rng = np.random.default_rng(1)
+S = 512; y, x = (np.mgrid[0:S, 0:S] / S * 2 - 1) * 1.20; rng = np.random.default_rng(1)
 sm = lambda a, b, t: (lambda u: u * u * (3 - 2 * u))(np.clip((t - a) / (b - a), 0, 1))
 def sole(x, y):
 	"""How far inside a boot this is: a round toe, a waist, a round heel, and a bit of a curve to it."""
@@ -18,7 +18,7 @@ soft = lambda sc, amp: (lambda q: q / q.std() * amp)(cv2.GaussianBlur(rng.normal
 s = sole(x, y) + soft(9, .010) + soft(3, .004); ins = sm(-.035, .045, s)
 lug = np.clip(np.sin(y * 40 + np.abs(x) * 9) * 1.6 + .1, 0, 1) * sm(.05, .09, s) * (1 - np.exp(-((y - .20) / .07) ** 4)); rim = np.exp(-((s + .055) / .045) ** 2) * (.7 + soft(22, .35))
 h = -ins * .80 - lug * .30 + rim * .30 + soft(2.2, .035) * (1 - ins * .5); h = cv2.GaussianBlur(h.astype(np.float64), (0, 0), 1.8)
-gy, gx = np.gradient(h); k = 11; nx, ny = -gx * k, gy * k; l = np.sqrt(nx ** 2 + ny ** 2 + 1); a = sm(-.15, -.05, s + soft(14, .02))
+gy, gx = np.gradient(h); k = 11; nx, ny = -gx * k, gy * k; l = np.sqrt(nx ** 2 + ny ** 2 + 1); a = sm(-.15, .02, s + soft(14, .02))
 cv2.imwrite(GAME + "/textures/print.png", (np.dstack([np.clip(-h * .8, 0, 1), ny / l * .5 + .5, nx / l * .5 + .5, a]) * 255).astype(np.uint8))
 # noise for large-scale colour: three octaves in three channels, seamless
 r = np.zeros((512, 512, 3), np.float32)

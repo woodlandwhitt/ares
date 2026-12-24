@@ -271,7 +271,7 @@ func _prints() -> void:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	for p: Array in data.prints:
-		_print(st, p[0], p[1], p[2], 0.21, 0.40, -1.0 if (int(p[0] * 1000) % 2) else 1.0)
+		_print(st, p[0], p[1], p[2], 0.38, 0.48, -1.0 if (int(p[0] * 1000) % 2) else 1.0)
 	st.generate_tangents()
 	var m := MeshInstance3D.new()
 	m.mesh = st.commit()
@@ -283,7 +283,7 @@ func _prints() -> void:
 	tracks = MultiMesh.new()
 	tracks.transform_format = MultiMesh.TRANSFORM_3D
 	var q := PlaneMesh.new()
-	q.size = Vector2(0.26, 0.40)
+	q.size = Vector2(0.38, 0.48)
 	q.subdivide_depth = 2
 	tracks.mesh = q
 	tracks.instance_count = 240
