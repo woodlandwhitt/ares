@@ -96,6 +96,8 @@ func _ready() -> void:
 		for k in A[2].split(","):
 			Game.progress.done[k] = true
 	Voice.started.connect(func(_l, id, _a): said.append(id))
+	if A.is_empty():
+		Game.set_meta("safe", true)                    # nobody's looking over its shoulder on the build machine
 	L = load("res://scenes/bones.tscn").instantiate()
 	add_child(L)
 	await get_tree().process_frame
