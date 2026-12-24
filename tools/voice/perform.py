@@ -48,7 +48,7 @@ if __name__ == "__main__":
 		for i, w in enumerate("Ten Nine Eight Seven Six Five Four Three Two One".split()):
 			for t in range(first, first + 4):
 				if not os.path.exists("%s/e11-%d@%d.pt" % (out, i, t)): rows.append((1, "e11-%d@%d" % (i, t), {"text": "(level radio voice, clipped, counting down)%s." % w, "ref": refs["control"], "most": 9}))
-	rows.sort(key=lambda r: r[0]); s = E.Speaker(path); B = 20; print(len(rows), "takes", flush=True)
+	rows.sort(key=lambda r: r[0]); s = E.Speaker(path); B = int(arg("--batch", 20)); print(len(rows), "takes", flush=True)
 	import time; t0 = time.time(); limit = float(arg("--minutes", 1e9)) * 60
 	for b in range(0, len(rows), B):
 		if time.time() - t0 > limit: print("stopping at", b, "of", len(rows), "- run it again to go on"); sys.exit()

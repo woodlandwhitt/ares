@@ -20,7 +20,7 @@ The show comes first. If the game contradicts this page, the game is wrong.
 - The wreck is the *Providence*; its mission was Frontier Zero; six humans; erased from the record.
 - The Repeater: something under Mars that listens to radio and calls back. Approved by Ian, 23 December 2026.
 - Mission Control cut the link on purpose, by memo.
-- Page 40 ends "to have never been launched." Players learn it a word at a time, chapters 3 to 8. Ian left this to judgment, 23 December 2026.
+- Page 40 ends "to have never been launched." Players learn it a word at a time, chapters 3 to 7. Ian left this to judgment, 23 December 2026.
 - Zebra's binder has exactly 188 pages. Anything that mentions a higher page isn't Zebra.
 - The first crew: Pruitt, Okafor, Marsh, Lindqvist, Hale, Delacroix. Fifty-two days in the quarters.
 - They stopped speaking, sealed themselves into three rooms, and sealed the radio into a fourth from the outside.
@@ -38,3 +38,10 @@ The show comes first. If the game contradicts this page, the game is wrong.
 - Nibs has not slept since March. Chapter 6 can change that.
 - By the end of chapter 6 they know the rule: talk, and they come.
 - Page 40, so far: "all personnel are considered to have never been".
+- The *Providence* has a cargo hall with its air still in it, and a tube under the floor that runs out to an ascent ship, standing up and never used.
+- The Repeater keeps the first crew's helmets in a ring and plays them their own voices, taking turns. It took the bodies apart, carefully, looking for where the voices were kept.
+- The distress call was cut from Lindqvist's message to her children.
+- It has laid six places for the crew of the Ares. It doesn't know about Gary.
+- The first crew had a bird.
+- By the end of chapter 7 there's a wire from the hall to the ascent ship, and Gary is on the far end of it.
+- Page 40, so far: "all personnel are considered to have never been launched".

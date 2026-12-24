@@ -51,3 +51,20 @@ Build 6, with Kepler's shadow the right shape.
 It can end two ways. Kepler's place at the table depends on how your chapter 5 ended. Chapter 5 now leads into it.
 
 This installs over builds 2 to 7.
+
+## Build 9
+
+**Everything Ian found on his phone in build 8.**
+
+- You can't leave the map in chapter 3 any more. Two holes were letting people out: the ship's open front door, and ceilings that Nibs could climb through. If anyone does get out of any chapter, the game puts them back where they last stood.
+- Walking, turning and climbing are smooth. Pushing the stick further walks faster, steps don't jolt, and the crew move at the full frame rate.
+- Seated crew sit on something, boots fit and stand on the ground, and everybody has a shadow underneath them. The mast has its feet on the ground.
+- New eyes, with lids that follow them.
+- Photos, notes and papers lie flat on what they're stuck to.
+- Each chapter dissolves into the next while it loads.
+- No text runs off the screen or over other text, at any text size.
+- You can kick small things about. Dust and boot prints on Mars, better light and closer detail in every room.
+
+**Chapter 7, "Interesting Bones".** You're Reg. There's a hall at the back of the *Providence* with the air still in it, and he's a vulture who hasn't had the room since Earth. FLAP to fly. Then there's a hatch in the floor, and down there you can see what the suits walk to. After that you're Gary, and it's a long way to the other side. It can end more than one way. Chapter 6 now leads into it.
+
+This installs over builds 2 to 8.

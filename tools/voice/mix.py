@@ -65,9 +65,9 @@ def mouth(al, secs, mood):
 # ---- what the voice goes through -----------------------------------------------------------------------------------------------
 MASTER = "highpass=f=60,acompressor=threshold=-22dB:ratio=2:attack=8:release=160,loudnorm=I=-17:TP=-1.5:LRA=11"
 CHAIN = {"ares": "equalizer=f=130:t=q:w=0.9:g=2.5", "gary": "equalizer=f=95:t=q:w=1:g=3", "reg": "equalizer=f=160:t=q:w=1:g=1.5", "ship": "equalizer=f=1800:t=q:w=1:g=2.5",
-	"crewman": "highpass=f=240,lowpass=f=3600,acrusher=bits=11:mix=0.08,vibrato=f=0.9:d=0.03", "okafor": "highpass=f=240,lowpass=f=3600,acrusher=bits=11:mix=0.08,vibrato=f=0.8:d=0.03"}
+	**{w: "highpass=f=240,lowpass=f=3600,acrusher=bits=11:mix=0.08,vibrato=f=%s:d=0.03" % f for w, f in (("crewman", .9), ("okafor", .8), ("marsh", .7), ("pruitt", .6), ("delacroix", 1.0), ("tape", .8))}}
 LOUD = {"shout": 1.2, "scream": 1.25, "hushed": .8, "whisper": .72, "afraid": .88, "quiet": .82, "awe": .85, "dazed": .82, "sleepy": .9, "tired": .88, "sharp": 1.1}
-LEAD = {"u10": 1.4, "u86": 1.6, "u66": 0.7, "u78": 0.9, "u68": 0.6, "o20": 1.4, "e05": 0.9, "e15": 1.2, "e29": 1.5, "e46": 0.4, "e55": 0.9, "e57": 1.3, "e53": 0.1, "m10": 1.3, "m26": 1.2, "m28": 2.6, "t5": 1.6, "r5": 1.8, "g23": 1.0, "g39": 1.0, "g57": 0.6, "g58": 0.8, "g90": 1.0, "j19": .8, "j21": 1.0, "j50": 1.2, "n07": 1.5, "n35": 1.6, "n70": 0.5}     # Gary takes his time
+LEAD = {"u10": 1.4, "u86": 1.6, "u66": 0.7, "u78": 0.9, "u68": 0.6, "o20": 1.4, "e05": 0.9, "e15": 1.2, "e29": 1.5, "e46": 0.4, "e55": 0.9, "e57": 1.3, "e53": 0.1, "m10": 1.3, "m26": 1.2, "m28": 2.6, "t5": 1.6, "r5": 1.8, "g23": 1.0, "g39": 1.0, "g57": 0.6, "g58": 0.8, "g90": 1.0, "j19": .8, "j21": 1.0, "j50": 1.2, "n07": 1.5, "n35": 1.6, "n70": 0.5, "q08": .8, "q57": 1.6, "q59": 1.2, "q64": .6, "q65": 1.0, "q66": .5, "q67": .9, "q74": 1.0}     # Gary takes his time
 def write(i, a, l, w):
 	d = LOUD.get(l["mood"], 1.0); f = ",".join([x for x in (CHAIN.get(w, ""), MASTER, "volume=%.2f" % d) if x])
 	p = subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "pipe:0", "-af", f, "-ac", "1", "-ar", str(OUT), "-c:a", "libvorbis", "-q:a", "4", GAME + "/voice/%s.ogg" % i], input=a.astype(np.float32).tobytes()); assert p.returncode == 0, i
@@ -104,7 +104,12 @@ COPIES = {                                                  # what the Repeater 
 	"x9": [("j41", "I'M OKAY")],
 	"x10": [("j73", "IT'S ARES"), .46, ("n17", "OPEN THE DOOR")], "x11": [("j41", "I'M OKAY"), .62, ("j47", "I CAN SEE CAMP"), .70, ("j41", "I'M OKAY")],
 	"x12": [("n81", "IT'S ME"), .55, ("n99", "EVERYTHING'S FINE"), .62, ("n83", "OPEN THE DOOR")], "x13": [("n99", "GOOD NIGHT EVERYBODY")],
-	"x14": [("n17", "OPEN THE DOOR"), .30, ("n17", "AND JUST STAND IN IT")], "x15": [("n81", "IT'S ME"), .50, ("n99", "I'M STILL TALKING")]}
+	"x14": [("n17", "OPEN THE DOOR"), .30, ("n17", "AND JUST STAND IN IT")], "x15": [("n81", "IT'S ME"), .50, ("n99", "I'M STILL TALKING")],
+	# chapter 7: the ring of helmets, and what it's saving from the living
+	"ring1": [("six2", "WHO'S GOT THE GOOD SPOON")], "ring2": [("six4", "I'VE GOT IT")], "ring3": [("six3", "IT'S YOUR MOVE DELACROIX")], "ring4": [("six4", "I'M IN THE HOLD IF ANYBODY WANTS ME")],
+	"ring5": [("six6", "IS ANYONE THERE")], "ring6": [("six5", "WE'RE ALL IN HERE")], "ring7": [("six5", "COME AND SIT DOWN")], "ring8": [("six1", "GOODNIGHT EVERYBODY")], "ring9": [("six2", "GOODNIGHT THEN")], "ring10": [("six1", "SOMEBODY SAY IT BACK")],
+	"ring11": [("six6", "WE CAN HEAR YOU BOTH SINGING")], "ring12": [("six3", "ALL'S WELL")],
+	"ring13": [GREAT], "ring14": [("e02", "I WANT IT ON THE RECORD")], "ring15": [("o10", "FIVE MORE MINUTES")], "ring16": [("u29", "WE HAVE A SPARE")], "ring17": [("q49", "I'M COMING UP")], "ring18": [("q65", "NIGHT")], "ring19": [("q41", "SAY SOMETHING")]}
 def copies():
 	done = {}
 	for x, bits in COPIES.items():
@@ -118,7 +123,7 @@ def copies():
 			if j is None: print("can't find", words, "in", i, got); break
 			nxt = al[j + len(words)][1] if j + len(words) < len(al) else 1e9; e = al[j + len(words) - 1][2]
 			out.append(cut(a, al[j][1], e, .02, min(.10, max(.02, nxt - e - .01))))
-		else: write(x, np.concatenate(out), {"mood": "cut"}, "copy"); print("cut", x)
+		else: w = ALL[x]["who"]; write(x, np.concatenate(out), {"mood": "cut"}, "tape" if w == "human" else w if w in CHAIN and x.startswith("ring") else "copy"); print("cut", x)
 if __name__ == "__main__":
 	mp = GAME + "/voice/mouths.json"; M = json.load(open(mp)) if ONLY and os.path.exists(mp) else {}; weak = []; pick = {}
 	for i, l in L.items():
@@ -143,7 +148,7 @@ if __name__ == "__main__":
 		if i == "y2" and al: j = next(n for n in range(len(al)) if al[n][0] == "ALL" and al[n + 1][0] == "SIX"); write("x3", cut(a, al[j][1], al[j + 1][2], .10, .12), {"mood": "cut"}, "copy")
 		if i == "g87" and al: write("x4", cut_up(a, al, rng), {"mood": "cut"}, "copy")
 		lead = LEAD.get(i, 0.0); pre = ding() if w == "ship" else np.zeros(int(lead * SR), np.float32); lead = len(pre) / SR; a = np.concatenate([pre, a * (.9 if w == "ship" else 1)]); al = [(q, s + lead, e + lead, [(c, z + lead) for c, z in ls]) for q, s, e, ls in al]
-		write(i, a, l, w); M[i] = mouth(al, len(a) / SR, l["mood"])
+		write(i, a, l, "tape" if w == "human" and l["ch"] == "tape" else w); M[i] = mouth(al, len(a) / SR, l["mood"])
 	copies()
 	json.dump({k: M[k] for k in L if k in M}, open(mp, "w"), indent=0, ensure_ascii=False)
 	json.dump(pick, open(os.path.join(TAKES, "picked.json"), "w"), indent=0)

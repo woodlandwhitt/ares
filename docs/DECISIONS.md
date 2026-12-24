@@ -74,3 +74,21 @@ One line for each judgment call, newest last.
 - **If Nibs came in, you're Nibs, who hasn't slept since March, and you fall asleep. If not, you're Buttons, and you can't.**
 - **Page 40's fourth word is "been".** It was folded up behind the loop to stop a rattle.
 - **Doing nothing gets the airlock opened after about two and a half minutes.** On Story it never does.
+- **The crew no longer move at twelve poses a second.** It was meant to look like the show's animation. On a phone it looked like stuttering.
+- **If anyone falls out of the world, it puts them back** where they last stood on something, with a blink. Nobody should ever see that happen.
+- **A chapter loads while the last one is finishing,** then the picture dissolves. No loading screen.
+- **Helmets touching carry a voice.** Chapter 6 proved the cabin isn't private, so chapter 7 starts with seven heads together and nothing on the air.
+- **Reg flies.** He's a vulture, there's air in the hall, and it's Mars gravity. It's the one stretch of the game where somebody's simply happy, and it comes just before the worst thing in it.
+- **The rocks are rocks.** Reg collects them because he's Reg. One of them is a bird.
+- **The first crew had a bird,** and somebody buried it properly.
+- **The Repeater put the six helmets in a ring so they could talk to one another.** It went through everything they ever said and found every question an answer, except one: Hale's "Somebody say it back."
+- **The distress call was cut from a happy message.** Lindqvist was talking to her children.
+- **It isn't cruel.** Six people stopped talking at once, and it came to find out why. It opened them up looking for where the voices were kept. Reg says so, calmly, and nothing is shown.
+- **It has laid six more places, and there are seven of them.** It has never noticed Gary, because by the time he's said anything, everybody's stopped listening.
+- **You choose what Reg tells Ares.** Everything, part of it, or "Rocks". It's saved, and it changes the talk round the hatch.
+- **Reg can be lost, and only by staying to say one more thing.** What he says is that it's the loneliest thing he ever saw.
+- **A wire can't be heard.** That's Zebra's idea, and it's why somebody has to walk it across.
+- **Gary's walk is about four minutes long and nobody chases him.** Hold GARY TIME and the world goes by five times faster. He doesn't.
+- **Gary can say goodnight back.** It's optional and nothing asks for it. Every horn in the tube repeats it, and then the suits stand still for eleven seconds, because for once nobody's waiting for an answer.
+- **Page 40's fifth word is "launched".** It's in the door of the ship on the far side.
+- **Three more of the first crew have voices now:** Marsh, Pruitt and Delacroix.
