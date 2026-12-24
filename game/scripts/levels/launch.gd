@@ -28,7 +28,6 @@ var _noise := FastNoiseLite.new()
 var _t := 0.0
 var _seen := {}
 var _loops := {}
-var _drag := 0.0
 var _leaf_snd := 0.0
 var _said_low := false
 
@@ -39,14 +38,12 @@ func _ready() -> void:
 	cabin = Cabin.new()
 	add_child(cabin)
 	binder = Binder.new()
-	player.cam.add_child(binder)
+	add_child(binder)
+	hud.holding = binder
 	_order()
 	hand = _hand("zebra")
 	player.cam.add_child(hand)
-	binder.hand = _hand("grip")
-	binder.add_child(binder.hand)
-	binder.hand.position = Vector3(-0.022, 0.115, 0.452)
-	binder.hand.visible = true
+	binder.hand_from(_hand("grip"))
 	hud.helmet = false
 	hud.display = 0.0
 	hud.touch.buttons.radio[3] = false
@@ -152,6 +149,9 @@ func _pad() -> void:
 	loop_("engine", "rumble", -26.0, "Ship")
 	hud.playing = true
 	binder.open_at(Binder.FORTY)
+	binder.held = false                      # the launch has hold of it
+	binder.zoom = 1.12
+	binder.at = Vector2(150, 0)
 	await wait(0.8)
 	crew.kepler.gaze = Vector3(0, 2.4, -1.2)
 	await say("e01")
@@ -196,6 +196,7 @@ func _climb() -> void:
 	Controls.buzz(400, 0.8)
 	# whatever you'd read, that's all you're going to
 	binder.want = 0.0
+	player.looking = true
 	Sfx.ui("page_1", -4.0)
 	if binder.read >= 0.99:
 		Game.progress.done.forty = true
@@ -394,6 +395,9 @@ func _float(k: String, at: Vector3, yaw: float) -> void:
 
 func _work() -> void:
 	binder.open_at(1)
+	binder.held = true
+	binder.slip = Vector2.ZERO
+	binder.home()
 	hud.touch.buttons.ability[3] = true
 	thrown = 0
 	_seen.work = true
@@ -402,12 +406,12 @@ func _work() -> void:
 		var n := i + 1
 		breakers.append(Thing.put(self, cabin.levers[i].global_position + Vector3(0.03, 0, 0), "Breaker %d" % n, _throw.bind(i), 1.25))
 	_tasks()
-	hud.tell("BINDER to look it up. Swipe to brush the leaves off the vent." if Controls.on_phone() else "F for the binder. Sweep the mouse to brush the leaves off the vent.", 9.0)
+	hud.tell("BINDER to look it up. Drag it out of your way, or pinch it smaller." if Controls.on_phone() else "F for the binder. Sweep the mouse to brush the leaves off the vent.", 9.0)
 
 func _tasks() -> void:
 	var c := cabin.leaves.clog()
 	var left := int(ceil(air * _air_secs()))
-	hud.list = [["AIR", "PLENTY, SOMEHOW" if _air_secs() > 9000.0 else "%d:%02d" % [left / 60, left % 60], false, air < 0.3], ["VENT", "%d%% BLOCKED" % int(round(c * 100.0)) if c > 0.2 else "CLEAR ENOUGH", c <= 0.2], ["BREAKERS", "%d OF %d" % [thrown, binder.order.size()], thrown >= binder.order.size()]]
+	hud.list = [["AIR", "PLENTY, SOMEHOW" if _air_secs() > 9000.0 else "%d:%02d" % [left / 60, left % 60], false, air < 0.3], ["VENT", "%d%% BLOCKED" % int(round(c * 100.0)) if c > 0.2 else "CLEAR ENOUGH", c <= 0.2], ["BREAKERS", ("%d OF %d" % [thrown, binder.order.size()]) if not _seen.has("order") else "   ".join(PackedStringArray(range(binder.order.size()).map(func(i): return "-" if i < thrown else str(binder.order[i])))), thrown >= binder.order.size()]]
 
 func _air_secs() -> float:
 	return [99999.0, 235.0, 150.0][int(Game.settings.difficulty)]
@@ -497,6 +501,7 @@ func _deep() -> void:
 	hud.action = ""
 	binder.want = 0.0
 	binder.up = 0.0
+	hud.holding = null
 	var s := cabin.space
 	_outside()
 	s.earth.scale = Vector3.ONE * 0.05
@@ -672,9 +677,9 @@ func _reading(dt: float) -> void:
 	if bot.has("steady"):
 		d = Vector2(-binder.slip.x, binder.slip.y) * minf(1.0, dt * float(bot.steady))
 	binder.slip += push * dt + Vector2(d.x, -d.y)
-	binder.slip = binder.slip.limit_length(0.17)
+	binder.slip = binder.slip.limit_length(0.12)
 	var off := binder.slip.length()
-	if hold and off < 0.052:
+	if hold and off < 0.046:
 		binder.read = minf(1.0, binder.read + dt / 29.0)
 	hud.ring = -1.0
 
@@ -702,8 +707,10 @@ func _mending(dt: float) -> void:
 func ability() -> void:
 	if stage == 4 and _seen.get("work", false):
 		binder.want = 0.0 if binder.want > 0.5 else 1.0
+		hud.touch.buttons.ability[0] = "PUT AWAY" if binder.want > 0.5 else "BINDER"
+		if binder.want > 0.5 and not _seen.has("order") and binder.at.length() > 200.0:
+			binder.home()
 		Sfx.ui("page_0", -12.0, 0.8)
-		_drag = 0.0
 
 func hint() -> void:
 	match stage:
@@ -720,14 +727,12 @@ func _hands(dt: float) -> void:
 		if is_instance_valid(hand):
 			hand.visible = false
 		return
-	# turning pages: the page takes the drag instead of your head
-	player.looking = binder.want < 0.5
-	if binder.want > 0.5:
-		_drag += Controls.look(dt).x + Controls.move().x * dt * 1.6
-		if absf(_drag) > 0.32:
-			binder.turn(1 if (_drag < 0.0) == Controls.on_phone() else -1)
-			_drag = 0.0
-	player.free = binder.want < 0.5
+	# you can float about with it open; fingers on the paper move the paper
+	binder.light = Color(0.95, 0.80, 0.74).lerp(Color.WHITE, cabin._power) * lerpf(0.94, 1.0, cabin._power)
+	binder.light.a = 1.0
+	if binder.want > 0.5 and binder.spread == Binder.VENT and binder.opened > 1.6 and not _seen.has("order") and int(Game.settings.difficulty) < 2:
+		_seen.order = true
+		hud.tell("Got it. The order's on your checklist now.", 3.5)
 	_press = maxf(0.0, _press - dt)
 	var rate := d / maxf(dt, 0.001)
 	_swept = _swept.lerp(rate, 1.0 - exp(-dt * 14.0))
@@ -736,7 +741,7 @@ func _hands(dt: float) -> void:
 	var near: bool = _seen.get("work", false) and e.distance_to(cabin.leaves.vent) < 1.5 and f.dot((cabin.leaves.vent - e).normalized()) > 0.84
 	var at_box := player.target != null
 	_leaf_snd = maxf(0.0, _leaf_snd - dt)
-	if _swept.length() > 1.15 and binder.want < 0.5:
+	if _swept.length() > 1.15:
 		var side := (-player.cam.global_basis.x * _swept.x + player.cam.global_basis.y * _swept.y).normalized()
 		var n := cabin.leaves.brush(e, f, side, clampf(_swept.length() * 0.38, 0.5, 1.6), dt)
 		_sweep = 0.35
@@ -746,7 +751,7 @@ func _hands(dt: float) -> void:
 				_leaf_snd = 0.22
 				Sfx.ui("leaves_%d" % (randi() % 3), -8.0, randf_range(0.9, 1.1))
 	_sweep = maxf(0.0, _sweep - dt)
-	var want := 0.0 if (near or at_box or _sweep > 0.0 or _press > 0.0) and binder.want < 0.5 else -0.46
+	var want := 0.0 if (near or at_box or _sweep > 0.0 or _press > 0.0) and (binder.want < 0.5 or binder.zoom < 0.8 or binder.at.length() > 260.0) else -0.46
 	_hand_y = lerpf(_hand_y, want, 1.0 - exp(-dt * 9.0))
 	hand.visible = _hand_y > -0.44
 	var poke := sin(clampf(_press / 0.34, 0.0, 1.0) * PI) * 0.09

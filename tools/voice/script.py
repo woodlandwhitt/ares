@@ -296,6 +296,83 @@ u88|reg|crew|calm|That door was welded to keep something in. And I looked for a 
 u89|ares|crew|patient|Reg. Buddy. It said please.
 u90|reg|crew|calm|Yes. How nice.
 u91|nibs|crew|afraid|Reg never says nice.
+# --- Chapter 4: Open on Arrival ---------------------------------------------------------------------
+g01|zebra|crew|flat|Day two. We're alive. I've written that down.
+g03|zebra|suit|flat|It's been asking all night. Every nineteen minutes. I timed it.
+g04|ares|crew|bright|Morning, everybody! Who slept?
+g05|buttons|crew|sleepy|Mm. Me.
+g06|nibs|crew|panic|I took the first watch! And the second watch! I took all the watches!
+g07|ares|crew|bright|One out of seven! That's a start.
+g08|zebra|crew|flat|Page thirty. When in doubt, count what you have. I'm in doubt.
+g09|kepler|crew|dreamy|The sky's a different pink today. I don't think anyone else has ever seen this one.
+g10|zebra|suit|flat|Air recycler. Page twenty-six. Three valves, three numbers.
+g11|zebra|suit|flat|Exact. I like exact.
+g12|zebra|suit|flat|That's over. Over isn't close. Start that one again.
+g13|ares|crew|bright|Hey, it's humming! Did I fix it?
+g14|zebra|crew|flat|No.
+g15|zebra|crew|flat|The cargo list says six crates. I count five.
+g16|buttons|crew|sleepy|There might be one under my stuff.
+g17|zebra|crew|flat|How long has it been under your stuff?
+g18|buttons|crew|sleepy|Since Earth. It was in the way.
+g19|zebra|suit|flat|Thirty-eight calls since sunset. It says please. It never says a name.
+g20|zebra|crew|flat|Open on arrival.
+g21|ares|crew|bright|Arrival! That's us! We did that!
+g22|nibs|crew|glad|Is it snacks? It might be snacks.
+g23|gary|crew|slow|Could be lunch.
+g24|zebra|crew|flat|It's got the Initiative's seal on it. We were supposed to read this yesterday.
+g30|zebra|crew|hushed|To the crew. If you are reading this, you have landed safely.
+g31|zebra|crew|hushed|This is not a goodwill mission. We are sorry we could not tell you.
+g32|zebra|crew|hushed|A ship called Providence came here before you. There were six people on it.
+g33|zebra|crew|hushed|They died violently. We don't know how. We don't know why.
+g34|zebra|crew|hushed|Then we received a distress call. Somebody is still alive. You are the rescue.
+g35|zebra|crew|hushed|We put your chance of success at under one percent.
+g36|zebra|crew|hushed|Our page forty is in here. The signed one. It says, considered to have. Then there's a stamp.
+g37|nibs|crew|hushed|We didn't volunteer.
+g38|kepler|crew|hushed|Everybody was clapping.
+g39|gary|crew|slow|They knew.
+g40|zebra|crew|hushed|They knew before we sat down.
+g41|buttons|crew|awake|It said open on arrival. I moved it.
+g42|zebra|crew|hushed|It wouldn't have changed anything, Buttons.
+g43|buttons|crew|awake|We'd have had a day.
+g44|ares|crew|quiet|Okay. I'm going to go check on... I'm just going to go check.
+g50|nibs|crew|hushed|I packed for everything that could go wrong. It already had.
+g51|nibs|crew|hushed|You take the tape. I don't want to be the one who has it.
+g52|kepler|crew|hushed|There's a photograph. Six people, smiling. Somebody told them the same thing.
+g53|kepler|crew|hushed|The one on the end is looking at the sky. I'd have done that.
+g54|reg|crew|calm|You'll want this for your binder. The last door was welded from our side. I did say so.
+g55|reg|crew|calm|I left something out last night. The last door was welded from our side. To keep something in.
+g56|zebra|crew|hushed|Thank you for telling me.
+g57|gary|crew|slow|You can sit.
+g58|gary|crew|slow|We're still here, though.
+g59|ares|crew|quiet|Under one percent. How far under?
+g60|zebra|crew|hushed|Point eight.
+g61|ares|crew|quiet|Point eight. Okay. Thanks for not rounding it.
+g62|zebra|crew|hushed|It doesn't say.
+g63|ares|crew|quiet|You always know the number, Zebra. It's okay.
+g64|ares|crew|quiet|I told everybody it was a win.
+g65|buttons|crew|awake|I wrote down everything it said last night. It never asked who we are.
+g70|zebra|suit|hushed|There isn't a page for this. So I'll write one.
+g71|zebra|suit|hushed|They told us we were first. There were six people before us.
+g72|zebra|suit|hushed|The call came from the radio room. The radio room was welded shut, with nobody in it.
+g73|zebra|crew|hushed|The last heartbeat was on day fifty-two.
+g74|zebra|crew|hushed|The distress call was sent on day sixty-three.
+g75|kepler|crew|hushed|That's eleven days.
+g76|reg|crew|calm|Nobody was alive to send it.
+g77|zebra|suit|hushed|Those can both be true.
+g78|zebra|suit|hushed|No. Two of these can't both be true. Look again.
+g79|zebra|crew|hushed|Then who's been talking to us all night?
+g80|ares|crew|quiet|Ask it something.
+g81|nibs|crew|afraid|Please don't ask it something.
+g82|zebra|open|flat|This is Zebra. Who am I speaking to?
+g83|ares|crew|afraid|I didn't say that.
+g84|zebra|crew|hushed|You did. Yesterday. When you called Mission Control.
+g85|zebra|open|flat|How many of you are there?
+g86|reg|crew|hushed|That's the tape. That's the woman on the tape.
+g87|zebra|open|flat|What do you want?
+g88|zebra|crew|hushed|That was me. That was just now.
+g89|buttons|crew|awake|It's practicing.
+g90|gary|crew|slow|It's off.
+g92|zebra|suit|hushed|No. Listen to the voice, not the words.
 y1|okafor|tape|tired|Day thirty-one. Marsh rigged the outer door so it takes three of us to open it. So that none of us can be talked into it.
 y2|okafor|tape|hushed|Day fifty-two. We're all in here. All six. So please, whatever it says, whoever it sounds like. We're in here.
 L1|crewman|tape|tired|Day forty. Somebody keeps leaving the channel open. Everyone says it isn't them. It's a small ship. It's one of us.
@@ -310,7 +387,9 @@ for l in S.strip().splitlines():
 	i, who, ch, mood, text = l.split("|", 4)
 	assert i not in out, i
 	out[i] = {"who": who, "name": NAMES[who], "ch": ch, "mood": mood, "text": text, "click": who not in ("human", "zebra_copy") and ch in ("crew", "open", "pa") and who != "ship"}
-out["x1"] = {"who": "ares_copy", "name": "ARES", "ch": "pa", "mood": "cut", "text": "We are... afraid.", "click": False, "cut_from": "m33"}
+# what the radio says back: pieces of lines the crew has already said, cut out of the recordings themselves
+for i, who, name, text, src in [("x1", "ares_copy", "ARES", "We are... afraid.", "m33"), ("x2", "ares_copy", "ARES", "This is Ares Actual.", "m33"), ("x3", "okafor_copy", "VOICE", "All six.", "y2"), ("x4", "zebra_copy", "ZEBRA", "What do you want?", "g87")]:
+	out[i] = {"who": who, "name": name, "ch": "pa", "mood": "cut", "text": text, "click": False, "cut_from": src}
 p = os.path.join(os.path.dirname(__file__), "../../game/data/lines.json")
 json.dump(out, open(p, "w"), indent=1, ensure_ascii=False)
 print(len(out), "lines")

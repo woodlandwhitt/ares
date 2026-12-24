@@ -2295,6 +2295,614 @@
   "text": "Reg never says nice.",
   "click": true
  },
+ "g01": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "flat",
+  "text": "Day two. We're alive. I've written that down.",
+  "click": true
+ },
+ "g03": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "suit",
+  "mood": "flat",
+  "text": "It's been asking all night. Every nineteen minutes. I timed it.",
+  "click": false
+ },
+ "g04": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "bright",
+  "text": "Morning, everybody! Who slept?",
+  "click": true
+ },
+ "g05": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "crew",
+  "mood": "sleepy",
+  "text": "Mm. Me.",
+  "click": true
+ },
+ "g06": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "panic",
+  "text": "I took the first watch! And the second watch! I took all the watches!",
+  "click": true
+ },
+ "g07": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "bright",
+  "text": "One out of seven! That's a start.",
+  "click": true
+ },
+ "g08": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "flat",
+  "text": "Page thirty. When in doubt, count what you have. I'm in doubt.",
+  "click": true
+ },
+ "g09": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "crew",
+  "mood": "dreamy",
+  "text": "The sky's a different pink today. I don't think anyone else has ever seen this one.",
+  "click": true
+ },
+ "g10": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "suit",
+  "mood": "flat",
+  "text": "Air recycler. Page twenty-six. Three valves, three numbers.",
+  "click": false
+ },
+ "g11": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "suit",
+  "mood": "flat",
+  "text": "Exact. I like exact.",
+  "click": false
+ },
+ "g12": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "suit",
+  "mood": "flat",
+  "text": "That's over. Over isn't close. Start that one again.",
+  "click": false
+ },
+ "g13": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "bright",
+  "text": "Hey, it's humming! Did I fix it?",
+  "click": true
+ },
+ "g14": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "flat",
+  "text": "No.",
+  "click": true
+ },
+ "g15": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "flat",
+  "text": "The cargo list says six crates. I count five.",
+  "click": true
+ },
+ "g16": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "crew",
+  "mood": "sleepy",
+  "text": "There might be one under my stuff.",
+  "click": true
+ },
+ "g17": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "flat",
+  "text": "How long has it been under your stuff?",
+  "click": true
+ },
+ "g18": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "crew",
+  "mood": "sleepy",
+  "text": "Since Earth. It was in the way.",
+  "click": true
+ },
+ "g19": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "suit",
+  "mood": "flat",
+  "text": "Thirty-eight calls since sunset. It says please. It never says a name.",
+  "click": false
+ },
+ "g20": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "flat",
+  "text": "Open on arrival.",
+  "click": true
+ },
+ "g21": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "bright",
+  "text": "Arrival! That's us! We did that!",
+  "click": true
+ },
+ "g22": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "glad",
+  "text": "Is it snacks? It might be snacks.",
+  "click": true
+ },
+ "g23": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "crew",
+  "mood": "slow",
+  "text": "Could be lunch.",
+  "click": true
+ },
+ "g24": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "flat",
+  "text": "It's got the Initiative's seal on it. We were supposed to read this yesterday.",
+  "click": true
+ },
+ "g30": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "hushed",
+  "text": "To the crew. If you are reading this, you have landed safely.",
+  "click": true
+ },
+ "g31": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "hushed",
+  "text": "This is not a goodwill mission. We are sorry we could not tell you.",
+  "click": true
+ },
+ "g32": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "hushed",
+  "text": "A ship called Providence came here before you. There were six people on it.",
+  "click": true
+ },
+ "g33": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "hushed",
+  "text": "They died violently. We don't know how. We don't know why.",
+  "click": true
+ },
+ "g34": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "hushed",
+  "text": "Then we received a distress call. Somebody is still alive. You are the rescue.",
+  "click": true
+ },
+ "g35": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "hushed",
+  "text": "We put your chance of success at under one percent.",
+  "click": true
+ },
+ "g36": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "hushed",
+  "text": "Our page forty is in here. The signed one. It says, considered to have. Then there's a stamp.",
+  "click": true
+ },
+ "g37": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "hushed",
+  "text": "We didn't volunteer.",
+  "click": true
+ },
+ "g38": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "crew",
+  "mood": "hushed",
+  "text": "Everybody was clapping.",
+  "click": true
+ },
+ "g39": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "crew",
+  "mood": "slow",
+  "text": "They knew.",
+  "click": true
+ },
+ "g40": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "hushed",
+  "text": "They knew before we sat down.",
+  "click": true
+ },
+ "g41": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "crew",
+  "mood": "awake",
+  "text": "It said open on arrival. I moved it.",
+  "click": true
+ },
+ "g42": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "hushed",
+  "text": "It wouldn't have changed anything, Buttons.",
+  "click": true
+ },
+ "g43": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "crew",
+  "mood": "awake",
+  "text": "We'd have had a day.",
+  "click": true
+ },
+ "g44": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "quiet",
+  "text": "Okay. I'm going to go check on... I'm just going to go check.",
+  "click": true
+ },
+ "g50": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "hushed",
+  "text": "I packed for everything that could go wrong. It already had.",
+  "click": true
+ },
+ "g51": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "hushed",
+  "text": "You take the tape. I don't want to be the one who has it.",
+  "click": true
+ },
+ "g52": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "crew",
+  "mood": "hushed",
+  "text": "There's a photograph. Six people, smiling. Somebody told them the same thing.",
+  "click": true
+ },
+ "g53": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "crew",
+  "mood": "hushed",
+  "text": "The one on the end is looking at the sky. I'd have done that.",
+  "click": true
+ },
+ "g54": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "crew",
+  "mood": "calm",
+  "text": "You'll want this for your binder. The last door was welded from our side. I did say so.",
+  "click": true
+ },
+ "g55": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "crew",
+  "mood": "calm",
+  "text": "I left something out last night. The last door was welded from our side. To keep something in.",
+  "click": true
+ },
+ "g56": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "hushed",
+  "text": "Thank you for telling me.",
+  "click": true
+ },
+ "g57": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "crew",
+  "mood": "slow",
+  "text": "You can sit.",
+  "click": true
+ },
+ "g58": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "crew",
+  "mood": "slow",
+  "text": "We're still here, though.",
+  "click": true
+ },
+ "g59": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "quiet",
+  "text": "Under one percent. How far under?",
+  "click": true
+ },
+ "g60": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "hushed",
+  "text": "Point eight.",
+  "click": true
+ },
+ "g61": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "quiet",
+  "text": "Point eight. Okay. Thanks for not rounding it.",
+  "click": true
+ },
+ "g62": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "hushed",
+  "text": "It doesn't say.",
+  "click": true
+ },
+ "g63": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "quiet",
+  "text": "You always know the number, Zebra. It's okay.",
+  "click": true
+ },
+ "g64": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "quiet",
+  "text": "I told everybody it was a win.",
+  "click": true
+ },
+ "g65": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "crew",
+  "mood": "awake",
+  "text": "I wrote down everything it said last night. It never asked who we are.",
+  "click": true
+ },
+ "g70": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "suit",
+  "mood": "hushed",
+  "text": "There isn't a page for this. So I'll write one.",
+  "click": false
+ },
+ "g71": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "suit",
+  "mood": "hushed",
+  "text": "They told us we were first. There were six people before us.",
+  "click": false
+ },
+ "g72": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "suit",
+  "mood": "hushed",
+  "text": "The call came from the radio room. The radio room was welded shut, with nobody in it.",
+  "click": false
+ },
+ "g73": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "hushed",
+  "text": "The last heartbeat was on day fifty-two.",
+  "click": true
+ },
+ "g74": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "hushed",
+  "text": "The distress call was sent on day sixty-three.",
+  "click": true
+ },
+ "g75": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "crew",
+  "mood": "hushed",
+  "text": "That's eleven days.",
+  "click": true
+ },
+ "g76": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "crew",
+  "mood": "calm",
+  "text": "Nobody was alive to send it.",
+  "click": true
+ },
+ "g77": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "suit",
+  "mood": "hushed",
+  "text": "Those can both be true.",
+  "click": false
+ },
+ "g78": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "suit",
+  "mood": "hushed",
+  "text": "No. Two of these can't both be true. Look again.",
+  "click": false
+ },
+ "g79": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "hushed",
+  "text": "Then who's been talking to us all night?",
+  "click": true
+ },
+ "g80": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "quiet",
+  "text": "Ask it something.",
+  "click": true
+ },
+ "g81": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "afraid",
+  "text": "Please don't ask it something.",
+  "click": true
+ },
+ "g82": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "open",
+  "mood": "flat",
+  "text": "This is Zebra. Who am I speaking to?",
+  "click": true
+ },
+ "g83": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "afraid",
+  "text": "I didn't say that.",
+  "click": true
+ },
+ "g84": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "hushed",
+  "text": "You did. Yesterday. When you called Mission Control.",
+  "click": true
+ },
+ "g85": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "open",
+  "mood": "flat",
+  "text": "How many of you are there?",
+  "click": true
+ },
+ "g86": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "crew",
+  "mood": "hushed",
+  "text": "That's the tape. That's the woman on the tape.",
+  "click": true
+ },
+ "g87": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "open",
+  "mood": "flat",
+  "text": "What do you want?",
+  "click": true
+ },
+ "g88": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "hushed",
+  "text": "That was me. That was just now.",
+  "click": true
+ },
+ "g89": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "crew",
+  "mood": "awake",
+  "text": "It's practicing.",
+  "click": true
+ },
+ "g90": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "crew",
+  "mood": "slow",
+  "text": "It's off.",
+  "click": true
+ },
+ "g92": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "suit",
+  "mood": "hushed",
+  "text": "No. Listen to the voice, not the words.",
+  "click": false
+ },
  "y1": {
   "who": "okafor",
   "name": "RECORDING",
@@ -2343,5 +2951,32 @@
   "text": "We are... afraid.",
   "click": false,
   "cut_from": "m33"
+ },
+ "x2": {
+  "who": "ares_copy",
+  "name": "ARES",
+  "ch": "pa",
+  "mood": "cut",
+  "text": "This is Ares Actual.",
+  "click": false,
+  "cut_from": "m33"
+ },
+ "x3": {
+  "who": "okafor_copy",
+  "name": "VOICE",
+  "ch": "pa",
+  "mood": "cut",
+  "text": "All six.",
+  "click": false,
+  "cut_from": "y2"
+ },
+ "x4": {
+  "who": "zebra_copy",
+  "name": "ZEBRA",
+  "ch": "pa",
+  "mood": "cut",
+  "text": "What do you want?",
+  "click": false,
+  "cut_from": "g87"
  }
 }

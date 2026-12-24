@@ -25,3 +25,7 @@ The show comes first. If the game contradicts this page, the game is wrong.
 - The first crew: Pruitt, Okafor, Marsh, Lindqvist, Hale, Delacroix. Fifty-two days in the quarters.
 - They stopped speaking, sealed themselves into three rooms, and sealed the radio into a fourth from the outside.
 - All six suits were hung up and locked in. The locks were broken from the inside.
+- The distress call was sent by hand from the *Providence* radio room on day 63. All six hearts had stopped on day 52, at 04:10.
+- The box marked OPEN ON ARRIVAL held a letter, the odds (0.8 percent), a photograph, the vital signs, the call, and the signed page 40.
+- The call repeats every nineteen minutes, all night. It says please. It never says a name.
+- The mast was switched off. They heard "Don't go" anyway.

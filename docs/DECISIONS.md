@@ -34,3 +34,16 @@ One line for each judgment call, newest last.
 - **The radio room was welded from the outside.** The other three were welded from the inside.
 - **You choose whether Reg tells them.** It's saved, and chapter 7 will ask again.
 - **No bodies, and nobody jokes about them.** The jokes are about the kettle.
+- **The binder left the 3D world.** On a real phone its text couldn't all be read, and it couldn't be moved. Now it's drawn flat at the screen's own sharpness, and it's dragged and pinched like paper. The hand still holds it.
+- **The checklist remembers the breaker order once you've read it,** except on Page 40 difficulty.
+- **New voices, designed from descriptions.** Kokoro blends were clear but all sounded like the same calm reader. VoxCPM2 can be told who somebody is and how to say a line. The chosen voices are kept in `tools/voice/voices/` so nobody changes between chapters.
+- **Zebra and Kepler sit between a high voice and a low one,** and Nibs is too small to tell, because the show hasn't said.
+- **Takes were picked by measurement.** Right words, right speaker, right pitch and pace for the mood. Ian's ears outrank all of it: an actor's recording with the same file name replaces any line.
+- **Chapter 4 stops joking when the box opens,** and stays stopped, as the brief asks. The last joke is Gary's.
+- **Reg's line depends on chapter 3.** If you had him tell everyone about the weld, he's a little short with you. If you didn't, he owns up.
+- **You choose what to tell Ares about the odds.** It's saved.
+- **Everyone sits with Gary for six seconds before working anything out.** Nothing happens in them. That's what they're for.
+- **The three contradictions:** they weren't first, nobody was in the radio room, and the call came eleven days after the last heartbeat. Any pair that proves it counts.
+- **Checking a voice means finding where it heard that.** Everything the radio says back is cut from a recording the crew already made. The last answer is Zebra's own question.
+- **Page 40's second word is "have".** It's on the signed copy in the box, with the rest blacked out.
+- **The signed vital signs name the first crew,** the same six as chapter 3.

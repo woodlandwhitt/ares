@@ -31,7 +31,8 @@ NASA and USGS don't endorse this game.
 
 ## Voices
 
-- **Kokoro-82M v1.0** by hexgrad, Apache Licence 2.0, run from the ONNX files in the `kokoro-onnx` project (thewh1teagle, MIT), with pronunciation from **Misaki** (hexgrad, Apache Licence 2.0). They are synthetic; each character is a blend of its own. No real person's voice was copied.
+- **VoxCPM2** by OpenBMB, Apache Licence 2.0. Every voice was invented from a written description of the character, then directed line by line. They are synthetic. No real person's voice was copied.
+- The best take of each line was picked by measurement: words checked with **Whisper** (OpenAI, MIT) through **faster-whisper** (SYSTRAN, MIT), the speaker with **ECAPA-TDNN** (SpeechBrain, Apache Licence 2.0), pitch with **Praat** through **parselmouth** (GPL, used as a tool and not shipped), and lip-sync timing with **wav2vec 2.0** (Meta, MIT) in torchaudio.
 
 ## Type, SIL Open Font Licence 1.1
 
@@ -39,4 +40,4 @@ NASA and USGS don't endorse this game.
 
 ## Made for this game
 
-The seven crew, their suits and hands, the spokesperson, the press, the press room, the cabin and its binder, the crew quarters, what the dust remembers, the first crew's suits, the capsule, the *Providence* inside and out, the terrain, the script, every sound effect and all of the music. The tools that make them are in `tools/`.
+The seven crew, their suits and hands, the spokesperson, the press, the press room, the cabin and its binder, the crew quarters, what the dust remembers, the first crew's suits, the camp, its shelter and the box, the capsule, the *Providence* inside and out, the terrain, the script, every sound effect and all of the music. The tools that make them are in `tools/`.

@@ -80,9 +80,27 @@ func _launch() -> void:
 	L.ability()
 	for i in 3:
 		L.binder.turn(1)
-		await get_tree().create_timer(0.5).timeout
+		await until(func(): return L.binder._turn <= 0.0, 3.0, "a page turns")
 	check(L.binder.spread == Binder.VENT, "page 22")
-	await until(func(): return not L.player.free, 2.0, "hands full")
+	# all of it's readable, and it moves out of the way
+	await until(func(): return L.binder.up > 0.95 and L.binder.opened > 1.8, 6.0, "read")
+	check(L._seen.has("order") == (int(Game.settings.difficulty) < 2), "the order's on the checklist, unless this is Page 40")
+	var size_: Vector2 = get_viewport().get_visible_rect().size
+	check(L.binder.sheet.scale.x * L.binder.W < size_.x and L.binder.sheet.scale.y * L.binder.H < size_.y, "both pages fit the screen")
+	check(L.player.free, "and you can float about while it's open")
+	var q := InputEventScreenTouch.new()
+	q.position = size_ * 0.5
+	q.pressed = true
+	check(L.binder.touch(q), "a finger takes hold of it")
+	var g := InputEventScreenDrag.new()
+	g.position = size_ * 0.5 + Vector2(-320, 60)
+	g.relative = Vector2(-320, 60)
+	L.binder.touch(g)
+	q = q.duplicate()
+	q.pressed = false
+	q.position = g.position
+	L.binder.touch(q)
+	check(L.binder.at.x < -250.0 and L.binder.spread == Binder.VENT, "dragged aside, still on page 22")
 	L.ability()
 	await get_tree().create_timer(0.3).timeout
 	# a wrong one first

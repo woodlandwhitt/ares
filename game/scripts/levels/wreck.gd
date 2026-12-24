@@ -991,6 +991,7 @@ func _tell(v: int) -> void:
 	Game.fade(1.0, 0.0)
 	Game.progress.done.wreck = true
 	Game.progress.done.erase("rooms")
+	Game.progress.chapter = "arrival"
 	Game.progress.checkpoint = 0
 	Game.save()
 	if Game.testing:
@@ -1001,7 +1002,7 @@ func _tell(v: int) -> void:
 	await wait(2.0)
 	Game.fade(0.0, 0.0)
 	await hud.title("...ALL PERSONNEL ARE CONSIDERED", "TO", 4.6)
-	Game.go("res://scenes/title.tscn", 0, 0.0)
+	Game.go("res://scenes/arrival.tscn", 0, 0.0)
 
 # ---- every frame ------------------------------------------------------------------------------------------------------
 

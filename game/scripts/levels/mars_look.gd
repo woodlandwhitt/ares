@@ -156,6 +156,25 @@ func set_dusk(v: float) -> void:
 	env.fog_sun_scatter = lerpf(0.10, 0.13, dusk)
 	env.fog_density = lerpf(0.0011, 0.0019, dusk)
 
+## Early. The sun's low over the other side, and it's blue around it. Then dust comes: 0 is a clear morning, 1 is none at all.
+func set_morning(hour: float, haze := 0.0) -> void:
+	dusk = 0.0
+	var el := deg_to_rad(lerpf(11.0, 24.0, hour))
+	var az := deg_to_rad(lerpf(52.0, 74.0, hour))
+	var d := Vector3(sin(az) * cos(el), sin(el), -cos(az) * cos(el))
+	sun.look_at_from_position(d * 10.0, Vector3.ZERO)
+	sky.set_shader_parameter("sun", d)
+	sky.set_shader_parameter("dusk", lerpf(0.52, 0.30, hour) + haze * 0.1)
+	sun.light_color = Color(1.0, 0.88, 0.76).lerp(Color(1.0, 0.74, 0.55), haze)
+	sun.light_energy = lerpf(2.5, 0.55, haze)
+	sun.shadow_opacity = lerpf(1.0, 0.35, haze)
+	env.ambient_light_energy = lerpf(1.15, 1.25, haze)
+	env.fog_light_color = Color(0.55, 0.36, 0.25).lerp(Color(0.40, 0.25, 0.155), haze)
+	env.fog_sun_scatter = lerpf(0.16, 0.05, haze)
+	env.fog_density = lerpf(0.0020, 0.030, haze * haze)
+	env.fog_sky_affect = haze * 0.96
+	env.adjustment_saturation = lerpf(1.0, 0.72, haze)
+
 ## After the sun's gone: starlight, and whatever you brought.
 func set_night() -> void:
 	set_dusk(1.0)

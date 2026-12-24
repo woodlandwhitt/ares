@@ -55,6 +55,10 @@ func _input(e: InputEvent) -> void:
 				get_viewport().set_input_as_handled()
 				return
 			var a := _hit(e.position)
+			if a == "" and hud.holding and hud.holding.touch(e):
+				_fingers[e.index] = "held"
+				get_viewport().set_input_as_handled()
+				return
 			if a != "":
 				_fingers[e.index] = a
 				Controls.press(a)
@@ -67,6 +71,10 @@ func _input(e: InputEvent) -> void:
 				_look = e.index
 		else:
 			_down.erase(e.index)
+			if _fingers.get(e.index, "") == "held":
+				if hud.holding:
+					hud.holding.touch(e)
+				_fingers.erase(e.index)
 			if _fingers.has(e.index):
 				Controls.release(_fingers[e.index])
 				_fingers.erase(e.index)
@@ -77,7 +85,10 @@ func _input(e: InputEvent) -> void:
 				_look = -1
 		get_viewport().set_input_as_handled()
 	elif e is InputEventScreenDrag:
-		if e.index == _stick:
+		if _fingers.get(e.index, "") == "held":
+			if hud.holding:
+				hud.holding.touch(e)
+		elif e.index == _stick:
 			_pos = e.position
 			var v := _pos - _origin
 			if v.length() > STICK:

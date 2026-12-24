@@ -23,6 +23,7 @@ var note_t := 0.0
 var lids := 0.0                           # 1 = eyes shut
 var helmet := true                        # false: no rim, no glass, just eyes
 var list: Array = []                      # [[label, value, done], ...]: a checklist, for the crew who keep one
+var holding: Object                       # something in your hands that takes fingers before anything else does
 var action := ""                          # what the USE button does when there's nothing to use
 var warnings: Array = []                  # Nibs: [[text, seconds a blink takes, or 0 for the real one], ...]
 var vitals: Array = []                    # Reg: [[Node3D or place, name, beats a minute, how high], ...]
@@ -129,6 +130,9 @@ func _process(dt: float) -> void:
 		touch.buttons.use[0] = action if action != "" and player.target == null else "USE"
 		touch.buttons.use[3] = (player.target != null or action != "") and choices.is_empty()
 		prompt = player.target.label if player.target else ""
+		if holding and is_instance_valid(holding):
+			var open: bool = holding.want > 0.5 and holding.held
+			touch.buttons.ability[1] = Vector2(0.925, 0.30) if open else Vector2(0.815, 0.90)
 	m.set_shader_parameter("lids", lids)
 	_cloth.visible = chute > 0.01
 	(_cloth.material as ShaderMaterial).set_shader_parameter("amount", chute)
@@ -142,6 +146,14 @@ func _text(f: Font, p: Vector2, s: String, size: int, c: Color, center := false,
 	if outline > 0:
 		draw_.draw_string_outline(f, p, s, HORIZONTAL_ALIGNMENT_LEFT, -1, size, outline, Color(0, 0, 0, c.a * 0.75))
 	draw_.draw_string(f, p, s, HORIZONTAL_ALIGNMENT_LEFT, -1, size, c)
+
+## There's a page in front of you.
+func reading() -> bool:
+	return holding != null and is_instance_valid(holding) and holding.up > 0.5
+
+func _plate(f: Font, p: Vector2, s: String, size: int, a: float) -> void:
+	var w := f.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
+	draw_.draw_rect(Rect2(p.x - w * 0.5 - 18, p.y - size - 2, w + 36, size + 14), Color(Game.INK, 0.86 * a))
 
 func _paint() -> void:
 	var s := draw_.size
@@ -158,7 +170,7 @@ func _paint() -> void:
 	if display > 0.01 and playing and helmet and not claims.is_empty():
 		var g := Color(Color("ffc46b"), 0.78 * display)
 		var x := s.x * 0.055
-		var y := s.y * 0.105
+		var y := s.y * 0.105 + (list.size() * 24.0 + 12.0 if not list.is_empty() else 0.0)       # under the checklist, if there's one
 		var i := 0
 		for k in claims:
 			var a := 0.0
@@ -172,7 +184,7 @@ func _paint() -> void:
 		draw_.draw_colored_polygon(PackedVector2Array([p, p + Vector2(13, 5), p + Vector2(0, 10)]), g)
 		draw_.draw_line(p + Vector2(-1, -2), p + Vector2(-1, 24), g, 1.5)
 	# the middle of the view
-	if playing and choices.is_empty():
+	if playing and choices.is_empty() and not (reading() and holding.covers(s * 0.5)):
 		var c := s * 0.5
 		if prompt != "":
 			draw_.draw_circle(c, 9.0, Color(Game.CREAM, 0.9), false, 2.0, true)
@@ -210,11 +222,15 @@ func _paint() -> void:
 	# what's being said
 	if bool(Game.settings.subtitles):
 		var ts := float(Game.settings.text_size)
-		var y := s.y * 0.86
+		var y := s.y * (0.985 if reading() else 0.86)
 		for i in range(subs.size() - 1, -1, -1):
 			y = _line(subs[i], y, ts, s, bold, text, mono)
 	if note_t > 0.0:
-		_text(text, Vector2(s.x * 0.5, s.y * 0.2), note, 22, Color(Game.CREAM, clampf(note_t, 0, 1)), true, 6)
+		var ny := s.y * 0.2
+		if reading():
+			ny = 30.0
+			_plate(text, Vector2(s.x * 0.5, ny), note, 22, clampf(note_t, 0, 1))
+		_text(text, Vector2(s.x * 0.5, ny), note, 22, Color(Game.CREAM, clampf(note_t, 0, 1)), true, 6)
 	if bool(Game.settings.show_fps):
 		_text(mono, Vector2(10, s.y - 10), "%d fps  %d draws  %dk tris" % [Engine.get_frames_per_second(), int(RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME)), int(RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME) / 1000.0)], 14, Game.GREEN)
 
@@ -234,6 +250,12 @@ func _line(l: Dictionary, y: float, ts: float, s: Vector2, bold: Font, text: Fon
 	lines.append(cur)
 	var h := lines.size() * fs * 1.24
 	var top := y - h
+	if reading():
+		# over paper, words need something dark behind them
+		var pw := 0.0
+		for q in lines:
+			pw = maxf(pw, text.get_string_size(q, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x)
+		draw_.draw_rect(Rect2(s.x * 0.5 - pw * 0.5 - 18, top - 22 * ts, pw + 36, h + 28 * ts), Color(Game.INK, 0.86 * a))
 	for i in lines.size():
 		_text(text, Vector2(s.x * 0.5, top + (i + 0.8) * fs * 1.24), lines[i], fs, Color(1, 0.98, 0.94, a), true, 7)
 	var nm: String = l.name
