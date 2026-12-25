@@ -6,7 +6,9 @@ import perform as P
 CARRY = {"u66": "Theirs has one more word than ours, and I can read it from here.", "q17": "Look at that! I'm doing it!", "m13": "My seat is on fire, and that's fine.", "q14": "Now, what's this one doing here?",
 	"e10": "Are we making it now? All right.", "e34": "Thank you. The following item is now on.", "e42": "Hello? Can you hear us?", "j25": "Kepler, slow down.", "j64": "It says never?", "j66": "They stopped?", "j69": "I won't say anything else.",
 	"j41": "You don't need to worry about me.", "u86": "Would you look at that.", "u05": "The half is there for a reason.", "j20": "You like sunsets, Gary?", "n16": "Don't put it away, Zebra.", "o08": "Is this one on?", "g05": "Somebody slept. Who slept?",
-	"u44": "Three, two, one!", "s03": "Please stand by.", "v05": "You asked if it was a good one.", "v14": "That's a kind thing to say.", "v02": "I can see that you did."}
+	"u44": "Three, two, one!", "s03": "Please stand by.", "v05": "You asked if it was a good one.", "v14": "That's a kind thing to say.", "v02": "I can see that you did.",
+	"a81": "You heard that? Well, it's true.", "a85": "You're frightened? All right.", "a66": "Wait a minute. Listen.", "a67": "Something clicked?", "a89": "Number twenty?", "d61": "Am I still here?", "d63": "The good spoon?", "d67": "May you sit down?", "d60": "Well, hello there.", "a59": "You wrote it down.", "a72": "I know that thumb.",
+	"d75": "Did you hear that?", "a24": "It's going up.", "a46": "Hold on. Listen.", "a31": "Somebody's here.", "a15": "That's not nerves, Reg."}
 if __name__ == "__main__":
 	import engine as E
 	path, out = sys.argv[1:3]; arg = lambda n, d: sys.argv[sys.argv.index(n) + 1] if n in sys.argv else d; N, first = int(arg("--takes", 6)), int(arg("--from", 60)); tmp = out + "/carry"; os.makedirs(tmp, exist_ok=True)

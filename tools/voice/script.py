@@ -626,6 +626,177 @@ v29|reg|room|quiet|And a bird. A small one. They'd brought it all this way with 
 v30|kepler|room|quiet|Did it have a name?
 v31|reg|room|quiet|I expect so. Somebody always names the bird.
 v32|reg|room|calm|And I've a feeling I walked straight past somebody in there.
+# --- Chapter 8: Ares Actual ---------------------------------------------------------------------------
+a01|gary|room|slow|There's a light on.
+a02|ares|room|glad|He says there's a light on! The ship's got a light on!
+a03|zebra|room|flat|Page one hundred and eighty-eight. Leaving. It's the last page. It wants power, a crew, and one voice on the radio.
+a04|ares|room|bright|Power! Crew! Voice! Those are all things we've got!
+a05|reg|room|calm|The power goes to the horns, Commander. All of it. It has for thirty years.
+a06|zebra|room|flat|The power goes to the horns. All of it. It has for thirty years.
+a07|nibs|room|panic|And the suits are in the tunnel! All of them! And the tunnel comes out right by the ship!
+a08|buttons|room|awake|And the suits are in the tunnel. And the tunnel comes out right by the ship.
+a09|zebra|room|flat|They walk to whoever's talking. So we go round the outside, and we don't say a word. And somebody stays here, and talks.
+a10|buttons|room|awake|That isn't a voice on the radio. That's bait.
+a11|ares|room|brave|Well. I've got a big voice.
+a12|zebra|room|quiet|You'd have to keep going till we're all aboard. You couldn't stop.
+a13|ares|room|bright|Zebra. Buddy. When have I ever stopped?
+a14|reg|room|calm|Your heart's going like a train, Commander.
+a15|ares|room|bright|It's excited!
+a16|nibs|room|quiet|You'll come straight after us. Say you'll come straight after us.
+a17|ares|room|patient|Straight after. You won't even have time to miss me.
+a18|kepler|room|dreamy|We'll save you the window.
+a19|ares|room|brave|Thumbs up, everybody.
+a20|ares|suit|quiet|Okay. Big room. Nobody in it.
+a21|ares|suit|quiet|Power first. One thing at a time. That's what people say.
+a22|gary|room|slow|Needle's on nothing.
+a23|gary|room|slow|It's up a bit.
+a24|gary|room|slow|Bit more.
+a25|gary|room|slow|There it goes. It's humming.
+a26|ares|suit|hushed|This one says horns. That's all of them. That's everybody's voices.
+a27|gary|room|slow|They've stopped walking. All of them. They're just standing there.
+a28|ares|suit|hushed|It's so quiet. I bet it hasn't been this quiet in thirty years.
+a29|gary|room|slow|I think it's waiting for somebody to say something.
+a30|ares|suit|brave|Okay. That's my cue.
+b01|ares|open|shout|Ladies and gentlemen! Boys and girls! Suits of all ages!
+b02|ares|open|bright|Welcome to the ballpark! It's a beautiful morning here on Mars!
+b03|ares|open|bright|We've got a terrific crowd in today! There are six of you!
+b04|ares|open|bright|Come on up! Don't be shy! There's plenty of room up here!
+b05|ares|open|bright|There's one! Hello! Great climbing! Look at those hands!
+b06|ares|open|bright|Who's come a long way today? Everybody! Everybody's come a long way!
+b07|ares|open|bright|This is the part where I dance. I'm not going to dance. You'll have to picture it.
+b08|ares|open|bright|I do eleven minutes before the game, and three at the stretch. So that's it. That's the whole act.
+b09|ares|open|quiet|Okay. I'm out of material. Don't go anywhere.
+b10|ares|open|quiet|I never talked at work. Fourteen seasons. You don't, in the suit. I just waved.
+b11|ares|open|quiet|We were terrible. We never won anything. I was the best thing about us, and I was a lion in a lion suit.
+b12|ares|open|quiet|There was a kid in section nine who cried every time I came near. He came back every summer. He'd stand a little bit closer.
+b13|ares|open|quiet|Last season, he shook my hand. It took him fourteen years. He said, I'm not scared of you any more.
+b14|ares|open|quiet|I wanted to say, how did you do that? But you don't talk, in the suit.
+b15|ares|open|quiet|Then they asked me if I'd like to go to space. There wasn't a test. There was a photograph.
+b16|ares|open|quiet|My crew think I know what I'm doing. I've never said so. I just say everything's great, and I say it loudly.
+b17|ares|open|quiet|There's something I ought to tell them. I keep nearly doing it.
+b18|ares|open|quiet|Anyway. You've been a terrific crowd.
+a31|gary|room|slow|That's Zebra.
+a32|gary|room|slow|That's Kepler. Mind the door. That was Kepler.
+a33|gary|room|slow|That's Reg. He's brought the rocks.
+a34|gary|room|slow|That's Buttons. Somebody's carrying Buttons.
+a35|gary|room|slow|That's Nibs. Nibs ran.
+a36|gary|room|slow|That's everybody. Except you.
+a37|ares|suit|whisper|Excuse me. Sorry. Lovely crowd. Excuse me.
+a38|ares|suit|hushed|Down the ladder. Don't say anything. You can do that. You did it for fourteen seasons.
+a40|ares|suit|hushed|Follow the wire. Gary walked this. The whole way, with nobody talking.
+a42|ares|open|glad|Mission Control? Is that you? This is Ares Actual! We're alive!
+a43|ares|open|bright|Can you send somebody? Can you send anybody?
+a44|ares|open|quiet|Who am I talking to?
+a45|ares|open|quiet|What happened to the first crew?
+a46|ares|suit|hushed|It didn't click.
+a47|ares|suit|hushed|That's not them. That's just what they sound like.
+a50|ares|suit|quiet|There she is. And the light's on.
+a51|nibs|room|panic|Don't open it! Don't open it! There's two of him!
+a52|buttons|room|awake|Don't open it. There's two of him.
+a53|ares|crew|bright|It's me! It's Ares! Open up, everybody!
+a54|ares|crew|bright|Everything's fine! It's great out here!
+a55|ares|crew|bright|Ask me something! Anything! Ask me something only I'd know!
+a56|zebra|room|flat|It's heard everything we ever said. There isn't a question.
+a57|buttons|room|awake|One of them's Ares. The other one's just what Ares sounds like.
+a58|zebra|room|flat|Ours is never frightened. That's how you tell. If he says he's frightened, it isn't him. I wrote it down.
+a59|ares|suit|quiet|Oh, Zebra.
+a60|ares|crew|quiet|Okay. Here's something it's never heard.
+a61|ares|crew|afraid|I'm afraid. I'm really afraid. I've been afraid since they shut the door on the launch pad.
+a62|ares|crew|quiet|I was afraid at the ballpark. That's why I liked the suit. It's already got a smile on it.
+a63|ares|crew|quiet|We crashed, and you all looked at me, and I didn't know what to say. So I said it was a win.
+a64|ares|crew|afraid|I don't know if this ship works. I don't know what I'm doing. I never have. I'd just like to come in.
+a65|zebra|room|quiet|He never says that. That's the one thing he never says.
+a66|buttons|room|awake|It clicked.
+a67|zebra|room|quiet|What did?
+a68|buttons|room|awake|At the end. The other one doesn't click.
+a69|nibs|room|hushed|What if it's learned how to click?
+a70|zebra|room|quiet|Open the shutter. And nobody say anything.
+a71|zebra|room|quiet|Nobody's talking. They can't move when nobody's talking.
+a72|gary|room|slow|That's him.
+a73|zebra|room|sharp|Open the door. Open the door!
+a80|buttons|room|awake|You said you were frightened.
+a81|ares|room|quiet|I am.
+a82|nibs|room|quiet|Me too. All the time.
+a83|kepler|room|dreamy|I'm a bit frightened. It's still very pretty, though.
+a84|reg|room|calm|I'm not, as a rule. But I'd like to be included.
+a85|gary|room|slow|Same.
+a86|zebra|room|quiet|There's nothing in the binder about being frightened. I looked. I thought it was only me.
+a87|ares|room|quiet|So that's everybody. Well. That's a win.
+a88|nibs|room|hushed|That was number twenty.
+a89|ares|room|quiet|What was?
+a90|nibs|room|quiet|On my list. Ares finds out he's frightened. I said you'd be better. You're better.
+a91|nibs|room|panic|There are six seats! There are six seats, and there's seven of us!
+a92|gary|room|slow|I can stand.
+a93|zebra|room|flat|Gary. You're the pilot.
+a94|gary|room|slow|I'll stand at the front.
+a95|zebra|room|quiet|There are six seats. So that's enough. I wish it wasn't.
+a96|zebra|room|flat|There's a plate on the wall. It's page forty. The whole thing. Somebody had it engraved.
+a97|zebra|room|quiet|In the event of mission failure, all personnel are considered to have never been launched.
+a98|gary|room|slow|I remember being launched.
+a99|buttons|room|sleepy|I slept through it. But I was there.
+a100|ares|room|quiet|Zebra? Did you just tear a page out?
+a101|zebra|room|flat|It's a hundred and eighty-seven pages now. It reads better.
+d01|spokes|open|smooth|Ares Actual, this is Mission Control. How wonderful to hear your voice.
+d02|buttons|room|awake|That clicked. That's really them.
+d03|spokes|open|smooth|We've been listening since the launch pad. The public has been so moved.
+d04|spokes|open|smooth|We understand that you're coming home. Nobody has before. We've had to make a form.
+d05|spokes|open|smooth|There's just one thing. Please leave your line open, the whole way back.
+d06|spokes|open|smooth|There is no risk. There is a form, and the form says there is no risk.
+d07|spokes|open|smooth|Next question.
+d08|spokes|open|smooth|Wonderful. Wonderful.
+d09|spokes|open|smooth|Is there anything you'd like to say to the people of Earth?
+d10|ares|room|hushed|That's what the other one said. That's word for word what the other one said.
+d11|reg|room|calm|I'd rather hoped it was the other one.
+d12|gary|room|slow|I liked the other one better.
+d13|ares|open|quiet|What happened to the first crew?
+d14|ares|open|quiet|Did you know? When you shut the door, did you know?
+d15|ares|open|quiet|There's something here, and it listens. What if it follows us home?
+d16|spokes|open|smooth|We felt you'd want to find that out together.
+d20|zebra|room|flat|There's a switch for the line. Open, or shut. If it's open, that thing hears us go. And it hears where.
+d22|kepler|room|dreamy|We could stay. There's air in the big hall. You could grow things.
+d23|buttons|room|sleepy|Or we could stay. There's air in the big hall. I've got leaves.
+d24|nibs|room|hushed|Or we could go, and shut it, and not say a word the whole way. I could do that. I did it for two minutes once.
+d25|zebra|room|quiet|Or we could go, and shut it. Not a word, the whole way. And nobody would know we were coming.
+d26|gary|room|slow|It only wanted somebody to talk to.
+d27|ares|room|quiet|It's my call, isn't it?
+d28|zebra|room|quiet|You're Ares Actual.
+d29|ares|room|brave|Okay. Okay. I'm Ares Actual.
+d30|nibs|room|panic|Where's Gary? He was standing at the front! He was right there!
+d31|reg|room|calm|He went back down. He said it was rude to leave without saying goodnight.
+d40|spokes|open|smooth|Ares Actual, if you close that line, we won't be able to hear you come home.
+d41|ares|room|quiet|Nobody goes. And nobody calls. We turn it all off.
+d43|spokes|room|smooth|They never left us. That's the official position.
+d44|nibs|room|quiet|This is the good kind of quiet.
+d45|buttons|room|sleepy|This is the good kind of quiet.
+d46|ares|room|quiet|So what do we do now?
+d47|gary|room|slow|You're doing it.
+d50|ares|open|brave|Mission Control, this is Ares Actual. We are go for launch.
+d51|nibs|room|glad|We're doing it! We're going home! We're really going home!
+d52|buttons|room|sleepy|Mm. We're going home.
+d53|ares|room|quiet|I didn't say that.
+d54|spokes|room|smooth|So we asked ourselves, what says hope more than seven more remarkable animals?
+d55|reporter|room|sharp|Is it true that the last crew only ever says things they've said before?
+d60|gary|crew|slow|Evening.
+d61|gary|crew|slow|Yep.
+d62|gary|crew|slow|Don't mind if I do.
+d63|gary|crew|slow|This one?
+d64|gary|crew|slow|Nope. You've got to ask.
+d65|gary|crew|slow|No. You say, may I.
+d66|gary|crew|slow|There you go. May you what?
+d67|gary|crew|slow|Sure.
+d68|gary|crew|slow|That's all it is.
+d69|ares|crew|hushed|Gary? Are you okay?
+d70|gary|crew|slow|We're just talking.
+d71|zebra|crew|quiet|It asked. It's never asked.
+d72|nibs|crew|hushed|There isn't a page for this.
+d73|zebra|crew|quiet|So I'll write one.
+d74|gary|crew|slow|We've got to go now. Goodnight.
+d75|buttons|crew|awake|It clicked.
+tp1|delacroix|tape|bright|Delacroix, in the hold. The bird's learned my name. It says it all night long. Marsh says the bird's been asleep since Tuesday.
+tp2|pruitt|tape|calm|This is Pruitt. I've put the horns on a lever of their own. They're for music, Friday nights. I'd like it written down that they were for music.
+tp3|marsh|tape|bright|Marsh here. Somebody asked me for the soup recipe last night, over the radio. I said, who's this? And it said, who's this?
+tp4|okafor|tape|tired|We could go. There are six seats, and it's ready. But it would hear us leave. And then it would know where we live.
+tp5|crewman|tape|tired|This is Hale. If you're real, take the ship. It's a good ship. Somebody ought to go home in it.
 # --- Chapter 7: Interesting Bones -----------------------------------------------------------------------
 q01|ares|room|hushed|Okay. Helmets together, everybody. If they're touching, we can talk, and none of it goes on the air.
 q02|zebra|room|flat|Page sixty-one. It's filed under dancing.
@@ -719,7 +890,7 @@ L3|crewman|tape|hushed|Day forty-six. We've stopped using the radio. We've stopp
 """
 NAMES = {"ares": "ARES", "zebra": "ZEBRA", "nibs": "NIBS", "kepler": "KEPLER", "reg": "REG", "buttons": "BUTTONS", "gary": "GARY",
 	"human": "VOICE", "ship": "SHIP", "zebra_copy": "ZEBRA", "crewman": "RECORDING", "okafor": "RECORDING", "marsh": "RECORDING", "pruitt": "RECORDING", "delacroix": "RECORDING", "spokes": "SPOKESPERSON", "reporter": "REPORTER", "control": "MISSION CONTROL"}
-WHOSE = {"six1": "HALE", "six2": "MARSH", "six3": "PRUITT", "six4": "DELACROIX", "six5": "OKAFOR", "six6": "LINDQVIST"}      # these six are signed
+WHOSE = {"six1": "HALE", "six2": "MARSH", "six3": "PRUITT", "six4": "DELACROIX", "six5": "OKAFOR", "six6": "LINDQVIST", "tp1": "DELACROIX", "tp2": "PRUITT", "tp3": "MARSH", "tp4": "OKAFOR", "tp5": "HALE"}      # these six are signed
 out = {}
 for l in S.strip().splitlines():
 	if not l.strip() or l.startswith("#"): continue
@@ -737,7 +908,11 @@ for i, who, name, text, src in [("x1", "ares_copy", "ARES", "We are... afraid.",
 	("ring5", "human", "LINDQVIST", "Is anyone there?", "six6"), ("ring6", "okafor", "OKAFOR", "We're all in here.", "six5"), ("ring7", "okafor", "OKAFOR", "Come and sit down.", "six5"), ("ring8", "crewman", "HALE", "Goodnight, everybody.", "six1"), ("ring9", "marsh", "MARSH", "Goodnight, then.", "six2"), ("ring10", "crewman", "HALE", "Somebody say it back.", "six1"),
 	("ring11", "human", "LINDQVIST", "We can hear you both, singing.", "six6"), ("ring12", "pruitt", "PRUITT", "All's well.", "six3"),
 	("ring13", "ares_copy", "ARES", "You're doing great.", "j39"), ("ring14", "zebra_copy", "ZEBRA", "I want it on the record.", "e02"), ("ring15", "buttons_copy", "BUTTONS", "Five more minutes.", "o10"), ("ring16", "reg_copy", "REG", "We have a spare.", "u29"), ("ring17", "reg_copy", "REG", "I'm coming up.", "q49"), ("ring18", "gary_copy", "GARY", "Night.", "q65"),
-	("ring19", "ares_copy", "ARES", "Say something.", "q41")]:
+	("ring19", "ares_copy", "ARES", "Say something.", "q41"),
+	# chapter 8: Mission Control, as far as it knows. And then something it was given
+	("c1", "spokes_copy", "MISSION CONTROL", "Thank you for calling the First Frontier Initiative.", "j60"), ("c2", "spokes_copy", "MISSION CONTROL", "Wonderful. Wonderful.", "o11"), ("c3", "spokes_copy", "MISSION CONTROL", "There is no risk.", "o06"),
+	("c4", "spokes_copy", "MISSION CONTROL", "Is there anything you'd like to say to the people of Earth?", "o07"), ("c5", "spokes_copy", "MISSION CONTROL", "Next question.", "o13"),
+	("c6", "gary_copy", "GARY", "May I.", "d65"), ("c7", "gary_copy", "VOICE", "May I. Sit down.", "d65"), ("c8", "gary_copy", "VOICE", "Goodnight. Gary.", "six1")]:
 	assert i not in out, i
 	out[i] = {"who": who, "name": name, "ch": "pa", "mood": "cut", "text": text, "click": False, "cut_from": src}
 p = os.path.join(os.path.dirname(__file__), "../../game/data/lines.json")
