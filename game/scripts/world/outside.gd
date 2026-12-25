@@ -13,6 +13,7 @@ var door: Node3D
 var window: Node3D                        # the one that opens
 var faces := {}                           # who's behind it
 var _shutter: Node3D
+var _dune := FastNoiseLite.new()
 var _view: SubViewport
 var _glow: MeshInstance3D
 var _spill: OmniLight3D
@@ -30,7 +31,10 @@ func setup(t: Tube) -> void:
 	foot = ship.to_global(Vector3(0, 0, -3.35))
 	foot.y = dawn.ground(foot.x, foot.z)
 	ground_y = height(tube._mid(83.6), 84.0)
+	_dune.frequency = 0.28
+	_dune.seed = 4
 	_land()
+	_drift()
 	_cliff()
 	_solid()
 	_window()
@@ -38,6 +42,21 @@ func setup(t: Tube) -> void:
 
 func height(x: float, z: float) -> float:
 	return dawn.ground(x, z)
+
+## Whatever's on top, at the end of the tunnel or past it: rock, or ground, or the sand that's blown in.
+func floor_y(x: float, z: float) -> float:
+	return maxf(_bare(x, z), _sand(x, z))
+
+func _bare(x: float, z: float) -> float:
+	var t := tube.height(x, minf(z, 84.0))
+	return t if z < 83.4 else (maxf(t, height(x, z)) if z < 84.05 else height(x, z))
+
+func _sand(x: float, z: float) -> float:
+	if z < 77.0 or z > 90.0:
+		return -INF
+	var u := absf(x - tube._mid(minf(z, 84.0))) / tube.wide(minf(z, 84.0))
+	var a := lerpf(-0.22, 0.085, smoothstep(78.0, 83.6, z)) if z < 84.0 else lerpf(0.085, -0.16, smoothstep(84.2, 88.5, z))
+	return lerpf(tube.height(x, minf(z, 84.0)), height(x, maxf(z, 83.6)), smoothstep(82.6, 84.8, z)) + a - 0.25 * smoothstep(0.72, 1.0, u) + _dune.get_noise_2d(x, z) * 0.10
 
 ## The middle of where there's anything to walk to.
 func ring_mid() -> Vector3:
@@ -88,6 +107,32 @@ func _land() -> void:
 		k.position = (r[0] as Vector3) + Vector3.UP * 0.35 * float(r[1])
 		b.add_child(k)
 	add_child(b)
+
+## Thirty years of sand, blown in at the door.
+func _drift() -> void:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	const NX := 44
+	const NZ := 30
+	for j in NZ + 1:
+		var z := 77.2 + 12.4 * j / NZ
+		for i in NX + 1:
+			var x := tube._mid(minf(z, 84.0)) + (i / float(NX) * 2.0 - 1.0) * tube.wide(minf(z, 84.0)) * 1.02
+			st.set_color(Color(0.0, 0.30, clampf(0.30 + (z - 77.0) * 0.12, 0.0, 1.0), 0.0))
+			st.set_uv(Vector2(x, z))
+			st.add_vertex(Vector3(x, _sand(x, z), z))
+	for j in NZ:
+		for i in NX:
+			var k := j * (NX + 1) + i
+			for q: int in [k, k + 1, k + NX + 1, k + 1, k + NX + 2, k + NX + 1]:
+				st.add_index(q)
+	st.generate_normals()
+	var m := MeshInstance3D.new()
+	m.mesh = st.commit()
+	m.material_override = land_paint(dawn)
+	m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(m)
+	m.create_trimesh_collision()
 
 func _cliff() -> void:
 	ground_y = height(tube._mid(83.6), 84.0)
@@ -141,7 +186,7 @@ static func cliff(rim: Array[Vector3], at: Vector3, paint: Material) -> MeshInst
 		for j in R:
 			var a := i * w + j
 			var b := ((i + 1) % rim.size()) * w + j
-			for q: int in [a, a + 1, b, b, a + 1, b + 1]:
+			for q: int in [a, b, a + 1, b, b + 1, a + 1]:
 				st.add_index(q)
 	st.generate_normals()
 	var land := MeshInstance3D.new()
@@ -190,7 +235,7 @@ func _mat(c: String, rough := 0.6, metal := 0.3) -> StandardMaterial3D:
 	m.metallic = metal
 	return m
 
-func _slab(on: Node3D, size: Vector3, m: Material, at := Vector3.ZERO) -> MeshInstance3D:
+func _slab(on: Node, size: Vector3, m: Material, at := Vector3.ZERO) -> MeshInstance3D:
 	var i := MeshInstance3D.new()
 	var b := BoxMesh.new()
 	b.size = size
@@ -201,17 +246,20 @@ func _slab(on: Node3D, size: Vector3, m: Material, at := Vector3.ZERO) -> MeshIn
 	on.add_child(i)
 	return i
 
-## Two windows by the door, with plates pulled down over them.
+## Two windows by the door, and a little one over it to see who's knocking. All with plates pulled down over them.
 func _window() -> void:
-	for a: float in [-0.42, 0.42]:
+	for a: float in [-0.42, 0.42, 0.0]:
 		var o := Vector3(sin(a), 0, -cos(a))
 		var n := (o * cos(0.42) + Vector3.UP * sin(0.42)).normalized()
 		var u := (Vector3.UP * cos(0.42) - o * sin(0.42)).normalized()
 		var w := Node3D.new()
 		ship.add_child(w)
-		w.transform = Transform3D(Basis(u.cross(n), u, n), o * 1.395 + Vector3.UP * 4.36)
+		w.transform = Transform3D(Basis(u.cross(n), u, n), o * (1.435 if a == 0.0 else 1.415) + Vector3.UP * (4.36 if a != 0.0 else 4.40))
+		if a == 0.0:
+			w.scale = Vector3(0.90, 0.95, 1.0)
 		for q: Array in [[Vector3(0.50, 0.035, 0.05), Vector3(0, 0.165, 0)], [Vector3(0.50, 0.035, 0.05), Vector3(0, -0.165, 0)], [Vector3(0.035, 0.36, 0.05), Vector3(0.232, 0, 0)], [Vector3(0.035, 0.36, 0.05), Vector3(-0.232, 0, 0)]]:
 			_slab(w, q[0], _mat("8a8073", 0.5, 0.5), q[1])
+		_slab(w, Vector3(0.50, 0.365, 0.14), _mat("7d7466", 0.6, 0.4), Vector3(0, 0, -0.078))
 		var sh := Node3D.new()
 		w.add_child(sh)
 		sh.position = Vector3(0, 0, 0.020)
@@ -219,7 +267,7 @@ func _window() -> void:
 		_slab(sh, Vector3(0.20, 0.022, 0.022), _mat("c8541f", 0.6, 0.1), Vector3(0, -0.09, 0.012))
 		for y in [-0.03, 0.03, 0.09]:
 			_slab(sh, Vector3(0.36, 0.008, 0.006), _mat("8a8073", 0.7, 0.2), Vector3(0, y, 0.008))
-		if a > 0.0:
+		if a == 0.0:
 			window = w
 			_shutter = sh
 	for m: MeshInstance3D in ship.find_children("door*", "MeshInstance3D", true, false):
@@ -267,24 +315,43 @@ func people(who: Array) -> void:
 	cam.fov = 34.0
 	cam.position = Vector3(0, 1.62, 0)
 	cam.current = true
-	for a: Array in [[Vector3(-0.8, 2.3, -0.3), Color(1, 0.86, 0.66), 2.2], [Vector3(0.9, 1.2, -0.5), Color(1.0, 0.6, 0.35), 0.9]]:
+	for a: Array in [[Vector3(-0.8, 2.3, -0.3), Color(1, 0.86, 0.66), 1.5], [Vector3(0.9, 1.2, -0.5), Color(1.0, 0.6, 0.35), 0.7]]:
 		var l := OmniLight3D.new()
 		l.light_color = a[1]
 		l.light_energy = a[2]
 		l.omni_range = 3.5
 		_view.add_child(l)
 		l.position = a[0]
+	# the far side of the room
+	var back := MeshInstance3D.new()
+	var bc := CylinderMesh.new()
+	bc.top_radius = 2.0
+	bc.bottom_radius = 2.0
+	bc.height = 3.0
+	bc.cap_top = false
+	bc.cap_bottom = false
+	back.mesh = bc
+	var bm := _mat("b9ad92", 0.8, 0.0)
+	bm.cull_mode = BaseMaterial3D.CULL_DISABLED
+	back.material_override = bm
+	_view.add_child(back)
+	back.position = Vector3(0, 1.5, -0.9)
+	for i in 7:
+		_slab(_view, Vector3(0.06, 3.0, 0.06), _mat("b9501f" if i % 2 else "6d6a62", 0.6, 0.2), Vector3(sin(-1.2 + i * 0.4) * 1.96, 1.5, -0.9 - cos(-1.2 + i * 0.4) * 1.96))
+	_slab(_view, Vector3(4.0, 0.05, 0.05), _mat("cf9c30", 0.6, 0.2), Vector3(0, 1.98, -2.6))
 	# [how far across, how high the face is, how far in]
-	var spots := {"zebra": [0.02, 1.66, 1.02], "buttons": [-0.34, 1.47, 0.92], "nibs": [0.35, 1.45, 0.86], "kepler": [0.46, 1.86, 1.5], "reg": [-0.52, 1.80, 1.45], "gary": [-0.16, 1.9, 1.9]}
+	var spots := {"zebra": [-0.02, 1.655, 0.98], "buttons": [-0.27, 1.53, 0.80], "nibs": [0.25, 1.51, 0.70], "kepler": [0.33, 1.80, 1.30], "reg": [-0.40, 1.80, 1.35], "gary": [0.0, 1.86, 1.7]}
 	for k: String in who:
 		var s: Array = spots[k]
 		var b := CrewBody.make(k, true)
 		b.treads = false
 		_view.add_child(b)
 		b.smooth = false
-		b.position = Vector3(s[0], float(s[1]) - _tall(k), -float(s[2]))
 		b.rotation.y = PI
-		b.play("Idle", 0.7)
+		b.play("Idle", 0.7, 0.0)
+		b.anim.advance(0.02)
+		var head := b.skel.global_transform * b.skel.get_bone_global_pose(b._head).origin - b.global_position
+		b.position = Vector3(float(s[0]) - head.x, float(s[1]) - head.y - 0.10 * float(CrewBody.INFO[k][1]), -float(s[2]) - head.z)
 		b.gaze = cam
 		faces[k] = b
 	var i := MeshInstance3D.new()
@@ -298,9 +365,6 @@ func people(who: Array) -> void:
 	i.material_override = m
 	window.add_child(i)
 	i.position.z = 0.006
-
-static func _tall(k: String) -> float:
-	return float(CrewBody.INFO[k][1]) * 1.62
 
 func open_shutter() -> void:
 	_view.render_target_update_mode = SubViewport.UPDATE_ALWAYS

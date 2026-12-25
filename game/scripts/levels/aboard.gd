@@ -146,7 +146,7 @@ func _people() -> void:
 		crew.nibs.shiver = 0.004
 	crew.buttons.droop = 0.0
 	if crew.has("kepler"):
-		crew.kepler.neck = 0.35
+		crew.kepler.neck = 0.9
 	places.spokes = pod.panel + Vector3(-0.27, 0.1, 0.1)
 
 func _strap() -> void:

@@ -29,6 +29,25 @@ static func put(on: Node, n: String, at: Vector3, yaw := 0.0, size := 1.0, far :
 
 ## How big it is, as it stands, before it's turned or moved.
 static var _sizes := {}
+## A cargo box, for sitting on or putting things on. Its top's at 0.475.
+static func chest(on: Node, at: Vector3, yaw := 0.0, size := 1.0) -> Node3D:
+	var n := (load("res://models/chest.glb") as PackedScene).instantiate() as Node3D
+	on.add_child(n)
+	n.position = at
+	n.rotation.y = yaw
+	n.scale = Vector3.ONE * size
+	for m: MeshInstance3D in n.find_children("*", "MeshInstance3D", true, false):
+		m.material_override = MarsLook.hull_material(1.1, 0.4)
+	var b := StaticBody3D.new()
+	var c := CollisionShape3D.new()
+	var q := BoxShape3D.new()
+	q.size = Vector3(0.68, 0.475, 0.44)
+	c.shape = q
+	c.position.y = 0.2375
+	b.add_child(c)
+	n.add_child(b)
+	return n
+
 static func box(n: Node3D) -> AABB:
 	var b := AABB()
 	var first := true

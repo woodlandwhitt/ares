@@ -39,7 +39,11 @@ func _ready() -> void:
 			"neighbors": await _ring()
 		await until(func(): return L.stage == 2, 20.0, "everybody's names")
 		check(L._roll != null and L._roll.ending[0] != "", String(L._roll.ending[0]) if L._roll else "nothing")
-		await until(func(): return L._roll._done, 140.0, "and the page")
+		var t := 0.0
+		while L._roll and not L._roll._done and t < 140.0:
+			await get_tree().process_frame
+			t += get_process_delta_time()
+		check(L._roll != null and L._roll._done, "and the page (%.0fs)" % t)
 		check(e in Game.progress.ends, "remembered")
 		L.queue_free()
 		await get_tree().process_frame

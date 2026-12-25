@@ -194,7 +194,7 @@ def board():
 		for dx in (-.045, .045):
 			m.box((x + dx, -.168, 1.16), (.026, .05, .06), C_, .25, (0, 0, 0), .004); m.box((x + dx, -.172, 1.335), (.022, .055, .05), C_, .25, (0, 0, 0), .004); m.box((x + dx, -.172, 1.00), (.022, .035, .05), C_, .25, (0, 0, 0), .004)
 		m.pipe([(x, -.10, .82), (x, -.10, .30), (x * .5, -.02, .06)], .018, DARK, .5, 8)
-	for x in (.55, .72): m.pipe([(x, .02, 2.10), (x, .02, 2.55), (x, .55, 2.70), (x, 2.2, 2.75)], .032, STEEL, .5, 10)
+	for x in (.55, .72): m.pipe([(x, .02, 2.10), (x, .02, 2.36), (x, .06, 2.43), (x, .13, 2.46), (x, .20, 2.43), (x, .24, 2.36), (x, .24, .02)], .032, STEEL, .5, 10)
 	m.pipe([(-.86, -.05, .85), (-.95, -.25, .30), (-1.15, -.55, .03), (-1.6, -.8, .025)], .016, L("#c8541f"), .3, 8)
 	m.out(); k = Mesh("lever")
 	for dx in (-.045, .045): k.box((dx, -.004, .10), (.010, .020, .22), C_, .2, (0, 0, 0), .002)
@@ -209,6 +209,20 @@ def phone():
 	m.pipe([(.135, 0, .09), (.165, 0, .09)], .008, STEEL, .3, 10); m.pipe([(.165, 0, .09), (.165, -.055, .09)], .006, STEEL, .3, 8); m.pipe([(.165, -.055, .09), (.20, -.055, .09)], .011, K_, .3, 12)
 	for x in (.05, .09): m.lathe([(.001, 0), (.009, 0), (.009, .012), (.006, .016), (.001, .017)], BRASS, .3, 12, M=Matrix.Translation((x, -.08, .11)) @ Matrix.Rotation(math.pi / 2, 4, "X"))
 	m.pipe([(-.115, .01, .18), (-.17, .02, .14), (-.18, .03, .06), (-.13, .04, .012), (-.05, .09, .01)], .006, K_, .2, 8); m.out(); save("phone")
+def chest():
+	"""A cargo box the size of a seat: planks, a steel band round each end, and rope to lift it by."""
+	fresh(); m = Mesh("chest"); r = random.Random(4); K_ = L("#8a6238")
+	for i in range(4):
+		z = .062 + i * .110; c = [v * r.uniform(.85, 1.12) for v in K_]
+		for s_ in (-1, 1): m.box((0, s_ * .205, z), (.66, .022, .104), c, .4, (0, 0, 0), .004); m.box((s_ * .325, 0, z), (.022, .39, .104), [v * .95 for v in c], .4, (0, 0, 0), .004)
+	for i in range(4): m.box((0, -.158 + i * .105, .458), (.68, .100, .022), [v * r.uniform(.9, 1.15) for v in K_], .45, (0, 0, 0), .004)
+	m.box((0, 0, .03), (.62, .39, .03), DARK, .5, (0, 0, 0), .004)
+	for x in (-.25, .25):
+		for s_ in (-1, 1): m.box((x, s_ * .219, .235), (.045, .007, .47), STEEL, .5, (0, 0, 0), .001)
+		m.box((x, 0, .472), (.045, .445, .006), STEEL, .5, (0, 0, 0), .001)
+		for y in (-.18, -.06, .06, .18): m.lathe([(.001, 0), (.008, 0), (.007, .004), (.001, .005)], BRASS, .3, 10, M=Matrix.Translation((x, y, .475)))
+	for s_ in (-1, 1): m.pipe([(s_ * .338, -.09, .33), (s_ * .352, -.07, .27), (s_ * .356, 0, .245), (s_ * .352, .07, .27), (s_ * .338, .09, .33)], .011, L("#c9b48a"), .3, 9)
+	m.out(); save("chest")
 def sapling():
 	"""Something that grows: a thin trunk, a few forks, and long leaves that hang. For somebody who'd eat it."""
 	for n_, seed, h in (("sapling_a", 3, 2.7), ("sapling_b", 8, 1.7)):
@@ -225,5 +239,5 @@ def sapling():
 					for f_ in (q, q[::-1]): bm = bmesh.new(); bm.faces.new([bm.verts.new(v) for v in f_]); m.add(bm, c, .1)
 		limb(Vector((0, 0, 0)), Vector((0, 0, 1)), h * .62, .030 * h / 2.7, 0); m.out()
 	save("sapling")
-for f in (capsule, providence, mast, cylinder, ascent, board, phone, sapling):
+for f in (capsule, providence, mast, cylinder, ascent, board, phone, sapling, chest):
 	if len(sys.argv) < 3 or f.__name__ in sys.argv[2:]: f()

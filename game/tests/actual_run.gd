@@ -46,9 +46,9 @@ func _ready() -> void:
 		check(L.board.left() == 5, "five isn't nine")
 		await throw("horns")
 		await until(func(): return L.stage == 2, 60.0, "it hums")
-	if cp <= 3:
-		await _show(how)
 	if cp <= 4:
+		await _show(how)
+	if cp <= 5:
 		await _tunnel(how)
 	await _door()
 	print("   FAILED %d" % bad if bad else "   all good")

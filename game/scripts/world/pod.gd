@@ -24,7 +24,7 @@ var _glass: Array[Node3D] = []
 func _ready() -> void:
 	set_ = Baked.new()
 	add_child(set_)
-	set_.setup("pod", 0.35, Color(1, 1, 1), 2.1, PAINT, 45.0)
+	set_.setup("pod", 0.35, Color(1, 1, 1), 0.62, PAINT, 45.0)
 	set_.lights("pod", 0.13, 3.6)
 	panel = Vector3(data.panel[0], data.panel[1], data.panel[2])
 	plate = Vector3(data.plate[0], data.plate[1], data.plate[2])

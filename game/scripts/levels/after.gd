@@ -99,9 +99,13 @@ func _garden() -> void:
 		_grow(bed, "sapling_a", Vector3(0.05, 0.34, -0.55 + 0.2 * (a % 3)), 0.9 + 0.12 * (a % 4), a * 1.3)
 		_grow(bed, "sapling_b", Vector3(-0.15, 0.34, 0.65), 0.9 + 0.1 * (a % 3), a * 2.1)
 		_grow(bed, "sapling_b", Vector3(0.22, 0.34, -1.0), 0.6 + 0.1 * (a % 2), a * 0.7)
-		for k in 3:
-			Props.put(bed, "plant", Vector3(0.25 * (1 if k % 2 else -1), 0.20, -0.2 + 0.42 * k), k * 1.1 + a, 0.8)
+		_rows(bed, a)
 		a += 1
+	for q: Array in [[-3.1, 53.4, 0.9], [3.2, 53.2, 0.8], [-6.2, 53.8, 1.1], [6.4, 54.0, 1.0], [-2.2, 58.4, 0.9], [2.4, 59.0, 1.2]]:      # and some that wouldn't wait for a bed
+		var tub := hall._part(self, hall._cube(Vector3(0.62, 0.46, 0.62)), wood, Vector3(q[0], 0.23, q[1]), Vector3(0, q[1], 0))
+		hall._part(tub, hall._cube(Vector3(0.54, 0.02, 0.54)), soil, Vector3(0, 0.235, 0))
+		_grow(self, "sapling_a", Vector3(q[0], 0.46, q[1]), q[2], q[0] * 3.0)
+		hall._block(body, Vector3(q[0], 0.4, q[1]), Vector3(0.62, 0.8, 0.62), 0.0)
 	# they're very good at standing still. It turns out there's a use for that
 	for s: Array in [[-2.9, 47.6, 0.6], [2.9, 48.0, -0.7], [-6.6, 48.4, 1.3], [6.9, 48.4, -1.4], [0.1, 41.4, 0.1]]:
 		var b := HostBody.new()
@@ -130,13 +134,13 @@ func _garden() -> void:
 		crew.nibs.aims.r = [Vector3(0.2, -0.3, -0.9), Vector3(0.0, 0.05, -1.0), 0.9]
 	var g := CrewBody.make("gary", true)
 	add_child(g)
-	var bench := Props.put(self, "crate", Vector3(0.55, 0, 52.0), 0.0, 1.25)
-	var bench2 := Props.put(self, "crate", Vector3(-0.55, 0, 52.0), 0.1, 1.25)
-	g.perch(Props.top(bench), PI)
+	Props.chest(self, Vector3(0.55, 0, 52.0), 0.0)
+	Props.chest(self, Vector3(-0.55, 0, 52.0), 0.1)
+	g.perch(Vector3(0.55, 0.475, 52.0), PI)
 	g.gaze = Vector3(0, 12.3, 62.0)
 	crew.gary = g
 	places.gary = g
-	things.sit = Thing.put(self, Props.top(bench2) + Vector3.UP * 0.1, "Sit down", _sit.bind(Props.top(bench2)), 2.4)
+	things.sit = Thing.put(self, Vector3(-0.55, 0.575, 52.0), "Sit down", _sit.bind(Vector3(-0.55, 0.475, 52.0)), 2.4)
 	things.sit.on = false
 	player.global_position = Vector3(0.6, 0.03, 38.6)
 	player.face(PI, 0.05)
@@ -173,27 +177,75 @@ func _grow(on: Node3D, n: String, at: Vector3, size: float, yaw: float) -> void:
 			on.add_child(i)
 	s.free()
 
+static var _leaf: ArrayMesh
+
+## One leaf: a point at each end and a fold down the middle.
+static func leaf() -> ArrayMesh:
+	if _leaf == null:
+		var st := SurfaceTool.new()
+		st.begin(Mesh.PRIMITIVE_TRIANGLES)
+		for s: float in [-1.0, 1.0]:
+			for v: Vector3 in [Vector3(0, 0, 0), Vector3(0.024 * s, 0.045, 0.010), Vector3(0, 0.055, 0), Vector3(0, 0.055, 0), Vector3(0.024 * s, 0.045, 0.010), Vector3(0, 0.115, -0.012)]:
+				st.set_normal(Vector3(0.25 * s, 0.15, 1.0).normalized())
+				st.add_vertex(v)
+		_leaf = st.commit()
+	return _leaf
+
+static func green(c: String) -> StandardMaterial3D:
+	var m := StandardMaterial3D.new()
+	m.albedo_color = Color(c)
+	m.roughness = 0.8
+	m.cull_mode = BaseMaterial3D.CULL_DISABLED
+	m.backlight_enabled = true
+	m.backlight = Color(0.12, 0.18, 0.05)
+	return m
+
+## Things in rows: low ones along the front, and beans up canes behind.
+func _rows(bed: Node3D, n: int) -> void:
+	var r := RandomNumberGenerator.new()
+	r.seed = 50 + n
+	for tone in 2:
+		var at: Array[Transform3D] = []
+		for i in 9:
+			var c := Vector3(r.randf_range(-0.42, 0.42), 0.355, r.randf_range(-1.1, 1.1))
+			var big := r.randf_range(0.9, 2.1)
+			for k in 15:
+				var a := k * 2.399 + r.randf()
+				var lean := r.randf_range(0.25, 1.25)
+				at.append(Transform3D((Basis(Vector3.UP, a) * Basis(Vector3.RIGHT, lean)).scaled(Vector3.ONE * big * r.randf_range(0.7, 1.15)), c + Vector3(sin(a), 0, cos(a)) * 0.02))
+		Props.many(bed, leaf(), green(["6f9a4c", "4d7a45"][tone]), at, 45.0, false)
+	var up: Array[Transform3D] = []
+	for i in 4:
+		var p := Vector3(0.30 if n % 2 else -0.30, 0.34, -0.9 + i * 0.58)
+		Wire.lay(bed, [p, p + Vector3(0.02, 1.35, 0.01)] as Array[Vector3], 0.010, Color("b79a5e"))
+		var pts: Array[Vector3] = []
+		var tall := r.randf_range(0.8, 1.3)
+		for k in 40:
+			var t := k / 39.0
+			var a := t * 17.0 + i
+			pts.append(p + Vector3(sin(a) * 0.022, t * tall, cos(a) * 0.022))
+			if k % 2 == 0:
+				var o := Vector3(sin(a * 1.7), 0, cos(a * 1.7))
+				up.append(Transform3D((Basis(Vector3.UP, a * 1.7) * Basis(Vector3.RIGHT, r.randf_range(0.7, 1.7))).scaled(Vector3.ONE * r.randf_range(0.8, 1.5)), pts[-1] + o * 0.02))
+		Wire.lay(bed, pts, 0.005, Color("557a3c"))
+	Props.many(bed, leaf(), green("7fa653"), up, 45.0, false)
+
 ## Something's growing up him.
 func _vine(b: HostBody) -> void:
 	var pts: Array[Vector3] = []
 	for i in 60:
 		var t := i / 59.0
 		var a := t * 15.0
-		var r := lerpf(0.30, 0.25, t) + 0.02 * sin(a * 3.0)
+		var r := lerpf(0.24, 0.40, smoothstep(0.35, 0.72, t)) + 0.02 * sin(a * 3.0)
 		pts.append(Vector3(sin(a) * r, t * 1.42, cos(a) * r))
 	Wire.lay(b, pts, 0.008, Color("4f6b40"))
-	var q := QuadMesh.new()
-	q.size = Vector2(0.075, 0.11)
-	var m := StandardMaterial3D.new()
-	m.albedo_color = Color("668a4e")
-	m.roughness = 0.8
-	m.cull_mode = BaseMaterial3D.CULL_DISABLED
 	var at: Array[Transform3D] = []
-	for i in range(2, 60):
-		var p := pts[i]
-		var o := Vector3(p.x, 0, p.z).normalized()
-		at.append(Transform3D(Basis(Vector3.UP, atan2(o.x, o.z)) * Basis(Vector3.RIGHT, -0.7 + 0.5 * sin(i * 2.3)) * Basis(Vector3.BACK, sin(i * 1.7)), p + o * 0.03))
-	Props.many(b, q, m, at, 40.0, false)
+	for i in range(1, 60):
+		for k in 3:
+			var p := pts[i].lerp(pts[i - 1], k / 3.0)
+			var o := Vector3(p.x, 0, p.z).normalized()
+			at.append(Transform3D((Basis(Vector3.UP, atan2(o.x, o.z)) * Basis(Vector3.RIGHT, 0.7 + 0.6 * sin(i * 2.3 + k)) * Basis(Vector3.BACK, 1.3 * sin(i * 1.7 + k * 2.0))).scaled(Vector3.ONE * (1.0 + 0.4 * sin(i + k * 4.0))), p + o * 0.012))
+	Props.many(b, leaf(), green("668f4a"), at, 45.0, false)
 
 func _sit(top: Vector3) -> void:
 	if _busy:
@@ -251,9 +303,8 @@ func _ring() -> void:
 		var a := 0.26 + PI / 12.0 + PI + TAU * i / 7.0
 		var p := Vector3(tube.ring.x + sin(a) * 2.15, 0, tube.ring.z + cos(a) * 2.15)
 		p.y = tube.height(p.x, p.z)
-		var c := Props.put(self, "crate", p, a, 1.15)
-		var top := Props.top(c)
-		_seats.append([p, a, top])
+		Props.chest(self, p - Vector3.UP * 0.03, a, 0.95)
+		_seats.append([p, a, p + Vector3.UP * 0.42])
 		if i == 0:
 			continue
 		var b := HostBody.new()

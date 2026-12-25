@@ -52,6 +52,7 @@ var _thumbed := false
 var _snap := 0.0
 var _voice_wait := 0.0
 var _hush_t := 0.0
+var _boxes: Array[Vector3] = []
 
 func _ready() -> void:
 	chapter = "actual"
@@ -74,8 +75,8 @@ func _ready() -> void:
 	match cp:
 		0: _morning()
 		1: _at_the_board()
-		2, 3: _on_stage(cp)
-		4: _under()
+		2, 3, 4: _on_stage(cp)
+		5: _under()
 		_: _at_the_ship()
 
 func _exit_tree() -> void:
@@ -141,14 +142,14 @@ func _build_hall() -> void:
 	add_child(board)
 	board.position = Vector3(3.7, 0, 59.2)
 	board.rotation.y = -2.52
-	var crate := Props.put(self, "crate", Vector3(1.75, 0, 58.9), 0.5, 0.9)
-	var top := Props.top(crate)
+	Props.chest(self, Vector3(1.75, 0, 58.9), -0.95, 1.25)
+	var top := Vector3(1.75, 0.594, 58.9)
 	phone = (load("res://models/phone.glb") as PackedScene).instantiate()
 	add_child(phone)
 	for m: MeshInstance3D in phone.find_children("*", "MeshInstance3D", true, false):
 		m.material_override = MarsLook.hull_material(1.2, 0.35)
 	phone.position = Vector3(1.75, top.y, 58.9)
-	phone.rotation.y = -2.75
+	phone.rotation.y = -2.52
 	# the wire: up out of the hatch, along the floor, to the telephone, and on to the board
 	var b := board.to_global(Vector3(-1.5, 0.012, 0.75))
 	var w: Array[Vector3] = [Vector3(hx + 0.6, -4.0, hz + hr - 0.05), Vector3(hx + 0.6, 0.05, hz + hr - 0.05), Vector3(hx + 0.62, 0.15, hz + hr + 0.06), Vector3(hx + 0.66, 0.02, hz + hr + 0.35)]
@@ -183,7 +184,7 @@ func _build_hall() -> void:
 	board.add_child(bb)
 	hall._block(bb, Vector3(0, 1.1, 0), Vector3(2.1, 2.2, 0.42), 0.0)
 	things.tp1 = _recording(Vector3(2.55, 0, 37.7), "tp1", true)
-	things.tp2 = _recording(board.to_global(Vector3(-1.45, 0, 0.2)), "tp2", true)
+	things.tp2 = _recording(board.to_global(Vector3(1.55, 0, 0.35)), "tp2", true)
 	things.tp3 = _recording(Vector3(3.36, 0.56, 12.0), "tp3", false)
 	_map()
 
@@ -191,8 +192,9 @@ func _build_hall() -> void:
 func _recording(at: Vector3, id: String, box: bool) -> Thing:
 	var y := at.y
 	if box:
-		var c := Props.put(self, "suitcase", at, 0.7, 0.8)
-		y = Props.top(c).y
+		Props.chest(self, at, 0.7, 1.0)
+		_boxes.append(at)
+		y += 0.475
 	Props.put(self, "tape", Vector3(at.x, y, at.z), 2.0, 1.0, 40.0)
 	var t := Thing.put(self, Vector3(at.x, y + 0.06, at.z), "Play the recording", func(): pass, 1.7)
 	t.used = func():
@@ -223,8 +225,10 @@ func _map() -> void:
 	var hz := float(hall.data.hatch[1])
 	fill.call(-1.5, hz - 1.5, 1.5, hz + 1.5, 0.30)
 	fill.call(2.6, 58.2, 4.8, 60.2, 0.35)
-	for a: Array in [[3.4, 3.4], [4.0, 3.9], [-3.6, 4.6], [3.35, 12.05], [-5.0, 17.1], [4.4, 24.4], [-3.9, 32.0], [3.6, 52.5], [-2.4, 49.7], [1.75, 58.9], [2.55, 37.7]]:
+	for a: Array in [[3.4, 3.4], [4.0, 3.9], [-3.6, 4.6], [3.35, 12.05], [-5.0, 17.1], [4.4, 24.4], [-3.9, 32.0], [3.6, 52.5], [-2.4, 49.7], [1.75, 58.9]]:
 		fill.call(a[0] - 0.3, a[1] - 0.3, a[0] + 0.3, a[1] + 0.3, 0.25)
+	for b in _boxes:
+		fill.call(b.x - 0.35, b.z - 0.35, b.x + 0.35, b.z + 0.35, 0.25)
 
 func _cell(p: Vector3) -> Vector2i:
 	var c := Vector2i(roundi(p.x * 2.0), roundi(p.z * 2.0)).clamp(_grid.region.position, _grid.region.end - Vector2i.ONE)
@@ -562,20 +566,25 @@ func _on_stage(cp: int) -> void:
 	line = 0
 	aboard = []
 	hud.claims.erase("WIRE")
-	if cp == 3:
-		line = HALF
+	if cp >= 3:
+		line = HALF if cp == 3 else SPEECH.size()
 		for a: Array in ABOARD:
-			if a[1] != "" and a[0] <= HALF and _here(a[1]):
+			if a[1] != "" and a[0] <= line and _here(a[1]):
 				aboard.append(a[1])
-		for i in 3:
-			var h := _host(Vector3([-1.5, 1.6, 0.2][i], 0, [58.2, 57.6, 60.0][i]), 0.3 * i)
+		_below = 3 if cp == 3 else 0
+		for i in 6 - _below:
+			var h := _host(Vector3([-1.5, 1.9, 0.2, -4.4, 4.6, -2.0][i], 0, [57.9, 57.2, 60.0, 53.0, 54.6, 50.6][i]), 0.3 * i)
 			h.awake = true
-		_below = 3
+			h.pace = 0.5
 	_tally()
+	if cp == 4:
+		player.global_position = Vector3(0.0, 0.03, 34.0)
+		_that_was_the_show()
+		return
 	hud.touch.buttons.ability[0] = "TALK"
 	hud.touch.buttons.ability[3] = true
 	hud.tell("Hold TALK, and they'll come to you. Let go, and they stop." if Controls.on_phone() else "Hold F to talk, and they'll come to you. Let go, and they stop.", 7.0)
-	if not Game.testing:
+	if not Game.testing and not _loops.has("music"):
 		_loops.music = Sfx.loop("music_actual" if cp == 2 else "music_true", self, -13.0 if cp == 2 else -17.0, "Music")
 
 func _tally() -> void:
@@ -734,6 +743,7 @@ func _phone_calls() -> void:
 
 func _that_was_the_show() -> void:
 	stage = 3
+	Game.reach("actual", 4)
 	_below = 0
 	if _climber:                                             # whoever's on the ladder is coming up whether there's a show or not
 		_climber.position = Vector3(0, 0, float(hall.data.hatch[1]) + float(hall.data.hatch[2]) + 0.72)
@@ -840,6 +850,9 @@ func _build_tube() -> void:
 	Voice.thin_air(false)
 	for k: String in gone:
 		tube.fill(k)
+	outside = Outside.new()
+	add_child(outside)
+	outside.setup(tube)
 	# the wire Gary carried, where he left it
 	var w: Array[Vector3] = [tube.at(0.6) + Vector3.UP * 3.0, tube.at(0.9) + Vector3.UP * 0.02]
 	var stakes := {}
@@ -860,19 +873,16 @@ func _build_tube() -> void:
 					w.append_array(Wire.hang(w[-1], stakes[s], 0.10, 4).slice(1))
 		if not on:
 			p.x += 0.30 * sin(z * 0.6) + 0.35
-			p.y = tube.height(p.x, p.z) + 0.018
+			p.y = (tube.height(p.x, p.z) if p.z < 76.0 else outside.floor_y(p.x, p.z)) + 0.02
 			w.append(p)
 		z += 0.6
-	outside = Outside.new()
-	add_child(outside)
-	outside.setup(tube)
 	var leg := outside.ship.to_global(Vector3(-2.2, 0, -1.6))
 	var a := w[-1]
-	for i in 14:
-		var t := (i + 1) / 14.0
+	for i in 44:
+		var t := (i + 1) / 44.0
 		var x := lerpf(a.x, leg.x, t) + sin(t * PI * 2.0) * 0.8
 		var zz := lerpf(a.z, leg.z, t)
-		w.append(Vector3(x, outside.height(x, zz) + 0.02, zz))
+		w.append(Vector3(x, outside.floor_y(x, zz) + 0.022, zz))
 	w.append(outside.ship.to_global(Vector3(-1.55, 2.0, -0.7)))
 	Wire.lay(self, w, 0.009)
 
@@ -901,7 +911,7 @@ func _stake(p: Vector3) -> void:
 
 func _under() -> void:
 	stage = 4
-	Game.reach("actual", 4)
+	Game.reach("actual", 5)
 	_build_tube()
 	player.velocity = Vector3.ZERO
 	player.global_position = tube.at(1.9) + Vector3.UP * 0.05
@@ -1015,7 +1025,7 @@ func _at_the_ship(walked := false) -> void:
 	stage = 5
 	if tube == null:
 		_build_tube()
-	Game.reach("actual", 5)
+	Game.reach("actual", 6)
 	tried = []
 	truth = 0
 	_going = ""
@@ -1032,11 +1042,11 @@ func _at_the_ship(walked := false) -> void:
 		h.queue_free()
 	hosts.clear()
 	things.climb = Thing.put(self, outside.foot + Vector3.UP * 1.3, "Climb up", _up, 2.6)
-	things.tp4 = _recording(outside.ship.to_global(Vector3(-2.30, 0, -3.05)), "tp4", true)
-	var tz := outside.ship.to_global(Vector3(-2.30, 0, -3.05))
-	things.tp4.position.y = outside.height(tz.x, tz.z) + 0.34
+	var tz := outside.ship.to_global(Vector3(-1.75, 0, -3.35))
+	tz.y = outside.height(tz.x, tz.z) - 0.02
+	things.tp4 = _recording(tz, "tp4", true)
 	if not walked:
-		player.global_position = Vector3(tube._mid(83.6) + 0.6, outside.height(tube._mid(83.6) + 0.6, 87.5) + 0.05, 87.5)
+		player.global_position = Vector3(tube._mid(83.6) + 0.6, outside.floor_y(tube._mid(83.6) + 0.6, 87.5) + 0.05, 87.5)
 		player.face(PI - 0.2, 0.05)
 		player.free = true
 		hud.playing = true
@@ -1304,7 +1314,7 @@ func _physics_process(_dt: float) -> void:
 	for h in hosts:
 		if h == _climber:
 			continue
-		h.position.y = tube.height(h.position.x, h.position.z) if h.position.z < 83.6 else outside.height(h.position.x, h.position.z)
+		h.position.y = tube.height(h.position.x, h.position.z) if h.position.z < 76.0 else outside.floor_y(h.position.x, h.position.z)
 	var p := player.global_position
 	if not player.free or player.seated:
 		return
