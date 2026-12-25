@@ -896,7 +896,7 @@ for l in S.strip().splitlines():
 	if not l.strip() or l.startswith("#"): continue
 	i, who, ch, mood, text = l.split("|", 4)
 	assert i not in out, i
-	out[i] = {"who": who, "name": WHOSE.get(i, NAMES[who]), "ch": ch, "mood": mood, "text": text, "click": who not in ("human", "zebra_copy") and ch in ("crew", "open", "pa") and who != "ship"}
+	out[i] = {"who": who, "name": WHOSE.get(i, "MISSION CONTROL" if who == "spokes" and ch == "open" else NAMES[who]), "ch": ch, "mood": mood, "text": text, "click": who not in ("human", "zebra_copy") and ch in ("crew", "open", "pa") and who != "ship"}
 # what the radio says back: pieces of lines the crew has already said, cut out of the recordings themselves
 for i, who, name, text, src in [("x1", "ares_copy", "ARES", "We are... afraid.", "m33"), ("x2", "ares_copy", "ARES", "This is Ares Actual.", "m33"), ("x3", "okafor_copy", "VOICE", "All six.", "y2"), ("x4", "zebra_copy", "ZEBRA", "What do you want?", "g87"),
 	("x5", "ares_copy", "ARES", "Kepler. Keep left. Keep left.", "j43"), ("x6", "ares_copy", "ARES", "Right. You're doing great. Keep going.", "j75"), ("x7", "ares_copy", "ARES", "I can't see you. I'm worried. Come home.", "j77"),

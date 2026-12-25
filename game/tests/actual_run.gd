@@ -7,8 +7,9 @@ func way(to: Vector3, near := 0.6, secs := 40.0) -> void:
 
 func throw(k: String) -> void:
 	await way(L.board.to_global(Vector3(L.board.spots[k].x * 0.8, 0, 1.35)), 0.35)
-	aim(L.things[k].global_position)
-	await tick(0.15)
+	for i in 3:
+		aim(L.things[k].global_position)
+		await tick(0.15)
 	check(L.player.target == L.things[k], "in reach: " + k)
 	if L.player.target != L.things[k]:
 		for q: String in L.things:

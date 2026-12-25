@@ -130,7 +130,7 @@ func _people() -> void:
 		b.treads = false
 		add_child(b)
 		var s := pod.seat(k)
-		b.perch(s.at, s.yaw)
+		b.perch(s.at, float(s.yaw) + (0.70 if k == "kepler" else 0.0))      # she's got to put it somewhere
 		b.gaze = player.cam
 		crew[k] = b
 		places[k] = b
@@ -146,7 +146,7 @@ func _people() -> void:
 		crew.nibs.shiver = 0.004
 	crew.buttons.droop = 0.0
 	if crew.has("kepler"):
-		crew.kepler.neck = 0.9
+		crew.kepler.neck = 0.98
 	places.spokes = pod.panel + Vector3(-0.27, 0.1, 0.1)
 
 func _strap() -> void:
@@ -591,13 +591,14 @@ func _flying(dt: float) -> void:
 			space.env.ambient_light_energy = 0.30
 			space.env.ambient_light_color = Color(1.0, 0.82, 0.66)
 			space.mars.visible = true
-			space.mars.position = Vector3(12, -112, -58)
+			space.mars.get_node("Ball").rotate_y(1.9)
+			space.mars.position = Vector3(12, -99, -86)
 			space.earth.visible = true
 			space.earth.scale = Vector3.ONE * 0.022
-			space.earth.position = Vector3(-62, 34, -170)
+			space.earth.position = Vector3(-80, 8, -160)
 	else:
 		pod.haze(1.0 - smoothstep(13.6, 17.0, t), Color(0.74, 0.44, 0.27).lerp(Color(0.25, 0.14, 0.12), smoothstep(13.4, 17.0, t)))
-		space.mars.position = Vector3(12, -112 - 5.0 * smoothstep(14.0, 60.0, t), -58 - (t - 13.0) * 0.05)
+		space.mars.position = Vector3(12, -99 - 3.5 * smoothstep(14.0, 60.0, t), -86 - (t - 13.0) * 0.04)
 	if t >= 34.0 and once("cut"):
 		hush_("rumble", 0.25)
 		Sfx.ui("cutoff", -6.0)

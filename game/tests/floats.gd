@@ -6,7 +6,7 @@ func _ready() -> void:
 	Game.testing = false
 	Game.set_meta("safe", true)
 	Game.checkpoint = int(a[2])
-	Game.progress.done = {"words": 1}
+	Game.progress.done = JSON.parse_string(OS.get_environment("DONE")) if OS.has_environment("DONE") else {"words": 1}
 	var l: Node = load("res://scenes/%s.tscn" % a[1]).instantiate()
 	add_child(l)
 	var far := float(a[4]) if a.size() > 4 else 45.0

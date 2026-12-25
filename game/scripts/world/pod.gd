@@ -175,9 +175,8 @@ func _windows() -> void:
 		_part(n, q, m, Vector3(0, 0, -0.04))
 		var g := StandardMaterial3D.new()
 		g.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-		g.albedo_color = Color(0.9, 0.95, 1.0, 0.045)
-		g.roughness = 0.05
-		g.metallic_specular = 0.9
+		g.albedo_color = Color(0.55, 0.75, 0.9, 0.012)
+		g.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 		_part(n, q, g, Vector3(0, 0, -0.02))
 		_glass.append(n)
 

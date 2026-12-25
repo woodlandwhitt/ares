@@ -278,8 +278,8 @@ func _sit(top: Vector3) -> void:
 func _ring() -> void:
 	tube = Tube.new()
 	add_child(tube)
-	tube.dim = 0.30
-	tube._dim = 0.30
+	tube.dim = 0.42
+	tube._dim = 0.42
 	tube.one_more()
 	player.surface = "dust"
 	air_of("air_tube", -5.0)
@@ -297,6 +297,9 @@ func _ring() -> void:
 	lamp.light_energy = 0.9
 	lamp.spot_range = 11.0
 	lamp.spot_angle = 36.0
+	lamp.spot_attenuation = 0.8
+	lamp.light_specular = 2.0
+	lamp.position = Vector3(0.12, 0.10, -0.05)
 	player.cam.add_child(lamp)
 	# somewhere for everybody
 	for i in 7:

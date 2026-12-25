@@ -4,6 +4,9 @@ func _ready() -> void:
 	var sc := OS.get_cmdline_user_args()[0]
 	Game.testing = false
 	Game.set_meta("safe", true)
+	if sc.contains("_"):                       # after_dead: that scene, for that ending
+		Game.progress.done.ending = sc.get_slice("_", 1)
+		sc = sc.get_slice("_", 0)
 	var before := _have()
 	Game.checkpoint = 0
 	var l: Node = load("res://scenes/%s.tscn" % sc).instantiate()

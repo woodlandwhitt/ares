@@ -27,9 +27,10 @@ def spoken(t):
 	for a, b in SAY: t = re.sub(a, b, t)
 	return t
 def base(w): return {"zebra_copy": "zebra", "ares_copy": "ares"}.get(w, w)
+SLOWLY = "b09 b10 b11 b12 b13 b14 b15 b16 b17 b18 a59 a60 a61 a62 a63 a64 a81 a86 a87 a97 f41 f46 f53 f73".split()             # the ones where he, or she, is finding the words
 def script():
-	L = json.load(open(os.path.join(HERE, "../../game/data/lines.json"))); return {k: v for k, v in L.items() if "cut_from" not in v}
-def direction(v): return "(%s, %s)" % (SELF[base(v["who"])], PLAY[v["mood"]])
+	L = json.load(open(os.path.join(HERE, "../../game/data/lines.json"))); return {k: dict(v, slow=k in SLOWLY) for k, v in L.items() if "cut_from" not in v}
+def direction(v): return "(%s, %s%s)" % (SELF[base(v["who"])], PLAY[v["mood"]], ", speaking slowly, with pauses, finding the words" if v.get("slow") else "")
 if __name__ == "__main__":
 	import engine as E
 	path, out = sys.argv[1:3]; arg = lambda n, d: sys.argv[sys.argv.index(n) + 1] if n in sys.argv else d

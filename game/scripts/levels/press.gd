@@ -141,7 +141,7 @@ func _roll() -> void:
 func _statue() -> void:
 	_roll()
 	var z := create_tween()
-	z.tween_method(func(v: float): _shot(Vector3(lerpf(-3.2, -0.6, v), lerpf(1.5, 2.1, v), lerpf(-3.4, -7.8, v)), Vector3(lerpf(-2.2, -0.3, v), lerpf(1.7, 1.75, v), 1.0), lerpf(30.0, 33.0, v)), 0.0, 1.0, 8.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	z.tween_method(func(v: float): _shot(Vector3(lerpf(-3.2, -0.6, v), lerpf(1.5, 2.2, v), lerpf(-3.4, -9.3, v)), Vector3(lerpf(-2.2, -0.3, v), lerpf(1.7, 1.75, v), 1.0), lerpf(30.0, 33.0, v)), 0.0, 1.0, 8.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	await wait(5.6)
 	_flurry = 1.5
 	await z.finished

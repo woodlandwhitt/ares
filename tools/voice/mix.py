@@ -23,7 +23,7 @@ def rate(k, l):
 	if r["f0"] > 0: s -= 1.4 * max(0.0, abs(np.log2(r["f0"] / (ref["f0"] * RISE.get(l["mood"], 1.05)))) - .25)
 	elif l["mood"] not in HUSH: s -= 2.0
 	if r["secs"] < .25 or r["wps"] > 14: s -= 6
-	n = len(l["text"].split()); want = {"gary": 2.4, "nibs": 5.0, "buttons": 3.0, "kepler": 3.2, "reg": 3.6}.get(w, 4.2); s -= .9 * max(0.0, abs(np.log2(max(.3, r["wps"]) / want)) - .55)
+	n = len(l["text"].split()); want = {"gary": 2.4, "nibs": 5.0, "buttons": 3.0, "kepler": 3.2, "reg": 3.6}.get(w, 4.2) * (.70 if l.get("slow") else 1); s -= .9 * max(0.0, abs(np.log2(max(.3, r["wps"]) / want)) - .55)
 	return s - .12 * max(0.0, r["out"] - r["in"] - n / want * 1.8)
 def best(i, l):
 	c = [k for k in R if k.split("@")[0] == i]; return max(c, key=lambda k: score(k, l)) if c else None

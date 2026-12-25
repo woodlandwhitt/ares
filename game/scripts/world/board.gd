@@ -129,4 +129,4 @@ func throw(k: String) -> void:
 func _process(dt: float) -> void:
 	lit = lerpf(lit, float(left()), 1.0 - exp(-dt * 2.6))
 	_needle.rotation.z = -_angle(lit + sin(Time.get_ticks_msec() * 0.021) * 0.05 * (1.0 if left() > 0 else 0.0))
-	_dial.light_energy = 0.5 + 0.10 * lit
+	_dial.light_energy = 0.28 + 0.07 * lit

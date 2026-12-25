@@ -7,7 +7,7 @@ func _ready() -> void:
 	Game.set_meta("safe", true)
 	Controls.touch_active = true
 	Game.checkpoint = int(a[1])
-	Game.progress.done = {"words": 1}
+	Game.progress.done = JSON.parse_string(OS.get_environment("DONE")) if OS.has_environment("DONE") else {"words": 1}
 	var l = load("res://scenes/%s.tscn" % a[0]).instantiate()
 	add_child(l)
 	get_viewport().msaa_3d = Viewport.MSAA_2X

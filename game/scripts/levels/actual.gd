@@ -269,7 +269,7 @@ func path(from: Vector3, to: Vector3) -> PackedVector3Array:
 		if i > 0 and i < a.size() - 1 and a[i] - a[i - 1] == a[i + 1] - a[i]:
 			continue
 		o.append(Vector3(a[i].x * 0.5, 0, a[i].y * 0.5))
-	if not a.is_empty() and Vector2(to.x - a[-1].x * 0.5, to.z - a[-1].y * 0.5).length() < 0.6 and not _grid.is_point_solid(Vector2i(roundi(to.x * 2.0), roundi(to.z * 2.0))):
+	if not a.is_empty() and Vector2(to.x - a[-1].x * 0.5, to.z - a[-1].y * 0.5).length() < 0.6 and open_at(to):
 		o.append(Vector3(to.x, 0, to.z))
 	return o
 
@@ -782,6 +782,12 @@ func _say_again(h: Host) -> void:
 	h.walking = false
 	h.speaking = true
 	(h.body as HostBody).freeze()
+	# you get a moment: it lights up, and it breathes in, or does whatever it does
+	Sfx.at("listen", h.global_position, 0.0, 1.0, 9.0)
+	await wait(1.3)
+	if stage != 3 or over or not is_instance_valid(h):
+		_speaker = null
+		return
 	var id: String = ENCORE[randi() % ENCORE.size()]
 	await Radio.say(id, h, {"world": true, "copy": true, "tape": false})
 	if is_instance_valid(h):
@@ -843,8 +849,8 @@ func _strike() -> void:
 func _build_tube() -> void:
 	tube = Tube.new()
 	add_child(tube)
-	tube.dim = 0.10
-	tube._dim = 0.10
+	tube.dim = 0.20
+	tube._dim = 0.20
 	player.surface = "dust"
 	air_of("air_tube", -4.0)
 	Voice.thin_air(false)
@@ -917,7 +923,7 @@ func _under() -> void:
 	player.global_position = tube.at(1.9) + Vector3.UP * 0.05
 	player.face(PI, -0.05)
 	player.free = true
-	_headlamp(1.7, 15.0)
+	_headlamp(2.6, 20.0)
 	hud.playing = true
 	hud.helmet = true
 	hud.display = 1.0

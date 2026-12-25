@@ -3369,7 +3369,7 @@
  },
  "j60": {
   "who": "spokes",
-  "name": "SPOKESPERSON",
+  "name": "MISSION CONTROL",
   "ch": "open",
   "mood": "smooth",
   "text": "Thank you for calling the First Frontier Initiative. Our records show no crew at this location.",
@@ -3377,7 +3377,7 @@
  },
  "j61": {
   "who": "spokes",
-  "name": "SPOKESPERSON",
+  "name": "MISSION CONTROL",
   "ch": "open",
   "mood": "smooth",
   "text": "If you believe you are a crew, please hang up, and try again from Earth.",
@@ -5777,7 +5777,7 @@
  },
  "f01": {
   "who": "spokes",
-  "name": "SPOKESPERSON",
+  "name": "MISSION CONTROL",
   "ch": "open",
   "mood": "smooth",
   "text": "Ares Actual, this is Mission Control. How wonderful to hear your voice.",
@@ -5793,7 +5793,7 @@
  },
  "f03": {
   "who": "spokes",
-  "name": "SPOKESPERSON",
+  "name": "MISSION CONTROL",
   "ch": "open",
   "mood": "smooth",
   "text": "We've been listening since the launch pad. The public has been so moved.",
@@ -5801,7 +5801,7 @@
  },
  "f04": {
   "who": "spokes",
-  "name": "SPOKESPERSON",
+  "name": "MISSION CONTROL",
   "ch": "open",
   "mood": "smooth",
   "text": "We understand that you're coming home. Nobody has before. We've had to make a form.",
@@ -5809,7 +5809,7 @@
  },
  "f05": {
   "who": "spokes",
-  "name": "SPOKESPERSON",
+  "name": "MISSION CONTROL",
   "ch": "open",
   "mood": "smooth",
   "text": "There's just one thing. Please leave your line open, the whole way back.",
@@ -5817,7 +5817,7 @@
  },
  "f06": {
   "who": "spokes",
-  "name": "SPOKESPERSON",
+  "name": "MISSION CONTROL",
   "ch": "open",
   "mood": "smooth",
   "text": "There is no risk. There is a form, and the form says there is no risk.",
@@ -5825,7 +5825,7 @@
  },
  "f07": {
   "who": "spokes",
-  "name": "SPOKESPERSON",
+  "name": "MISSION CONTROL",
   "ch": "open",
   "mood": "smooth",
   "text": "Next question.",
@@ -5833,7 +5833,7 @@
  },
  "f08": {
   "who": "spokes",
-  "name": "SPOKESPERSON",
+  "name": "MISSION CONTROL",
   "ch": "open",
   "mood": "smooth",
   "text": "Wonderful. Wonderful.",
@@ -5841,7 +5841,7 @@
  },
  "f09": {
   "who": "spokes",
-  "name": "SPOKESPERSON",
+  "name": "MISSION CONTROL",
   "ch": "open",
   "mood": "smooth",
   "text": "Is there anything you'd like to say to the people of Earth?",
@@ -5897,7 +5897,7 @@
  },
  "f16": {
   "who": "spokes",
-  "name": "SPOKESPERSON",
+  "name": "MISSION CONTROL",
   "ch": "open",
   "mood": "smooth",
   "text": "We felt you'd want to find that out together.",
@@ -5993,7 +5993,7 @@
  },
  "f40": {
   "who": "spokes",
-  "name": "SPOKESPERSON",
+  "name": "MISSION CONTROL",
   "ch": "open",
   "mood": "smooth",
   "text": "Ares Actual, if you close that line, we won't be able to hear you come home.",

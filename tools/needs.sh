@@ -1,8 +1,8 @@
 #!/bin/bash
 # tools/needs.sh: write game/data/needs.json, the list of files each chapter loads
 cd "$(dirname "$0")/.."; T=$(mktemp)
-for s in opening launch mars wreck arrival climb hush bones actual aboard after press deck title; do
-	[ -f game/scenes/$s.tscn ] || continue
+for s in opening launch mars wreck arrival climb hush bones actual aboard after_dead after_neighbors press deck title; do
+	[ -f game/scenes/${s%%_*}.tscn ] || continue
 	timeout 120 godot --headless --fixed-fps 60 --path game res://tests/needs.tscn -- $s 2>/dev/null | grep "^NEED " | sed "s/^NEED /$s /" >> $T
 done
 python3 - $T <<'P'
