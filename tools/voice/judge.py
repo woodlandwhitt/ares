@@ -17,7 +17,7 @@ def words(t):
 	return [q for w in W(t) for q in (number(int(w)) if w.isdigit() else w).split()]
 def heard(a, b):
 	a, b = words(a), words(b); j = "".join(a), "".join(b)
-	if j[0] == j[1]: return 1.0
+	if j[0] == j[1] or (len(a) == len(b) == 1 and {a[0], b[0]} <= {"to", "two", "too"}): return 1.0
 	s = difflib.SequenceMatcher(None, a, b); return sum(x.size for x in s.get_matching_blocks()) / max(len(a), len(b), 1)
 class Ear:
 	def __init__(self, tools):

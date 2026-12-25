@@ -50,7 +50,7 @@ vec3 sheen(vec3 l, vec3 N, vec3 V, float rough, mat4 inv_view) {
 	float s = (1.0 - rough); s *= s;
 	float room = 0.65 + 0.6 * max(R.y, 0.0);
 	if (fine > 0.5 && f * s > 0.003) room *= mix(0.72, 1.22, smoothstep(0.30, 0.75, textureLod(macro, R.xz * 0.35 + R.y * 0.2, 1.0).g));
-	return l * f * s * room * 3.2;
+	return l * f * s * room * 1.5;
 }
 void light() {
 	vec3 h = normalize(LIGHT + VIEW); float nl = max(dot(NORMAL, LIGHT), 0.0), nh = max(dot(NORMAL, h), 0.0), vh = max(dot(VIEW, h), 0.0);
