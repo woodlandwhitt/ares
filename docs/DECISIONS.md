@@ -115,3 +115,4 @@ One line for each judgment call, newest last.
 - **Go for Launch has no words in it** from the thumb to the click.
 - **The fanfare gets its last note** over the names, whichever ending it was.
 - **Background sounds don't fade when you walk away from where a chapter started.** They did, and nobody meant them to.
+- **Real and false Mission Control have the same name in the subtitles.** You have to listen for the click, like everybody else.

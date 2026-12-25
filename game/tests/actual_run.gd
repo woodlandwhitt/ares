@@ -105,7 +105,30 @@ func _show(_how: String) -> void:
 	check(L.aboard.size() == 5 - L.gone.size(), "%d aboard" % L.aboard.size())
 	check(L.hosts.size() >= 5, "%d of them came" % L.hosts.size())
 	await until(func(): return is_instance_valid(L.things.get("hatch")), 30.0, "not a word")
-	await way(Vector3(0, 0, 57.4), 0.5)
+	# back past all of them. When one lights up, it's about to talk: get clear, and wait
+	var goal := Vector3(0, 0, 57.4)
+	t = 0.0
+	while L.player.global_position.distance_to(goal) > 0.8 and t < 120.0 and not L.over:
+		var p: Vector3 = L.player.global_position
+		var d := Vector3.ZERO
+		if L._speaker != null:
+			for h: Host in L.hosts:
+				var a := p - h.global_position
+				a.y = 0
+				if a.length() < 3.0:
+					d += a.normalized() * (3.0 - a.length())
+		else:
+			var w: PackedVector3Array = L.path(p, goal)
+			d = (w[1] if w.size() > 1 else goal) - p
+		d.y = 0
+		if d.length() > 0.15:
+			L.player.yaw = atan2(-d.x, -d.z)
+			Controls.bot_move = Vector2(0, 1)
+		else:
+			Controls.bot_move = Vector2.ZERO
+		await get_tree().process_frame
+		t += get_process_delta_time()
+	Controls.bot_move = Vector2.ZERO
 	if not L.over:
 		await use("hatch")
 	await until(func(): return L.stage == 4, 12.0, "down the ladder")

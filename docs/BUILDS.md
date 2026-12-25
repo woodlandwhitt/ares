@@ -87,3 +87,23 @@ This installs over builds 2 to 8.
 - The Chapter 5 storm and dust devil are new. Walls no longer repeat. The ground, metal and rock are twice as sharp.
 
 This installs over builds 2 to 9.
+
+## Build 11
+
+**Chapter 8, "Ares Actual", and all four endings.** The story's finished. It follows straight on from Chapter 7.
+
+- **The hall.** The little ship needs power, a crew, and one voice on the radio. Pull levers until it gets enough, and decide what to do without.
+- **The biggest audience Ares has ever had.** Hold TALK and six suits come to you. Let go and they stop. Keep it up until everybody's aboard.
+- **The tunnel, in the dark.** Somebody's calling from the ring of helmets. You don't have to answer.
+- **The ship's door.** There are two of you out here, and they only want to let one of you in.
+- **Then it's up to you.** Three switches and a door. You can go back and choose again from the title as often as you like.
+- **Twenty recordings.** The Chapters list says how many you've heard in each one. One ending needs all of them, and everybody home.
+
+**Fixed**
+
+- If you stood still long enough, Kepler's head slowly grew. After a minute it was half as big again. Everybody's stays the size it was made now.
+- Background sounds faded as you walked away from where a chapter started. They don't any more.
+- When a voice is cut off, its subtitle goes too, and there's no stray click.
+
+This installs over builds 2 to 10.
+

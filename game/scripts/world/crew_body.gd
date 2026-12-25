@@ -389,7 +389,7 @@ func _reach(k: String, a: Array) -> void:
 		var want: Vector3 = (Basis(Vector3.UP, PI) * (q[2] as Vector3)).normalized()
 		var turn := Quaternion.IDENTITY.slerp(Quaternion(now, want), w)
 		p.basis = Basis(turn) * p.basis
-		skel.set_bone_global_pose(q[0], p)
+		_set_bone(q[0], p)
 
 ## Something to hold, or wear.
 func give(n: Node3D, bone: String, t: Transform3D) -> void:
@@ -530,14 +530,14 @@ func _process(dt: float) -> void:
 		var nb := skel.find_bone("neck_01")
 		var np := skel.get_bone_global_pose(nb)
 		np.basis = Basis(Vector3.RIGHT, neck) * np.basis
-		skel.set_bone_global_pose(nb, np)
+		_set_bone(nb, np)
 	for k: String in aims:
 		_reach(k, aims[k])
 	var pose := skel.get_bone_global_pose(_head)
 	if neck != 0.0:
 		pose.basis = Basis(Vector3.RIGHT, -neck * 0.9) * pose.basis
 	pose.basis = Basis(Vector3.UP, _turn.x * 0.75) * Basis(Vector3.RIGHT, -_turn.y * 0.75) * pose.basis
-	skel.set_bone_global_pose(_head, pose)
+	_set_bone(_head, pose)
 	if shiver > 0.0:
 		skel.position = Vector3(randf() - 0.5, 0, randf() - 0.5) * shiver
 	if _rest.is_empty():
@@ -677,7 +677,7 @@ func _plant(d: float, how: String, tiptoe: float) -> void:
 		var pb: int = _bones.pelvis
 		var pp := skel.get_bone_global_pose(pb)
 		pp.origin.y += drop
-		skel.set_bone_global_pose(pb, pp)
+		_set_bone(pb, pp)
 	for q in ["l", "r"]:
 		_leg(q, goal[q])
 		var sat: bool = how == "sit" and flat[q]
@@ -688,7 +688,7 @@ func _plant(d: float, how: String, tiptoe: float) -> void:
 			# sitting down, the whole sole's on the floor; walking, a boot rolls, so it only gets the hill added to it
 			var up: Vector3 = (p.basis.orthonormalized() * (skel.get_bone_global_rest(fb).basis.orthonormalized().inverse() * Vector3.UP)).normalized() if sat else Vector3.UP
 			p.basis = _swing(up, n) * p.basis
-			skel.set_bone_global_pose(fb, p)
+			_set_bone(fb, p)
 
 ## The turn that takes one direction to another.
 static func _swing(from: Vector3, to: Vector3) -> Basis:
@@ -721,6 +721,13 @@ func _leg(q: String, to: Vector3) -> void:
 	var b2 := Transform3D(_swing(c.origin - b.origin, foot - knee) * b.basis, knee)
 	if not a2.is_finite() or not b2.is_finite():
 		return
-	skel.set_bone_global_pose(_bones["thigh_" + q], a2.orthonormalized())
-	skel.set_bone_global_pose(_bones["calf_" + q], b2.orthonormalized())
-	skel.set_bone_global_pose(_bones["foot_" + q], Transform3D(c.basis, foot))
+	_set_bone(_bones["thigh_" + q], a2.orthonormalized())
+	_set_bone(_bones["calf_" + q], b2.orthonormalized())
+	_set_bone(_bones["foot_" + q], Transform3D(c.basis, foot))
+
+## Put a bone somewhere, the size it was made. Turning one a little every frame leaves a crumb of scale behind each time,
+## nothing ever sweeps it up, and after a minute somebody's head is half as big again.
+func _set_bone(i: int, t: Transform3D) -> void:
+	t.basis = t.basis.orthonormalized()
+	skel.set_bone_global_pose(i, t)
+	skel.set_bone_pose_scale(i, Vector3.ONE)

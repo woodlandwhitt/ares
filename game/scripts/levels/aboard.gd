@@ -656,7 +656,7 @@ func _process(dt: float) -> void:
 	if stage == 2 and not _busy:
 		if shut and Controls.tapped("thumb"):
 			_end("launch")
-		elif everything() and _t > 6.0 and once("gary"):
+		elif things.has("tp5") and everything() and once("gary"):
 			_wheres_gary()
 
 func goal() -> Variant:
