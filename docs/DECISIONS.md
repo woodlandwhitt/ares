@@ -101,3 +101,17 @@ One line for each judgment call, newest last.
 - **What Reg picks up is in a row by the hatch.** If one of them's the bird, he says so.
 - **Seven small moments, none of them important.** They're there because somebody walked over.
 - **Very short lines are recorded with something in front of them,** so there's a reason to say them, and then the front's cut off.
+- **Ares gets the crew aboard by being bait.** It's the same joke as the first chapter, that he talks too much, and this time it's the job.
+- **The speech is held down, not chosen.** Let go and he stops, and so do they. A line he doesn't finish has to be said again.
+- **He runs out of act halfway through.** After that all he's got is the truth, and nobody's listening but them.
+- **The power board has more than one answer.** The horns have to go. After that it's lamps, air, heat and crane, and the player picks what to do without. The needle never lies.
+- **Recorders are voices.** The first crew's recordings in the hall can be left talking, to pull the suits away.
+- **When he stops, it carries on for him,** in his voice, cut from what he's just said.
+- **You don't have to answer the helmet that says it's Mission Control.** Everything it says is cut from the press conference, and it doesn't click.
+- **At the door, everything he tries is something it's heard.** The one thing it hasn't is the one thing he's never said. Then nobody's allowed to speak, so the thumbs-up button, which has done nothing since Chapter 2, is the only way to answer.
+- **The suits can't spoil the confession.** They get as far as the ladder, and one gets a hand on the step. He can't be caught there.
+- **The four endings are three switches and a door.** Nothing's counted in secret. Good Neighbors needs all seven of them alive and all twenty recordings heard, and the title screen says how many you've got.
+- **The last choice can be made again** from the title, as often as anyone likes.
+- **Go for Launch has no words in it** from the thumb to the click.
+- **The fanfare gets its last note** over the names, whichever ending it was.
+- **Background sounds don't fade when you walk away from where a chapter started.** They did, and nobody meant them to.

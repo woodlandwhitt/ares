@@ -7352,5 +7352,32 @@
   "text": "Goodnight. Gary.",
   "click": false,
   "cut_from": "six1"
+ },
+ "c9": {
+  "who": "ares_copy",
+  "name": "ARES",
+  "ch": "pa",
+  "mood": "cut",
+  "text": "Boys and girls!",
+  "click": false,
+  "cut_from": "b01"
+ },
+ "c10": {
+  "who": "ares_copy",
+  "name": "ARES",
+  "ch": "pa",
+  "mood": "cut",
+  "text": "Come on up! There's plenty of room up here!",
+  "click": false,
+  "cut_from": "b04"
+ },
+ "c11": {
+  "who": "ares_copy",
+  "name": "ARES",
+  "ch": "pa",
+  "mood": "cut",
+  "text": "You've been a terrific crowd.",
+  "click": false,
+  "cut_from": "b18"
  }
 }

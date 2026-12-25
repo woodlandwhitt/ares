@@ -1,7 +1,7 @@
 extends Node
 ## Tries every step a player could take, everywhere they could get to, and says if any of them goes off the edge of the world.
 ## args: [scene checkpoint cell-size reach]. With none, it does every indoor chapter.
-const ALL := [["wreck", 0, 0.24, 30.0], ["wreck", 2, 0.24, 60.0], ["wreck", 3, 0.24, 60.0], ["wreck", 4, 0.24, 60.0], ["wreck", 5, 0.24, 60.0], ["hush", 1, 0.24, 20.0], ["deck", 0, 0.3, 80.0], ["mars", 0, 0.4, 40.0], ["arrival", 0, 0.4, 30.0], ["climb", 0, 0.4, 30.0], ["climb", 2, 0.4, 30.0], ["hush", 2, 0.3, 30.0], ["bones", 1, 0.35, 70.0], ["bones", 2, 0.3, 90.0], ["bones", 3, 0.3, 90.0], ["bones", 5, 0.3, 90.0]]
+const ALL := [["wreck", 0, 0.24, 30.0], ["wreck", 2, 0.24, 60.0], ["wreck", 3, 0.24, 60.0], ["wreck", 4, 0.24, 60.0], ["wreck", 5, 0.24, 60.0], ["hush", 1, 0.24, 20.0], ["deck", 0, 0.3, 80.0], ["mars", 0, 0.4, 40.0], ["arrival", 0, 0.4, 30.0], ["climb", 0, 0.4, 30.0], ["climb", 2, 0.4, 30.0], ["hush", 2, 0.3, 30.0], ["bones", 1, 0.35, 70.0], ["bones", 2, 0.3, 90.0], ["bones", 3, 0.3, 90.0], ["bones", 5, 0.3, 90.0], ["actual", 1, 0.35, 70.0], ["actual", 4, 0.3, 90.0], ["actual", 5, 0.35, 60.0]]
 var bad := 0
 
 func _ready() -> void:
@@ -82,15 +82,15 @@ func _try(scene: String, cp: int, cell: float, reach: float) -> void:
 					if not holes.has(k):
 						holes[k] = [at, to]
 					break
-				var land := to + Vector3.UP * (lift - f * 60.0)
-				var key := Vector3i(roundi(land.x / cell), roundi(land.y / 0.3), roundi(land.z / cell))
+				var land := to + Vector3.UP * (lift - f * 60.0 + 0.012)       # a long sweep's only so exact, and a boot that's a hair under the floor can't go anywhere
+				var key := Vector3i(roundi((land.x - start.x) / cell), roundi(land.y / 0.3), roundi((land.z - start.z) / cell))
 				if not seen.has(key):
 					seen[key] = true
 					todo.append(land)
 				break
 	var far := Rect2(start.x, start.z, 0, 0)
 	for k: Vector3i in seen:
-		far = far.expand(Vector2(k.x, k.z) * cell)
+		far = far.expand(Vector2(start.x, start.z) + Vector2(k.x, k.z) * cell)
 	print("       reaches x %.1f to %.1f, z %.1f to %.1f" % [far.position.x, far.end.x, far.position.y, far.end.y])
 	print("  %s %s from checkpoint %d as %s: %d places, %d holes" % ["ok  " if holes.is_empty() else "FAIL", scene, cp, p.who.id, seen.size(), holes.size()])
 	for k in holes.keys().slice(0, 14):

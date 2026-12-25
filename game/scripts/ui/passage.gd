@@ -4,12 +4,12 @@ extends CanvasLayer
 ## The next place is built behind it, and then it clears, and you're there. Nothing cuts, and nobody goes back to a menu.
 
 const CARDS := {"launch": ["CHAPTER ONE", "GO FOR WHAT NOW"], "mars": ["CHAPTER TWO", "THAT'S A WIN"], "wreck": ["CHAPTER THREE", "SOMEBODY ELSE'S SHIP"], "arrival": ["CHAPTER FOUR", "OPEN ON ARRIVAL"],
-	"climb": ["CHAPTER FIVE", "HAS ANYONE LOOKED LEFT"], "hush": ["CHAPTER SIX", "THE GOOD KIND OF QUIET"], "bones": ["CHAPTER SEVEN", "INTERESTING BONES"], "deck": ["A PROOF OF THE RADIO", "DECK C"]}
-const NEXT := {"opening": "launch", "launch": "mars", "mars": "wreck", "wreck": "arrival", "arrival": "climb", "climb": "hush", "hush": "bones"}
-const LAST := {"opening": 1, "launch": 3, "mars": 2, "wreck": 4, "arrival": 3, "climb": 5, "hush": 4}      # when to start getting the next one ready
+	"climb": ["CHAPTER FIVE", "HAS ANYONE LOOKED LEFT"], "hush": ["CHAPTER SIX", "THE GOOD KIND OF QUIET"], "bones": ["CHAPTER SEVEN", "INTERESTING BONES"], "actual": ["CHAPTER EIGHT", "ARES ACTUAL"], "deck": ["A PROOF OF THE RADIO", "DECK C"]}
+const NEXT := {"opening": "launch", "launch": "mars", "mars": "wreck", "wreck": "arrival", "arrival": "climb", "climb": "hush", "hush": "bones", "bones": "actual", "actual": "aboard"}
+const LAST := {"opening": 1, "launch": 3, "mars": 2, "wreck": 4, "arrival": 3, "climb": 5, "hush": 4, "bones": 5, "actual": 5}      # when to start getting the next one ready
 # what the light's like where you're going: low, high
 const HUES := {"launch": [Color("3a1a12"), Color("0a0c16")], "mars": [Color("6a2c14"), Color("150d0c")], "wreck": [Color("141a2c"), Color("06070d")], "arrival": [Color("5a2a17"), Color("120d10")],
-	"climb": [Color("4a2a26"), Color("0d111f")], "hush": [Color("5a3214"), Color("0c0806")], "bones": [Color("3b2414"), Color("0b0a10")]}
+	"climb": [Color("4a2a26"), Color("0d111f")], "hush": [Color("5a3214"), Color("0c0806")], "bones": [Color("3b2414"), Color("0b0a10")], "actual": [Color("7a3f1c"), Color("171122")]}
 
 var face: Control
 var on := 0.0                             # how much of it there is

@@ -25,7 +25,7 @@ var _pair := 0.0
 
 # ---- shown, not told: a ghost of a thumb does it first, until you've done it once ----
 
-const HOLDS := ["SHH", "GARY TIME", "STEADY", "EYES", "REACH", "HOLD"]
+const HOLDS := ["SHH", "GARY TIME", "STEADY", "EYES", "REACH", "HOLD", "TALK"]
 var _lesson := ""                          # "stick", "look", "neck", or what's written on a button
 var _lt := 0.0
 var _looked := 0.0

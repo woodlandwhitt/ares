@@ -912,7 +912,8 @@ for i, who, name, text, src in [("x1", "ares_copy", "ARES", "We are... afraid.",
 	# chapter 8: Mission Control, as far as it knows. And then something it was given
 	("c1", "spokes_copy", "MISSION CONTROL", "Thank you for calling the First Frontier Initiative.", "j60"), ("c2", "spokes_copy", "MISSION CONTROL", "Wonderful. Wonderful.", "o11"), ("c3", "spokes_copy", "MISSION CONTROL", "There is no risk.", "o06"),
 	("c4", "spokes_copy", "MISSION CONTROL", "Is there anything you'd like to say to the people of Earth?", "o07"), ("c5", "spokes_copy", "MISSION CONTROL", "Next question.", "o13"),
-	("c6", "gary_copy", "GARY", "May I.", "f65"), ("c7", "gary_copy", "VOICE", "May I. Sit down.", "f65"), ("c8", "gary_copy", "VOICE", "Goodnight. Gary.", "six1")]:
+	("c6", "gary_copy", "GARY", "May I.", "f65"), ("c7", "gary_copy", "VOICE", "May I. Sit down.", "f65"), ("c8", "gary_copy", "VOICE", "Goodnight. Gary.", "six1"),
+	("c9", "ares_copy", "ARES", "Boys and girls!", "b01"), ("c10", "ares_copy", "ARES", "Come on up! There's plenty of room up here!", "b04"), ("c11", "ares_copy", "ARES", "You've been a terrific crowd.", "b18")]:
 	assert i not in out, i
 	out[i] = {"who": who, "name": name, "ch": "pa", "mood": "cut", "text": text, "click": False, "cut_from": src}
 p = os.path.join(os.path.dirname(__file__), "../../game/data/lines.json")

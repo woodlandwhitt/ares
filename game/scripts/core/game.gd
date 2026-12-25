@@ -12,7 +12,7 @@ const RED := Color("ff5a3c")
 const LISTENING := Color("c9b8ff")       # the Repeater's color. Nothing else in the game may use it.
 const WHO := {"ares": Color("ffb45e"), "zebra": Color("f2efe6"), "nibs": Color("e8c990"), "kepler": Color("ffd98a"), "reg": Color("e59a8c"),
 	"buttons": Color("a9c7d6"), "gary": Color("b7c98f"), "human": Color("d8d2c4"), "ship": Color("8fd0c4"), "zebra_copy": Color("f2efe6"),
-	"ares_copy": Color("ffb45e"), "kepler_copy": Color("ffd98a"), "nibs_copy": Color("e8c990"), "okafor": Color("d8d2c4"), "okafor_copy": Color("d8d2c4"), "crewman": Color("d8d2c4"), "marsh": Color("e3c8a8"), "pruitt": Color("c4cdd2"), "delacroix": Color("d6d8b4"), "reg_copy": Color("e59a8c"), "gary_copy": Color("b7c98f"), "buttons_copy": Color("a9c7d6"), "spokes": Color("ff9a5c"), "reporter": Color("d8d2c4"), "control": Color("9fd0ff")}
+	"ares_copy": Color("ffb45e"), "kepler_copy": Color("ffd98a"), "nibs_copy": Color("e8c990"), "okafor": Color("d8d2c4"), "okafor_copy": Color("d8d2c4"), "crewman": Color("d8d2c4"), "marsh": Color("e3c8a8"), "pruitt": Color("c4cdd2"), "delacroix": Color("d6d8b4"), "reg_copy": Color("e59a8c"), "gary_copy": Color("b7c98f"), "buttons_copy": Color("a9c7d6"), "spokes": Color("ff9a5c"), "spokes_copy": Color("ff9a5c"), "reporter": Color("d8d2c4"), "control": Color("9fd0ff")}
 
 var settings := {"sensitivity": 1.0, "invert_y": false, "subtitles": true, "text_size": 1.0, "bob": 1.0, "vibration": true, "left_handed": false,
 	"button_size": 1.0, "stick_size": 1.0, "help": true, "difficulty": 1, "quality": 1, "volume": 1.0, "music": 0.8, "reduced_flash": false, "gyro": false, "show_fps": false}
@@ -197,7 +197,15 @@ func log_line(to: String) -> String:
 		"bones":
 			if d.has("lost_nibs"):
 				return "It's very quiet without Nibs. I used to want that." if d.lost_nibs else "Nibs came home, and slept. I've written down the time."
-		"title":
+		"aboard":
+			return "The Commander's afraid. I've written it down, so that it's allowed."
+		"ended":
+			match String(d.get("ending", "")):
+				"launch": return "Leaving: done. Nobody said a word, the whole way. I was so proud I nearly mentioned it."
+				"goodwill": return "We left the line open, as asked. The Commander says things now that he doesn't remember saying."
+				"dead": return "The beans are up. Nobody's asked us how it's going. It's going well."
+				"neighbors": return "New page: How To Ask. It's one line long. It learned it before some of us did."
+		"title", "actual":
 			if bool(d.get("lost_reg", false)):
 				return "Gary's across. Reg isn't back. I've left his page open."
 			return "Gary's across. He says one of them wanted a good night, so he said it." if bool(d.get("said_night", false)) else "Gary's across. He says one of them kept asking for something. He didn't like to interrupt."
@@ -216,6 +224,17 @@ func mercy() -> float:
 func difficulty() -> Dictionary:
 	return [{"name": "Story", "host": 1.05, "hush": 60.0, "air": 0.0, "wake": 0.8}, {"name": "Crew", "host": 1.75, "hush": 26.0, "air": 1.0, "wake": 0.45},
 		{"name": "Page 40", "host": 1.95, "hush": 15.0, "air": 1.5, "wake": 0.35}][int(settings.difficulty)]
+
+## The first crew's recordings, and where each one is.
+const TAPES := {"wreck": ["y1", "y2"], "deck": ["L1", "L2", "L3"], "climb": ["j30", "j31", "j32", "j33"], "bones": ["six1", "six2", "six3", "six4", "six5", "six6"], "actual": ["tp1", "tp2", "tp3", "tp4"], "aboard": ["tp5"]}
+
+## Where -> [how many have been listened to, how many there are].
+func tapes() -> Dictionary:
+	var r := {}
+	var said: Array = progress.get("said", [])
+	for k: String in TAPES:
+		r[k] = [TAPES[k].filter(func(t): return t in progress.heard or t in said).size(), TAPES[k].size()]
+	return r
 
 func heard(id: String) -> void:
 	if not id in progress.heard:
@@ -240,7 +259,7 @@ func reach(chapter: String, point: int) -> void:
 	if checkpoint >= int(Passage.LAST.get(chapter, 99)):
 		passage.prepare(Passage.NEXT[chapter])
 
-const ORDER := ["opening", "launch", "mars", "wreck", "arrival", "climb", "hush", "bones"]
+const ORDER := ["opening", "launch", "mars", "wreck", "arrival", "climb", "hush", "bones", "actual", "aboard"]
 
 ## Going back to an old chapter never moves your place in the story. It gets a bookmark of its own.
 func place(chapter: String, point: int) -> void:

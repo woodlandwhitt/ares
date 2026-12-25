@@ -49,7 +49,7 @@ func loop(n: String, parent: Node, db := 0.0, bus := "World", size := 5.0) -> No
 	if s is AudioStreamOggVorbis:
 		(s as AudioStreamOggVorbis).loop = true
 	var p: Node
-	if parent is Node3D:
+	if parent is Node3D and not parent.is_in_group("level") and parent != get_tree().current_scene:      # a whole place isn't anywhere in particular
 		var q := AudioStreamPlayer3D.new()
 		q.unit_size = size
 		p = q

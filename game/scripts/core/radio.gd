@@ -10,6 +10,7 @@ class Tx:
 	var who := ""
 	var at: Variant                # Node3D or Vector3
 	var left := 0.0
+	var cut := false               # somebody stopped it
 	var loud := false              # a shout: every Host turns to it, however far
 	func where() -> Vector3:
 		if at is Vector3:
@@ -58,7 +59,7 @@ func say(id: String, at: Variant, opts := {}) -> void:
 	if not world and not l.ch in ["room", "tv"]:
 		Sfx.ui("click_on", -14.0)
 	await Voice.speak(id, at if world else null, opts.get("bus", ""))
-	if l.click and not opts.get("copy", false):
+	if l.click and not opts.get("copy", false) and not t.cut:
 		Sfx.ui("click", -7.0)
 
 func busy() -> bool:
@@ -83,6 +84,7 @@ func nearest(from: Vector3, reach := 60.0) -> Tx:
 func cut(who := "") -> void:
 	for t in live.duplicate():
 		if who == "" or t.who == who:
+			t.cut = true
 			live.erase(t)
 			ended.emit(t)
 

@@ -45,3 +45,12 @@ The show comes first. If the game contradicts this page, the game is wrong.
 - The first crew had a bird.
 - By the end of chapter 7 there's a wire from the hall to the ascent ship, and Gary is on the far end of it.
 - Page 40, so far: "all personnel are considered to have never been launched".
+- **Chapter 8, "Ares Actual".** The little ship has six seats, and it still works. It needs nine of the twelve that the old board gives out, and the horns were taking four of them, for thirty years.
+- The horns were Pruitt's. They were for music, on Friday nights.
+- The first crew could have left. Okafor says why they didn't: it would have heard them go, and then it would have known where they came from.
+- Ares was afraid the whole time: at the ballpark, on the launch pad, and at the crash. He says so at the ship's door, and that's how they know it's him. The Repeater never says it, because he never did.
+- The team at the ballpark never won. A child in section nine was frightened of the lion for fourteen years, and then shook his hand.
+- Mission Control has been listening since the launch pad. It says the same things the Repeater says in its voice, word for word. The difference is the click.
+- Zebra tears page 40 out of the binder, and later writes it again: "In the event of mission failure, all personnel are considered."
+- Four endings. *Go for Launch*: the line's shut and nobody says a word. *Goodwill Ambassadors*: the line's left open. *Dead Air*: everything's turned off, they stay, there's a statue on Earth and a garden on Mars. *Good Neighbors*: Gary teaches it to ask. No ending is the real one.
+- In *Good Neighbors*, "Goodnight. Gary." is the first name the Repeater has ever said, and the first time it's ever clicked.

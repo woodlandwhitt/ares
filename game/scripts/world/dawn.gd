@@ -6,6 +6,7 @@ const SUN := Vector3(-0.42, 0.24, 1.0)        # which way the light's coming fro
 var ship: Node3D
 var sun: DirectionalLight3D
 var _lie: Callable
+var rocks: Array = []                     # [where, how big]
 
 ## `lip` is the height of the ground at the opening, `door` where it is. +z goes out.
 func setup(door: Vector3, far := 24.0, side := 3.0, lit := true) -> void:
@@ -57,7 +58,7 @@ func setup(door: Vector3, far := 24.0, side := 3.0, lit := true) -> void:
 	ship = (load("res://models/ascent.glb") as PackedScene).instantiate()
 	add_child(ship)
 	ship.position = Vector3(door.x + side, _lie.call(door.x + side, door.z + far) - 0.05, door.z + far)
-	ship.rotation.y = PI + 0.5
+	ship.rotation.y = 0.80                      # the door and the ladder are on the side you come up to
 	var paint := MarsLook.hull_material(0.6, 0.35)
 	for m: MeshInstance3D in ship.find_children("*", "MeshInstance3D", true, false):
 		m.material_override = paint
@@ -69,6 +70,7 @@ func setup(door: Vector3, far := 24.0, side := 3.0, lit := true) -> void:
 		r.rotation.y = a[4]
 		add_child(r)
 		r.position = Vector3(door.x + a[1], _lie.call(door.x + a[1], door.z + a[2]) - 0.14 * a[3], door.z + a[2])
+		rocks.append([r.position, a[3]])
 	if lit:
 		sun = DirectionalLight3D.new()
 		sun.light_color = Color(1.0, 0.76, 0.54)

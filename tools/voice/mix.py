@@ -117,7 +117,8 @@ COPIES = {                                                  # what the Repeater 
 	"ring11": [("six6", "WE CAN HEAR YOU BOTH SINGING")], "ring12": [("six3", "ALL'S WELL")],
 	"ring13": [GREAT], "ring14": [("e02", "I WANT IT ON THE RECORD")], "ring15": [("o10", "FIVE MORE MINUTES")], "ring16": [("u29", "WE HAVE A SPARE")], "ring17": [("q49", "I'M COMING UP")], "ring18": [("q65", "NIGHT")], "ring19": [("q41", "SAY SOMETHING")],
 	"c1": [("j60", "THANK YOU FOR CALLING THE FIRST FRONTIER INITIATIVE")], "c2": [("o11", "WONDERFUL WONDERFUL")], "c3": [("o06", "THERE IS NO RISK")], "c4": [("o07", "IS THERE ANYTHING YOU'D LIKE TO SAY TO THE PEOPLE OF EARTH")], "c5": [("o13", "NEXT QUESTION")],
-	"c6": [("f65", "MAY I")], "c7": [("f65", "MAY I"), .55, ("six5", "SIT DOWN")], "c8": [("six1", "GOODNIGHT"), .42, ("q68", "GARY")]}
+	"c6": [("f65", "MAY I")], "c7": [("f65", "MAY I"), .55, ("six5", "SIT DOWN")], "c8": [("six1", "GOODNIGHT"), .42, ("q68", "GARY")],
+	"c9": [("b01", "BOYS AND GIRLS")], "c10": [("b04", "COME ON UP"), .30, ("b04", "THERE'S PLENTY OF ROOM UP HERE")], "c11": [("b18", "YOU'VE BEEN A TERRIFIC CROWD")]}
 def copies():
 	done = {}
 	for x, bits in COPIES.items():

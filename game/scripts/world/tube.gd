@@ -16,6 +16,7 @@ var way: Array[Vector3] = []
 var dim := 1.0
 var _dim := 1.0
 var _bulbs: StandardMaterial3D
+var ends: Array[StaticBody3D] = []
 var _h: PackedFloat32Array
 var _t := 0.0
 
@@ -44,6 +45,7 @@ func _ready() -> void:
 		b.add_child(c)
 		b.position = Vector3(_mid(z), 0, z)
 		add_child(b)
+		ends.append(b)
 	_heads()
 	_lamps()
 	dawn = Dawn.new()
@@ -78,6 +80,38 @@ func wide(z: float) -> float:
 func at(z: float, u := 0.0) -> Vector3:
 	var x := _mid(z) + u * wide(z)
 	return Vector3(x, height(x, z), z)
+
+## Which way they walk, from here to there. Nobody goes through the ring unless what they're after is in it.
+func path(from: Vector3, to: Vector3, into := false, last := 80.0) -> PackedVector3Array:
+	var r := PackedVector3Array([from])
+	var goal := to
+	var lim := wide(to.z) * 0.70
+	goal.x = clampf(to.x, _mid(to.z) - lim, _mid(to.z) + lim)
+	goal.z = clampf(goal.z, 12.0, last)
+	var c := Vector2(ring.x, ring.z)
+	var a := Vector2(from.x, from.z)
+	var b := Vector2(goal.x, goal.z)
+	if (b - c).length() < 3.9 and not into:
+		b = c + (b - c).normalized() * 3.9 if (b - c).length() > 0.1 else c + Vector2(3.9, 0)
+	var near := Geometry2D.get_closest_point_to_segment(c, a, b)
+	if near.distance_to(c) < 3.7 and a.distance_to(c) > 3.0:
+		var side := (near - c).normalized() if near.distance_to(c) > 0.05 else (b - a).orthogonal().normalized()
+		var m := c + side * 4.6
+		r.append(Vector3(m.x, 0, m.y))
+	r.append(Vector3(b.x, 0, b.y))
+	# the tube bends, and a straight line doesn't
+	var o := PackedVector3Array([from])
+	for i in range(1, r.size()):
+		var p := r[i - 1]
+		var q := r[i]
+		var n := maxi(1, ceili(absf(q.z - p.z) / 4.0))
+		for k in range(1, n + 1):
+			var v := p.lerp(q, float(k) / n)
+			var w := wide(v.z) * 0.58
+			if k < n:
+				v.x = clampf(v.x, _mid(v.z) - w, _mid(v.z) + w)
+			o.append(v)
+	return o
 
 func _air() -> void:
 	var we := WorldEnvironment.new()

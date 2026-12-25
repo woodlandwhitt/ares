@@ -12,6 +12,8 @@ signal skipped(id: String)
 var _busy := {}                 # the player -> who or what it's coming from
 var again := {}                 # lines you'd heard before, the last time round
 var _cut := {}
+var _saying := {}                # line -> the player it's coming out of
+signal shushed(id: String)
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_PAUSABLE
@@ -110,6 +112,7 @@ func speak(id: String, at: Variant = null, bus := "", quiet := 0.0) -> void:
 			pl = p
 			p.play()
 		_busy[pl] = at
+		_saying[id] = pl
 	if again[id]:                                   # you've sat through this one already, so it can be waved on
 		_cut.erase(id)
 		var t := 0.0
@@ -123,6 +126,8 @@ func speak(id: String, at: Variant = null, bus := "", quiet := 0.0) -> void:
 	if pl and is_instance_valid(pl):
 		_busy.erase(pl)
 		pl.queue_free()
+	if _saying.get(id) == pl:
+		_saying.erase(id)
 	finished.emit(id)
 
 func skip(id: String) -> void:
@@ -130,10 +135,23 @@ func skip(id: String) -> void:
 		_cut[id] = true
 		skipped.emit(id)
 
+## Somebody stops in the middle of a word.
+func shush(id: String) -> void:
+	var p: Variant = _saying.get(id)
+	_saying.erase(id)
+	if p != null and is_instance_valid(p):
+		_busy.erase(p)
+		p.queue_free()
+	shushed.emit(id)
+
 ## Whatever's being said from this one thing stops.
 func hush(from: Node) -> void:
 	for p in _busy.keys():
 		if _busy[p] is Node and _busy[p] == from:
+			for k in _saying.keys():
+				if is_same(_saying[k], p):
+					_saying.erase(k)
+					shushed.emit(k)
 			if is_instance_valid(p):
 				p.queue_free()
 			_busy.erase(p)

@@ -170,7 +170,8 @@ def ascent():
 	m.lathe([(1.10, 2.92), (1.32, 3.05), (1.46, 3.45), (1.48, 3.95), (1.36, 4.45), (1.05, 4.88), (.62, 5.14), (.42, 5.18), (.40, 5.42), (.50, 5.44), (.50, 5.52), (.001, 5.54)], CREAM, .35, 44)
 	m.lathe([(1.485, 3.62), (1.50, 3.64), (1.50, 3.80), (1.485, 3.82)], ORANGE, .3, 44); m.lathe([(1.45, 3.40), (1.475, 3.42), (1.475, 3.47), (1.45, 3.49)], TEAL, .3, 44)
 	for a in (-.42, .42): c = Vector((math.sin(a), math.cos(a), 0)); m.box(c * 1.34 + Vector((0, 0, 4.34)), (.52, .10, .40), DARK, .2, (.42, 0, -a), .04); m.box(c * 1.37 + Vector((0, 0, 4.36)), (.42, .08, .30), L("#1a2430"), .05, (.42, 0, -a), .04)
-	c = Vector((0, 1, 0)); m.box((0, 1.44, 3.42), (.92, .16, 1.16), W_, .3, (0, 0, 0), .05); m.box((0, 1.50, 3.42), (.78, .10, 1.02), CREAM, .35, (0, 0, 0), .05); m.lathe([(.001, 0), (.10, 0), (.10, .03), (.001, .03)], BRASS, .3, 20, M=Matrix.Translation((.24, 1.55, 3.42)) @ Matrix.Rotation(-math.pi / 2, 4, "X"))
+	# the door frame, and the door itself, which comes away
+	m.box((0, 1.44, 3.42), (.92, .16, 1.16), W_, .3, (0, 0, 0), .05); d_ = Mesh("door"); d_.box((0, 1.50, 3.42), (.78, .10, 1.02), CREAM, .35, (0, 0, 0), .05); d_.lathe([(.001, 0), (.10, 0), (.10, .03), (.001, .03)], BRASS, .3, 20, M=Matrix.Translation((.24, 1.55, 3.42)) @ Matrix.Rotation(-math.pi / 2, 4, "X")); d_.box((0, 1.56, 3.80), (.60, .03, .10), ORANGE, .3, (0, 0, 0), .01); d_.box((0, 1.56, 3.04), (.60, .03, .10), ORANGE, .3, (0, 0, 0), .01); d_.out()
 	m.box((0, 1.86, 2.80), (1.0, .72, .06), STEEL, .5, (0, 0, 0), .01)                                                  # a step outside the door, and the way up to it
 	for s_ in (-1, 1): m.pipe([(s_ * .26, 2.18, 2.86), (s_ * .26, 2.92, .10)], .03, BRASS, .4, 8); m.pipe([(s_ * .48, 2.2, 2.82), (s_ * .48, 2.2, 3.7), (s_ * .48, 1.55, 3.9)], .022, BRASS, .4, 8)
 	for i in range(9): t = (i + .5) / 9; m.pipe([(-.26, 2.18 + .74 * t, 2.86 - 2.76 * t), (.26, 2.18 + .74 * t, 2.86 - 2.76 * t)], .02, BRASS, .4, 7)
@@ -179,4 +180,50 @@ def ascent():
 		for d in ((0, 0, 1), (0, 0, -1), (-c.y, c.x, 0), (c.y, -c.x, 0)): d = Vector(d); m.lathe([(.03, .10), (.07, .24), (.078, .24), (.045, .10)], DARK, .4, 14, M=Matrix.Translation(c * 1.56 + Vector((0, 0, 3.20))) @ d.to_track_quat("Z", "X").to_matrix().to_4x4())
 	m.pipe([(.5, -.3, 5.1), (.5, -.3, 6.5)], .018, BRASS, .3, 7); m.lathe([(.001, 0), (.10, .02), (.28, .10), (.34, .16), (.33, .17), (.26, .11), (.001, .03)], W_, .4, 28, M=Matrix.Translation((-.45, -.2, 5.55)) @ Matrix.Rotation(-.7, 4, "X")); m.pipe([(-.45, -.2, 5.1), (-.45, -.2, 5.55)], .025, STEEL, .3, 8)
 	m.out(); save("ascent")
-for f in (capsule, providence, mast, cylinder, ascent): f()
+def board():
+	"""The power board in the hall: a steel cabinet on two legs, five knife switches on slate, and one honest dial. Its face is toward -y. And a lever, on its own."""
+	fresh(); m = Mesh("body"); G_ = L("#6d7264"); S_ = L("#2b2c2e"); W_ = L("#d8cfb8"); Y_ = L("#c89030"); C_ = L("#b4632c")
+	m.box((0, 0, 1.42), (2.06, .28, 1.24), G_, .45, (0, 0, 0), .03); m.box((0, -.02, 2.08), (2.16, .40, .07), G_, .5, (0, 0, 0), .02); m.box((0, -.145, 1.18), (1.92, .02, .62), S_, .15, (0, 0, 0), .006); m.box((0, -.143, .84), (1.92, .016, .10), DARK, .2, (0, 0, 0), .004)
+	for s_ in (-1, 1):
+		m.box((s_ * .88, 0, .40), (.10, .16, .84), G_, .5, (0, 0, 0), .015); m.box((s_ * .88, 0, .03), (.30, .46, .06), DARK, .6, (0, 0, 0), .015)
+		for z in (.88, 1.96): m.lathe([(.001, 0), (.022, 0), (.022, .012), (.001, .014)], BRASS, .3, 10, M=Matrix.Translation((s_ * .98, -.14, z)) @ Matrix.Rotation(math.pi / 2, 4, "X"))
+	m.box((0, -.146, 1.80), (.62, .02, .50), W_, .35, (0, 0, 0), .02); R_ = Matrix.Rotation(math.pi / 2, 4, "X")
+	m.lathe([(.001, 0), (.215, 0), (.225, .008), (.225, .040), (.205, .046), (.196, .030), (.196, .012), (.001, .010)], BRASS, .3, 48, M=Matrix.Translation((0, -.150, 1.80)) @ R_); m.lathe([(.001, .011), (.195, .011)], L("#e9dfc6"), .1, 48, M=Matrix.Translation((0, -.150, 1.80)) @ R_); m.lathe([(.001, 0), (.018, 0), (.016, .03), (.001, .034)], BRASS, .2, 16, M=Matrix.Translation((0, -.155, 1.80)) @ R_)
+	for i in range(5):
+		x = -.72 + .36 * i
+		for dx in (-.045, .045):
+			m.box((x + dx, -.168, 1.16), (.026, .05, .06), C_, .25, (0, 0, 0), .004); m.box((x + dx, -.172, 1.335), (.022, .055, .05), C_, .25, (0, 0, 0), .004); m.box((x + dx, -.172, 1.00), (.022, .035, .05), C_, .25, (0, 0, 0), .004)
+		m.pipe([(x, -.10, .82), (x, -.10, .30), (x * .5, -.02, .06)], .018, DARK, .5, 8)
+	for x in (.55, .72): m.pipe([(x, .02, 2.10), (x, .02, 2.55), (x, .55, 2.70), (x, 2.2, 2.75)], .032, STEEL, .5, 10)
+	m.pipe([(-.86, -.05, .85), (-.95, -.25, .30), (-1.15, -.55, .03), (-1.6, -.8, .025)], .016, L("#c8541f"), .3, 8)
+	m.out(); k = Mesh("lever")
+	for dx in (-.045, .045): k.box((dx, -.004, .10), (.010, .020, .22), C_, .2, (0, 0, 0), .002)
+	k.box((0, -.006, .205), (.12, .022, .022), DARK, .3, (0, 0, 0), .004); k.lathe([(.001, 0), (.012, 0), (.016, .02), (.019, .07), (.016, .11), (.001, .12)], L("#a8441d"), .25, 16, M=Matrix.Translation((0, -.006, .205))); k.pipe([(-.07, 0, 0), (.07, 0, 0)], .010, BRASS, .3, 10); k.out(); save("board")
+def phone():
+	"""A field telephone: a box in a strap, a crank, and a handset lying across the top. Its face is toward -y."""
+	fresh(); m = Mesh("phone"); C_ = L("#59604a"); K_ = L("#1d1b1a"); T_ = L("#7a4e2c")
+	m.box((0, 0, .075), (.27, .16, .15), C_, .45, (0, 0, 0), .012); m.box((0, 0, .153), (.275, .165, .014), T_, .4, (0, 0, 0), .005); m.box((-.05, -.083, .085), (.11, .006, .07), L("#cfc3a6"), .3, (0, 0, 0), .002)
+	for s_ in (-1, 1): m.box((s_ * .075, 0, .175), (.022, .07, .035), STEEL, .4, (0, 0, 0), .004)
+	m.pipe([(-.115, 0, .205), (-.05, 0, .214), (.05, 0, .214), (.115, 0, .205)], .017, K_, .2, 14); M_ = lambda x: Matrix.Translation((x, 0, .205)) @ Matrix.Rotation(math.pi, 4, "X")
+	for x in (-.115, .115): m.lathe([(.001, -.022), (.030, -.018), (.036, .0), (.036, .022), (.030, .028), (.001, .026)], K_, .2, 22, M=M_(x))
+	m.pipe([(.135, 0, .09), (.165, 0, .09)], .008, STEEL, .3, 10); m.pipe([(.165, 0, .09), (.165, -.055, .09)], .006, STEEL, .3, 8); m.pipe([(.165, -.055, .09), (.20, -.055, .09)], .011, K_, .3, 12)
+	for x in (.05, .09): m.lathe([(.001, 0), (.009, 0), (.009, .012), (.006, .016), (.001, .017)], BRASS, .3, 12, M=Matrix.Translation((x, -.08, .11)) @ Matrix.Rotation(math.pi / 2, 4, "X"))
+	m.pipe([(-.115, .01, .18), (-.17, .02, .14), (-.18, .03, .06), (-.13, .04, .012), (-.05, .09, .01)], .006, K_, .2, 8); m.out(); save("phone")
+def sapling():
+	"""Something that grows: a thin trunk, a few forks, and long leaves that hang. For somebody who'd eat it."""
+	for n_, seed, h in (("sapling_a", 3, 2.7), ("sapling_b", 8, 1.7)):
+		fresh() if n_ == "sapling_a" else None; m = Mesh(n_); r = random.Random(seed); K_ = L("#8d7a62"); G_ = [L(c) for c in ("#5f7d55", "#6f8f63", "#4f6b4c", "#86a07a")]
+		def limb(p, d, l, w, deep):
+			pts = [p]; k = 7
+			for i in range(k): d = (d + Vector((r.uniform(-.16, .16), r.uniform(-.16, .16), .05 if deep < 2 else -.05))).normalized(); pts.append(pts[-1] + d * l / k)
+			for i in range(k): m.pipe([pts[i], pts[i + 1]], w * (1 - .11 * i), K_, .2, 7 if deep else 9)
+			if deep < 2:
+				for i in range(2 if deep else 5): j = r.randrange(3, k); a = r.uniform(0, math.tau); limb(pts[j], (d * .55 + Vector((math.cos(a), math.sin(a), .35))).normalized(), l * r.uniform(.34, .5), w * .5, deep + 1)
+			if deep:
+				for i in range(16 if deep > 1 else 9):
+					b = pts[r.randrange(2, k + 1)]; a = r.uniform(0, math.tau); o = Vector((math.cos(a), math.sin(a), 0)); L_ = r.uniform(.11, .19); W_ = L_ * .20; t = Vector((-o.y, o.x, 0)); q = [b, b + o * L_ * .30 + t * W_ - Vector((0, 0, L_ * .22)), b + o * L_ * .52 - Vector((0, 0, L_ * .95)), b + o * L_ * .30 - t * W_ - Vector((0, 0, L_ * .22))]; c = r.choice(G_)
+					for f_ in (q, q[::-1]): bm = bmesh.new(); bm.faces.new([bm.verts.new(v) for v in f_]); m.add(bm, c, .1)
+		limb(Vector((0, 0, 0)), Vector((0, 0, 1)), h * .62, .030 * h / 2.7, 0); m.out()
+	save("sapling")
+for f in (capsule, providence, mast, cylinder, ascent, board, phone, sapling):
+	if len(sys.argv) < 3 or f.__name__ in sys.argv[2:]: f()

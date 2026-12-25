@@ -84,6 +84,7 @@ func _ready() -> void:
 	add_child(touch)
 	Voice.started.connect(_sub)
 	Voice.skipped.connect(func(id: String): for q in subs: if q.id == id: q.left = minf(q.left, 0.12))
+	Voice.shushed.connect(func(id: String): for q in subs: if q.id == id: q.left = minf(q.left, 0.45))
 	Voice.silenced.connect(func(): for q in subs: q.left = minf(q.left, 0.2))
 
 func _sub(l: Dictionary, id: String, at: Variant) -> void:

@@ -57,7 +57,8 @@ func _ready() -> void:
 	Game.fade(1.0, 0.0)
 	Game.fade(0.0, 1.6)
 
-const CHAPTERS := {"opening": "The press conference", "launch": "Chapter 1", "mars": "Chapter 2", "wreck": "Chapter 3", "arrival": "Chapter 4", "climb": "Chapter 5", "hush": "Chapter 6", "bones": "Chapter 7", "deck": "Deck C"}
+const CHAPTERS := {"opening": "The press conference", "launch": "Chapter 1", "mars": "Chapter 2", "wreck": "Chapter 3", "arrival": "Chapter 4", "climb": "Chapter 5", "hush": "Chapter 6", "bones": "Chapter 7", "actual": "Chapter 8", "aboard": "Chapter 8, aboard the ship", "deck": "Deck C"}
+const ENDS := {"launch": ["Go for Launch", "Shut the line. Then don't say it."], "goodwill": ["Goodwill Ambassadors", "Do what they asked you to."], "dead": ["Dead Air", "Turn it all off, and stay."], "neighbors": ["Good Neighbors", ""]}
 var _listing := false
 var _do: Array = []
 
@@ -69,13 +70,18 @@ func _items() -> void:
 	menu.items = []
 	menu.focus = 0
 	_do = []
-	if p.chapter in CHAPTERS and (int(p.checkpoint) > 0 or p.chapter != "opening"):
+	var ends: Array = p.get("ends", [])
+	if not ends.is_empty() and p.chapter == "aboard":
+		_add("Choose again", "Three switches, and a door", func(): _go("aboard", 1))
+	elif p.chapter in CHAPTERS and (int(p.checkpoint) > 0 or p.chapter != "opening"):
 		_add("Continue", CHAPTERS[p.chapter], func(): _go(p.chapter, int(p.checkpoint)))
 	var back: Dictionary = p.get("back", {})
 	if back.get("chapter", "") in CHAPTERS:
 		_add("Go on replaying", CHAPTERS[back.chapter], func(): _go(back.chapter, int(back.checkpoint)))
 	_add("Play the pilot", "From the press conference", func(): _go("opening"))
 	_add("Chapters", "", _chapters)
+	if not ends.is_empty():
+		_add("Endings", "%d of 4" % ends.size(), _endings)
 	_add("Settings", "", func():
 		menu.visible = false
 		set_.visible = true)
@@ -100,7 +106,40 @@ func _chapters() -> void:
 	_add("5: Has Anyone Looked Left", "A ridge, a star, a storm.", func(): _go("climb"))
 	_add("6: The Good Kind of Quiet", "One lamp, seven friends, no talking.", func(): _go("hush"))
 	_add("7: Interesting Bones", "Wings. Then two hundred and forty feet.", func(): _go("bones"))
+	_add("8: Ares Actual", "Power, a crew, and one voice on the radio.", func(): _go("actual"))
 	_add("Deck C", "The radio, and what it brings", func(): _go("deck"))
+	_add("Back", "", _items)
+	menu.focus = 0
+	# how many of the first crew's recordings you've stopped for, once there's been one to stop for
+	var t := Game.tapes()
+	var any := false
+	for k: String in t:
+		any = any or t[k][0] > 0
+	if any:
+		for q: Array in [["wreck", 3], ["climb", 5], ["bones", 7], ["actual", 8], ["deck", 9]]:
+			var c: Array = t[q[0]].duplicate()
+			if q[0] == "actual":
+				c = [c[0] + t.aboard[0], c[1] + t.aboard[1]]
+			menu.items[q[1]][1] = "%s   Recordings: %d of %d" % [menu.items[q[1]][1], c[0], c[1]]
+
+## The ones you've had, and a word about the ones you haven't.
+func _endings() -> void:
+	_listing = true
+	menu.line = 58.0
+	menu.size_ = 27
+	menu.items = []
+	_do = []
+	var ends: Array = Game.progress.get("ends", [])
+	var found := 0
+	var all := 0
+	for c: Array in Game.tapes().values():
+		found += c[0]
+		all += c[1]
+	for k: String in ENDS:
+		var why: String = ENDS[k][1]
+		if k == "neighbors":
+			why = "Everybody home, and every recording heard: %d of %d." % [found, all]
+		_add(ENDS[k][0] if k in ends else "?", why, func(): _go("aboard", 1))
 	_add("Back", "", _items)
 	menu.focus = 0
 
@@ -149,7 +188,7 @@ func _letters() -> void:
 	face.draw_string(Game.font("bold"), Vector2(s.x * 0.070, s.y * 0.418), "HOUR SEVEN", HORIZONTAL_ALIGNMENT_LEFT, -1, int(s.y * 0.062), Color(Game.ORANGE, a))
 	if _listing:
 		return
-	var said := Game.log_line("title" if bool(Game.progress.done.get("bones_", false)) else String(Game.progress.chapter))
+	var said := Game.log_line("ended" if not (Game.progress.get("ends", []) as Array).is_empty() and Game.progress.done.has("ending") else String(Game.progress.chapter))
 	if said != "":
 		var tx := Game.font("text")
 		var ls := Fit.lines(tx, said, 20, s.x * 0.32)

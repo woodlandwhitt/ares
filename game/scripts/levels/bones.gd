@@ -211,37 +211,7 @@ func _host(id: String, at: Vector3, yaw: float) -> void:
 
 ## They go straight to it, except that nobody walks through the ring.
 func path(from: Vector3, to: Vector3) -> PackedVector3Array:
-	var r := PackedVector3Array([from])
-	if tube == null:
-		return PackedVector3Array([from, to])
-	var goal := to
-	var lim := tube.wide(to.z) * 0.70
-	goal.x = clampf(to.x, tube._mid(to.z) - lim, tube._mid(to.z) + lim)
-	goal.z = clampf(goal.z, 12.0, 80.0)
-	var c := Vector2(tube.ring.x, tube.ring.z)
-	var a := Vector2(from.x, from.z)
-	var b := Vector2(goal.x, goal.z)
-	if (b - c).length() < 3.9 and not _speaking:
-		b = c + (b - c).normalized() * 3.9 if (b - c).length() > 0.1 else c + Vector2(3.9, 0)
-	var near := Geometry2D.get_closest_point_to_segment(c, a, b)
-	if near.distance_to(c) < 3.7 and a.distance_to(c) > 3.0:
-		var side := (near - c).normalized() if near.distance_to(c) > 0.05 else (b - a).orthogonal().normalized()
-		var m := c + side * 4.6
-		r.append(Vector3(m.x, 0, m.y))
-	r.append(Vector3(b.x, 0, b.y))
-	# the tube bends, and a straight line doesn't
-	var o := PackedVector3Array([from])
-	for i in range(1, r.size()):
-		var p := r[i - 1]
-		var q := r[i]
-		var n := maxi(1, ceili(absf(q.z - p.z) / 4.0))
-		for k in range(1, n + 1):
-			var v := p.lerp(q, float(k) / n)
-			var w := tube.wide(v.z) * 0.58
-			if k < n:
-				v.x = clampf(v.x, tube._mid(v.z) - w, tube._mid(v.z) + w)
-			o.append(v)
-	return o
+	return tube.path(from, to, _speaking) if tube else PackedVector3Array([from, to])
 
 func open_at(p: Vector3) -> bool:
 	if tube == null:
@@ -1441,9 +1411,7 @@ func _finish() -> void:
 	await wait(2.4)
 	for k in _loops.keys():
 		hush_(k, 1.0)
-	Game.fade(0.0, 0.0)
-	await hud.title("...ALL PERSONNEL ARE CONSIDERED TO HAVE NEVER BEEN", "LAUNCHED", 5.6)
-	Game.go("res://scenes/title.tscn", 0, 0.0)
+	Game.on_to("actual", "...ALL PERSONNEL ARE CONSIDERED TO HAVE NEVER BEEN", "LAUNCHED")
 
 # ---- every frame ------------------------------------------------------------------------------------------------------
 
