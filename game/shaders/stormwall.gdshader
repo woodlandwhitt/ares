@@ -18,12 +18,16 @@ void fragment() {
 	if (uv.y > 0.985) s.a = 0.0;
 	vec2 n = vec2(s.r, s.g) * 2.0 - 1.0; float nz = sqrt(max(0.0, 1.0 - dot(n, n)));
 	vec2 to = vec2((0.5 - UV.x) * 7.0, 0.40 - UV.y); to /= length(to) + 0.08;
-	float sunny = exp(-pow((UV.x - 0.5) * 5.4, 2.0)), up = UV.y, deep = smoothstep(0.10, 0.95, s.b);
-	float edge = max(dot(n, to), 0.0) * pow(1.0 - nz, 1.4) * (0.3 + 0.7 * up) * (0.3 + 0.7 * deep);
-	vec3 col = mix(vec3(0.020, 0.011, 0.009), vec3(0.082, 0.045, 0.031), deep) * (0.45 + 1.0 * clamp(n.y * 0.6 + 0.45, 0.0, 1.0) * (0.35 + 0.65 * up));
-	col += mix(vec3(0.17, 0.105, 0.075), vec3(0.52, 0.60, 0.66), sunny) * edge * 1.5;
+	float sunny = exp(-pow((UV.x - 0.5) * 5.4, 2.0)), up = UV.y, deep = smoothstep(0.12, 0.92, s.b);
+	// near the top of it there's less in the way of the sun, so it glows there, and hardest right at the edge
+	float over1 = texture(storm, vec2(uv.x, 1.0 - uv.y - 0.030)).a, over2 = texture(storm, vec2(uv.x + 0.004, 1.0 - uv.y - 0.085)).a;
+	float thin = ((1.0 - over1) * 0.65 + (1.0 - over2) * 0.35) * mix(0.55, 1.25, texture(macro, uv * vec2(0.35, 0.6)).g);
+	float turned = clamp(dot(n, to) * 0.5 + 0.5, 0.0, 1.0);
+	vec3 col = mix(vec3(0.012, 0.0065, 0.0055), vec3(0.080, 0.043, 0.029), deep * deep) * (0.55 + 0.9 * clamp(n.y * 0.7 + 0.45, 0.0, 1.0) * (0.35 + 0.65 * up));
+	col += mix(vec3(0.050, 0.032, 0.024), vec3(0.105, 0.108, 0.115), sunny) * deep * turned * (0.25 + 0.75 * up);
+	col += mix(vec3(0.14, 0.088, 0.064), vec3(0.42, 0.50, 0.57), sunny) * thin * (0.30 + 0.70 * deep) * (0.35 + 0.65 * turned) * smoothstep(0.30, 0.65, up);
 	col += mix(vec3(0.06, 0.04, 0.03), vec3(0.34, 0.41, 0.47), sunny) * (1.0 - s.a) * s.a * 2.4 * smoothstep(0.45, 0.75, up);
-	col += vec3(0.05, 0.065, 0.08) * sunny * up;
+	col += vec3(0.04, 0.050, 0.060) * sunny * up * deep;
 	col = mix(col, mix(vec3(0.075, 0.046, 0.036), vec3(0.12, 0.115, 0.12), sunny), smoothstep(0.42, 0.0, up) * 0.8);
 	ALBEDO = mix(col * mix(1.0, 0.75, near), air, inside);
 	ALPHA = s.a * amount * smoothstep(0.0, 0.12, UV.x) * smoothstep(1.0, 0.88, UV.x);

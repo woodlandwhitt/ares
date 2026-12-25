@@ -125,7 +125,7 @@ func _physics_process(dt: float) -> void:
 		var d := Vector2(a.x, a.z).length()
 		if body and body.has_method("near"):
 			body.near(pl, d)
-		if absf(a.y) < 1.5 and d < REACH:
+		if absf(a.y) < 1.5 and d < REACH and (pl.free or Game.testing):          # never while you can't do anything about it
 			# a hand on your shoulder: there's just long enough to shut up, or to be somewhere else
 			_grip += dt
 			pl.shake = maxf(pl.shake, 0.5)

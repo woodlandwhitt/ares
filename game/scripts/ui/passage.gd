@@ -169,8 +169,8 @@ func _paint() -> void:
 		var text := Game.font("text")
 		var ns := int(21 * clampf(float(Game.settings.text_size), 1.0, 1.5))
 		var ls := Fit.lines(text, note, ns, s.x * 0.62)
-		var y := s.y * 0.80
-		face.draw_string(mono, Vector2(s.x * 0.5 - Fit.wide(mono, "FROM ZEBRA'S BINDER", 14) * 0.5, y - ns * 1.25), "FROM ZEBRA'S BINDER", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color(Game.ORANGE, q * 0.8))
+		var y := s.y * 0.745 - (ls.size() - 1) * ns * 1.3
+		face.draw_string(mono, Vector2(s.x * 0.5 - Fit.wide(mono, "FROM ZEBRA'S BINDER", 15) * 0.5, y - ns * 1.25), "FROM ZEBRA'S BINDER", HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Color(Game.ORANGE, q * 0.9))
 		for i in ls.size():
 			face.draw_string(text, Vector2(s.x * 0.5 - Fit.wide(text, ls[i], ns) * 0.5, y + i * ns * 1.3), ls[i], HORIZONTAL_ALIGNMENT_LEFT, -1, ns, Color(Game.CREAM, q * 0.92))
 	for c: Array in cards:

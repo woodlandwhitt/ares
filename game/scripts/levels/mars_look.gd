@@ -106,6 +106,21 @@ func set_down(n: String, x: float, z: float, yaw := 0.0, size := 1.0, sink := 0.
 
 ## The same, but if you walk into it, it goes.
 func set_loose(n: String, x: float, z: float, yaw := 0.0, size := 1.0) -> Loose:
+	# somewhere it'd actually stay put: the flattest bit of ground within a stride
+	var best := INF
+	var at := Vector2(x, z)
+	for i in 25:
+		var c := Vector2(x, z) + Vector2(i % 5 - 2, i / 5 - 2) * 0.35
+		var h := height(c.x, c.y)
+		var bend := 0.0
+		for q: Vector2 in [Vector2(0.42, 0), Vector2(0, 0.42), Vector2(0.3, 0.3), Vector2(0.3, -0.3)]:
+			bend = maxf(bend, absf(height(c.x + q.x, c.y + q.y) + height(c.x - q.x, c.y - q.y) - 2.0 * h))
+		var r := bend * 9.0 + (1.0 - normal(c.x, c.y).y) * 1.5 + c.distance_to(Vector2(x, z)) * 0.05
+		if r < best:
+			best = r
+			at = c
+	x = at.x
+	z = at.y
 	var p := set_down(n, x, z, yaw, size, 0.004)
 	var t := p.transform
 	p.queue_free()

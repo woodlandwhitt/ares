@@ -152,12 +152,13 @@ func _letters() -> void:
 	var said := Game.log_line("title" if bool(Game.progress.done.get("bones_", false)) else String(Game.progress.chapter))
 	if said != "":
 		var tx := Game.font("text")
-		var ls := Fit.lines(tx, said, 18, s.x * 0.30)
-		var y := s.y * 0.86 - ls.size() * 24.0
+		var ls := Fit.lines(tx, said, 20, s.x * 0.32)
+		var y := s.y * 0.135          # up in the sky, where there's nobody standing
 		var b := a * smoothstep(0.6, 1.0, _intro)
-		face.draw_string(Game.font("mono"), Vector2(s.x * 0.645, y - 26.0), "FROM ZEBRA'S BINDER", HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color(Game.ORANGE, 0.85 * b))
+		face.draw_string_outline(Game.font("mono"), Vector2(s.x * 0.645, y - 26.0), "FROM ZEBRA'S BINDER", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, 6, Color(0, 0, 0, 0.55 * b))
+		face.draw_string(Game.font("mono"), Vector2(s.x * 0.645, y - 26.0), "FROM ZEBRA'S BINDER", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color(Game.ORANGE, 0.95 * b))
 		for i in ls.size():
-			face.draw_string_outline(tx, Vector2(s.x * 0.645, y + i * 24.0), ls[i], HORIZONTAL_ALIGNMENT_LEFT, -1, 18, 5, Color(0, 0, 0, 0.5 * b))
-			face.draw_string(tx, Vector2(s.x * 0.645, y + i * 24.0), ls[i], HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color(Game.CREAM, 0.9 * b))
+			face.draw_string_outline(tx, Vector2(s.x * 0.645, y + i * 27.0), ls[i], HORIZONTAL_ALIGNMENT_LEFT, -1, 20, 5, Color(0, 0, 0, 0.5 * b))
+			face.draw_string(tx, Vector2(s.x * 0.645, y + i * 27.0), ls[i], HORIZONTAL_ALIGNMENT_LEFT, -1, 20, Color(Game.CREAM, 0.95 * b))
 	face.draw_string(Game.font("text"), Vector2(s.x * 0.070, s.y * 0.95), "Created by Ian Whittington     WhitCo Productions", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(Game.CREAM, 0.55 * a))
 	face.draw_string(Game.font("mono"), Vector2(s.x * 0.90, s.y * 0.95), "build %d" % int(Game.read_json("res://data/build.json").build), HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Color(Game.CREAM, 0.4 * a))

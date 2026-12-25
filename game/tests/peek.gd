@@ -47,6 +47,29 @@ func _ready() -> void:
 				n += 1
 				if q[1] == "all" and n > 11: break
 				if q[1] != "all": break
+		elif q[0] == "as":                         # just as it is
+			await RenderingServer.frame_post_draw
+			get_viewport().get_texture().get_image().save_jpg("%s_%02d.jpg" % [a[0], n], 0.9)
+			n += 1
+		elif q[0] == "devil":
+			var dv: Vector3 = l.look.devil.global_position
+			cam.global_position = l.player.cam.global_position
+			cam.look_at(dv + Vector3.UP * 18.0)
+			cam.fov = float(q[1])
+			print("devil ", cam.global_position.distance_to(dv))
+			await _snap(cam, a[0], n)
+			n += 1
+		elif q[0] == "find":                       # find:kind:how far
+			for b: Node in l.find_children("*", "RigidBody3D", true, false):
+				if b.get("kind") == q[1]:
+					var fc: Vector3 = b.global_position
+					var ln: Array = [fc, l.look.height(fc.x, fc.z) if l.get("look") and l.look.has_method("height") else 0.0]
+					print(q[1], " ", ln)
+					cam.global_position = fc + Vector3(1, 0.35, 1).normalized() * float(q[2])
+					cam.look_at(fc)
+					cam.fov = 45
+					await _snap(cam, a[0], n)
+					n += 1
 		elif q[0] == "me":
 			var pc: Camera3D = l.player.cam
 			cam.global_position = pc.global_position
