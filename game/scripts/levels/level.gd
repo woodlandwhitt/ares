@@ -120,8 +120,15 @@ func radio_choices() -> Array:
 	return []
 
 func _picked(i: int) -> void:
+	# what you can say may have changed while the list was up. What counts is the words under your thumb
 	var c := radio_choices()
-	if i < c.size():
+	var said := hud.picked_text
+	hud.picked_text = ""
+	if said != "":
+		i = c.find_custom(func(x): return str(x[0]) == said)
+		if i < 0:
+			hud.tell("Too late for that one.", 2.5)
+	if i >= 0 and i < c.size():
 		_choosing = true
 		await c[i][1].call()
 		_choosing = false

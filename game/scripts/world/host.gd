@@ -88,6 +88,14 @@ func _physics_process(dt: float) -> void:
 					a.y = 0
 					if a.length() < 0.95 and a.length() > 0.01:
 						push += a.normalized() * (0.95 - a.length()) * 1.6
+			for s: Vector3 in level.get("snags") if level.get("snags") else []:       # x, z, and how wide: things to go round
+				var a := Vector2(global_position.x - s.x, global_position.z - s.y)
+				var r := s.z + 0.35
+				if a.length() < r and a.length() > 0.01:
+					var side := Vector2(-a.y, a.x).normalized()
+					side *= signf(side.dot(Vector2(dir.x, dir.z)) + 0.001)
+					a = a.normalized() * (r - a.length()) * 2.2 + side * 0.5
+					push += Vector3(a.x, 0, a.y)
 			var mv := (dir + push).limit_length(1.0) * sp * dt
 			if level.open_at(global_position + mv) and (not zone.has_area() or zone.has_point(Vector2(global_position.x + mv.x, global_position.z + mv.z))):
 				global_position += mv

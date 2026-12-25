@@ -45,6 +45,7 @@ func _ready() -> void:
 	s.position.y = 0.012
 	s.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(s)
+	_settle()
 
 func walk(sp: float) -> void:
 	if not _moving:
@@ -59,6 +60,15 @@ func reach_out() -> void:
 		suit.aims.l = [Vector3(-0.30, 0.55, -0.75), Vector3(-0.05, 0.75, -0.65), minf(1.0, float(suit.aims.get("l", [0, 0, 0.0])[2]) + 0.02)]
 		return
 	suit.play("Zombie_Scratch", 0.55, 0.3)
+
+## It finds its feet before it goes still. Otherwise it's standing where the floor would be, if there were no hills.
+func _settle() -> void:
+	for i in 24:
+		await get_tree().process_frame
+		if not is_instance_valid(suit):
+			return
+		if not suit.is_processing() and suit.is_visible_in_tree():
+			suit._process(0.05)
 
 func freeze() -> void:
 	_moving = false

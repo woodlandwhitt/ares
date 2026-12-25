@@ -70,6 +70,9 @@ var _low := 0.0
 var _floor := NAN
 var _floor_at := Vector3.INF
 var _feet := {"l": 0.0, "r": 0.0}
+var _tilt := {"l": Vector3.UP, "r": Vector3.UP}       # which way the ground faces under each boot
+var _under_feet := Vector3.INF             # where the boots of somebody sitting are
+var _lean := Vector3.UP                    # and under the whole of somebody kneeling on it
 var _slump := 0.0
 var _lifted := {"l": false, "r": false}
 var perched := false
@@ -233,6 +236,9 @@ func _shade_floor() -> void:
 	if patch.visible:
 		var k: float = BODY[who][0]
 		var hip := skel.global_transform * skel.get_bone_global_pose(_bones.pelvis).origin
+		if perched and _under_feet != Vector3.INF:
+			hip = hip.lerp(_under_feet, 0.7)
+			y = _under_feet.y
 		patch.global_transform = Transform3D(Basis(Quaternion(Vector3.UP, _slope)) * Basis.from_scale(Vector3(1.05, 1.0, 1.05) * (0.45 + 0.75 * k)), Vector3(hip.x, y, hip.z) + _slope * 0.022)
 
 func _glass() -> void:
@@ -418,6 +424,7 @@ func _travel(d: float) -> void:
 		_ease_v = Vector3.ZERO
 		_yaw = rotation.y
 		_floor = NAN
+		_new = 4
 		_seen = Vector3.INF
 	else:
 		_ease -= by
@@ -482,7 +489,7 @@ func _process(dt: float) -> void:
 		var pivot := Vector3(0, skel.get_bone_global_rest(skel.find_bone("spine_02")).origin.y, 0)
 		var q := Basis.from_euler(Vector3(sin(_t * 0.23) * 0.22, sin(_t * 0.11) * 0.5, sin(_t * 0.17 + 1.0) * 0.26) * adrift)
 		transform = Transform3D(_home.basis * q, _home.origin + _home.basis * (pivot - q * pivot) + Vector3(sin(_t * 0.31) * 0.06, sin(_t * 0.27 + 2.0) * 0.07, sin(_t * 0.19) * 0.06) * adrift)
-	elif who != "spokes" and far < 40.0:
+	elif who != "spokes" and far < 75.0:
 		_low = lerpf(_low, 0.0 if now in LOOSE else float(fact[0]), 1.0 - exp(-d * 9.0))
 		_stand_on(d, now, float(fact[1]) - float(fact[0]), far)
 	_blink -= d
@@ -562,16 +569,24 @@ func _process(dt: float) -> void:
 
 # ---- legs -------------------------------------------------------------------------------------------------------------
 
+var _hit_n := Vector3.UP                  # which way the last thing _down found was facing
+
 func _down(at: Vector3, up: float, by: float) -> float:
 	var q := PhysicsRayQueryParameters3D.create(at + Vector3.UP * up, at - Vector3.UP * by, 1)
 	var h := get_world_3d().direct_space_state.intersect_ray(q)
 	if h and h.normal.y > 0.4:
+		_hit_n = h.normal
 		_slope = _slope.slerp(h.normal, 0.3).normalized()
 		return h.position.y
 	return NAN
 
 ## Find the ground, put the body on it, and then put each boot on it.
+var _new := 4                             # the first few looks don't ease into it: they've been standing there all day
+
 func _stand_on(d: float, now: String, tiptoe: float, far: float) -> void:
+	if _new > 0:
+		_new -= 1
+		d = 1.0
 	var k: float = BODY[who][0]
 	var here := _root.global_position
 	var loose := now in LOOSE
@@ -587,6 +602,18 @@ func _stand_on(d: float, now: String, tiptoe: float, far: float) -> void:
 		lift = (0.0 if is_nan(_floor) else _floor - here.y) - _low
 	_slump = lerpf(_slump, lift, 1.0 - exp(-d * 14.0)) if absf(_slump - lift) < 0.7 else lift
 	skel.position.y = _slump
+	# on your knees, you lean the way the hill does
+	var lean := Vector3.UP
+	if now == "Fixing_Kneeling" and not is_nan(_floor):
+		var r := 0.42 * k
+		var hs := []
+		for o: Vector3 in [Vector3(r, 0, 0), Vector3(-r, 0, 0), Vector3(0, 0, r), Vector3(0, 0, -r)]:
+			var y := _down(here + _root.global_basis.orthonormalized() * o, 0.5, 0.6)
+			hs.append(_floor if is_nan(y) else y)
+		lean = Vector3((hs[1] - hs[0]) / (2.0 * r), 1.0, (hs[3] - hs[2]) / (2.0 * r)).normalized()
+		skel.position.y = _slump + minf(0.0, (hs[0] + hs[1] + hs[2] + hs[3]) * 0.25 - _floor)
+	_lean = _lean.lerp(lean, 1.0 - exp(-d * 8.0)).normalized()
+	skel.basis = _swing(Vector3.UP, _lean) if _lean.y < 0.9999 else Basis()
 	_shade_floor()
 	if now in STRIDE and _vel > 0.3 and far < 30.0:                  # they leave tracks, same as you
 		for q in ["l", "r"]:
@@ -597,7 +624,7 @@ func _stand_on(d: float, now: String, tiptoe: float, far: float) -> void:
 				get_tree().call_group("dust", "track_of", w, global_rotation.y - (PI - _root.rotation.y), 1 if q == "r" else -1, k, _vel)
 			elif h > 0.05 * k:
 				_lifted[q] = true
-	if far > 16.0:
+	if far > (45.0 if who == "human" else 24.0):
 		return
 	_plant(d, "sit" if loose else ("stand" if now != "Fixing_Kneeling" else ""), tiptoe)
 
@@ -607,23 +634,36 @@ func _plant(d: float, how: String, tiptoe: float) -> void:
 	var sole := 0.104 * k
 	var t := skel.global_transform
 	var goal := {}
+	var flat := {"l": false, "r": false}
 	var drop := 0.0
 	for q in ["l", "r"]:
 		var f := skel.get_bone_global_pose(_bones["foot_" + q]).origin
 		var w := t * f
 		var off := 0.0
+		var face := Vector3.UP
 		if how == "stand":
-			var y := _down(w, 0.45 * k + 0.1, 0.35)
+			var y := _down(w, 0.45 * k + 0.1, 0.45)
 			if not is_nan(y) and not is_nan(_floor):
-				off = clampf(y - _floor, -0.22 * k - 0.04, 0.32 * k + 0.05)
+				# flat on the slope once it's down; in the air it hangs the way it likes
+				var up := clampf(1.0 - (f.y - tiptoe - sole) / (0.10 * k), 0.0, 1.0)
+				face = Vector3.UP.lerp(_hit_n if _hit_n.y > 0.75 else Vector3.UP, up).normalized()
+				# a tilted boot stands with its ankle a little higher, or its edge goes in
+				off = clampf(y - _floor, -0.30 * k - 0.06, 0.34 * k + 0.08) + (sole / maxf(0.75, _hit_n.y) - sole) * up
 		elif how == "sit":
-			var y := _down(w, 0.42 * k + 0.12, 0.16)
+			var y := _down(w, 0.42 * k + 0.12, 0.16 + 0.22 * k)
 			if not is_nan(y):
-				off = clampf(y + sole - w.y, -0.12, 0.45 * k)
+				off = minf(y + sole - w.y, 0.45 * k)
+				if off < -0.05 - 0.26 * k:                     # too short to reach. They swing
+					off = 0.0
+				flat[q] = off != 0.0 or absf(y + sole - w.y) < 0.01
+				if flat[q]:
+					_under_feet = Vector3(w.x, y, w.z) if q == "l" else (_under_feet + Vector3(w.x, y, w.z)) * 0.5
+				face = _hit_n if _hit_n.y > 0.75 and flat[q] else Vector3.UP
+		_tilt[q] = (_tilt[q] as Vector3).lerp(face, 1.0 - exp(-d * 14.0)).normalized()
 		_feet[q] = lerpf(_feet[q], off, 1.0 - exp(-d * 13.0))
 		goal[q] = f + Vector3.UP * (float(_feet[q]) - (tiptoe if how == "stand" else 0.0))
 		drop = minf(drop, float(_feet[q]))
-	if absf(_feet.l) < 0.003 and absf(_feet.r) < 0.003 and tiptoe < 0.004:
+	if not flat.l and not flat.r and absf(_feet.l) < 0.003 and absf(_feet.r) < 0.003 and tiptoe < 0.004 and _tilt.l.y > 0.9999 and _tilt.r.y > 0.9999:
 		return
 	if how == "stand" and drop < -0.002:
 		var pb: int = _bones.pelvis
@@ -632,6 +672,15 @@ func _plant(d: float, how: String, tiptoe: float) -> void:
 		skel.set_bone_global_pose(pb, pp)
 	for q in ["l", "r"]:
 		_leg(q, goal[q])
+		var sat: bool = how == "sit" and flat[q]
+		if sat or (_tilt[q] as Vector3).y < 0.9999:
+			var fb: int = _bones["foot_" + q]
+			var p := skel.get_bone_global_pose(fb)
+			var n: Vector3 = (t.basis.orthonormalized().inverse() * (_tilt[q] as Vector3)).normalized()
+			# sitting down, the whole sole's on the floor; walking, a boot rolls, so it only gets the hill added to it
+			var up: Vector3 = (p.basis.orthonormalized() * (skel.get_bone_global_rest(fb).basis.orthonormalized().inverse() * Vector3.UP)).normalized() if sat else Vector3.UP
+			p.basis = _swing(up, n) * p.basis
+			skel.set_bone_global_pose(fb, p)
 
 ## The turn that takes one direction to another.
 static func _swing(from: Vector3, to: Vector3) -> Basis:

@@ -229,7 +229,7 @@ func _people() -> void:
 		level.hosts[k].body = b
 	var n := CrewBody.make("nibs")
 	add_child(n)
-	n.position = Vector3(6.6, 3.92, 24.2)          # standing on the desk, to see out
+	n.position = Vector3(6.6, 4.0, 24.2)          # standing on the desk, to see out
 	n.rotation.y = PI
 	n.play("Idle_Talking", 1.4)
 	n.gaze = level.player.cam

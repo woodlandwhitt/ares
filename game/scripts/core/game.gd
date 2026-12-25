@@ -16,7 +16,7 @@ const WHO := {"ares": Color("ffb45e"), "zebra": Color("f2efe6"), "nibs": Color("
 
 var settings := {"sensitivity": 1.0, "invert_y": false, "subtitles": true, "text_size": 1.0, "bob": 1.0, "vibration": true, "left_handed": false,
 	"button_size": 1.0, "difficulty": 1, "quality": 1, "volume": 1.0, "music": 0.8, "reduced_flash": false, "gyro": false, "show_fps": false}
-var progress := {"chapter": "", "checkpoint": 0, "done": {}, "heard": [], "bones": 0}
+var progress := {"chapter": "", "checkpoint": 0, "done": {}, "heard": [], "bones": 0, "back": {}}
 var crew := {}
 var last_said := ""                      # the last thing the player said aloud: what you hear when you're caught
 var checkpoint := 0                      # where a level should pick up
@@ -66,25 +66,41 @@ func _load() -> void:
 	if f.load("user://settings.cfg") == OK:
 		for k in settings:
 			settings[k] = f.get_value("settings", k, settings[k])
-	if FileAccess.file_exists("user://save.json"):
-		var d = JSON.parse_string(FileAccess.get_file_as_string("user://save.json"))
-		if d is Dictionary:
-			for k in d:
-				progress[k] = d[k]
+	# the newest one that's whole
+	for p: String in [SAVE, SAVE + ".new", SAVE + ".old"]:
+		if FileAccess.file_exists(p):
+			var j := JSON.new()
+			if j.parse(FileAccess.get_file_as_string(p)) == OK and j.data is Dictionary and (j.data as Dictionary).has("chapter"):
+				for k in j.data:
+					progress[k] = j.data[k]
+				return
 
+const SAVE := "user://save.json"
+
+## Written beside the old one, and only then put in its place, so there's never a moment without a whole one.
 func save() -> void:
 	if testing:
 		return
-	var f := FileAccess.open("user://save.json", FileAccess.WRITE)
-	if f:
-		f.store_string(JSON.stringify(progress))
+	var f := FileAccess.open(SAVE + ".new", FileAccess.WRITE)
+	if f == null:
+		return
+	f.store_string(JSON.stringify(progress))
+	f.flush()
+	var ok := f.get_error() == OK
+	f.close()
+	if not ok:
+		return
+	if FileAccess.file_exists(SAVE):
+		DirAccess.rename_absolute(SAVE, SAVE + ".old")
+	DirAccess.rename_absolute(SAVE + ".new", SAVE)
 
 func set_setting(k: String, v: Variant) -> void:
 	settings[k] = v
 	var f := ConfigFile.new()
 	for s in settings:
 		f.set_value("settings", s, settings[s])
-	f.save("user://settings.cfg")
+	if f.save("user://settings.new") == OK:
+		DirAccess.rename_absolute("user://settings.new", "user://settings.cfg")
 	apply()
 	settings_changed.emit()
 
@@ -141,11 +157,23 @@ func fade(to: float, secs := 0.6, color := Color.BLACK) -> void:
 
 func reach(chapter: String, point: int) -> void:
 	checkpoint = maxi(point, checkpoint)
-	progress.chapter = chapter
-	progress.checkpoint = checkpoint
-	save()
+	_place(chapter, checkpoint)
 	if checkpoint >= int(Passage.LAST.get(chapter, 99)):
 		passage.prepare(Passage.NEXT[chapter])
+
+const ORDER := ["opening", "launch", "mars", "wreck", "arrival", "climb", "hush", "bones"]
+
+## Going back to an old chapter never moves your place in the story. It gets a bookmark of its own.
+func _place(chapter: String, point: int) -> void:
+	var now := ORDER.find(chapter) * 100 + point
+	var far := ORDER.find(String(progress.chapter)) * 100 + int(progress.checkpoint)
+	if chapter in ORDER and now >= far:
+		progress.chapter = chapter
+		progress.checkpoint = point
+		progress.back = {}
+	else:
+		progress.back = {"chapter": chapter, "checkpoint": point}
+	save()
 
 func go(scene: String, at := 0, secs := 0.7) -> void:
 	checkpoint = at
@@ -166,9 +194,7 @@ func swap(scene: String) -> void:
 
 ## On to the next chapter, without letting go of the player's hand.
 func on_to(chapter: String, line := "", word := "") -> void:
-	progress.chapter = chapter
-	progress.checkpoint = 0
-	save()
+	_place(chapter, 0)
 	passage.cross(chapter, line, word)
 
 func again() -> void:

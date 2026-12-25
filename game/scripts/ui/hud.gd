@@ -12,6 +12,7 @@ var visor: ColorRect
 var draw_: Control
 var bars := 0.0                          # 0 none, 1 the full cinema frame
 var choices: Array = []                  # [text, ...]
+var picked_text := ""                     # the one you touched, in its own words
 var choice_rects: Array[Rect2] = []
 var display := 1.0                       # how bright the visor's own display is
 var claims := {"AIR": "NOMINAL", "SUIT": "NOMINAL", "MORALE": "HIGH"}
@@ -113,6 +114,9 @@ func touch_choice(p: Vector2) -> bool:
 	return false
 
 func _pick(i: int) -> void:
+	if i < 0 or i >= choices.size():
+		return
+	picked_text = str(choices[i])
 	choices = []
 	choice_rects = []
 	Controls.buzz(14, 0.4)

@@ -90,12 +90,20 @@ func speak(id: String, at: Variant = null, bus := "", quiet := 0.0) -> void:
 			p.global_position = at.global_position if at is Node3D else at
 			pl = p
 			p.play()
-		_busy[pl] = true
+		_busy[pl] = at
 	await get_tree().create_timer(secs, false).timeout
 	if pl and is_instance_valid(pl):
 		_busy.erase(pl)
 		pl.queue_free()
 	finished.emit(id)
+
+## Whatever's being said from this one thing stops.
+func hush(from: Node) -> void:
+	for p in _busy.keys():
+		if _busy[p] is Node and _busy[p] == from:
+			if is_instance_valid(p):
+				p.queue_free()
+			_busy.erase(p)
 
 func stop_all() -> void:
 	for p in _busy:

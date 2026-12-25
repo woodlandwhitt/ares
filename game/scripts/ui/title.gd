@@ -70,6 +70,9 @@ func _items() -> void:
 	_do = []
 	if p.chapter in CHAPTERS and (int(p.checkpoint) > 0 or p.chapter != "opening"):
 		_add("Continue", CHAPTERS[p.chapter], func(): _go(p.chapter, int(p.checkpoint)))
+	var back: Dictionary = p.get("back", {})
+	if back.get("chapter", "") in CHAPTERS:
+		_add("Go on replaying", CHAPTERS[back.chapter], func(): _go(back.chapter, int(back.checkpoint)))
 	_add("Play the pilot", "From the press conference", func(): _go("opening"))
 	_add("Chapters", "", _chapters)
 	_add("Settings", "", func():

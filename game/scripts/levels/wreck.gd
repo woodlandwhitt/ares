@@ -815,7 +815,7 @@ func _last_door() -> void:
 	Game.reach("wreck", 5)
 	await wait(1.6)
 	var b := crew.zebra as CrewBody
-	b.position = Vector3(22.6, 0, 0.7)
+	b.position = Vector3(21.95, 0, 0.62)            # beside the oxygen tank, not in it
 	b.rotation.y = -PI * 0.5 + 0.5
 	crew.kepler.position = Vector3(18.0, 0, 1.5)
 	crew.gary.position = Vector3(2.6, 0, 1.2)

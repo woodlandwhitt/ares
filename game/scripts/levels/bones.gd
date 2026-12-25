@@ -35,6 +35,7 @@ var _horn := 0
 var _echo: Echo
 var _hand: Node3D
 var _spool: Node3D
+var snags: Array[Vector3] = [Vector3(7.14, 24, 0.32), Vector3(11.11, 29, 0.4), Vector3(0.48, 34, 0.35), Vector3(8.95, 39, 0.2), Vector3(5.78, 48, 0.35), Vector3(7.22, 50, 0.35), Vector3(4.93, 55, 0.45)]
 var _walked := 0.0
 var _in_hall := 0.0
 var _wire: MeshInstance3D
@@ -283,11 +284,12 @@ func _together() -> void:
 		b.play("Idle", 0.6)
 		b.gaze = player.cam
 		if b.position.y > 0.01:                    # some of them are standing on things
-			var box := hall._part(self, hall._cube(Vector3(0.42, b.position.y, 0.42)), hall._mat(Color("8a5a34"), 0.7), Vector3(b.position.x, b.position.y * 0.5, b.position.z), Vector3(0, a, 0))
+			var wide: float = {"nibs": 0.26, "gary": 0.52}.get(k, 0.34)       # narrow, or the next one along is standing in it
+			var box := hall._part(self, hall._cube(Vector3(wide, b.position.y, wide)), hall._mat(Color("8a5a34"), 0.7), Vector3(b.position.x, b.position.y * 0.5, b.position.z), Vector3(0, a, 0))
 			var body := StaticBody3D.new()
 			var c := CollisionShape3D.new()
 			var q := BoxShape3D.new()
-			q.size = Vector3(0.42, b.position.y, 0.42)
+			q.size = Vector3(wide, b.position.y, wide)
 			c.shape = q
 			body.add_child(c)
 			box.add_child(body)
@@ -899,7 +901,7 @@ func _round_the_hatch() -> void:
 	player.free = false
 	player.look_scale = 0.62
 	var mid := Vector3(hall.data.hatch[0], 0, hall.data.hatch[1])
-	var spots := {"ares": [0.26, 2.3], "zebra": [0.84, 2.35], "buttons": [-0.24, 2.1], "reg": [1.42, 2.1], "kepler": [-0.70, 3.3], "nibs": [-1.40, 2.0]}
+	var spots := {"ares": [0.26, 2.3], "zebra": [0.84, 2.62], "buttons": [-0.24, 2.1], "reg": [1.42, 2.1], "kepler": [-0.70, 3.3], "nibs": [-1.40, 2.0]}
 	for k: String in spots:
 		if not _here(k):
 			continue

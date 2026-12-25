@@ -54,6 +54,9 @@ func take() -> void:
 	out = false
 	visible = false
 	playing = false
+	_wait = 0.0
+	Voice.hush(self)
 	for t in Radio.live.duplicate():
-		if t.at == self:
+		if t.at is Node and t.at == self:              # some voices come from a place, not a thing
 			Radio.live.erase(t)
+			Radio.ended.emit(t)
