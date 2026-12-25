@@ -736,62 +736,62 @@ a98|gary|room|slow|I remember being launched.
 a99|buttons|room|sleepy|I slept through it. But I was there.
 a100|ares|room|quiet|Zebra? Did you just tear a page out?
 a101|zebra|room|flat|It's a hundred and eighty-seven pages now. It reads better.
-d01|spokes|open|smooth|Ares Actual, this is Mission Control. How wonderful to hear your voice.
-d02|buttons|room|awake|That clicked. That's really them.
-d03|spokes|open|smooth|We've been listening since the launch pad. The public has been so moved.
-d04|spokes|open|smooth|We understand that you're coming home. Nobody has before. We've had to make a form.
-d05|spokes|open|smooth|There's just one thing. Please leave your line open, the whole way back.
-d06|spokes|open|smooth|There is no risk. There is a form, and the form says there is no risk.
-d07|spokes|open|smooth|Next question.
-d08|spokes|open|smooth|Wonderful. Wonderful.
-d09|spokes|open|smooth|Is there anything you'd like to say to the people of Earth?
-d10|ares|room|hushed|That's what the other one said. That's word for word what the other one said.
-d11|reg|room|calm|I'd rather hoped it was the other one.
-d12|gary|room|slow|I liked the other one better.
-d13|ares|open|quiet|What happened to the first crew?
-d14|ares|open|quiet|Did you know? When you shut the door, did you know?
-d15|ares|open|quiet|There's something here, and it listens. What if it follows us home?
-d16|spokes|open|smooth|We felt you'd want to find that out together.
-d20|zebra|room|flat|There's a switch for the line. Open, or shut. If it's open, that thing hears us go. And it hears where.
-d22|kepler|room|dreamy|We could stay. There's air in the big hall. You could grow things.
-d23|buttons|room|sleepy|Or we could stay. There's air in the big hall. I've got leaves.
-d24|nibs|room|hushed|Or we could go, and shut it, and not say a word the whole way. I could do that. I did it for two minutes once.
-d25|zebra|room|quiet|Or we could go, and shut it. Not a word, the whole way. And nobody would know we were coming.
-d26|gary|room|slow|It only wanted somebody to talk to.
-d27|ares|room|quiet|It's my call, isn't it?
-d28|zebra|room|quiet|You're Ares Actual.
-d29|ares|room|brave|Okay. Okay. I'm Ares Actual.
-d30|nibs|room|panic|Where's Gary? He was standing at the front! He was right there!
-d31|reg|room|calm|He went back down. He said it was rude to leave without saying goodnight.
-d40|spokes|open|smooth|Ares Actual, if you close that line, we won't be able to hear you come home.
-d41|ares|room|quiet|Nobody goes. And nobody calls. We turn it all off.
-d43|spokes|room|smooth|They never left us. That's the official position.
-d44|nibs|room|quiet|This is the good kind of quiet.
-d45|buttons|room|sleepy|This is the good kind of quiet.
-d46|ares|room|quiet|So what do we do now?
-d47|gary|room|slow|You're doing it.
-d50|ares|open|brave|Mission Control, this is Ares Actual. We are go for launch.
-d51|nibs|room|glad|We're doing it! We're going home! We're really going home!
-d52|buttons|room|sleepy|Mm. We're going home.
-d53|ares|room|quiet|I didn't say that.
-d54|spokes|room|smooth|So we asked ourselves, what says hope more than seven more remarkable animals?
-d55|reporter|room|sharp|Is it true that the last crew only ever says things they've said before?
-d60|gary|crew|slow|Evening.
-d61|gary|crew|slow|Yep.
-d62|gary|crew|slow|Don't mind if I do.
-d63|gary|crew|slow|This one?
-d64|gary|crew|slow|Nope. You've got to ask.
-d65|gary|crew|slow|No. You say, may I.
-d66|gary|crew|slow|There you go. May you what?
-d67|gary|crew|slow|Sure.
-d68|gary|crew|slow|That's all it is.
-d69|ares|crew|hushed|Gary? Are you okay?
-d70|gary|crew|slow|We're just talking.
-d71|zebra|crew|quiet|It asked. It's never asked.
-d72|nibs|crew|hushed|There isn't a page for this.
-d73|zebra|crew|quiet|So I'll write one.
-d74|gary|crew|slow|We've got to go now. Goodnight.
-d75|buttons|crew|awake|It clicked.
+f01|spokes|open|smooth|Ares Actual, this is Mission Control. How wonderful to hear your voice.
+f02|buttons|room|awake|That clicked. That's really them.
+f03|spokes|open|smooth|We've been listening since the launch pad. The public has been so moved.
+f04|spokes|open|smooth|We understand that you're coming home. Nobody has before. We've had to make a form.
+f05|spokes|open|smooth|There's just one thing. Please leave your line open, the whole way back.
+f06|spokes|open|smooth|There is no risk. There is a form, and the form says there is no risk.
+f07|spokes|open|smooth|Next question.
+f08|spokes|open|smooth|Wonderful. Wonderful.
+f09|spokes|open|smooth|Is there anything you'd like to say to the people of Earth?
+f10|ares|room|hushed|That's what the other one said. That's word for word what the other one said.
+f11|reg|room|calm|I'd rather hoped it was the other one.
+f12|gary|room|slow|I liked the other one better.
+f13|ares|open|quiet|What happened to the first crew?
+f14|ares|open|quiet|Did you know? When you shut the door, did you know?
+f15|ares|open|quiet|There's something here, and it listens. What if it follows us home?
+f16|spokes|open|smooth|We felt you'd want to find that out together.
+f20|zebra|room|flat|There's a switch for the line. Open, or shut. If it's open, that thing hears us go. And it hears where.
+f22|kepler|room|dreamy|We could stay. There's air in the big hall. You could grow things.
+f23|buttons|room|sleepy|Or we could stay. There's air in the big hall. I've got leaves.
+f24|nibs|room|hushed|Or we could go, and shut it, and not say a word the whole way. I could do that. I did it for two minutes once.
+f25|zebra|room|quiet|Or we could go, and shut it. Not a word, the whole way. And nobody would know we were coming.
+f26|gary|room|slow|It only wanted somebody to talk to.
+f27|ares|room|quiet|It's my call, isn't it?
+f28|zebra|room|quiet|You're Ares Actual.
+f29|ares|room|brave|Okay. Okay. I'm Ares Actual.
+f30|nibs|room|panic|Where's Gary? He was standing at the front! He was right there!
+f31|reg|room|calm|He went back down. He said it was rude to leave without saying goodnight.
+f40|spokes|open|smooth|Ares Actual, if you close that line, we won't be able to hear you come home.
+f41|ares|room|quiet|Nobody goes. And nobody calls. We turn it all off.
+f43|spokes|room|smooth|They never left us. That's the official position.
+f44|nibs|room|quiet|This is the good kind of quiet.
+f45|buttons|room|sleepy|This is the good kind of quiet.
+f46|ares|room|quiet|So what do we do now?
+f47|gary|room|slow|You're doing it.
+f50|ares|open|brave|Mission Control, this is Ares Actual. We are go for launch.
+f51|nibs|room|glad|We're doing it! We're going home! We're really going home!
+f52|buttons|room|sleepy|Mm. We're going home.
+f53|ares|room|quiet|I didn't say that.
+f54|spokes|room|smooth|So we asked ourselves, what says hope more than seven more remarkable animals?
+f55|reporter|room|sharp|Is it true that the last crew only ever says things they've said before?
+f60|gary|crew|slow|Evening.
+f61|gary|crew|slow|Yep.
+f62|gary|crew|slow|Don't mind if I do.
+f63|gary|crew|slow|This one?
+f64|gary|crew|slow|Nope. You've got to ask.
+f65|gary|crew|slow|No. You say, may I.
+f66|gary|crew|slow|There you go. May you what?
+f67|gary|crew|slow|Sure.
+f68|gary|crew|slow|That's all it is.
+f69|ares|crew|hushed|Gary? Are you okay?
+f70|gary|crew|slow|We're just talking.
+f71|zebra|crew|quiet|It asked. It's never asked.
+f72|nibs|crew|hushed|There isn't a page for this.
+f73|zebra|crew|quiet|So I'll write one.
+f74|gary|crew|slow|We've got to go now. Goodnight.
+f75|buttons|crew|awake|It clicked.
 tp1|delacroix|tape|bright|Delacroix, in the hold. The bird's learned my name. It says it all night long. Marsh says the bird's been asleep since Tuesday.
 tp2|pruitt|tape|calm|This is Pruitt. I've put the horns on a lever of their own. They're for music, Friday nights. I'd like it written down that they were for music.
 tp3|marsh|tape|bright|Marsh here. Somebody asked me for the soup recipe last night, over the radio. I said, who's this? And it said, who's this?
@@ -912,7 +912,7 @@ for i, who, name, text, src in [("x1", "ares_copy", "ARES", "We are... afraid.",
 	# chapter 8: Mission Control, as far as it knows. And then something it was given
 	("c1", "spokes_copy", "MISSION CONTROL", "Thank you for calling the First Frontier Initiative.", "j60"), ("c2", "spokes_copy", "MISSION CONTROL", "Wonderful. Wonderful.", "o11"), ("c3", "spokes_copy", "MISSION CONTROL", "There is no risk.", "o06"),
 	("c4", "spokes_copy", "MISSION CONTROL", "Is there anything you'd like to say to the people of Earth?", "o07"), ("c5", "spokes_copy", "MISSION CONTROL", "Next question.", "o13"),
-	("c6", "gary_copy", "GARY", "May I.", "d65"), ("c7", "gary_copy", "VOICE", "May I. Sit down.", "d65"), ("c8", "gary_copy", "VOICE", "Goodnight. Gary.", "six1")]:
+	("c6", "gary_copy", "GARY", "May I.", "f65"), ("c7", "gary_copy", "VOICE", "May I. Sit down.", "f65"), ("c8", "gary_copy", "VOICE", "Goodnight. Gary.", "six1")]:
 	assert i not in out, i
 	out[i] = {"who": who, "name": name, "ch": "pa", "mood": "cut", "text": text, "click": False, "cut_from": src}
 p = os.path.join(os.path.dirname(__file__), "../../game/data/lines.json")

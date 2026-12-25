@@ -4903,6 +4903,1366 @@
   "text": "And I've a feeling I walked straight past somebody in there.",
   "click": false
  },
+ "a01": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "room",
+  "mood": "slow",
+  "text": "There's a light on.",
+  "click": false
+ },
+ "a02": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "room",
+  "mood": "glad",
+  "text": "He says there's a light on! The ship's got a light on!",
+  "click": false
+ },
+ "a03": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "room",
+  "mood": "flat",
+  "text": "Page one hundred and eighty-eight. Leaving. It's the last page. It wants power, a crew, and one voice on the radio.",
+  "click": false
+ },
+ "a04": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "room",
+  "mood": "bright",
+  "text": "Power! Crew! Voice! Those are all things we've got!",
+  "click": false
+ },
+ "a05": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "room",
+  "mood": "calm",
+  "text": "The power goes to the horns, Commander. All of it. It has for thirty years.",
+  "click": false
+ },
+ "a06": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "room",
+  "mood": "flat",
+  "text": "The power goes to the horns. All of it. It has for thirty years.",
+  "click": false
+ },
+ "a07": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "room",
+  "mood": "panic",
+  "text": "And the suits are in the tunnel! All of them! And the tunnel comes out right by the ship!",
+  "click": false
+ },
+ "a08": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "room",
+  "mood": "awake",
+  "text": "And the suits are in the tunnel. And the tunnel comes out right by the ship.",
+  "click": false
+ },
+ "a09": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "room",
+  "mood": "flat",
+  "text": "They walk to whoever's talking. So we go round the outside, and we don't say a word. And somebody stays here, and talks.",
+  "click": false
+ },
+ "a10": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "room",
+  "mood": "awake",
+  "text": "That isn't a voice on the radio. That's bait.",
+  "click": false
+ },
+ "a11": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "room",
+  "mood": "brave",
+  "text": "Well. I've got a big voice.",
+  "click": false
+ },
+ "a12": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "room",
+  "mood": "quiet",
+  "text": "You'd have to keep going till we're all aboard. You couldn't stop.",
+  "click": false
+ },
+ "a13": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "room",
+  "mood": "bright",
+  "text": "Zebra. Buddy. When have I ever stopped?",
+  "click": false
+ },
+ "a14": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "room",
+  "mood": "calm",
+  "text": "Your heart's going like a train, Commander.",
+  "click": false
+ },
+ "a15": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "room",
+  "mood": "bright",
+  "text": "It's excited!",
+  "click": false
+ },
+ "a16": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "room",
+  "mood": "quiet",
+  "text": "You'll come straight after us. Say you'll come straight after us.",
+  "click": false
+ },
+ "a17": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "room",
+  "mood": "patient",
+  "text": "Straight after. You won't even have time to miss me.",
+  "click": false
+ },
+ "a18": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "room",
+  "mood": "dreamy",
+  "text": "We'll save you the window.",
+  "click": false
+ },
+ "a19": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "room",
+  "mood": "brave",
+  "text": "Thumbs up, everybody.",
+  "click": false
+ },
+ "a20": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "suit",
+  "mood": "quiet",
+  "text": "Okay. Big room. Nobody in it.",
+  "click": false
+ },
+ "a21": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "suit",
+  "mood": "quiet",
+  "text": "Power first. One thing at a time. That's what people say.",
+  "click": false
+ },
+ "a22": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "room",
+  "mood": "slow",
+  "text": "Needle's on nothing.",
+  "click": false
+ },
+ "a23": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "room",
+  "mood": "slow",
+  "text": "It's up a bit.",
+  "click": false
+ },
+ "a24": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "room",
+  "mood": "slow",
+  "text": "Bit more.",
+  "click": false
+ },
+ "a25": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "room",
+  "mood": "slow",
+  "text": "There it goes. It's humming.",
+  "click": false
+ },
+ "a26": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "suit",
+  "mood": "hushed",
+  "text": "This one says horns. That's all of them. That's everybody's voices.",
+  "click": false
+ },
+ "a27": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "room",
+  "mood": "slow",
+  "text": "They've stopped walking. All of them. They're just standing there.",
+  "click": false
+ },
+ "a28": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "suit",
+  "mood": "hushed",
+  "text": "It's so quiet. I bet it hasn't been this quiet in thirty years.",
+  "click": false
+ },
+ "a29": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "room",
+  "mood": "slow",
+  "text": "I think it's waiting for somebody to say something.",
+  "click": false
+ },
+ "a30": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "suit",
+  "mood": "brave",
+  "text": "Okay. That's my cue.",
+  "click": false
+ },
+ "b01": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "open",
+  "mood": "shout",
+  "text": "Ladies and gentlemen! Boys and girls! Suits of all ages!",
+  "click": true
+ },
+ "b02": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "open",
+  "mood": "bright",
+  "text": "Welcome to the ballpark! It's a beautiful morning here on Mars!",
+  "click": true
+ },
+ "b03": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "open",
+  "mood": "bright",
+  "text": "We've got a terrific crowd in today! There are six of you!",
+  "click": true
+ },
+ "b04": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "open",
+  "mood": "bright",
+  "text": "Come on up! Don't be shy! There's plenty of room up here!",
+  "click": true
+ },
+ "b05": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "open",
+  "mood": "bright",
+  "text": "There's one! Hello! Great climbing! Look at those hands!",
+  "click": true
+ },
+ "b06": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "open",
+  "mood": "bright",
+  "text": "Who's come a long way today? Everybody! Everybody's come a long way!",
+  "click": true
+ },
+ "b07": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "open",
+  "mood": "bright",
+  "text": "This is the part where I dance. I'm not going to dance. You'll have to picture it.",
+  "click": true
+ },
+ "b08": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "open",
+  "mood": "bright",
+  "text": "I do eleven minutes before the game, and three at the stretch. So that's it. That's the whole act.",
+  "click": true
+ },
+ "b09": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "open",
+  "mood": "quiet",
+  "text": "Okay. I'm out of material. Don't go anywhere.",
+  "click": true
+ },
+ "b10": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "open",
+  "mood": "quiet",
+  "text": "I never talked at work. Fourteen seasons. You don't, in the suit. I just waved.",
+  "click": true
+ },
+ "b11": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "open",
+  "mood": "quiet",
+  "text": "We were terrible. We never won anything. I was the best thing about us, and I was a lion in a lion suit.",
+  "click": true
+ },
+ "b12": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "open",
+  "mood": "quiet",
+  "text": "There was a kid in section nine who cried every time I came near. He came back every summer. He'd stand a little bit closer.",
+  "click": true
+ },
+ "b13": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "open",
+  "mood": "quiet",
+  "text": "Last season, he shook my hand. It took him fourteen years. He said, I'm not scared of you any more.",
+  "click": true
+ },
+ "b14": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "open",
+  "mood": "quiet",
+  "text": "I wanted to say, how did you do that? But you don't talk, in the suit.",
+  "click": true
+ },
+ "b15": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "open",
+  "mood": "quiet",
+  "text": "Then they asked me if I'd like to go to space. There wasn't a test. There was a photograph.",
+  "click": true
+ },
+ "b16": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "open",
+  "mood": "quiet",
+  "text": "My crew think I know what I'm doing. I've never said so. I just say everything's great, and I say it loudly.",
+  "click": true
+ },
+ "b17": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "open",
+  "mood": "quiet",
+  "text": "There's something I ought to tell them. I keep nearly doing it.",
+  "click": true
+ },
+ "b18": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "open",
+  "mood": "quiet",
+  "text": "Anyway. You've been a terrific crowd.",
+  "click": true
+ },
+ "a31": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "room",
+  "mood": "slow",
+  "text": "That's Zebra.",
+  "click": false
+ },
+ "a32": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "room",
+  "mood": "slow",
+  "text": "That's Kepler. Mind the door. That was Kepler.",
+  "click": false
+ },
+ "a33": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "room",
+  "mood": "slow",
+  "text": "That's Reg. He's brought the rocks.",
+  "click": false
+ },
+ "a34": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "room",
+  "mood": "slow",
+  "text": "That's Buttons. Somebody's carrying Buttons.",
+  "click": false
+ },
+ "a35": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "room",
+  "mood": "slow",
+  "text": "That's Nibs. Nibs ran.",
+  "click": false
+ },
+ "a36": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "room",
+  "mood": "slow",
+  "text": "That's everybody. Except you.",
+  "click": false
+ },
+ "a37": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "suit",
+  "mood": "whisper",
+  "text": "Excuse me. Sorry. Lovely crowd. Excuse me.",
+  "click": false
+ },
+ "a38": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "suit",
+  "mood": "hushed",
+  "text": "Down the ladder. Don't say anything. You can do that. You did it for fourteen seasons.",
+  "click": false
+ },
+ "a40": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "suit",
+  "mood": "hushed",
+  "text": "Follow the wire. Gary walked this. The whole way, with nobody talking.",
+  "click": false
+ },
+ "a42": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "open",
+  "mood": "glad",
+  "text": "Mission Control? Is that you? This is Ares Actual! We're alive!",
+  "click": true
+ },
+ "a43": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "open",
+  "mood": "bright",
+  "text": "Can you send somebody? Can you send anybody?",
+  "click": true
+ },
+ "a44": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "open",
+  "mood": "quiet",
+  "text": "Who am I talking to?",
+  "click": true
+ },
+ "a45": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "open",
+  "mood": "quiet",
+  "text": "What happened to the first crew?",
+  "click": true
+ },
+ "a46": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "suit",
+  "mood": "hushed",
+  "text": "It didn't click.",
+  "click": false
+ },
+ "a47": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "suit",
+  "mood": "hushed",
+  "text": "That's not them. That's just what they sound like.",
+  "click": false
+ },
+ "a50": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "suit",
+  "mood": "quiet",
+  "text": "There she is. And the light's on.",
+  "click": false
+ },
+ "a51": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "room",
+  "mood": "panic",
+  "text": "Don't open it! Don't open it! There's two of him!",
+  "click": false
+ },
+ "a52": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "room",
+  "mood": "awake",
+  "text": "Don't open it. There's two of him.",
+  "click": false
+ },
+ "a53": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "bright",
+  "text": "It's me! It's Ares! Open up, everybody!",
+  "click": true
+ },
+ "a54": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "bright",
+  "text": "Everything's fine! It's great out here!",
+  "click": true
+ },
+ "a55": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "bright",
+  "text": "Ask me something! Anything! Ask me something only I'd know!",
+  "click": true
+ },
+ "a56": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "room",
+  "mood": "flat",
+  "text": "It's heard everything we ever said. There isn't a question.",
+  "click": false
+ },
+ "a57": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "room",
+  "mood": "awake",
+  "text": "One of them's Ares. The other one's just what Ares sounds like.",
+  "click": false
+ },
+ "a58": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "room",
+  "mood": "flat",
+  "text": "Ours is never frightened. That's how you tell. If he says he's frightened, it isn't him. I wrote it down.",
+  "click": false
+ },
+ "a59": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "suit",
+  "mood": "quiet",
+  "text": "Oh, Zebra.",
+  "click": false
+ },
+ "a60": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "quiet",
+  "text": "Okay. Here's something it's never heard.",
+  "click": true
+ },
+ "a61": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "afraid",
+  "text": "I'm afraid. I'm really afraid. I've been afraid since they shut the door on the launch pad.",
+  "click": true
+ },
+ "a62": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "quiet",
+  "text": "I was afraid at the ballpark. That's why I liked the suit. It's already got a smile on it.",
+  "click": true
+ },
+ "a63": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "quiet",
+  "text": "We crashed, and you all looked at me, and I didn't know what to say. So I said it was a win.",
+  "click": true
+ },
+ "a64": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "afraid",
+  "text": "I don't know if this ship works. I don't know what I'm doing. I never have. I'd just like to come in.",
+  "click": true
+ },
+ "a65": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "room",
+  "mood": "quiet",
+  "text": "He never says that. That's the one thing he never says.",
+  "click": false
+ },
+ "a66": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "room",
+  "mood": "awake",
+  "text": "It clicked.",
+  "click": false
+ },
+ "a67": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "room",
+  "mood": "quiet",
+  "text": "What did?",
+  "click": false
+ },
+ "a68": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "room",
+  "mood": "awake",
+  "text": "At the end. The other one doesn't click.",
+  "click": false
+ },
+ "a69": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "room",
+  "mood": "hushed",
+  "text": "What if it's learned how to click?",
+  "click": false
+ },
+ "a70": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "room",
+  "mood": "quiet",
+  "text": "Open the shutter. And nobody say anything.",
+  "click": false
+ },
+ "a71": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "room",
+  "mood": "quiet",
+  "text": "Nobody's talking. They can't move when nobody's talking.",
+  "click": false
+ },
+ "a72": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "room",
+  "mood": "slow",
+  "text": "That's him.",
+  "click": false
+ },
+ "a73": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "room",
+  "mood": "sharp",
+  "text": "Open the door. Open the door!",
+  "click": false
+ },
+ "a80": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "room",
+  "mood": "awake",
+  "text": "You said you were frightened.",
+  "click": false
+ },
+ "a81": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "room",
+  "mood": "quiet",
+  "text": "I am.",
+  "click": false
+ },
+ "a82": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "room",
+  "mood": "quiet",
+  "text": "Me too. All the time.",
+  "click": false
+ },
+ "a83": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "room",
+  "mood": "dreamy",
+  "text": "I'm a bit frightened. It's still very pretty, though.",
+  "click": false
+ },
+ "a84": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "room",
+  "mood": "calm",
+  "text": "I'm not, as a rule. But I'd like to be included.",
+  "click": false
+ },
+ "a85": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "room",
+  "mood": "slow",
+  "text": "Same.",
+  "click": false
+ },
+ "a86": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "room",
+  "mood": "quiet",
+  "text": "There's nothing in the binder about being frightened. I looked. I thought it was only me.",
+  "click": false
+ },
+ "a87": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "room",
+  "mood": "quiet",
+  "text": "So that's everybody. Well. That's a win.",
+  "click": false
+ },
+ "a88": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "room",
+  "mood": "hushed",
+  "text": "That was number twenty.",
+  "click": false
+ },
+ "a89": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "room",
+  "mood": "quiet",
+  "text": "What was?",
+  "click": false
+ },
+ "a90": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "room",
+  "mood": "quiet",
+  "text": "On my list. Ares finds out he's frightened. I said you'd be better. You're better.",
+  "click": false
+ },
+ "a91": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "room",
+  "mood": "panic",
+  "text": "There are six seats! There are six seats, and there's seven of us!",
+  "click": false
+ },
+ "a92": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "room",
+  "mood": "slow",
+  "text": "I can stand.",
+  "click": false
+ },
+ "a93": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "room",
+  "mood": "flat",
+  "text": "Gary. You're the pilot.",
+  "click": false
+ },
+ "a94": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "room",
+  "mood": "slow",
+  "text": "I'll stand at the front.",
+  "click": false
+ },
+ "a95": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "room",
+  "mood": "quiet",
+  "text": "There are six seats. So that's enough. I wish it wasn't.",
+  "click": false
+ },
+ "a96": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "room",
+  "mood": "flat",
+  "text": "There's a plate on the wall. It's page forty. The whole thing. Somebody had it engraved.",
+  "click": false
+ },
+ "a97": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "room",
+  "mood": "quiet",
+  "text": "In the event of mission failure, all personnel are considered to have never been launched.",
+  "click": false
+ },
+ "a98": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "room",
+  "mood": "slow",
+  "text": "I remember being launched.",
+  "click": false
+ },
+ "a99": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "room",
+  "mood": "sleepy",
+  "text": "I slept through it. But I was there.",
+  "click": false
+ },
+ "a100": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "room",
+  "mood": "quiet",
+  "text": "Zebra? Did you just tear a page out?",
+  "click": false
+ },
+ "a101": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "room",
+  "mood": "flat",
+  "text": "It's a hundred and eighty-seven pages now. It reads better.",
+  "click": false
+ },
+ "f01": {
+  "who": "spokes",
+  "name": "SPOKESPERSON",
+  "ch": "open",
+  "mood": "smooth",
+  "text": "Ares Actual, this is Mission Control. How wonderful to hear your voice.",
+  "click": true
+ },
+ "f02": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "room",
+  "mood": "awake",
+  "text": "That clicked. That's really them.",
+  "click": false
+ },
+ "f03": {
+  "who": "spokes",
+  "name": "SPOKESPERSON",
+  "ch": "open",
+  "mood": "smooth",
+  "text": "We've been listening since the launch pad. The public has been so moved.",
+  "click": true
+ },
+ "f04": {
+  "who": "spokes",
+  "name": "SPOKESPERSON",
+  "ch": "open",
+  "mood": "smooth",
+  "text": "We understand that you're coming home. Nobody has before. We've had to make a form.",
+  "click": true
+ },
+ "f05": {
+  "who": "spokes",
+  "name": "SPOKESPERSON",
+  "ch": "open",
+  "mood": "smooth",
+  "text": "There's just one thing. Please leave your line open, the whole way back.",
+  "click": true
+ },
+ "f06": {
+  "who": "spokes",
+  "name": "SPOKESPERSON",
+  "ch": "open",
+  "mood": "smooth",
+  "text": "There is no risk. There is a form, and the form says there is no risk.",
+  "click": true
+ },
+ "f07": {
+  "who": "spokes",
+  "name": "SPOKESPERSON",
+  "ch": "open",
+  "mood": "smooth",
+  "text": "Next question.",
+  "click": true
+ },
+ "f08": {
+  "who": "spokes",
+  "name": "SPOKESPERSON",
+  "ch": "open",
+  "mood": "smooth",
+  "text": "Wonderful. Wonderful.",
+  "click": true
+ },
+ "f09": {
+  "who": "spokes",
+  "name": "SPOKESPERSON",
+  "ch": "open",
+  "mood": "smooth",
+  "text": "Is there anything you'd like to say to the people of Earth?",
+  "click": true
+ },
+ "f10": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "room",
+  "mood": "hushed",
+  "text": "That's what the other one said. That's word for word what the other one said.",
+  "click": false
+ },
+ "f11": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "room",
+  "mood": "calm",
+  "text": "I'd rather hoped it was the other one.",
+  "click": false
+ },
+ "f12": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "room",
+  "mood": "slow",
+  "text": "I liked the other one better.",
+  "click": false
+ },
+ "f13": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "open",
+  "mood": "quiet",
+  "text": "What happened to the first crew?",
+  "click": true
+ },
+ "f14": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "open",
+  "mood": "quiet",
+  "text": "Did you know? When you shut the door, did you know?",
+  "click": true
+ },
+ "f15": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "open",
+  "mood": "quiet",
+  "text": "There's something here, and it listens. What if it follows us home?",
+  "click": true
+ },
+ "f16": {
+  "who": "spokes",
+  "name": "SPOKESPERSON",
+  "ch": "open",
+  "mood": "smooth",
+  "text": "We felt you'd want to find that out together.",
+  "click": true
+ },
+ "f20": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "room",
+  "mood": "flat",
+  "text": "There's a switch for the line. Open, or shut. If it's open, that thing hears us go. And it hears where.",
+  "click": false
+ },
+ "f22": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "room",
+  "mood": "dreamy",
+  "text": "We could stay. There's air in the big hall. You could grow things.",
+  "click": false
+ },
+ "f23": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "room",
+  "mood": "sleepy",
+  "text": "Or we could stay. There's air in the big hall. I've got leaves.",
+  "click": false
+ },
+ "f24": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "room",
+  "mood": "hushed",
+  "text": "Or we could go, and shut it, and not say a word the whole way. I could do that. I did it for two minutes once.",
+  "click": false
+ },
+ "f25": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "room",
+  "mood": "quiet",
+  "text": "Or we could go, and shut it. Not a word, the whole way. And nobody would know we were coming.",
+  "click": false
+ },
+ "f26": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "room",
+  "mood": "slow",
+  "text": "It only wanted somebody to talk to.",
+  "click": false
+ },
+ "f27": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "room",
+  "mood": "quiet",
+  "text": "It's my call, isn't it?",
+  "click": false
+ },
+ "f28": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "room",
+  "mood": "quiet",
+  "text": "You're Ares Actual.",
+  "click": false
+ },
+ "f29": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "room",
+  "mood": "brave",
+  "text": "Okay. Okay. I'm Ares Actual.",
+  "click": false
+ },
+ "f30": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "room",
+  "mood": "panic",
+  "text": "Where's Gary? He was standing at the front! He was right there!",
+  "click": false
+ },
+ "f31": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "room",
+  "mood": "calm",
+  "text": "He went back down. He said it was rude to leave without saying goodnight.",
+  "click": false
+ },
+ "f40": {
+  "who": "spokes",
+  "name": "SPOKESPERSON",
+  "ch": "open",
+  "mood": "smooth",
+  "text": "Ares Actual, if you close that line, we won't be able to hear you come home.",
+  "click": true
+ },
+ "f41": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "room",
+  "mood": "quiet",
+  "text": "Nobody goes. And nobody calls. We turn it all off.",
+  "click": false
+ },
+ "f43": {
+  "who": "spokes",
+  "name": "SPOKESPERSON",
+  "ch": "room",
+  "mood": "smooth",
+  "text": "They never left us. That's the official position.",
+  "click": false
+ },
+ "f44": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "room",
+  "mood": "quiet",
+  "text": "This is the good kind of quiet.",
+  "click": false
+ },
+ "f45": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "room",
+  "mood": "sleepy",
+  "text": "This is the good kind of quiet.",
+  "click": false
+ },
+ "f46": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "room",
+  "mood": "quiet",
+  "text": "So what do we do now?",
+  "click": false
+ },
+ "f47": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "room",
+  "mood": "slow",
+  "text": "You're doing it.",
+  "click": false
+ },
+ "f50": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "open",
+  "mood": "brave",
+  "text": "Mission Control, this is Ares Actual. We are go for launch.",
+  "click": true
+ },
+ "f51": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "room",
+  "mood": "glad",
+  "text": "We're doing it! We're going home! We're really going home!",
+  "click": false
+ },
+ "f52": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "room",
+  "mood": "sleepy",
+  "text": "Mm. We're going home.",
+  "click": false
+ },
+ "f53": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "room",
+  "mood": "quiet",
+  "text": "I didn't say that.",
+  "click": false
+ },
+ "f54": {
+  "who": "spokes",
+  "name": "SPOKESPERSON",
+  "ch": "room",
+  "mood": "smooth",
+  "text": "So we asked ourselves, what says hope more than seven more remarkable animals?",
+  "click": false
+ },
+ "f55": {
+  "who": "reporter",
+  "name": "REPORTER",
+  "ch": "room",
+  "mood": "sharp",
+  "text": "Is it true that the last crew only ever says things they've said before?",
+  "click": false
+ },
+ "f60": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "crew",
+  "mood": "slow",
+  "text": "Evening.",
+  "click": true
+ },
+ "f61": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "crew",
+  "mood": "slow",
+  "text": "Yep.",
+  "click": true
+ },
+ "f62": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "crew",
+  "mood": "slow",
+  "text": "Don't mind if I do.",
+  "click": true
+ },
+ "f63": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "crew",
+  "mood": "slow",
+  "text": "This one?",
+  "click": true
+ },
+ "f64": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "crew",
+  "mood": "slow",
+  "text": "Nope. You've got to ask.",
+  "click": true
+ },
+ "f65": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "crew",
+  "mood": "slow",
+  "text": "No. You say, may I.",
+  "click": true
+ },
+ "f66": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "crew",
+  "mood": "slow",
+  "text": "There you go. May you what?",
+  "click": true
+ },
+ "f67": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "crew",
+  "mood": "slow",
+  "text": "Sure.",
+  "click": true
+ },
+ "f68": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "crew",
+  "mood": "slow",
+  "text": "That's all it is.",
+  "click": true
+ },
+ "f69": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "hushed",
+  "text": "Gary? Are you okay?",
+  "click": true
+ },
+ "f70": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "crew",
+  "mood": "slow",
+  "text": "We're just talking.",
+  "click": true
+ },
+ "f71": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "quiet",
+  "text": "It asked. It's never asked.",
+  "click": true
+ },
+ "f72": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "hushed",
+  "text": "There isn't a page for this.",
+  "click": true
+ },
+ "f73": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "quiet",
+  "text": "So I'll write one.",
+  "click": true
+ },
+ "f74": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "crew",
+  "mood": "slow",
+  "text": "We've got to go now. Goodnight.",
+  "click": true
+ },
+ "f75": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "crew",
+  "mood": "awake",
+  "text": "It clicked.",
+  "click": true
+ },
+ "tp1": {
+  "who": "delacroix",
+  "name": "DELACROIX",
+  "ch": "tape",
+  "mood": "bright",
+  "text": "Delacroix, in the hold. The bird's learned my name. It says it all night long. Marsh says the bird's been asleep since Tuesday.",
+  "click": false
+ },
+ "tp2": {
+  "who": "pruitt",
+  "name": "PRUITT",
+  "ch": "tape",
+  "mood": "calm",
+  "text": "This is Pruitt. I've put the horns on a lever of their own. They're for music, Friday nights. I'd like it written down that they were for music.",
+  "click": false
+ },
+ "tp3": {
+  "who": "marsh",
+  "name": "MARSH",
+  "ch": "tape",
+  "mood": "bright",
+  "text": "Marsh here. Somebody asked me for the soup recipe last night, over the radio. I said, who's this? And it said, who's this?",
+  "click": false
+ },
+ "tp4": {
+  "who": "okafor",
+  "name": "OKAFOR",
+  "ch": "tape",
+  "mood": "tired",
+  "text": "We could go. There are six seats, and it's ready. But it would hear us leave. And then it would know where we live.",
+  "click": false
+ },
+ "tp5": {
+  "who": "crewman",
+  "name": "HALE",
+  "ch": "tape",
+  "mood": "tired",
+  "text": "This is Hale. If you're real, take the ship. It's a good ship. Somebody ought to go home in it.",
+  "click": false
+ },
  "q01": {
   "who": "ares",
   "name": "ARES",
@@ -5920,5 +7280,77 @@
   "text": "Say something.",
   "click": false,
   "cut_from": "q41"
+ },
+ "c1": {
+  "who": "spokes_copy",
+  "name": "MISSION CONTROL",
+  "ch": "pa",
+  "mood": "cut",
+  "text": "Thank you for calling the First Frontier Initiative.",
+  "click": false,
+  "cut_from": "j60"
+ },
+ "c2": {
+  "who": "spokes_copy",
+  "name": "MISSION CONTROL",
+  "ch": "pa",
+  "mood": "cut",
+  "text": "Wonderful. Wonderful.",
+  "click": false,
+  "cut_from": "o11"
+ },
+ "c3": {
+  "who": "spokes_copy",
+  "name": "MISSION CONTROL",
+  "ch": "pa",
+  "mood": "cut",
+  "text": "There is no risk.",
+  "click": false,
+  "cut_from": "o06"
+ },
+ "c4": {
+  "who": "spokes_copy",
+  "name": "MISSION CONTROL",
+  "ch": "pa",
+  "mood": "cut",
+  "text": "Is there anything you'd like to say to the people of Earth?",
+  "click": false,
+  "cut_from": "o07"
+ },
+ "c5": {
+  "who": "spokes_copy",
+  "name": "MISSION CONTROL",
+  "ch": "pa",
+  "mood": "cut",
+  "text": "Next question.",
+  "click": false,
+  "cut_from": "o13"
+ },
+ "c6": {
+  "who": "gary_copy",
+  "name": "GARY",
+  "ch": "pa",
+  "mood": "cut",
+  "text": "May I.",
+  "click": false,
+  "cut_from": "f65"
+ },
+ "c7": {
+  "who": "gary_copy",
+  "name": "VOICE",
+  "ch": "pa",
+  "mood": "cut",
+  "text": "May I. Sit down.",
+  "click": false,
+  "cut_from": "f65"
+ },
+ "c8": {
+  "who": "gary_copy",
+  "name": "VOICE",
+  "ch": "pa",
+  "mood": "cut",
+  "text": "Goodnight. Gary.",
+  "click": false,
+  "cut_from": "six1"
  }
 }
