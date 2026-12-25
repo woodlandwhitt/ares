@@ -63,7 +63,9 @@ func _show(_how: String) -> void:
 	var t := 0.0
 	var talked := 0.0
 	var close := 99.0
-	while L.stage == 2 and not L.over and t < 420.0:
+	await tick(randf_range(0.0, 2.0))                 # never quite the same twice
+	var began: float = L.idle
+	while L.stage == 2 and not L.over and L.idle - began < 420.0:
 		var p: Vector3 = L.player.global_position
 		var near := 99.0
 		for h: Host in L.hosts:
@@ -86,7 +88,7 @@ func _show(_how: String) -> void:
 					bd = q
 					best = s
 			for w: Vector3 in L.path(p, best).slice(1):
-				await go(w, 0.6, 20.0, false)
+				await go(w, 0.6, 9.0, false)
 			n += 1
 		else:
 			if near < 2.0:
@@ -94,8 +96,7 @@ func _show(_how: String) -> void:
 			elif not Controls.held("ability"):
 				Controls.press("ability")
 			talked += get_process_delta_time()
-			await get_tree().process_frame
-		t += get_process_delta_time()
+		await get_tree().process_frame
 	Controls.release("ability")
 	Controls.release("run")
 	check(L.stage == 3, "that was the show: %d lines, %d moves, %.0fs talking, closest %.1f" % [L.line, n, talked, close])

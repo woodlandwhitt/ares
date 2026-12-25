@@ -226,9 +226,9 @@ func _map() -> void:
 	fill.call(-1.5, hz - 1.5, 1.5, hz + 1.5, 0.30)
 	fill.call(2.6, 58.2, 4.8, 60.2, 0.35)
 	for a: Array in [[3.4, 3.4], [4.0, 3.9], [-3.6, 4.6], [3.35, 12.05], [-5.0, 17.1], [4.4, 24.4], [-3.9, 32.0], [3.6, 52.5], [-2.4, 49.7], [1.75, 58.9]]:
-		fill.call(a[0] - 0.3, a[1] - 0.3, a[0] + 0.3, a[1] + 0.3, 0.25)
+		fill.call(a[0] - 0.3, a[1] - 0.3, a[0] + 0.3, a[1] + 0.3, 0.50)
 	for b in _boxes:
-		fill.call(b.x - 0.35, b.z - 0.35, b.x + 0.35, b.z + 0.35, 0.25)
+		fill.call(b.x - 0.35, b.z - 0.35, b.x + 0.35, b.z + 0.35, 0.45)
 
 func _cell(p: Vector3) -> Vector2i:
 	var c := Vector2i(roundi(p.x * 2.0), roundi(p.z * 2.0)).clamp(_grid.region.position, _grid.region.end - Vector2i.ONE)
@@ -1314,7 +1314,38 @@ func _process(dt: float) -> void:
 			elif not _busy and hud.touch.buttons.thumb[3]:
 				_waiting(dt)
 
-func _physics_process(_dt: float) -> void:
+## They're only standing there. Lean on one that's in the way, and it gives: excuse me, sorry, lovely crowd.
+func _lean_past(dt: float) -> void:
+	if not player.free or not stage in [2, 3, 4] or hosts.is_empty():
+		return
+	var m := Controls.move()
+	if m.length() < 0.3:
+		return
+	var go := (Basis(Vector3.UP, player.yaw) * Vector3(m.x, 0, -m.y)).normalized()
+	for h in hosts:
+		if h.walking or h == _climber:
+			continue
+		var a := h.global_position - player.global_position
+		a.y = 0
+		if a.length() > 0.86 or a.length() < 0.01 or go.dot(a.normalized()) < 0.25:
+			continue
+		var side := Vector3(-go.z, 0, go.x)
+		side *= signf(side.dot(a) + 0.001)
+		for way: Vector3 in [side * 0.8 + go * 0.5, side, go]:
+			var to := h.global_position + way.normalized() * dt * 0.9
+			if open_at(to):
+				h.global_position = to
+				if _lean <= 0.0:
+					_lean = 0.9
+					Sfx.at("suit_move", h.global_position, -6.0, 0.7)
+					Controls.buzz(12, 0.3)
+				break
+	_lean -= dt
+
+var _lean := 0.0
+
+func _physics_process(dt: float) -> void:
+	_lean_past(dt)
 	if tube == null:
 		return
 	for h in hosts:
