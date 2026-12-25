@@ -178,6 +178,7 @@ func _under() -> void:
 	var ring: Vector3 = L.tube.ring
 	await go(L.tube.at(16.0, 0.0), 0.8, 60.0, true)
 	await go(L.tube.at(34.5, 0.0), 0.8, 90.0, true)
+	await go(Vector3(ring.x, 0, ring.z), 0.7, 60.0, true)
 	check(not L.over, "to the ring, past all of them")
 	for k in ["marsh", "crewman", "human", "okafor"]:
 		var n: Node3D = L.tube.heads.filter(func(q): return q.who == k)[0].node

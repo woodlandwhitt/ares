@@ -556,6 +556,7 @@ func _below(cp: int) -> void:
 	loop_("breath", "breath", -25.0, "Suit")
 	loop_("tube", "drone", -27.0, "Ship")
 	_horns(true)
+	_keep_off(true)
 	Game.fade(1.0, 0.0)
 	Game.fade(0.0, 1.6)
 	if cp >= 3:
@@ -578,6 +579,13 @@ func _below(cp: int) -> void:
 	await say("q30")
 
 ## The horns: one after another, for ever, and always from somewhere else.
+## Nobody walks through the ring of helmets. Not even them. So it's somewhere you can stand and listen, until the call comes.
+func _keep_off(on: bool) -> void:
+	var r := Vector3(tube.ring.x, tube.ring.z, 1.75)
+	snags.erase(r)
+	if on:
+		snags.append(r)
+
 func _horns(on: bool) -> void:
 	if on == _talking:
 		return
@@ -713,6 +721,7 @@ func _new(k: String) -> void:
 
 func _the_call() -> void:
 	stage = 4
+	_keep_off(false)
 	Game.reach("bones", 3)
 	told = 0
 	for k in things:
