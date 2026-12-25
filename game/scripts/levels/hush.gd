@@ -89,6 +89,7 @@ func _ready() -> void:
 	look.sun.light_cull_mask = 1 | 4
 	den = Den.new()
 	add_child(den)
+	_odds_note()
 	den.position = DEN
 	den.rotation.y = PI
 	_layer(den, 2)
@@ -396,11 +397,15 @@ func _odds_note() -> void:
 		return
 	var c := Node3D.new()
 	den.add_child(c)
-	c.position = Vector3(1.22, 2.19, -2.388)
+	c.position = Vector3(1.40, 2.20, -2.380)
 	c.rotation.z = -0.05
-	den._part(c, den._brick(Vector3(0.36, 0.21, 0.004)), den._mat(Color("e9e0ca"), 0.9))
-	den._words(c, "0.8 PERCENT!\nTHAT ISN'T ZERO!" if bool(Game.progress.done.told_odds) else "OUR ODDS:\nASK ZEBRA\n(NICELY)", Vector3(0, 0, 0.004), 0.038 if bool(Game.progress.done.told_odds) else 0.044, Color("a5321a"), Vector3.ZERO, "title")
-	den._part(c, den._brick(Vector3(0.09, 0.028, 0.002)), den._mat(Color("d8b24a"), 0.8), Vector3(0, 0.10, 0.004), Vector3(0, 0, 0.12))
+	var told := bool(Game.progress.done.told_odds)
+	var paper: StandardMaterial3D = den._mat(Color("f3ecd8"), 0.9).duplicate()
+	paper.emission_enabled = true                  # the lantern doesn't get up here, and it's worth reading
+	paper.emission = Color("f3ecd8") * 0.34
+	den._part(c, den._brick(Vector3(0.60, 0.36, 0.004)), paper)
+	den._words(c, "0.8 PERCENT!\nTHAT'S NOT\nZERO!" if told else "OUR ODDS:\nASK ZEBRA\n(NICELY)", Vector3(0, -0.01, 0.005), 0.060 if told else 0.074, Color("a5321a"), Vector3.ZERO, "title")
+	den._part(c, den._brick(Vector3(0.13, 0.04, 0.002)), den._mat(Color("d8b24a"), 0.8), Vector3(0, 0.17, 0.004), Vector3(0, 0, 0.12))
 
 func _dinner() -> void:
 	Game.reach("hush", 0)
