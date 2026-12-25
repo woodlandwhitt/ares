@@ -234,8 +234,19 @@ func _paint() -> void:
 	_safe = Fit.safe(draw_)
 	_at = Vector2.ZERO
 	_tags.clear()
+	if not subs.is_empty() and bool(Game.settings.subtitles) and not reading():            # how high the newest of them's going to come
+		var tz := float(Game.settings.text_size)
+		_low = minf(_low, s.y * 0.86 - Fit.lines(text, subs[-1].text, int(22 * tz), minf(s.x * 0.54, 860.0)).size() * int(22 * tz) * 1.24 - 26.0 * tz)
 	if not subs.is_empty():
 		_tags.append(Rect2(s.x * 0.2, _low - 8.0, s.x * 0.6, s.y))
+	if note_t > 0.0 and note != "":
+		_tags.append(Rect2(s.x * 0.26, s.y * 0.17 - 24.0, s.x * 0.48, Fit.lines(text, note, 22, s.x * 0.46).size() * 28.0 + 8.0))
+	if display > 0.01 and playing and helmet and not claims.is_empty():
+		_tags.append(Rect2(0, 0, s.x * 0.17 + 40.0, _side + 8.0))
+	for r in choice_rects:
+		_tags.append(r)
+	if not choices.is_empty() and not choice_rects.is_empty() and not subs.is_empty() and choice_rects[-1].end.y > _low - 6.0 and choice_rects[0].position.y > 66.0:
+		_layout()                                        # somebody's started talking: out of their way
 	_side = 0.0
 	# what the visor claims
 	if playing and not list.is_empty():
@@ -397,7 +408,9 @@ func _point(s: Vector2, mono: Font) -> void:
 		p.y -= 14.0 + sin(_t * 4.0) * 4.0
 		draw_.draw_colored_polygon(PackedVector2Array([p, p + Vector2(-10, -16), p + Vector2(10, -16)]), c)
 		if far > 4.0:
-			_text(mono, p + Vector2(0, -24), "%d m" % int(round(far)), 15, c, true, 5)
+			var tp := _tag(p + Vector2(0, -29), Vector2(26, 9))
+			if tp != Vector2.INF and tp.y > p.y - 70.0:
+				_text(mono, tp + Vector2(0, 5), "%d m" % int(round(far)), 15, c, true, 5)
 
 const SLOTS := [[0.045, 0.10], [0.045, 0.155], [0.045, 0.21], [0.045, 0.265], [0.045, 0.32], [0.045, 0.375], [0.045, 0.43], [0.36, 0.065], [0.36, 0.115], [0.58, 0.065], [0.70, 0.175], [0.70, 0.23], [0.70, 0.285], [0.70, 0.34]]
 
@@ -499,7 +512,7 @@ func _wave(s: Vector2, mono: Font) -> void:
 ## You can feel the whole sentence coming.
 func _words(s: Vector2, f: Font) -> void:
 	var fs := int(25 * float(Game.settings.text_size))
-	var ls := Fit.lines(f, words, fs, s.x * 0.62)
+	var ls := Fit.lines(f, words, fs, s.x * (0.41 if float(Game.settings.text_size) > 1.25 else 0.60))
 	var y := s.y * (0.47 if words_calm else 0.36) - (ls.size() - 1) * fs * 0.62
 	var said := int(round(words.length() * clampf(words_k, 0.0, 1.0)))
 	var c := Color("f0c98a") if words_calm else Color("f0c98a").lerp(Game.RED, smoothstep(0.6, 1.0, words_k))
