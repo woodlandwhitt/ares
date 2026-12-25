@@ -476,6 +476,7 @@ func _yours() -> void:
 	Voice.stop_all()
 	Game.progress.done.opening = true
 	Game.progress.done.awake = awake_on_air
+	Game.progress.done.dozed = caught_out
 	Game.place("launch", 0)
 	Game.save()
 	if Game.testing:

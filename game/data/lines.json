@@ -4663,6 +4663,246 @@
   "text": "Kepler wants the lamp down.",
   "click": false
  },
+ "v01": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "bright",
+  "text": "I practiced a face for this morning. Is it working?",
+  "click": true
+ },
+ "v02": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "flat",
+  "text": "It's very large.",
+  "click": true
+ },
+ "v03": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "flat",
+  "text": "Commander. You're standing on page nine.",
+  "click": true
+ },
+ "v04": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "bright",
+  "text": "Is it a good one?",
+  "click": true
+ },
+ "v05": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "flat",
+  "text": "It was.",
+  "click": true
+ },
+ "v06": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "crew",
+  "mood": "dreamy",
+  "text": "My shadow's gone all the way over to the rocks. It's been further than any of us.",
+  "click": true
+ },
+ "v07": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "patient",
+  "text": "Tell it to be back by dinner, buddy.",
+  "click": true
+ },
+ "v08": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "hushed",
+  "text": "I checked on everybody last night. You sleep holding the binder. You were holding its hand.",
+  "click": true
+ },
+ "v09": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "flat",
+  "text": "It doesn't have a hand, Nibs.",
+  "click": true
+ },
+ "v10": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "crew",
+  "mood": "sleepy",
+  "text": "I saved you the warm part of the ship, Commander.",
+  "click": true
+ },
+ "v11": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "patient",
+  "text": "That part's on fire, Buttons.",
+  "click": true
+ },
+ "v12": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "crew",
+  "mood": "sleepy",
+  "text": "Mm. That's why it's warm.",
+  "click": true
+ },
+ "v13": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "crew",
+  "mood": "calm",
+  "text": "I can hear your heart from over here, Zebra. It's very tidy. I'd say it's alphabetical.",
+  "click": true
+ },
+ "v14": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "flat",
+  "text": "Thank you, Reg.",
+  "click": true
+ },
+ "v15": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "crew",
+  "mood": "slow",
+  "text": "I'm on my way.",
+  "click": true
+ },
+ "v16": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "bright",
+  "text": "On your way where, Gary?",
+  "click": true
+ },
+ "v17": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "crew",
+  "mood": "slow",
+  "text": "Where's everybody going?",
+  "click": true
+ },
+ "v20": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "room",
+  "mood": "bright",
+  "text": "Buttons! You were awake for the whole speech! On television!",
+  "click": false
+ },
+ "v21": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "room",
+  "mood": "sleepy",
+  "text": "Mm. Don't tell anybody. They'll want it again.",
+  "click": false
+ },
+ "v22": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "room",
+  "mood": "panic",
+  "text": "Buttons, you fell asleep on television! The whole planet saw you do it!",
+  "click": false
+ },
+ "v23": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "room",
+  "mood": "sleepy",
+  "text": "They looked tired, too.",
+  "click": false
+ },
+ "v24": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "room",
+  "mood": "bright",
+  "text": "You told me point eight percent, Zebra! So what is it now?",
+  "click": false
+ },
+ "v25": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "room",
+  "mood": "quiet",
+  "text": "I'd have to round it up.",
+  "click": false
+ },
+ "v26": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "room",
+  "mood": "quiet",
+  "text": "Zebra. You can tell me the number now.",
+  "click": false
+ },
+ "v27": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "room",
+  "mood": "quiet",
+  "text": "It was point eight.",
+  "click": false
+ },
+ "v28": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "room",
+  "mood": "bright",
+  "text": "That's higher than I thought!",
+  "click": false
+ },
+ "v29": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "room",
+  "mood": "quiet",
+  "text": "And a bird. A small one. They'd brought it all this way with them.",
+  "click": false
+ },
+ "v30": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "room",
+  "mood": "quiet",
+  "text": "Did it have a name?",
+  "click": false
+ },
+ "v31": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "room",
+  "mood": "quiet",
+  "text": "I expect so. Somebody always names the bird.",
+  "click": false
+ },
+ "v32": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "room",
+  "mood": "calm",
+  "text": "And I've a feeling I walked straight past somebody in there.",
+  "click": false
+ },
  "q01": {
   "who": "ares",
   "name": "ARES",

@@ -49,10 +49,11 @@ func _physics_process(dt: float) -> void:
 	var t: Radio.Tx = Radio.nearest(global_position, hears) if awake and not Game.has_meta("no_hosts") else null
 	glow = move_toward(glow, 1.0 if t or speaking else 0.0, dt * (5.0 if t or speaking else 1.2))
 	if t == null:
+		var stirred := walking or _was != null
 		_was = null
 		_grip = 0.0
 		wake = 0.0
-		if walking:
+		if stirred:
 			walking = false
 			if body and body.has_method("freeze"):
 				body.freeze()
@@ -113,6 +114,8 @@ func _physics_process(dt: float) -> void:
 			if _step > 0.72:
 				_step = 0.0
 				Sfx.at("host_step_%d" % (randi() % 3), global_position, -4.0, randf_range(0.85, 1.0), 4.0)
+				var on: String = level.floor_at(global_position) if level.has_method("floor_at") else ""
+				Sfx.at("step_%s_%d" % [on if on != "" else level.player.surface, randi() % 4], global_position, -7.0, randf_range(0.68, 0.78), 4.0)
 			if body and body.has_method("walk"):
 				body.walk(sp)
 	elif body and body.has_method("reach_out"):

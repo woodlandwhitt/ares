@@ -58,6 +58,7 @@ func _ready() -> void:
 		hosts[h.id] = n
 	_things()
 	dress()
+	air_of("air_deck")
 	real_side = ["l", "r"][randi() % 2]
 	if Game.checkpoint <= 0:
 		player.global_position = Vector3(map.start[0], 0.02, map.start[1])
@@ -563,6 +564,28 @@ func ability() -> void:
 		Sfx.ui("throw", -6.0)
 		return
 	await say(["v1", "v2"][randi() % 2], {"loud": true})
+
+func floor_at(_p: Vector3) -> String:
+	return "grate"
+
+func goal() -> Variant:
+	var p := player.global_position
+	if p.z < 9.9 and p.x < 13.0:
+		return decoy_thing if decoy_thing.on else things.tape if things.tape.on else null
+	if p.z < 19.0:
+		return things.box if has_fuse or not things.fuse.on else things.fuse
+	if lobby:
+		return things.lever if things.lever.on else things["ask_l"]
+	if breakers < 2:
+		var on := ["east", "west"].filter(func(k): return things[k].on)
+		on.sort_custom(func(a, b): return things[a].global_position.distance_to(p) < things[b].global_position.distance_to(p))
+		return things[on[0]] if not on.is_empty() else null
+	return null
+
+func advice() -> Array:
+	if player.global_position.z < 9.9 and player.global_position.x < 13.0:
+		return ["Throw the tape player where you aren't. It'll go there instead.", "While the tape's playing, walk. When it stops, so does the suit."]
+	return ["Ask Nibs to be quiet before you walk past one.", "It goes to whoever's talking. That can be somewhere you aren't."]
 
 func hint() -> void:
 	var h := "Nibs is up in that booth. I just have to walk there. Quietly."

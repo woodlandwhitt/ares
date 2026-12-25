@@ -38,7 +38,7 @@ func _ready() -> void:
 	Voice.thin_air(true)
 	if not Game.testing:
 		_breath = Sfx.loop("breath", self, -20.0, "Suit")
-		Sfx.loop("wind", self, -24.0, "World")
+		air_of("air_mars")
 	var cp := Game.checkpoint
 	look.lamp.light_energy = 0.7 if cp <= 0 else 0.5
 	Game.returning = false
@@ -171,16 +171,7 @@ func _leaves() -> void:
 	Props.many(look, st.commit(), m, a, 40.0, false)
 
 func _dust() -> void:
-	var grain := GradientTexture2D.new()
-	grain.fill = GradientTexture2D.FILL_RADIAL
-	grain.fill_from = Vector2(0.5, 0.5)
-	grain.fill_to = Vector2(1.0, 0.5)
-	var g := Gradient.new()
-	g.set_color(0, Color(1, 1, 1, 1))
-	g.set_color(1, Color(1, 1, 1, 0))
-	grain.gradient = g
-	grain.width = 64
-	grain.height = 64
+	var grain := load("res://textures/soft.png")
 	var make := func(n: int, life: float, size: float, col: Color) -> GPUParticles3D:
 		var p := GPUParticles3D.new()
 		p.amount = n
@@ -596,6 +587,8 @@ func _on_trail(p: Vector3) -> void:
 		_ridge()
 
 func _near_crew(p: Vector3) -> void:
+	if stage in [1, 2] and not tuning:
+		moments(get_process_delta_time(), {"zebra": ["v03", "v04", "v05"], "kepler": ["v06", "v07"], "buttons": ["v10", "v11", "v12"], "gary": ["v15", "v16", "v17"]})
 	# Gary is on his way
 	var g: CrewBody = crew.gary
 	if stage < 3 and g.position.z > -14.0:
@@ -651,6 +644,27 @@ func ability() -> void:
 		crew[k].gaze = player.cam
 	await wait(0.4)
 	await say(["r1", "r2", "r3", "r4", "r5"][randi() % 5])
+
+func goal() -> Variant:
+	match stage:
+		0: return things.hatch
+		1:
+			var best: Variant = null
+			for c: Dictionary in cylinders:
+				if c.thing.on and (best == null or c.node.global_position.distance_to(player.global_position) < best.distance_to(player.global_position)):
+					best = c.node.global_position + Vector3.UP * 0.5
+			return best
+		2: return things.mast
+	# the prints, a bit further along
+	var z := maxf(player.global_position.z - 14.0, -143.0)
+	var best: Array = look.data.prints[0]
+	for q: Array in look.data.prints:
+		if absf(q[1] - z) < absf(best[1] - z):
+			best = q
+	return look.on_ground(best[0], best[1], 0.4)
+
+func advice() -> Array:
+	return ["Air runs down faster when you run. There's more at the capsule, any time.", "Do the nearest cylinder first, then top up."]
 
 func hint() -> void:
 	var d: Array = Game.progress.done.get("cyl", [])

@@ -20,7 +20,7 @@ func _ready() -> void:
 
 ## The buses: Radio is squeezed to a handset's range, Ship is a speaker in a metal room, Outside is thin air.
 func _buses() -> void:
-	for n in ["Music", "World", "Radio", "Ship", "Suit", "Room", "TV"]:
+	for n in ["Music", "World", "Radio", "Ship", "Suit", "Room", "TV", "Air"]:
 		AudioServer.add_bus()
 		var i := AudioServer.bus_count - 1
 		AudioServer.set_bus_name(i, n)
@@ -40,6 +40,17 @@ func _buses() -> void:
 	_fx(t, AudioEffectHighPassFilter.new(), {"cutoff_hz": 300.0})
 	_fx(t, AudioEffectLowPassFilter.new(), {"cutoff_hz": 4300.0})
 	_fx(AudioServer.get_bus_index("World"), AudioEffectLowPassFilter.new(), {"cutoff_hz": 20000.0})
+
+## The music steps back while anyone's talking, and comes forward again when they've done. So does the wind, a little.
+var _under := 0.0
+
+func _process(dt: float) -> void:
+	var on := 1.0 if not _busy.is_empty() else 0.0
+	_under = move_toward(_under, on, dt * (3.6 if on > _under else 0.7))
+	var k := _under * _under * (3.0 - 2.0 * _under)
+	var v := float(Game.settings.music)
+	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Music"), (linear_to_db(v / 0.8) if v > 0.001 else -80.0) - 2.0 - 7.0 * k)
+	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Air"), -3.5 * k)
 
 func _fx(bus: int, e: AudioEffect, props: Dictionary) -> void:
 	for k in props:

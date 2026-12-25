@@ -107,7 +107,8 @@ func _ready() -> void:
 	if not Game.testing:
 		_loops.sand = Sfx.loop("sandwalk", self, -60.0, "Suit")
 		_loops.storm = Sfx.loop("storm", self, -30.0, "World")
-		_loops.fan = Sfx.loop("fan", den, -34.0, "Room")
+		_loops.fan = Sfx.loop("fan", den, -36.0, "Room")
+		air_of("air_den")
 	var cp := Game.checkpoint
 	if cp == 0:
 		_dinner()
@@ -202,7 +203,7 @@ func _indoors(on: bool) -> void:
 		b.collision_layer = 0 if on else 1
 	look.hatch.rotation.y = 0.0
 	look.lamp.light_energy = 0.0 if on else 1.2
-	player.surface = "metal" if on else "dust"
+	player.surface = "soft" if on else "dust"
 	player.cam.far = 90.0 if on else 6000.0
 	var e := look.env
 	if on:
@@ -389,6 +390,18 @@ func _settle_in() -> void:
 	_indoors(true)
 	player.global_position = _d(NEST.x, NEST.y, NEST.z)
 	player.reset_physics_interpolation()
+
+## The Commander's put the odds up on the wall. If anybody told him them.
+func _odds_note() -> void:
+	if not Game.progress.done.has("told_odds"):
+		return
+	var c := Node3D.new()
+	den.add_child(c)
+	c.position = Vector3(1.22, 2.19, -2.388)
+	c.rotation.z = -0.05
+	den._part(c, den._brick(Vector3(0.36, 0.21, 0.004)), den._mat(Color("e9e0ca"), 0.9))
+	den._words(c, "0.8 PERCENT!\nTHAT ISN'T ZERO!" if bool(Game.progress.done.told_odds) else "OUR ODDS:\nASK ZEBRA\n(NICELY)", Vector3(0, 0, 0.004), 0.038 if bool(Game.progress.done.told_odds) else 0.044, Color("a5321a"), Vector3.ZERO, "title")
+	den._part(c, den._brick(Vector3(0.09, 0.028, 0.002)), den._mat(Color("d8b24a"), 0.8), Vector3(0, 0.10, 0.004), Vector3(0, 0, 0.12))
 
 func _dinner() -> void:
 	Game.reach("hush", 0)
@@ -942,6 +955,7 @@ func _outside() -> void:
 	stage = 6
 	Game.reach("hush", 2)
 	_loop_off("fan", 0.1)
+	air_of("", 0.0, 0.2)
 	hud.note_t = 0.0
 	hud.bars = 0.0
 	for k in ["lamp", "clock", "foam", "ares", "reg", "nibs", "zebra", "gary", "kepler", "port", "loop"]:
@@ -969,8 +983,9 @@ func _outside() -> void:
 	hud.touch.buttons.ability[3] = false
 	_warnings("SUITS: ALL OF THEM")
 	if not Game.testing:
+		air_of("", 0.0, 0.1)
 		_loops.breath = Sfx.loop("breath", self, -24.0, "Suit")
-		_loops.wind = Sfx.loop("wind", self, -26.0, "World")
+		_loops.wind = Sfx.loop("air_night", self, -17.0, "Air")
 	Sfx.ui("hatch", -8.0)
 	Game.fade(0.0, 1.2)
 	await wait(1.4)
@@ -1257,7 +1272,8 @@ func _door() -> void:
 	hud.touch.stick = true
 	hud.touch.buttons.jump[3] = false
 	if not Game.testing:
-		_loops.fan = Sfx.loop("fan", den, -34.0, "Room")
+		_loops.fan = Sfx.loop("fan", den, -36.0, "Room")
+		air_of("air_den")
 		_loops.sand = Sfx.loop("sandwalk", self, -60.0, "Suit")
 	Game.fade(0.0, 1.6)
 	await wait(2.0)
@@ -1570,7 +1586,8 @@ func _silence() -> void:
 	for k in crew:
 		_glance[k] = 0.0
 	if not Game.testing:
-		_loops.fan = Sfx.loop("fan", den, -36.0, "Room")
+		_loops.fan = Sfx.loop("fan", den, -38.0, "Room")
+		air_of("air_den", -3.0)
 	Game.fade(0.0, 2.4)
 
 func _sitting_quietly(dt: float) -> void:
@@ -1709,8 +1726,9 @@ func _outside_again() -> void:
 	player.free = true
 	hud.playing = true
 	if not Game.testing:
+		air_of("", 0.0, 0.1)
 		_loops.breath = Sfx.loop("breath", self, -24.0, "Suit")
-		_loops.wind = Sfx.loop("wind", self, -26.0, "World")
+		_loops.wind = Sfx.loop("air_night", self, -17.0, "Air")
 	Game.fade(0.0, 1.0)
 	tape_on = true
 	_play_tape()
@@ -1721,6 +1739,23 @@ func _outside_again() -> void:
 func stepped(p: Vector3, face_: float, foot: int) -> void:
 	if not _inside:
 		look.track(p, face_, foot, clampf(Vector2(player.velocity.x, player.velocity.z).length() * 0.13, 0.12, 0.6))
+
+func goal() -> Variant:
+	match stage:
+		2: return things.port
+		3: return things.loop
+		6: return look.on_ground(FAR.x, FAR.y, 1.0)
+		7: return look.on_ground(STEP.x, STEP.z, 1.2)
+	return null
+
+func unhurried() -> bool:
+	return stage in [0, 1, 5, 8, 10]
+
+func advice() -> Array:
+	match stage:
+		6: return ["Get in front of them before you talk. They come straight at you.", "Talk, then stop and walk on while they're standing still."]
+		7: return ["Don't run. Stand still and hold SHH before the words get to the top.", "Swallow them early, while the suits are far off."]
+	return ["Look round the table. Everybody's got something that'd help."]
 
 func hint() -> void:
 	match stage:

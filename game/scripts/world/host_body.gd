@@ -11,6 +11,7 @@ var _moving := false
 
 func _ready() -> void:
 	suit = CrewBody.make("human")
+	suit.treads = false                        # the thing wearing it does that
 	add_child(suit)
 	suit.play(["Zombie_Idle", "Idle", "Zombie_Walk_Fwd"][get_index() % 3], 1.0, 0.0)
 	suit.anim.advance(randf() * 2.0)
@@ -25,26 +26,6 @@ func _ready() -> void:
 	_light.light_energy = 0.0
 	add_child(_light)
 	_light.position = Vector3(0, 1.72, -0.45)
-	var s := MeshInstance3D.new()          # it stands on the floor, not over it
-	var p := PlaneMesh.new()
-	p.size = Vector2(1.5, 1.5)
-	s.mesh = p
-	var m := StandardMaterial3D.new()
-	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	var g := GradientTexture2D.new()
-	g.fill = GradientTexture2D.FILL_RADIAL
-	g.fill_from = Vector2(0.5, 0.5)
-	g.fill_to = Vector2(1.0, 0.5)
-	var r := Gradient.new()
-	r.set_color(0, Color(0, 0, 0, 0.75))
-	r.set_color(1, Color(0, 0, 0, 0))
-	g.gradient = r
-	m.albedo_texture = g
-	s.material_override = m
-	s.position.y = 0.012
-	s.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	add_child(s)
 	_settle()
 
 func walk(sp: float) -> void:

@@ -291,18 +291,9 @@ func _weather() -> void:
 	gusts.visible = false
 	add_child(gusts)
 	# and one small one, with nothing to do
-	var ds := SurfaceTool.new()
-	ds.begin(Mesh.PRIMITIVE_TRIANGLES)
-	for j in 14:
-		for i in 20:
-			for c in [[0, 0], [0, 1], [1, 1], [0, 0], [1, 1], [1, 0]]:
-				var h: float = (j + c[1]) / 14.0
-				var a: float = (i + c[0]) / 20.0 * TAU
-				var w: float = 0.7 + 5.2 * h * h + 0.9 * h
-				ds.set_uv(Vector2((i + c[0]) / 20.0, h))
-				ds.set_normal(Vector3(cos(a), 0.0, sin(a)))
-				ds.add_vertex(Vector3(cos(a) * w, h * 38.0, sin(a) * w))
-	devil = _sheet("dust_devil", ds.commit(), AABB(Vector3(-12, 0, -12), Vector3(24, 40, 24)))
+	var ds := QuadMesh.new()
+	ds.size = Vector2.ONE
+	devil = _sheet("dust_devil", ds, AABB(Vector3(-18, -1, -18), Vector3(36, 43, 36)))
 
 ## How far off the front is, in metres. 0 or less: it's here.
 func front(dist: float) -> void:

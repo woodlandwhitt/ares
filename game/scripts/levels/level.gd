@@ -176,6 +176,57 @@ func _near_things(dt: float) -> void:
 			Sfx.ui("heart", lerpf(-22.0, -7.0, hud.dread), lerpf(0.92, 1.08, hud.dread))
 			Controls.buzz(int(10 + 22 * hud.dread), 0.15 + 0.45 * hud.dread)
 
+# ---- small moments ----------------------------------------------------------------------------------------------------
+
+var _breather := 6.0
+
+## Walk up to somebody when nothing else is going on, and they've got something to say to you. Once.
+func moments(dt: float, all: Dictionary) -> void:
+	_breather -= dt
+	if _breather > 0.0 or not hud.playing or not player.free or not quiet() or Radio.busy() or _choosing or not hud.choices.is_empty():
+		return
+	for k: String in all:
+		var b: Variant = get("crew").get(k)
+		if b == null or not is_instance_valid(b) or not b.visible or _said.has("near_" + k):
+			continue
+		var d: Vector3 = b.global_position - player.global_position
+		if Vector2(d.x, d.z).length() < 3.0 and (-player.cam.global_basis.z).dot((d + Vector3.UP * 0.4).normalized()) > 0.72:
+			_said["near_" + k] = true
+			_breather = 9.0
+			b.gaze = player.cam
+			chat(all[k])
+			return
+
+# ---- what it's like here ----------------------------------------------------------------------------------------------
+
+## The sound of a place. One at a time: the last one fades out as this one comes in.
+const AIR := {"air_mars": -17.0, "air_high": -16.0, "air_night": -17.0, "air_camp": -8.0, "air_deck": -15.0, "air_hall": -11.0, "air_tube": -14.0, "air_ship": -13.0, "air_capsule": -21.0, "air_den": -17.0, "air_duct": -16.0}
+var _airs := {}
+
+func air_of(n: String, by := 0.0, secs := 1.6) -> void:
+	if Game.testing:
+		return
+	for k: String in _airs:
+		if k != n and is_instance_valid(_airs[k]):
+			create_tween().tween_property(_airs[k], "volume_db", -60.0, secs)
+	if n == "":
+		return
+	if not _airs.has(n) or not is_instance_valid(_airs[n]):
+		_airs[n] = Sfx.loop(n, self, -50.0, "Air")
+	if _airs[n]:
+		create_tween().tween_property(_airs[n], "volume_db", float(AIR[n]) + by, secs).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
+
+## What's underfoot here, for anyone who walks on it. "" means whatever the player's on.
+func floor_at(p: Vector3) -> String:
+	var l: Variant = get("look")
+	if l == null and get("night") is MarsLook:
+		l = get("night")
+	if l is Node3D and (l as Node3D).has_method("normal") and (l as Node3D).is_visible_in_tree() and player and player.surface == "dust":
+		if absf(p.y - l.height(p.x, p.z)) > 0.16:
+			return "grate"                                 # up on something somebody brought
+		return "rock" if l.normal(p.x, p.z).y < 0.93 else "dust"
+	return ""
+
 func _process(dt: float) -> void:
 	idle += dt
 	if player and is_instance_valid(player) and hud and not over:

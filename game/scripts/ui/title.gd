@@ -149,5 +149,15 @@ func _letters() -> void:
 	face.draw_string(Game.font("bold"), Vector2(s.x * 0.070, s.y * 0.418), "HOUR SEVEN", HORIZONTAL_ALIGNMENT_LEFT, -1, int(s.y * 0.062), Color(Game.ORANGE, a))
 	if _listing:
 		return
+	var said := Game.log_line("title" if bool(Game.progress.done.get("bones_", false)) else String(Game.progress.chapter))
+	if said != "":
+		var tx := Game.font("text")
+		var ls := Fit.lines(tx, said, 18, s.x * 0.30)
+		var y := s.y * 0.86 - ls.size() * 24.0
+		var b := a * smoothstep(0.6, 1.0, _intro)
+		face.draw_string(Game.font("mono"), Vector2(s.x * 0.645, y - 26.0), "FROM ZEBRA'S BINDER", HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color(Game.ORANGE, 0.85 * b))
+		for i in ls.size():
+			face.draw_string_outline(tx, Vector2(s.x * 0.645, y + i * 24.0), ls[i], HORIZONTAL_ALIGNMENT_LEFT, -1, 18, 5, Color(0, 0, 0, 0.5 * b))
+			face.draw_string(tx, Vector2(s.x * 0.645, y + i * 24.0), ls[i], HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color(Game.CREAM, 0.9 * b))
 	face.draw_string(Game.font("text"), Vector2(s.x * 0.070, s.y * 0.95), "Created by Ian Whittington     WhitCo Productions", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(Game.CREAM, 0.55 * a))
 	face.draw_string(Game.font("mono"), Vector2(s.x * 0.90, s.y * 0.95), "build %d" % int(Game.read_json("res://data/build.json").build), HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Color(Game.CREAM, 0.4 * a))

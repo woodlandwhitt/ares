@@ -194,20 +194,12 @@ func _heat() -> void:
 		ft.gradient = fd
 		pm.color_ramp = ft
 		p.process_material = pm
-		var g := GradientTexture2D.new()
-		g.fill = GradientTexture2D.FILL_RADIAL
-		g.fill_from = Vector2(0.5, 0.5)
-		g.fill_to = Vector2(1.0, 0.5)
-		var r := Gradient.new()
-		r.set_color(0, Color(1, 1, 1, 1))
-		r.set_color(1, Color(1, 1, 1, 0))
-		g.gradient = r
 		var m := StandardMaterial3D.new()
 		m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 		m.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
 		m.vertex_color_use_as_albedo = true
-		m.albedo_texture = g
+		m.albedo_texture = load("res://textures/puff.png")
 		var q := QuadMesh.new()
 		q.size = Vector2(1.3, 1.9)
 		q.material = m

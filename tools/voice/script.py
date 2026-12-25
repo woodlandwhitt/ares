@@ -595,6 +595,37 @@ n120|buttons|suit|sleepy|Ares never talks when he's wearing the hand.
 n121|buttons|suit|sleepy|Zebra will stop at ten. Not before.
 n122|buttons|suit|sleepy|Reg can't count and talk.
 n123|buttons|suit|sleepy|Kepler wants the lamp down.
+# --- Small moments, and what you did coming back round ---------------------------------------------
+v01|ares|crew|bright|I practiced a face for this morning. Is it working?
+v02|zebra|crew|flat|It's very large.
+v03|zebra|crew|flat|Commander. You're standing on page nine.
+v04|ares|crew|bright|Is it a good one?
+v05|zebra|crew|flat|It was.
+v06|kepler|crew|dreamy|My shadow's gone all the way over to the rocks. It's been further than any of us.
+v07|ares|crew|patient|Tell it to be back by dinner, buddy.
+v08|nibs|crew|hushed|I checked on everybody last night. You sleep holding the binder. You were holding its hand.
+v09|zebra|crew|flat|It doesn't have a hand, Nibs.
+v10|buttons|crew|sleepy|I saved you the warm part of the ship, Commander.
+v11|ares|crew|patient|That part's on fire, Buttons.
+v12|buttons|crew|sleepy|Mm. That's why it's warm.
+v13|reg|crew|calm|I can hear your heart from over here, Zebra. It's very tidy. I'd say it's alphabetical.
+v14|zebra|crew|flat|Thank you, Reg.
+v15|gary|crew|slow|I'm on my way.
+v16|ares|crew|bright|On your way where, Gary?
+v17|gary|crew|slow|Where's everybody going?
+v20|ares|room|bright|Buttons! You were awake for the whole speech! On television!
+v21|buttons|room|sleepy|Mm. Don't tell anybody. They'll want it again.
+v22|nibs|room|panic|Buttons, you fell asleep on television! The whole planet saw you do it!
+v23|buttons|room|sleepy|They looked tired, too.
+v24|ares|room|bright|You told me point eight percent, Zebra! So what is it now?
+v25|zebra|room|quiet|I'd have to round it up.
+v26|ares|room|quiet|Zebra. You can tell me the number now.
+v27|zebra|room|quiet|It was point eight.
+v28|ares|room|bright|That's higher than I thought!
+v29|reg|room|quiet|And a bird. A small one. They'd brought it all this way with them.
+v30|kepler|room|quiet|Did it have a name?
+v31|reg|room|quiet|I expect so. Somebody always names the bird.
+v32|reg|room|calm|And I've a feeling I walked straight past somebody in there.
 # --- Chapter 7: Interesting Bones -----------------------------------------------------------------------
 q01|ares|room|hushed|Okay. Helmets together, everybody. If they're touching, we can talk, and none of it goes on the air.
 q02|zebra|room|flat|Page sixty-one. It's filed under dancing.

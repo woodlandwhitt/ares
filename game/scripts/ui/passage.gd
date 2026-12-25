@@ -20,6 +20,8 @@ var cards: Array = []                     # [top, big, how there it is, how ther
 var waiting := false                      # built, and hasn't said it's ready yet
 var up_t := 0.0
 var _t := 0.0
+var note := ""                            # what Zebra wrote about the last one
+var _note_a := 0.0
 var _dust: Array = []
 var _wind: Node
 var _want: Array = []                     # still to load
@@ -74,6 +76,8 @@ func _load_some() -> void:
 func cross(scene: String, line := "", word := "") -> void:
 	prepare(scene)
 	showing = scene
+	note = Game.log_line(scene)
+	_note_a = 0.0
 	cards.clear()
 	visible = true
 	on = 1.0
@@ -92,7 +96,7 @@ func cross(scene: String, line := "", word := "") -> void:
 	var c: Array = CARDS.get(scene, ["", ""])
 	cards.append([c[0], c[1], 0.0, 1.0])
 	Sfx.ui("title_hit", -6.0, 0.94, "Music")
-	up_t = 0.0
+	up_t = 0.0 if note == "" else -1.6          # long enough to read it
 	await _held(1.1)
 	var t := 0.0
 	while not ready_() and t < 25.0:
@@ -136,6 +140,7 @@ func _process(dt: float) -> void:
 	_t += dt
 	up_t += dt
 	on = move_toward(on, to, dt / fade_)
+	_note_a = move_toward(_note_a, 1.0 if cards.size() > 0 and cards[-1][1] == CARDS.get(showing, ["", "-"])[1] and up_t > -1.0 else (_note_a if showing == "" else 0.0), dt / 0.9)
 	for c: Array in cards:
 		c[2] = move_toward(c[2], c[3], dt / 0.7)
 	if on <= 0.0:
@@ -159,6 +164,15 @@ func _paint() -> void:
 		face.draw_circle(Vector2(x, y) * s, 0.7 + k * 1.3, Color(1.0, 0.80, 0.60, 0.20 * k * a * (0.6 + 0.4 * sin(_t * 0.9 + d[3]))), true, -1.0, true)
 	var mono := Game.font("mono")
 	var tf := Game.font("title")
+	if note != "" and _note_a > 0.0 and not cards.is_empty():
+		var q := smoothstep(0.0, 1.0, _note_a) * a
+		var text := Game.font("text")
+		var ns := int(21 * clampf(float(Game.settings.text_size), 1.0, 1.5))
+		var ls := Fit.lines(text, note, ns, s.x * 0.62)
+		var y := s.y * 0.80
+		face.draw_string(mono, Vector2(s.x * 0.5 - Fit.wide(mono, "FROM ZEBRA'S BINDER", 14) * 0.5, y - ns * 1.25), "FROM ZEBRA'S BINDER", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color(Game.ORANGE, q * 0.8))
+		for i in ls.size():
+			face.draw_string(text, Vector2(s.x * 0.5 - Fit.wide(text, ls[i], ns) * 0.5, y + i * ns * 1.3), ls[i], HORIZONTAL_ALIGNMENT_LEFT, -1, ns, Color(Game.CREAM, q * 0.92))
 	for c: Array in cards:
 		var q := smoothstep(0.0, 1.0, float(c[2])) * a
 		if q <= 0.0:

@@ -50,7 +50,7 @@ func land() -> void:
 	p.velocity = Vector3(dir.x, 0, dir.z).normalized() * minf(2.0, speed * 0.4)
 	p.roll = 0.0
 	wings.want = 0.0
-	Sfx.ui("land_metal" if p.surface == "metal" else "land_dust", -9.0)
+	Sfx.ui("land_%s" % p.underfoot(), -9.0)
 	Sfx.ui("feathers", -10.0, 0.9)
 	Controls.buzz(24, 0.4)
 

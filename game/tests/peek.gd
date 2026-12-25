@@ -7,7 +7,7 @@ func _ready() -> void:
 	Game.set_meta("safe", true)
 	Controls.touch_active = false
 	Game.checkpoint = int(a[2])
-	Game.progress.done = {"words": 1}
+	Game.progress.done = JSON.parse_string(OS.get_environment("DONE")) if OS.has_environment("DONE") else {"words": 1}
 	var l = load("res://scenes/%s.tscn" % a[1]).instantiate()
 	add_child(l)
 	for i in int(a[3]):
@@ -19,7 +19,8 @@ func _ready() -> void:
 				e.execute([l, Controls, self])
 				if e.has_execute_failed(): print("bad: ", w, " ", e.get_error_text())
 	var n := 0
-	for c in l.find_children("*", "CanvasLayer", true, false): c.visible = false
+	if not OS.has_environment("HUD"):
+		for c in l.find_children("*", "CanvasLayer", true, false): c.visible = false
 	var cam := Camera3D.new()
 	add_child(cam)
 	cam.near = 0.03

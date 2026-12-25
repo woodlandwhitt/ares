@@ -174,6 +174,35 @@ func _process(dt: float) -> void:
 		_fast = 0.0
 		vp.scaling_3d_scale = minf(_cap, vp.scaling_3d_scale + 0.04)
 
+## What Zebra wrote down before each chapter. It's whatever you did.
+func log_line(to: String) -> String:
+	var d: Dictionary = progress.done
+	match to:
+		"mars":
+			if d.has("awake"):
+				return "Buttons stayed awake on television. Nobody can explain it." if int(d.awake) > int(d.get("dozed", 0)) else "Buttons slept through the speech. The speech went well."
+		"wreck":
+			return "We have three cylinders of oxygen. The Commander says that's a win. I've written down that he said it."
+		"arrival":
+			if d.has("told_door"):
+				return "Reg says the last door was welded from our side. I believe him." if d.told_door else "Reg says he's left something out. He didn't say what. I've left a space for it."
+		"climb":
+			if d.has("told_odds"):
+				return "I told the Commander the number. He thanked me." if d.told_odds else "I didn't tell the Commander the number. He thanked me anyway."
+		"hush":
+			if bool(d.get("lost_kepler", false)):
+				return "Seven bowls. Six of us. I put out seven."
+			var n := int(d.get("pretty", 0))
+			return "Kepler came back. The view was mentioned %s. I've written them all down." % ("%d times" % n if n > 1 else "once") if n > 0 else "Kepler came back, and never once mentioned the view. I checked for a fever."
+		"bones":
+			if d.has("lost_nibs"):
+				return "It's very quiet without Nibs. I used to want that." if d.lost_nibs else "Nibs came home, and slept. I've written down the time."
+		"title":
+			if bool(d.get("lost_reg", false)):
+				return "Gary's across. Reg isn't back. I've left his page open."
+			return "Gary's across. He says one of them wanted a good night, so he said it." if bool(d.get("said_night", false)) else "Gary's across. He says one of them kept asking for something. He didn't like to interrupt."
+	return ""
+
 var fails := {}                           # "chapter:checkpoint" -> how many times it's gone wrong there since the game was opened
 
 func failed() -> int:

@@ -331,20 +331,12 @@ var _puff := 0
 ## Dust, the way it goes up in thin air: in a sheet, further than you'd think, and straight back down with nothing to hold it.
 func puff(at: Vector3, k := 0.4, way := Vector3.ZERO) -> void:
 	if _puffs.is_empty():
-		var g := GradientTexture2D.new()
-		g.fill = GradientTexture2D.FILL_RADIAL
-		g.fill_from = Vector2(0.5, 0.5)
-		g.fill_to = Vector2(1.0, 0.5)
-		var r := Gradient.new()
-		r.offsets = PackedFloat32Array([0.0, 0.5, 1.0])
-		r.colors = PackedColorArray([Color(1, 1, 1, 0.9), Color(1, 1, 1, 0.32), Color(1, 1, 1, 0)])
-		g.gradient = r
 		var m := StandardMaterial3D.new()
 		m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 		m.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
 		m.vertex_color_use_as_albedo = true
-		m.albedo_texture = g
+		m.albedo_texture = load("res://textures/puff.png")
 		var q := QuadMesh.new()
 		q.size = Vector2.ONE * 0.15
 		q.material = m

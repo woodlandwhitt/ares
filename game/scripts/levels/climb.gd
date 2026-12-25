@@ -79,7 +79,7 @@ func _ready() -> void:
 	things.edge = Thing.put(self, _g(0.0, 13.0, 0.9), "Go down", _slide, 6.4)
 	things.edge.on = false
 	if not Game.testing:
-		_loops.wind = Sfx.loop("wind", self, -20.0, "World")
+		_loops.wind = Sfx.loop("air_high", self, -16.0, "Air")
 		_loops.breath = Sfx.loop("breath", self, -26.0, "Suit")
 		_loops.spoons = Sfx.loop("spoons", look.markers[1], -4.0, "World", 7.0)
 	places = {}
@@ -1083,6 +1083,21 @@ func ability() -> void:
 
 func stepped(p: Vector3, face_: float, foot: int) -> void:
 	look.track(p, face_, foot, clampf(Vector2(player.velocity.x, player.velocity.z).length() * 0.13, 0.12, 0.6))
+
+func goal() -> Variant:
+	match stage:
+		0, 1: return look.way(minf(_u + 11.0, look.ledge.x)) + Vector3.UP * 1.0
+		2: return look.way(minf(look.along(player.global_position).x + 9.0, look.ledge.y + 5.0)) + Vector3.UP * 1.0
+		3:
+			for l: Dictionary in lovely:
+				if l.on.call() and not l.seen:
+					return _where(l)
+		4: return things.desk if things.desk.on else null
+		5: return things.edge
+	return null
+
+func advice() -> Array:
+	return ["They don't move while it's quiet. Not even a little.", "Press a marker, step back, and let them go and listen to it. Then walk round."]
 
 func hint() -> void:
 	match stage:

@@ -80,7 +80,8 @@ func _ready() -> void:
 	_build()
 	_cast()
 	if not Game.testing:
-		_loops.wind = Sfx.loop("wind", self, -23.0, "World")
+		_loops.wind = Sfx.loop("air_mars", self, -18.0, "Air")
+		_loops.cloth = Sfx.loop("air_camp", camp.get("rig", self), 2.0, "World", 7.0)
 		_loops.breath = Sfx.loop("breath", self, -25.0, "Suit")
 		_loops.hiss = Sfx.loop("static", look.mast, -26.0, "Ship")
 	var cp := Game.checkpoint
@@ -1094,6 +1095,22 @@ func ability() -> void:
 	book.want = 1.0
 	Sfx.ui("page_0", -12.0, 0.8)
 
+func goal() -> Variant:
+	match stage:
+		0:
+			if valve < 3:
+				return things.valves[valve]
+			return things.mast if things.mast.on else super()
+		1, 2: return things.box
+		4:
+			if visited.size() >= VISITS.size():
+				return things.sit
+			return super()
+	return null
+
+func unhurried() -> bool:
+	return stage in [3, 5, 6, 7]
+
 func hint() -> void:
 	match stage:
 		0: hud.tell("The recycler's on the right. Page 26 has its numbers." if valve < 3 else ("The mast. Somebody should write down what it says." if not seen_calls else "Look at each crate. There should be six."), 5.0)
@@ -1132,6 +1149,8 @@ func _process(dt: float) -> void:
 			if hud.playing:
 				_recycler(dt)
 				_count_crates(dt)
+				if not _busy and not _turning:
+					moments(dt, {"ares": ["v01", "v02"], "nibs": ["v08", "v09"], "reg": ["v13", "v14"]})
 		1: _clearing(dt)
 		6:
 			if not _busy and hud.action != "" and book.want < 0.5 and (Controls.tapped("use") or bot):

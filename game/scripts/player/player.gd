@@ -188,8 +188,20 @@ func _bob(dt: float) -> void:
 		roll = lerpf(roll, -Controls.move().x * 0.10 if afloat and free else 0.0, 1.0 - exp(-dt * 1.6))
 	cam.rotation.z = _lean.z + sin(_phase) * 0.004 * amount * minf(1.0, _pace) + roll
 
+## What's under your boots: whatever you're standing on, if it's a thing, or else what the place says.
+func underfoot() -> String:
+	for i in get_slide_collision_count():
+		var c := get_slide_collision(i)
+		if c.get_normal().y > 0.6 and c.get_collider() is Loose:
+			return "hull"
+	var k := ""
+	var l := get_tree().get_first_node_in_group("level")
+	if l and l.has_method("floor_at"):
+		k = l.floor_at(global_position)
+	return k if k != "" else surface
+
 func step(v: float) -> void:
-	Sfx.at("step_%s_%d" % [surface, randi() % 4], global_position, -13.0 + minf(6.0, v * 1.4), randf_range(0.92, 1.08))
+	Sfx.at("step_%s_%d" % [underfoot(), randi() % 4], global_position, -13.0 + minf(6.0, v * 1.4), randf_range(0.92, 1.08))
 	get_tree().call_group("level", "stepped", global_position, rotation.y, _foot)
 
 ## Up over a wall, or down under an arch. It won't go up through anything.
@@ -274,7 +286,7 @@ func _physics_process(dt: float) -> void:
 		_aloft = 0.0
 		if _fall < -2.2:
 			_dip_v += minf(5.2, -_fall * 0.85)
-			Sfx.at("land_%s" % surface, global_position, -8.0 + minf(8.0, -_fall))
+			Sfx.at("land_%s" % underfoot(), global_position, -8.0 + minf(8.0, -_fall))
 			Controls.buzz(int(minf(60.0, -_fall * 9.0)), 0.6)
 			landed.emit(-_fall)
 			get_tree().call_group("level", "puffed", global_position, clampf(-_fall * 0.2, 0.3, 1.3))

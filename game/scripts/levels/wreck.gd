@@ -37,6 +37,7 @@ var _caught_in := false
 var _real := "AIR: FINE SO FAR"
 var _loops := {}
 var _busy := false
+var _aloft_ := false
 var _step := Vector3.ZERO
 var _count_t := 0.0
 var _sparks: GPUParticles3D
@@ -151,7 +152,7 @@ func _night() -> void:
 	Game.fade(0.0, 0.0)
 	if not Game.testing:
 		loop_("breath", "breath", -24.0, "Suit")
-		loop_("wind", "wind", -22.0)
+		air_of("air_night")
 		await hud.title("CHAPTER THREE", "SOMEBODY ELSE'S SHIP", 3.6)
 	hud.playing = true
 	hud.display = 1.0
@@ -272,7 +273,8 @@ func _enter(cp: int) -> void:
 	Game.reach("wreck", cp)
 	_sparkler()
 	loop_("breath", "breath", -24.0, "Suit")
-	loop_("hum", "drone", -22.0, "Ship")
+	loop_("hum", "drone", -25.0, "Ship")
+	air_of("air_ship" if cp >= 4 else "air_duct")
 	loop_("music", "music_quarters", -10.0, "Music")
 	for k in ["ares", "zebra", "reg", "kepler", "buttons", "gary"]:
 		places[k] = Vector3(-5, 1.2, 1.2)
@@ -621,6 +623,7 @@ func _third() -> void:
 	hand = null
 	hud.warnings = []
 	hush_("fan", 0.1)
+	air_of("air_ship")
 	if suit:
 		suit.queue_free()
 		suit = null
@@ -1031,6 +1034,9 @@ func _company(dt: float) -> void:
 func _crawl() -> void:
 	var p := player.global_position
 	var up := p.y > 2.9
+	if up != _aloft_:
+		_aloft_ = up
+		air_of("air_duct" if up else "air_ship", 0.0, 0.8)
 	if up:
 		player.surface = "duct"
 	elif player.is_on_floor():
@@ -1134,6 +1140,27 @@ func _fell() -> void:
 	_falling = false
 	if once("reminded"):
 		chat(["u27"])
+
+func goal() -> Variant:
+	var low := player.global_position.y < 2.0
+	match stage:
+		0: return things.gap
+		1: return things.suits
+		2: return things.suits_out if low and things.suits_out.on else (things.pack if _pack == "" else things.galley)
+		3: return things.galley_out if low and things.galley_out.on else things.bunks
+		5:
+			var best: Thing = null
+			for r: String in TRACES:
+				for i in 3:
+					var t: Thing = things.get("%s%d" % [r, i])
+					if is_instance_valid(t) and t.on and (best == null or t.global_position.distance_to(player.global_position) < best.global_position.distance_to(player.global_position)):
+						best = t
+			return best
+		6: return Vector3(20.6, 1.4, 1.2)
+	return null
+
+func advice() -> Array:
+	return ["Thirteen of the warnings are blinking. One isn't. That one's true.", "Hold still for a second at each fork, and read before you crawl."]
 
 func hint() -> void:
 	match stage:

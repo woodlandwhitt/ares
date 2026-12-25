@@ -57,7 +57,8 @@ func _ready() -> void:
 	Game.returning = false
 	var cp := Game.checkpoint
 	if not Game.testing:
-		_loops.hum = Sfx.loop("hum", self, -24.0, "Ship")
+		_loops.hum = Sfx.loop("hum", self, -27.0, "Ship")
+		air_of("air_capsule")
 	match cp:
 		0: _pad()
 		1: _adrift()
@@ -282,6 +283,13 @@ func _adrift() -> void:
 	while t < 26.0 and looked < 13.0:
 		await get_tree().process_frame
 		t += get_process_delta_time()
+	if Game.progress.done.has("awake"):               # what they all saw you do
+		var up := int(Game.progress.done.awake) > int(Game.progress.done.get("dozed", 0))
+		crew.ares.gaze = crew.buttons if up else null
+		await say("v20" if up else "v22")
+		await say("v21" if up else "v23")
+		crew.ares.gaze = null
+		await wait(0.9)
 	await say("e18")
 	await say("e19")
 	crew.nibs.droop = 0.0
@@ -710,6 +718,16 @@ func ability() -> void:
 		if binder.want > 0.5 and not _seen.has("order") and binder.at.length() > 200.0:
 			binder.home()
 		Sfx.ui("page_0", -12.0, 0.8)
+
+func goal() -> Variant:
+	if stage == 4 and not breakers.is_empty():
+		if cabin.leaves.clog() > 0.2:
+			return cabin.leaves.global_position
+		return breakers[int(binder.order[mini(thrown, binder.order.size() - 1)]) - 1]
+	return null
+
+func unhurried() -> bool:
+	return stage in [0, 1, 2, 3, 5, 6]
 
 func hint() -> void:
 	match stage:

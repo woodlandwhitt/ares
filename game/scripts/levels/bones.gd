@@ -68,6 +68,9 @@ func _ready() -> void:
 	hud.claims = {}
 	hud.touch.buttons.radio[3] = false
 	hud.touch.buttons.ability[3] = false
+	if cp == 0:
+		for k in ["bird", "rocks", "said_night"]:
+			Game.progress.done.erase(k)
 	match cp:
 		0: _together()
 		1:
@@ -170,7 +173,8 @@ func _build_hall() -> void:
 	hosts.clear()
 	hall = Hall.new()
 	add_child(hall)
-	player.surface = "metal"
+	player.surface = "hull"
+	air_of("air_hall")
 	Voice.thin_air(false)
 
 func _build_tube() -> void:
@@ -180,6 +184,7 @@ func _build_tube() -> void:
 	tube = Tube.new()
 	add_child(tube)
 	player.surface = "dust"
+	air_of("air_tube")
 	Voice.thin_air(false)
 	for k: String in gone:
 		tube.fill(k)
@@ -375,7 +380,6 @@ func _enter() -> void:
 	flight.start(player, wings)
 	for a: Array in hall.data.heat:
 		flight.heat.append(Vector3(a[0], 0, a[1]))
-	loop_("hall", "hum", -30.0, "Ship")
 	loop_("gust", "wind", -60.0, "Suit")
 	_first_air()
 
@@ -460,6 +464,7 @@ func _pick_up() -> void:
 			_bird()
 			continue
 		var rocks: int = hall.bones.filter(func(q): return q.got and not q.real).size()
+		Game.progress.done.rocks = rocks
 		hud.note = "%d" % rocks
 		hud.note_t = 1.6
 		if quiet():
@@ -549,7 +554,7 @@ func _below(cp: int) -> void:
 	things.ladder = Thing.put(self, tube.at(0.7) + Vector3.UP * 1.2, "Climb up", _climb, 2.2)
 	things.ladder.on = false
 	loop_("breath", "breath", -25.0, "Suit")
-	loop_("tube", "drone", -24.0, "Ship")
+	loop_("tube", "drone", -27.0, "Ship")
 	_horns(true)
 	Game.fade(1.0, 0.0)
 	Game.fade(0.0, 1.6)
@@ -800,7 +805,7 @@ func _done_talking() -> void:
 	for h in hosts:
 		h.pace = 0.62
 	_horns(true)
-	loop_("tube", "drone", -22.0, "Ship")
+	loop_("tube", "drone", -26.0, "Ship")
 	hud.tell("Back to the ladder. Quietly.", 4.0)
 	await wait(1.2)
 	if stage == 5 and quiet():
@@ -917,12 +922,12 @@ func _round_the_hatch() -> void:
 	if crew.has("nibs"):
 		crew.nibs.shiver = 0.005
 	crew.buttons.droop = 0.2
+	_findings(mid)
 	player.global_position = mid + Vector3(0.15, 0.03, -2.35)
 	player.face(PI, 0.08)
 	player.cam.fov = 60.0                              # close, the way it is when everybody's in one ring
 	player.limit = Vector2(1.5, 0.7)
 	player.limit_at = PI
-	loop_("hall", "hum", -30.0, "Ship")
 	loop_("murmur", "murmur", -20.0, "Ship", hall.lid)
 	Game.fade(1.0, 0.0)
 	Game.fade(0.0, 1.8)
@@ -933,6 +938,18 @@ func _round_the_hatch() -> void:
 		await say("q77")
 		await wait(0.4)
 		await say("q78")
+		await wait(0.5)
+		if bool(Game.progress.done.get("bird", false)):
+			for k in crew:
+				crew[k].gaze = _keepsake
+			await say("v29")
+			if _here("kepler"):
+				await wait(0.3)
+				await say("v30")
+				await wait(0.6)
+				await say("v31")
+		elif int(Game.progress.done.get("rocks", 0)) > 0:
+			await say("v32")
 		await wait(1.2)
 	for k in crew:
 		crew[k].gaze = crew.zebra if k != "zebra" else mid + Vector3(0, -1.0, 0)
@@ -977,6 +994,26 @@ func _round_the_hatch() -> void:
 	player.cam.fov = player.who.fov
 	_clear_crew()
 	_across()
+
+var _keepsake: Node3D
+
+## Everything Reg picked up, in a row by the hatch. Mostly rocks.
+func _findings(mid: Vector3) -> void:
+	var n := 0
+	var most := int(Game.progress.done.get("rocks", 0))
+	for b: Dictionary in hall.bones:
+		var node: Node3D = b.node
+		if b.real:
+			if bool(Game.progress.done.get("bird", false)) and not lost:
+				node.position = mid + Vector3(1.12, 0.03, -1.12)
+				b.got = true
+				b.light.light_energy = 0.18
+				_keepsake = node
+		elif n < most and not lost:
+			node.position = mid + Vector3(1.10 + (n % 2) * 0.13, 0.0, -0.86 + (n / 2) * 0.17 + sin(n * 2.3) * 0.03)
+			b.got = true
+			b.light.visible = false
+			n += 1
 
 # ---- Gary --------------------------------------------------------------------------------------------------------------
 
@@ -1024,7 +1061,7 @@ func _across() -> void:
 	loop_("breath", "breath", -23.0, "Suit")
 	if _loops.has("breath"):
 		_loops.breath.pitch_scale = 0.72
-	loop_("tube", "drone", -26.0, "Ship")
+	loop_("tube", "drone", -29.0, "Ship")
 	_horns(true)
 	Game.fade(1.0, 0.0)
 	Game.fade(0.0, 2.2)
@@ -1362,6 +1399,15 @@ func _out() -> void:
 	await wait(0.25)
 	await Voice.speak("q70", null, "Radio")
 	await wait(0.5)
+	if Game.progress.done.has("told_odds"):            # there was a number, once
+		var knew := bool(Game.progress.done.told_odds)
+		await Voice.speak("v24" if knew else "v26", null, "Radio")
+		await wait(0.7)
+		await Voice.speak("v25" if knew else "v27", null, "Radio")
+		if not knew:
+			await wait(0.4)
+			await Voice.speak("v28", null, "Radio")
+		await wait(1.1)
 	if said_back and not lost:
 		await Voice.speak("q73", null, "Radio")
 		await wait(1.5)
@@ -1406,6 +1452,36 @@ func _process(dt: float) -> void:
 					_ares_calls()
 			hud.touch.buttons.radio[3] = _said.has("faced") and not _speaking
 		7: _gary(dt)
+
+func floor_at(p: Vector3) -> String:
+	if tube:                                   # dust down the middle, where everybody's walked. Stone at the sides
+		return "dust" if Vector2(p.x - tube.at(p.z).x, 0).length() < 1.5 else "rock"
+	return "hull"
+
+func goal() -> Variant:
+	match stage:
+		0, 1: return things.hatch if is_instance_valid(things.get("hatch")) else null
+		3:
+			if heard.size() >= 4:
+				return tube.ring + Vector3.UP * 0.6
+			var best: Thing = null
+			for k: String in things:
+				if (k.begins_with("head_") or k.begins_with("new_")) and is_instance_valid(things[k]) and things[k].on:
+					if best == null or things[k].global_position.distance_to(player.global_position) < best.global_position.distance_to(player.global_position):
+						best = things[k]
+			return best
+		5: return things.ladder
+		7: return tube.at(minf(player.global_position.z + 9.0, 82.0)) + Vector3.UP * 1.2
+	return null
+
+func unhurried() -> bool:
+	return stage in [2, 6, 8] or (stage == 7 and Vector2(player.velocity.x, player.velocity.z).length() > 0.1)
+
+func advice() -> Array:
+	match stage:
+		4: return ["Say a bit, stop, move, and say the rest from somewhere else.", "Keep the ladder behind you. They all come the shortest way."]
+		5: return ["Quiet all the way up the slope. They can't move if nobody talks."]
+	return ["They only move while somebody's talking."]
 
 func hint() -> void:
 	match stage:

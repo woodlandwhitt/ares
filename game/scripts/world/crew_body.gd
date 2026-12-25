@@ -38,6 +38,8 @@ var bare := false                         # helmet off
 var shiver := 0.0                         # Nibs, mostly
 var neck := 0.0                           # Kepler, indoors: how far forward the neck folds
 var adrift := 0.0                         # weightless: how much the whole body wanders
+var treads := true                        # their boots make a noise
+var _trod := 0.0
 var aims := {}                            # "l" or "r" -> [which way the upper arm goes, and the lower, how much]: directions as the body sees them
 var _home := Transform3D.IDENTITY
 var _legs := {}                           # held still, for someone who only talks with his hands
@@ -482,6 +484,16 @@ func _process(dt: float) -> void:
 	elif _over != "":
 		rate = 1.0
 	anim.advance(d * rate)
+	if treads and now in STRIDE and _vel > 0.35 and far < 20.0:
+		_trod += _vel * d
+		if _trod > (1.05 if now == "Jog_Fwd" else 0.66) * float(INFO.get(who, [0.0, 1.0])[1]):
+			_trod = 0.0
+			var l := get_tree().get_first_node_in_group("level")
+			var on: String = l.floor_at(global_position) if l and l.has_method("floor_at") else ""
+			if on == "" and l and l.get("player"):
+				on = l.player.surface
+			if on != "":
+				Sfx.at("step_%s_%d" % [on, randi() % 4], global_position, -15.0, randf_range(0.94, 1.1) / sqrt(float(INFO.get(who, [0.0, 1.0])[1])), 3.0)
 	for i: int in _legs:
 		skel.set_bone_pose_position(i, _legs[i][0])
 		skel.set_bone_pose_rotation(i, _legs[i][1])
