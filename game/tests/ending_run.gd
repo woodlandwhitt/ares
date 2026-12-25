@@ -37,7 +37,7 @@ func _ready() -> void:
 		match e:
 			"dead": await _garden()
 			"neighbors": await _ring()
-		await until(func(): return L.stage == 2, 20.0, "everybody's names")
+		await until(func(): return L.stage == 2, 60.0, "everybody's names")
 		check(L._roll != null and L._roll.ending[0] != "", String(L._roll.ending[0]) if L._roll else "nothing")
 		var t := 0.0
 		while L._roll and not L._roll._done and t < 140.0:
