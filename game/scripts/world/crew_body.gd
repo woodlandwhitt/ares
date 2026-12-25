@@ -82,28 +82,24 @@ var patch: MeshInstance3D                 # where they shut out the light
 var _slope := Vector3.UP
 var _bones := {}
 
+## What anybody's covered in: their own three pictures, and what it's made of when you get close.
+static func skin(p: String, grain: String, tile: float, much: float, ao: float, flip := false) -> ShaderMaterial:
+	var m := ShaderMaterial.new()
+	m.shader = load("res://shaders/skin_flip.gdshader" if flip else "res://shaders/skin.gdshader")
+	m.set_shader_parameter("albedo", load(p + "col.png"))
+	m.set_shader_parameter("nor", load(p + "nor.png"))
+	m.set_shader_parameter("orm", load(p + "orm.png"))
+	m.set_shader_parameter("grain", load("res://textures/g_%s.png" % grain))
+	m.set_shader_parameter("tile", tile)
+	m.set_shader_parameter("much", much)
+	m.set_shader_parameter("occluded", ao)
+	return m
+
 static func mat(n: String) -> Material:
 	if not _mats.has(n):
-		var m := StandardMaterial3D.new()
-		var p := "res://models/crew/%s_" % n
-		m.albedo_texture = load(p + "col.png")
-		m.normal_enabled = true
-		m.normal_texture = load(p + "nor.png")
-		m.orm_texture = null
-		var orm: Texture2D = load(p + "orm.png")
-		m.ao_enabled = true
-		m.ao_texture = orm
-		m.ao_texture_channel = BaseMaterial3D.TEXTURE_CHANNEL_RED
-		m.ao_light_affect = 0.45
-		m.roughness_texture = orm
-		m.roughness_texture_channel = BaseMaterial3D.TEXTURE_CHANNEL_GREEN
-		m.metallic = 1.0
-		m.metallic_texture = orm
-		m.metallic_texture_channel = BaseMaterial3D.TEXTURE_CHANNEL_BLUE
-		m.rim_enabled = n.ends_with("_head")
-		m.rim = 0.16
-		m.rim_tint = 0.6
-		_mats[n] = m
+		var fur := n.ends_with("_head") and not n.begins_with("spokes")
+		_mats[n] = skin("res://models/crew/%s_" % n, "fur" if fur else "weave", 5.0 if fur else 11.0, (0.55 if n == "reg_head" else 1.0) if fur else 0.8, 0.45)
+		(_mats[n] as ShaderMaterial).set_shader_parameter("fuzz", 0.22 if fur else 0.05)
 	return _mats[n]
 
 static func make(id: String, bare_ := false) -> CrewBody:

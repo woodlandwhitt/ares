@@ -68,3 +68,22 @@ This installs over builds 2 to 7.
 **Chapter 7, "Interesting Bones".** You're Reg. There's a hall at the back of the *Providence* with the air still in it, and he's a vulture who hasn't had the room since Earth. FLAP to fly. Then there's a hatch in the floor, and down there you can see what the suits walk to. After that you're Gary, and it's a long way to the other side. It can end more than one way. Chapter 6 now leads into it.
 
 This installs over builds 2 to 8.
+
+## Build 10
+
+**Chapters 1 to 7, better all round.** No new chapter.
+
+- **Saves can't be lost.** Replaying an old chapter leaves your place alone, and there's a "Go on replaying" for the replay. A save that's cut off halfway doesn't wipe anything.
+- **The reply you touch is the one you say,** even if the choices change under your thumb.
+- **Boots stand on the ground,** on slopes, floors and rocks, for the crew and the suits.
+- **Speed.** Low, Medium and High are really different now. The tunnel, the Chapter 3 night and the camp draw about half as much. Settings has a speed test.
+- **Settings** are in four pages: controls, picture, sound, difficulty. New: stick size, and help when you're stuck.
+- **It shows you.** The first time you need a control, a ghost thumb does it first. If you're stuck, a small arrow points the way. If the same place beats you twice, you get a hint, and the suits lose a step.
+- **The suits reach for you.** You hear them coming in your own chest. When one gets a hand on you, there's a moment to go quiet or get away.
+- **Every place has its own sound,** and boots sound like what they're on. The music steps back when somebody talks. The weakest lines are recorded again.
+- **What you did comes back.** Zebra writes it down between chapters. Other people bring it up later.
+- **One more small moment for each of the seven.** Walk up to them.
+- Lines you've already heard can be skipped with a tap.
+- The Chapter 5 storm and dust devil are new. Walls no longer repeat. The ground, metal and rock are twice as sharp.
+
+This installs over builds 2 to 9.

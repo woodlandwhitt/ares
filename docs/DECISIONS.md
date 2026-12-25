@@ -92,3 +92,12 @@ One line for each judgment call, newest last.
 - **Gary can say goodnight back.** It's optional and nothing asks for it. Every horn in the tube repeats it, and then the suits stand still for eleven seconds, because for once nobody's waiting for an answer.
 - **Page 40's fifth word is "launched".** It's in the door of the ship on the far side.
 - **Three more of the first crew have voices now:** Marsh, Pruitt and Delacroix.
+- **Being caught takes a moment.** A suit has to have a hand on you for a third of a second (longer on Story, shorter on Page 40). Going quiet in that moment is an escape.
+- **After two goes at the same place you get a hint, and after that the suits lose a step.** Nobody mentions it. It never happens on Page 40, and it can be turned off.
+- **The hint button only turns up when nothing's happened for a while.** After a bit longer it speaks for itself.
+- **Controls are shown by a ghost of a thumb,** once each, and never again.
+- **Zebra's binder keeps score.** Between chapters there's a line in it about what you did: whether Buttons stayed awake, whether Ares was told the number, how many times Kepler mentioned the view.
+- **The odds come back twice.** Ares pins them up in Chapter 6, if he was told them, and asks again at the end of Chapter 7. "I'd have to round it up" is as close as Zebra gets to a hug.
+- **What Reg picks up is in a row by the hatch.** If one of them's the bird, he says so.
+- **Seven small moments, none of them important.** They're there because somebody walked over.
+- **Very short lines are recorded with something in front of them,** so there's a reason to say them, and then the front's cut off.

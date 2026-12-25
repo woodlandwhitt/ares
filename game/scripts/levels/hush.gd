@@ -154,11 +154,10 @@ func _hand(n: String, flip := false) -> MeshInstance3D:
 	m.owner = null
 	m.get_parent().remove_child(m)
 	s.free()
-	m.material_override = Arms._mat(n)
+	m.material_override = Arms._mat(n, flip)
 	m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	if flip:
 		m.scale.x = -1.0
-		(m.material_override as StandardMaterial3D).cull_mode = BaseMaterial3D.CULL_FRONT
 	player.cam.add_child(m)
 	m.position.y = -0.6
 	m.layers = 2 if _inside else 4            # the lamp on your helmet doesn't light your own hands

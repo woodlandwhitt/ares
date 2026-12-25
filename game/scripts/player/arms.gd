@@ -20,22 +20,8 @@ var _last := Vector2.ZERO
 var _light: OmniLight3D
 var _y := {}
 
-static func _mat(n: String) -> StandardMaterial3D:
-	var m := StandardMaterial3D.new()
-	var p := "res://models/hands/hand_%s_" % n
-	m.albedo_texture = load(p + "col.png")
-	m.normal_enabled = true
-	m.normal_texture = load(p + "nor.png")
-	var orm: Texture2D = load(p + "orm.png")
-	m.ao_enabled = true
-	m.ao_texture = orm
-	m.ao_light_affect = 0.5
-	m.roughness_texture = orm
-	m.roughness_texture_channel = BaseMaterial3D.TEXTURE_CHANNEL_GREEN
-	m.metallic = 1.0
-	m.metallic_texture = orm
-	m.metallic_texture_channel = BaseMaterial3D.TEXTURE_CHANNEL_BLUE
-	return m
+static func _mat(n: String, flip := false) -> ShaderMaterial:
+	return CrewBody.skin("res://models/hands/hand_%s_" % n, "pad" if n == "foam" else "weave", 4.0, 0.0 if n == "radio" else 0.7, 0.5, flip)
 
 func _part(n: String) -> MeshInstance3D:
 	var s := (load("res://models/hand_%s.glb" % n) as PackedScene).instantiate()

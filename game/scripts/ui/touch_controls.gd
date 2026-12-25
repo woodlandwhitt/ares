@@ -23,6 +23,89 @@ var _fingers := {}
 var _down := {}
 var _pair := 0.0
 
+# ---- shown, not told: a ghost of a thumb does it first, until you've done it once ----
+
+const HOLDS := ["SHH", "GARY TIME", "STEADY", "EYES", "REACH", "HOLD"]
+var _lesson := ""                          # "stick", "look", "neck", or what's written on a button
+var _lt := 0.0
+var _looked := 0.0
+var _moved := 0.0
+
+func _taught() -> Array:
+	return Game.progress.get_or_add("taught", [])
+
+func _learned(k: String) -> void:
+	if k != "" and not k in _taught():
+		_taught().append(k)
+	if k == _lesson:
+		_lesson = ""
+		_lt = -0.8
+
+func _teach(dt: float) -> void:
+	var p := hud.player
+	if p == null or not hud.choices.is_empty() or hud.reading():
+		_lesson = ""
+		return
+	var want := ""
+	if stick and p.free and not "stick" in _taught():
+		want = "stick"
+	elif p.free and p.looking and not "look" in _taught():
+		want = "look"
+	else:
+		for a in ["use", "ability", "jump", "radio", "thumb"]:
+			var b: Array = buttons[a]
+			if not b[3] or b[0] == "":
+				continue
+			var k: String = "neck" if a == "ability" and neck else String(b[0])
+			if a == "use" and p.target == null and hud.action == "":
+				continue
+			if not k in _taught():
+				want = k
+				break
+	if want != _lesson:
+		_lesson = want
+		_lt = -1.2 if want != "" else 0.0          # give them a chance to try it first
+	_lt += dt
+	if _lt > 16.0:                                     # they've seen it. They'll do it when they want to
+		_learned(_lesson)
+
+func _ghost(at: Vector2, k: float, a: float) -> void:
+	draw_circle(at, lerpf(46.0, 27.0, k), Color(Game.CREAM, (0.10 + 0.34 * k) * a), true, -1.0, true)
+	draw_circle(at, lerpf(46.0, 27.0, k), Color(Game.ORANGE, (0.35 + 0.6 * k) * a), false, 3.0, true)
+
+func _draw_lesson() -> void:
+	if _lesson == "" or _lt < 0.0:
+		return
+	var a := smoothstep(0.0, 0.5, _lt)
+	var t := fmod(_lt, 2.4) / 2.4
+	var on := smoothstep(0.10, 0.26, t) * (1.0 - smoothstep(0.80, 0.94, t))
+	var go := smoothstep(0.28, 0.72, t)
+	var flip := bool(Game.settings.left_handed)
+	if _lesson == "stick":
+		if _stick < 0:
+			var h := Vector2(size.x * (0.87 if flip else 0.13), size.y * 0.74)
+			_ghost(h + Vector2(0, -_reach() * 0.8 * go), on, a)
+	elif _lesson == "look":
+		if _look < 0:
+			var h := Vector2(size.x * (0.30 if flip else 0.66), size.y * 0.52)
+			_ghost(h + Vector2(lerpf(-80.0, 80.0, go) * (1.0 if fmod(_lt, 4.8) < 2.4 else -1.0), 0), on, a)
+	elif _lesson == "neck":
+		var c := _center("ability")
+		_ghost(c + Vector2(0, -float(buttons.ability[2]) * float(Game.settings.button_size) * 2.4 * go), on, a)
+	else:
+		for b in buttons:
+			if buttons[b][3] and String(buttons[b][0]) == _lesson and not b in _fingers.values():
+				var c := _center(b)
+				var r := float(buttons[b][2]) * float(Game.settings.button_size)
+				if _lesson in HOLDS:
+					_ghost(c, on, a)
+					draw_arc(c, r + 7.0, -PI * 0.5, -PI * 0.5 + TAU * go, 40, Color(Game.ORANGE, 0.95 * on * a), 5.0, true)
+				else:
+					var tap := pow(maxf(0.0, sin(_lt * 4.2)), 3.0)
+					_ghost(c, tap, a * 0.9)
+					draw_circle(c, r + 5.0 + 22.0 * fmod(_lt * 0.668, 1.0), Color(Game.ORANGE, 0.7 * a * (1.0 - fmod(_lt * 0.668, 1.0))), false, 3.0, true)
+				return
+
 func _ready() -> void:
 	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	mouse_filter = MOUSE_FILTER_IGNORE
@@ -74,6 +157,7 @@ func _input(e: InputEvent) -> void:
 			elif a != "":
 				_fingers[e.index] = a
 				Controls.press(a)
+				_learned(String(buttons[a][0]))
 				Controls.buzz(10, 0.25)
 			elif left and stick and _stick < 0:
 				_stick = e.index
@@ -107,6 +191,8 @@ func _input(e: InputEvent) -> void:
 				hud.holding.touch(e)
 		elif _fingers.get(e.index, "") == "neck":
 			_slid += absf(e.relative.y)
+			if _slid > 60.0:
+				_learned("neck")
 			Controls.touch_neck -= e.relative.y
 		elif e.index == _stick:
 			_pos = e.position
@@ -116,15 +202,23 @@ func _input(e: InputEvent) -> void:
 				_origin = _pos - v.normalized() * r * 1.12
 			v = v.limit_length(r)
 			var was := Controls.touch_move.length()
+			_moved += e.relative.length()
+			if _moved > 90.0:
+				_learned("stick")
 			Controls.touch_move = Vector2(v.x, -v.y) / r
 			if was < 0.97 and Controls.touch_move.length() >= 0.97:
 				Controls.buzz(8, 0.2)                      # that's as far as it goes: running
 		elif e.index == _look or _fingers.get(e.index, "") in ["use", "jump", "radio", "ability"]:
 			Controls.touch_look += e.relative
+			_looked += e.relative.length()
+			if _looked > 320.0:
+				_learned("look")
 		get_viewport().set_input_as_handled()
 
 func _process(dt: float) -> void:
 	visible = wanted()
+	if visible:
+		_teach(dt)
 	if not visible and (_stick >= 0 or _look >= 0 or not _fingers.is_empty()):
 		_stick = -1
 		_look = -1
@@ -140,6 +234,10 @@ func _process(dt: float) -> void:
 	queue_redraw()
 
 func _draw() -> void:
+	_buttons()
+	_draw_lesson()
+
+func _buttons() -> void:
 	var f := Game.font("bold")
 	for a in buttons:
 		var b: Array = buttons[a]

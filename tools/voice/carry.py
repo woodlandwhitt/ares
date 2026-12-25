@@ -9,7 +9,7 @@ CARRY = {"u66": "Theirs has one more word than ours, and I can read it from here
 	"u44": "Three, two, one!", "s03": "Please stand by.", "v05": "You asked if it was a good one.", "v14": "That's a kind thing to say.", "v02": "I can see that you did."}
 if __name__ == "__main__":
 	import engine as E
-	path, out = sys.argv[1:3]; arg = lambda n, d: sys.argv[sys.argv.index(n) + 1] if n in sys.argv else d; N, first = int(arg("--takes", 8)), int(arg("--from", 60)); tmp = out + "/carry"; os.makedirs(tmp, exist_ok=True)
+	path, out = sys.argv[1:3]; arg = lambda n, d: sys.argv[sys.argv.index(n) + 1] if n in sys.argv else d; N, first = int(arg("--takes", 6)), int(arg("--from", 60)); tmp = out + "/carry"; os.makedirs(tmp, exist_ok=True)
 	from scipy.signal import resample_poly
 	L = P.script(); v = E.vae(path); refs = {}; rows = []
 	for i in CARRY:
