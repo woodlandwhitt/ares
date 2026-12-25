@@ -1380,7 +1380,6 @@ func _finish() -> void:
 	Game.fade(1.0, 1.6)
 	Game.progress.done.bones_ = true
 	Game.progress.done.words = maxi(5, int(Game.progress.done.get("words", 0)))
-	Game.progress.checkpoint = 0
 	Game.save()
 	if Game.testing:
 		return

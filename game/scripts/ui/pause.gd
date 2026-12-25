@@ -50,7 +50,7 @@ func _chosen(i: int) -> void:
 		0: _close()
 		1:
 			_close()
-			level.hint()
+			level.help_out()
 		2:
 			menu.visible = false
 			set_.visible = true

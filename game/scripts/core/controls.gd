@@ -64,7 +64,9 @@ func _stick(v: Vector2) -> Vector2:
 	return Vector2.ZERO if l < 0.10 else v / l * minf(1.0, (l - 0.10) / 0.88)
 
 func look(dt: float) -> Vector2:
-	_drag += touch_look
+	# a slow drag aims, a flick turns you round: the quicker the thumb, the further each centimetre goes
+	var pace := touch_look.length() / maxf(dt, 0.004)
+	_drag += touch_look * lerpf(0.88, 1.65, smoothstep(250.0, 2600.0, pace))
 	var now := _drag * (1.0 - exp(-minf(dt, 0.1) * 42.0))
 	if _drag.length() < 0.3:
 		now = _drag

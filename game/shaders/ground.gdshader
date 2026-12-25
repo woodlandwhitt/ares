@@ -10,6 +10,7 @@ uniform sampler2D macro : filter_linear_mipmap, repeat_enable;
 uniform vec3 pale : source_color = vec3(0.78, 0.54, 0.38);
 uniform vec3 red : source_color = vec3(0.60, 0.345, 0.225);
 uniform vec3 dark : source_color = vec3(0.33, 0.215, 0.165);
+global uniform float fine;                         // the graphics setting: 0 low, 1 medium, 2 high
 varying vec3 wp; varying vec3 wn; varying vec4 vc;
 void vertex() { wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz; wn = NORMAL; vc = COLOR; }
 void fragment() {
@@ -17,8 +18,16 @@ void fragment() {
 	float near = smoothstep(42.0, 6.0, dist), far = smoothstep(40.0, 170.0, dist);
 	vec3 m1 = texture(macro, wp.xz * 0.0043, far * 4.5).rgb, m2 = texture(macro, wp.zx * 0.031 + 0.37, far * 2.0).rgb;
 	m2 = mix(m2, vec3(0.5) + (m1.gbr - 0.5) * 0.35 + (m2 - 0.5) * 0.18, far);          // from a long way up, patches run together
-	vec4 a = mix(texture(ripple, wp.xz * 0.115), texture(dust, mat2(vec2(0.8, 0.6), vec2(-0.6, 0.8)) * wp.xz * 0.43), 0.35 + 0.3 * near);
-	vec4 g = texture(gravel, wp.xz * 0.36);
+	// fine dust and grit are smaller than a pixel from a long way off, so past there nobody looks them up
+	vec2 px = dFdx(wp.xz), py = dFdy(wp.xz), dv = mat2(vec2(0.8, 0.6), vec2(-0.6, 0.8)) * wp.xz * 0.43;
+	mat2 turn = mat2(vec2(0.8, 0.6), vec2(-0.6, 0.8));
+	vec4 a = texture(ripple, wp.xz * 0.115), g = vec4(0.5, 0.5, 0.45, 0.9);
+	float reach = 34.0 + 46.0 * fine;
+	if (dist < reach) {
+		float go = smoothstep(reach, reach * 0.6, dist);
+		a = mix(a, textureGrad(dust, dv, turn * px * 0.43, turn * py * 0.43), (0.35 + 0.3 * near) * go);
+		g = mix(g, textureGrad(gravel, wp.xz * 0.36, px * 0.36, py * 0.36), go);
+	}
 	float grit = smoothstep(0.35 - 0.2 * far, 0.65 + 0.2 * far, mix(vc.g, 0.42, far * 0.8) + (g.b - 0.5) * 0.9 + (m2.g - 0.5) * 0.7);
 	vec2 n = mix(a.rg, g.rg, grit) * 2.0 - 1.0;
 	n *= mix(0.55, 1.15, near);
@@ -31,8 +40,10 @@ void fragment() {
 	if (vc.r > 0.02) {
 		// rock in its layers, seen from the side it faces
 		vec2 uv = abs(wn.x) > abs(wn.z) ? vec2(wp.z, -wp.y) : vec2(wp.x, -wp.y);
-		vec4 r = texture(strata, uv * 0.085), r2 = texture(strata, uv * 0.31 + 0.3);
-		float band = texture(macro, vec2(wp.y * 0.021 + m2.b * 0.02, 0.2)).b;
+		vec2 rx = dFdx(uv), ry = dFdy(uv);
+		vec4 r = textureGrad(strata, uv * 0.085, rx * 0.085, ry * 0.085), r2 = vec4(0.5);
+		if (fine > 0.5 && dist < 160.0) r2 = textureGrad(strata, uv * 0.31 + 0.3, rx * 0.31, ry * 0.31);
+		float band = textureLod(macro, vec2(wp.y * 0.021 + m2.b * 0.02, 0.2), 1.0).b;
 		vec3 rc = mix(dark * 1.35, mix(red * 1.05, pale * 0.86, smoothstep(0.35, 0.7, band)), 0.35 + 0.65 * r.b) * mix(0.7, 1.35, r2.b);
 		vec2 rn = (r.rg * 2.0 - 1.0) * 1.1 + (r2.rg * 2.0 - 1.0) * 0.6 * near;
 		vec3 t = abs(wn.x) > abs(wn.z) ? vec3(0.0, 0.0, 1.0) : vec3(1.0, 0.0, 0.0);

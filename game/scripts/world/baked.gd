@@ -72,7 +72,15 @@ func setup(n: String, age := 0.0, tint := Color(1.0, 0.86, 0.68), exposure := 5.
 			mats.append(q)
 	set_power(1.0)
 
+var only_people := false                  # the lamps are for whoever walks past; the walls have theirs already
+var apart := false                        # the walls can be told from the people: only where nothing else is using the layers
+
 func lights(n: String, k := 0.21, reach := 4.5, shadows := false, fade := 0.0) -> void:
+	if apart or only_people:
+		apart = true
+		for m in parts.values():
+			m.layers = 2
+		Game.settings_changed.connect(_who_for)
 	for l: Array in Game.read_json("res://data/%s_lights.json" % n):
 		var o := OmniLight3D.new()
 		o.position = Vector3(l[1], l[2], l[3])
@@ -85,9 +93,17 @@ func lights(n: String, k := 0.21, reach := 4.5, shadows := false, fade := 0.0) -
 			o.distance_fade_enabled = true
 			o.distance_fade_begin = fade
 			o.distance_fade_length = 2.0
+		o.light_cull_mask = _mask()
 		add_child(o)
 		lamps.append([o, sqrt(float(l[7])) * k, 1 if l[0] == "1" else 0])
 	set_power(power)
+
+func _who_for() -> void:
+	for l: Array in lamps:
+		(l[0] as OmniLight3D).light_cull_mask = _mask()
+
+func _mask() -> int:
+	return 0xFFFFD if apart and (only_people or int(Game.settings.quality) == 0) else 0xFFFFF
 
 func set_power(v: float, f := 1.0) -> void:
 	power = v

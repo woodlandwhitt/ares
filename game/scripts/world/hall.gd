@@ -20,6 +20,7 @@ func _ready() -> void:
 	add_child(set_)
 	set_.setup("hall", 0.75, Color(1, 1, 1), 2.35, PAINT, 45.0)
 	(set_.parts["vx_cloth"] as MeshInstance3D).get_active_material(0).set_shader_parameter("exposure", 5.6)
+	set_.apart = true
 	set_.lights("hall", 0.055, 7.0, false, 26.0)
 	_air()
 	_solids()

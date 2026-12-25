@@ -20,6 +20,14 @@ var live: Array[Tx] = []
 var tape := "p01"                 # the last thing anyone transmitted: what a tape player would have caught
 var log_: Array[String] = []
 
+func _ready() -> void:
+	(func(): Voice.skipped.connect(_cut_short)).call_deferred()
+
+func _cut_short(id: String) -> void:
+	for t in live:
+		if t.id == id:
+			t.left = 0.0
+
 func _physics_process(dt: float) -> void:
 	for t in live.duplicate():
 		t.left -= dt

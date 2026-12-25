@@ -637,8 +637,7 @@ func _crash() -> void:
 	Sfx.ui("crash", 2.0, 1.0, "Ship")
 	Controls.buzz(700, 1.0)
 	Game.progress.done.launch = true
-	Game.progress.chapter = "mars"
-	Game.progress.checkpoint = 0
+	Game.place("mars", 0)
 	Game.save()
 	if Game.testing:
 		return

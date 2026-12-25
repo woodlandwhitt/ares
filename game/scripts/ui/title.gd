@@ -47,6 +47,7 @@ func _ready() -> void:
 	_items()
 	set_ = Settings.new()
 	set_.visible = false
+	set_.speed = true
 	ui.add_child(set_)
 	set_.closed.connect(func():
 		set_.visible = false

@@ -7,7 +7,11 @@ signal finished(id: String)
 signal silenced                            # everybody, all at once
 
 var lines: Dictionary
-var _busy := {}                 # id -> players speaking it
+signal skipped(id: String)
+
+var _busy := {}                 # the player -> who or what it's coming from
+var again := {}                 # lines you'd heard before, the last time round
+var _cut := {}
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_PAUSABLE
@@ -66,6 +70,10 @@ func speak(id: String, at: Variant = null, bus := "", quiet := 0.0) -> void:
 	if bus == "":
 		bus = {"suit": "Suit", "crew": "Radio", "open": "Radio", "pa": "Ship", "tape": "Ship", "room": "Room", "tv": "TV"}[l.ch]
 	var secs := length(id)
+	var said: Array = Game.progress.get_or_add("said", [])
+	again[id] = id in said and not Game.testing
+	if not id in said:
+		said.append(id)
 	started.emit(l, id, at)
 	var s := stream(id)
 	var pl: Node = null
@@ -91,11 +99,25 @@ func speak(id: String, at: Variant = null, bus := "", quiet := 0.0) -> void:
 			pl = p
 			p.play()
 		_busy[pl] = at
-	await get_tree().create_timer(secs, false).timeout
+	if again[id]:                                   # you've sat through this one already, so it can be waved on
+		_cut.erase(id)
+		var t := 0.0
+		while t < secs and not _cut.has(id):
+			await get_tree().process_frame
+			if not get_tree().paused:
+				t += get_process_delta_time()
+		_cut.erase(id)
+	else:
+		await get_tree().create_timer(secs, false).timeout
 	if pl and is_instance_valid(pl):
 		_busy.erase(pl)
 		pl.queue_free()
 	finished.emit(id)
+
+func skip(id: String) -> void:
+	if again.get(id, false):
+		_cut[id] = true
+		skipped.emit(id)
 
 ## Whatever's being said from this one thing stops.
 func hush(from: Node) -> void:

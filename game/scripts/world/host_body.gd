@@ -53,6 +53,23 @@ func walk(sp: float) -> void:
 		suit.set_process(true)
 	suit.play("Zombie_Walk_Fwd", sp * 1.05, 0.12)
 
+## Close enough to touch, and it knows. The arms come up.
+func near(who: Node3D, d: float) -> void:
+	var w := smoothstep(3.6, 1.3, d) * 0.92
+	if w <= 0.01 or at_glass:
+		if not suit.aims.is_empty() and not at_glass:
+			for k in ["l", "r"]:
+				if suit.aims.has(k):
+					suit.aims[k][2] = maxf(0.0, float(suit.aims[k][2]) - 0.04)
+		return
+	suit.set_process(true)
+	var to := suit.global_basis.inverse() * (who.global_position + Vector3.UP * 1.1 - (suit.global_position + Vector3.UP * 1.4))
+	to = Vector3(clampf(to.x, -0.8, 0.8), clampf(to.y, -0.6, 0.6), minf(to.z, -0.4)).normalized()
+	for k in ["l", "r"]:
+		var s := 1.0 if k == "r" else -1.0
+		var was := float(suit.aims[k][2]) if suit.aims.has(k) else 0.0
+		suit.aims[k] = [(to + Vector3(0.16 * s, -0.10, 0)).normalized(), (to + Vector3(-0.10 * s, 0.10, 0)).normalized(), move_toward(was, w, 0.05)]
+
 func reach_out() -> void:
 	suit.set_process(true)
 	if at_glass:                       # there's a window in the way

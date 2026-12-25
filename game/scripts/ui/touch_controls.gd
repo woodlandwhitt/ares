@@ -5,8 +5,12 @@ extends Control
 ## (Adapted from the touch controls in Ian's game See Through Me.)
 
 const STICK := 92.0
+
+func _reach() -> float:
+	return STICK * float(Game.settings.stick_size)
+
 var buttons := {"jump": ["JUMP", Vector2(0.925, 0.80), 52.0, true], "use": ["USE", Vector2(0.925, 0.565), 48.0, false], "radio": ["RADIO", Vector2(0.815, 0.68), 50.0, true],
-	"ability": ["BIG VOICE", Vector2(0.815, 0.90), 42.0, true], "thumb": ["", Vector2(0.72, 0.92), 32.0, false], "pause": ["II", Vector2(0.955, 0.075), 26.0, true]}
+	"ability": ["BIG VOICE", Vector2(0.815, 0.90), 42.0, true], "thumb": ["", Vector2(0.72, 0.92), 32.0, false], "pause": ["II", Vector2(0.955, 0.075), 26.0, true], "hint": ["?", Vector2(0.895, 0.075), 26.0, false]}
 var hud: Hud
 var neck := false                          # Kepler: the ability button is a slider, up for up
 var _slid := 0.0
@@ -107,10 +111,14 @@ func _input(e: InputEvent) -> void:
 		elif e.index == _stick:
 			_pos = e.position
 			var v := _pos - _origin
-			if v.length() > STICK:
-				_origin = _pos - v.normalized() * STICK
-				v = v.normalized() * STICK
-			Controls.touch_move = Vector2(v.x, -v.y) / STICK
+			var r := _reach()
+			if v.length() > r * 1.12:                     # a thumb that slides on brings the stick with it, but not at once
+				_origin = _pos - v.normalized() * r * 1.12
+			v = v.limit_length(r)
+			var was := Controls.touch_move.length()
+			Controls.touch_move = Vector2(v.x, -v.y) / r
+			if was < 0.97 and Controls.touch_move.length() >= 0.97:
+				Controls.buzz(8, 0.2)                      # that's as far as it goes: running
 		elif e.index == _look or _fingers.get(e.index, "") in ["use", "jump", "radio", "ability"]:
 			Controls.touch_look += e.relative
 		get_viewport().set_input_as_handled()
@@ -158,12 +166,14 @@ func _draw() -> void:
 			var w := f.get_string_size(words[i], HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
 			draw_string(f, c + Vector2(-w * 0.5, fs * 0.36 + (i - (words.size() - 1) * 0.5) * fs), words[i], HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(Game.CREAM, 0.95))
 	if _stick >= 0:
-		draw_circle(_origin, STICK, Color(Game.INK, 0.25), true, -1.0, true)
-		draw_circle(_origin, STICK, Color(Game.CREAM, 0.5), false, 2.0, true)
-		draw_circle(_origin + (_pos - _origin).limit_length(STICK), 34, Color(Game.CREAM, 0.6), true, -1.0, true)
+		var r := _reach()
+		var flat_out := Controls.touch_move.length() >= 0.97
+		draw_circle(_origin, r, Color(Game.INK, 0.25), true, -1.0, true)
+		draw_circle(_origin, r, Color(Game.ORANGE if flat_out else Game.CREAM, 0.75 if flat_out else 0.5), false, 3.0 if flat_out else 2.0, true)
+		draw_circle(_origin + (_pos - _origin).limit_length(r), 34.0 * sqrt(float(Game.settings.stick_size)), Color(Game.CREAM, 0.6), true, -1.0, true)
 	elif stick:
 		var h := Vector2(size.x * (0.87 if bool(Game.settings.left_handed) else 0.13), size.y * 0.74)
-		draw_circle(h, STICK * 0.8, Color(Game.CREAM, 0.16), false, 2.0, true)
+		draw_circle(h, _reach() * 0.8, Color(Game.CREAM, 0.16), false, 2.0, true)
 
 ## Kepler's neck: a rail with a giraffe's worth of travel on it.
 func _slider(c: Vector2, r: float, lit: bool) -> void:

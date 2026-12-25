@@ -1009,8 +1009,7 @@ func _end() -> void:
 	_loop_off("breath", 0.0)
 	Game.progress.done.arrival = true
 	Game.progress.done.erase("visits")
-	Game.progress.chapter = "climb"
-	Game.progress.checkpoint = 0
+	Game.place("climb", 0)
 	Game.save()
 	if Game.testing:
 		return

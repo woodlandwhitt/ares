@@ -1639,7 +1639,7 @@ func _finish() -> void:
 	Game.progress.done.hush = true
 	Game.progress.done.lost_nibs = not saved
 	Game.progress.done.words = maxi(4, int(Game.progress.done.get("words", 0)))
-	Game.progress.checkpoint = 0
+	Game.place("bones", 0)
 	Game.save()
 	if Game.testing:
 		return

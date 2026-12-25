@@ -69,6 +69,14 @@ func _bump(_other: Node) -> void:
 	if v > 0.7:
 		get_tree().call_group("level", "puffed", global_position, clampf(v * 0.4, 0.2, 1.0))
 
+## A boot has just met it.
+func kicked(by: float) -> void:
+	_quiet = 0.14
+	var s: Array = SOUND.get(kind, ["clunk", 1.3])
+	Sfx.at(s[0], global_position, clampf(-17.0 + by * 4.0, -17.0, -5.0), float(s[1]) * randf_range(0.86, 0.96))
+	if by > 1.4:
+		get_tree().call_group("level", "puffed", global_position, clampf(by * 0.35, 0.3, 1.0))
+
 func _physics_process(dt: float) -> void:
 	_quiet -= dt
 	if global_position.y < -200.0:

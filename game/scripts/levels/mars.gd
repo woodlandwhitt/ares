@@ -508,8 +508,7 @@ func _ridge() -> void:
 	await Game.fade(1.0, 0.0)
 	Game.progress.done.mars = true
 	Game.progress.done.erase("cyl")
-	Game.progress.chapter = "wreck"
-	Game.progress.checkpoint = 0
+	Game.place("wreck", 0)
 	Game.save()
 	if Game.testing:
 		return

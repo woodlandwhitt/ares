@@ -888,7 +888,7 @@ func _finish() -> void:
 	Game.fade(1.0, 0.0)
 	Game.progress.done.climb = true
 	Game.progress.done.pretty = lovely.filter(func(l): return l.seen and l.id != "earth").size()
-	Game.progress.checkpoint = 0
+	Game.place("hush", 0)
 	Game.remove_meta("climb_caught")
 	Game.save()
 

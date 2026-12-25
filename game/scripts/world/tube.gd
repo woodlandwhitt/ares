@@ -23,6 +23,7 @@ func _ready() -> void:
 	set_ = Baked.new()
 	add_child(set_)
 	set_.setup("tube", 0.9, Color(1, 1, 1), 5.2, Hall.PAINT, 40.0)
+	set_.only_people = true
 	set_.lights("tube", 0.24, 6.5, false, 16.0)
 	_h = PackedFloat32Array(data.height.h)
 	ring = Vector3(data.ring[0], data.ring[1], data.ring[2])

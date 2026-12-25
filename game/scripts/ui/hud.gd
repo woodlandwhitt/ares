@@ -47,6 +47,11 @@ var dial_lock := 0.0
 var _bars := 0.0
 var _t := 0.0
 var _safe := Rect2()
+var _skip_id := ""                        # a line you've heard before, that a tap would end
+var _skip_at := Rect2()
+var point_at: Variant = null              # somewhere worth going, while somebody's giving you a hand
+var point_t := 0.0
+var dread := 0.0                          # something's coming: 0 no, 1 it's here
 var _low := 9999.0                        # the top of whatever's being said
 var _side := 0.0                          # the bottom of the left-hand column
 var _tags: Array[Rect2] = []              # labels already up, so the next one goes beside them
@@ -78,12 +83,13 @@ func _ready() -> void:
 	touch.hud = self
 	add_child(touch)
 	Voice.started.connect(_sub)
+	Voice.skipped.connect(func(id: String): for q in subs: if q.id == id: q.left = minf(q.left, 0.12))
 	Voice.silenced.connect(func(): for q in subs: q.left = minf(q.left, 0.2))
 
 func _sub(l: Dictionary, id: String, at: Variant) -> void:
 	if id in unwritten:
 		return
-	subs.append({"name": l.name, "color": Game.WHO.get(l.who, Game.CREAM), "text": l.text, "left": Voice.length(id) + 0.7, "at": at, "click": l.click, "suit": l.ch == "suit"})
+	subs.append({"name": l.name, "color": Game.WHO.get(l.who, Game.CREAM), "text": l.text, "left": Voice.length(id) + 0.7, "at": at, "click": l.click, "suit": l.ch == "suit", "id": id, "again": Voice.again.get(id, false)})
 	if subs.size() > 3:
 		subs.pop_front()
 
@@ -105,6 +111,11 @@ func choose(list: Array) -> void:
 	_layout()
 
 func touch_choice(p: Vector2) -> bool:
+	if _skip_id != "" and choices.is_empty() and _skip_at.grow(26).has_point(p):
+		Controls.buzz(10, 0.3)
+		Voice.skip(_skip_id)
+		_skip_id = ""
+		return true
 	if choices.is_empty():
 		return false
 	for i in choice_rects.size():
@@ -141,6 +152,7 @@ func _process(dt: float) -> void:
 	_t += dt
 	_bars = lerpf(_bars, bars, 1.0 - exp(-dt * 3.0))
 	note_t = maxf(0.0, note_t - dt)
+	point_t = maxf(0.0, point_t - dt)
 	for s in subs.duplicate():
 		s.left -= dt
 		if s.left <= 0.0:
@@ -154,7 +166,7 @@ func _process(dt: float) -> void:
 				break
 	var m := visor.material as ShaderMaterial
 	if player:
-		m.set_shader_parameter("strain", player.strain)
+		m.set_shader_parameter("strain", maxf(player.strain, dread))
 		m.set_shader_parameter("air", player.air)
 		touch.buttons.use[0] = action if action != "" and player.target == null else "USE"
 		touch.buttons.use[3] = (player.target != null or action != "") and choices.is_empty()
@@ -300,6 +312,7 @@ func _paint() -> void:
 		fs = Fit.size(tf, card.big, fs, s.x * 0.84)
 		_text(tf, Vector2(s.x * 0.5, s.y * 0.40 + fs * 1.15), card.big, fs, Color(Game.CREAM, a), true)
 	# what's being said
+	_skip_id = ""
 	if bool(Game.settings.subtitles):
 		var ts := float(Game.settings.text_size)
 		var y := s.y * (0.985 if reading() else 0.86)
@@ -308,6 +321,8 @@ func _paint() -> void:
 				break                                    # the newest matters most, and the middle of the view's for looking through
 			y = _line(subs[i], y, ts, s, bold, text, mono)
 		_low = y if not subs.is_empty() else s.y * 0.92
+	if point_t > 0.0 and playing and not reading():
+		_point(s, mono)
 	if note_t > 0.0 and note != "":
 		var na := clampf(note_t, 0, 1)
 		var nl := Fit.lines(text, note, 22, s.x * 0.46)
@@ -350,7 +365,39 @@ func _line(l: Dictionary, y: float, ts: float, s: Vector2, bold: Font, text: Fon
 		draw_.draw_colored_polygon(PackedVector2Array([c + u * 8, c + u.rotated(2.5) * 6, c + u.rotated(-2.5) * 6]), Color(l.color, a))
 	if l.click and l.left < 0.75:
 		_text(mono, Vector2(nx + nw + 8, top - 2), "[click]", int(13 * ts), Color(Game.CREAM, 0.85 * a), false, 5)
+	if l.get("again", false) and l.left > 1.1 and playing and not reading() and l == subs[-1]:
+		var sk := "TAP TO SKIP" if Controls.on_phone() else ""
+		var zs := int(12 * ts)
+		var zx := nx + nw + 18.0
+		_text(mono, Vector2(zx, top - 2), sk, zs, Color(Game.ORANGE, 0.9 * a), false, 5)
+		_skip_id = l.id
+		_skip_at = Rect2(zx, top - ns, Fit.wide(mono, sk, zs), ns * 1.3).merge(Rect2(s.x * 0.5 - 120, top, 240, h))
 	return top - ns * 1.7
+
+## A way to go, for a few seconds: a small arrow on the thing, or at the edge of the glass if it's behind you.
+func _point(s: Vector2, mono: Font) -> void:
+	if point_at == null or player == null or (point_at is Object and not is_instance_valid(point_at)):
+		return
+	var to: Vector3 = point_at if point_at is Vector3 else (point_at as Node3D).global_position
+	var a := clampf(point_t, 0.0, 1.0) * (0.72 + 0.28 * sin(_t * 5.0))
+	var cam := player.cam
+	var p := cam.unproject_position(to)
+	var room := _safe.grow(-46.0)
+	var far := cam.global_position.distance_to(to)
+	var c := Color(Color("ffc46b"), a)
+	if cam.is_position_behind(to) or not room.has_point(p):
+		var l := cam.global_transform.affine_inverse() * to
+		var u := Vector2(l.x, -l.y * 0.5 if l.z < 0.0 else absf(l.y) * 0.2 + 0.3).normalized()
+		if absf(u.x) < 0.2 and l.z > 0.0:
+			u = Vector2(signf(l.x) if absf(l.x) > 0.01 else 1.0, 0.1).normalized()
+		var m := s * 0.5
+		p = m + u * minf((room.size.x * 0.5) / maxf(0.001, absf(u.x)), (room.size.y * 0.5) / maxf(0.001, absf(u.y)))
+		draw_.draw_colored_polygon(PackedVector2Array([p + u * 20, p + u.rotated(2.45) * 15, p + u.rotated(-2.45) * 15]), c)
+	else:
+		p.y -= 14.0 + sin(_t * 4.0) * 4.0
+		draw_.draw_colored_polygon(PackedVector2Array([p, p + Vector2(-10, -16), p + Vector2(10, -16)]), c)
+		if far > 4.0:
+			_text(mono, p + Vector2(0, -24), "%d m" % int(round(far)), 15, c, true, 5)
 
 const SLOTS := [[0.045, 0.10], [0.045, 0.155], [0.045, 0.21], [0.045, 0.265], [0.045, 0.32], [0.045, 0.375], [0.045, 0.43], [0.36, 0.065], [0.36, 0.115], [0.58, 0.065], [0.70, 0.175], [0.70, 0.23], [0.70, 0.285], [0.70, 0.34]]
 

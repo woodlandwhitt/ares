@@ -974,8 +974,7 @@ func _tell(v: int) -> void:
 	Game.fade(1.0, 0.0)
 	Game.progress.done.wreck = true
 	Game.progress.done.erase("rooms")
-	Game.progress.chapter = "arrival"
-	Game.progress.checkpoint = 0
+	Game.place("arrival", 0)
 	Game.save()
 	if Game.testing:
 		return

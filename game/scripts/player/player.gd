@@ -389,7 +389,10 @@ func _past(want: Vector3, _dt: float) -> Vector3:
 	return want
 
 ## Loose things move when they're walked into.
+var _kicked := 0.0
+
 func _shove(going: Vector3) -> void:
+	_kicked -= get_physics_process_delta_time()
 	for i in get_slide_collision_count():
 		var c := get_slide_collision(i)
 		var b := c.get_collider() as RigidBody3D
@@ -400,7 +403,13 @@ func _shove(going: Vector3) -> void:
 		var by := maxf(0.0, going.dot(n) - b.linear_velocity.dot(n))
 		if by > 0.02:
 			b.sleeping = false
-			b.apply_impulse(n * by * minf(b.mass, 14.0) * 0.55, c.get_position() - b.global_position)
+			b.apply_impulse(n * by * minf(b.mass, 14.0) * 0.62 + Vector3.UP * by * minf(b.mass, 6.0) * 0.10, c.get_position() - b.global_position)
+			if by > 0.7 and _kicked <= 0.0:                 # you feel it in the boot
+				_kicked = 0.3
+				Controls.buzz(int(clampf(8.0 + by * 7.0 + b.mass, 10.0, 42.0)), clampf(0.2 + b.mass * 0.03, 0.25, 0.7))
+				if b is Loose:
+					(b as Loose).kicked(by)
+				_dip_v += minf(1.1, b.mass * by * 0.05)
 
 func _ray(a: Vector3, b: Vector3) -> Dictionary:
 	var q := PhysicsRayQueryParameters3D.create(a, b, 1)

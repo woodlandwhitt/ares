@@ -24,6 +24,8 @@ var _solid: AnimatableBody3D
 var _turn := 0.0
 var _step := 0.0
 var _was: Radio.Tx
+var _mercy := 1.0
+var _grip := 0.0                        # how long it's had you
 
 func _ready() -> void:
 	add_to_group("hosts")
@@ -41,12 +43,14 @@ func _ready() -> void:
 	_solid.add_child(c)
 	add_child(_solid)
 	_turn = rotation.y
+	_mercy = Game.mercy()
 
 func _physics_process(dt: float) -> void:
 	var t: Radio.Tx = Radio.nearest(global_position, hears) if awake and not Game.has_meta("no_hosts") else null
 	glow = move_toward(glow, 1.0 if t or speaking else 0.0, dt * (5.0 if t or speaking else 1.2))
 	if t == null:
 		_was = null
+		_grip = 0.0
 		wake = 0.0
 		if walking:
 			walking = false
@@ -60,7 +64,7 @@ func _physics_process(dt: float) -> void:
 	var to := t.where()
 	if body and body.has_method("listen"):
 		body.listen(to, glow)
-	if wake < float(Game.difficulty().wake):
+	if wake < float(Game.difficulty().wake) / _mercy:
 		return
 	# find the way again if the voice has moved
 	var flat := Vector3(to.x, 0, to.z)
@@ -76,7 +80,7 @@ func _physics_process(dt: float) -> void:
 		var p := _path[_next]
 		var d := Vector3(p.x - global_position.x, 0, p.z - global_position.z)
 		# the longer it hears a voice, the surer it gets of it: short words are safer than long ones
-		var sp := pace * float(Game.difficulty().host) * minf(1.9, 1.0 + 0.13 * maxf(0.0, wake - 1.0))
+		var sp := pace * float(Game.difficulty().host) * _mercy * minf(1.9, 1.0 + 0.13 * maxf(0.0, wake - 1.0))
 		if d.length() < 0.18:
 			_next += 1
 		else:
@@ -115,5 +119,18 @@ func _physics_process(dt: float) -> void:
 		body.reach_out()
 	for pl: Player in get_tree().get_nodes_in_group("player"):
 		var a := pl.global_position - global_position
-		if absf(a.y) < 1.5 and Vector2(a.x, a.z).length() < REACH:
-			level.caught(self)
+		var d := Vector2(a.x, a.z).length()
+		if body and body.has_method("near"):
+			body.near(pl, d)
+		if absf(a.y) < 1.5 and d < REACH:
+			# a hand on your shoulder: there's just long enough to shut up, or to be somewhere else
+			_grip += dt
+			pl.shake = maxf(pl.shake, 0.5)
+			pl.strain = 1.0
+			if _grip <= dt:
+				Controls.buzz(70, 0.9)
+				Sfx.at("suit_move", global_position, 2.0, 0.7)
+			if _grip > float([0.55, 0.30, 0.12][int(Game.settings.difficulty)]):
+				level.caught(self)
+		else:
+			_grip = 0.0

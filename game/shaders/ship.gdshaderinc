@@ -3,6 +3,7 @@
 uniform sampler2D detail : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D rust : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D macro : filter_linear_mipmap, repeat_enable;
+global uniform float fine;                         // the graphics setting: 0 low, 1 medium, 2 high
 uniform float tile = 0.5;
 uniform float gloss = 0.0;
 uniform float bump = 1.0;
@@ -13,8 +14,10 @@ uniform vec3 high_bay = vec3(1.0, 0.80, 0.55);      // the colour of the switche
 uniform float age = 1.0;                           // 1 = thirty years on Mars, 0 = left the factory this morning
 varying vec3 gn; varying vec3 wp; varying float lit;
 void surface_(vec2 uv, vec3 paint, float w, vec3 n0, vec3 t0, vec3 b0, mat4 inv_view, float dist, out vec3 c, out float rough, out float metal, out vec3 N) {
-	float near = smoothstep(3.0, 0.5, dist);                      // the grain of it, once you've got your nose to it
-	vec4 p = texture(detail, uv * tile), q = texture(detail, uv.yx * tile * 6.7 + 0.37), r = texture(rust, uv * 0.31 + 0.2);
+	float near = smoothstep(3.0, 0.5, dist) * min(fine, 1.0);     // the grain of it, once you've got your nose to it
+	vec2 qv = uv.yx * tile * 6.7 + 0.37, qx = dFdx(qv), qy = dFdy(qv);
+	vec4 p = texture(detail, uv * tile), q = vec4(0.5), r = texture(rust, uv * 0.31 + 0.2);
+	if (near > 0.004) q = textureGrad(detail, qv, qx, qy);         // not looked up unless it's going to be seen
 	vec3 m = texture(macro, uv * 0.085).rgb;
 	float chip = smoothstep(0.70, 0.79, m.b * 0.5 + r.b * 0.44 + w * 0.20 - 0.10) * age;
 	vec3 pc = paint * mix(1.0, 0.80 + 0.40 * q.b, near) * mix(0.68, 1.22, p.b) * mix(1.0, 0.6 + 0.6 * m.g, w * (0.35 + 0.65 * age));
@@ -34,7 +37,8 @@ vec3 sheen(vec3 l, vec3 N, vec3 V, float rough, mat4 inv_view) {
 	vec3 R = (inv_view * vec4(reflect(-V, N), 0.0)).xyz;
 	float f = 0.035 + 0.42 * pow(1.0 - max(dot(N, V), 0.0), 5.0);
 	float s = (1.0 - rough); s *= s;
-	float room = mix(0.45, 1.6, smoothstep(0.30, 0.75, texture(macro, R.xz * 0.35 + R.y * 0.2).g)) * (0.65 + 0.6 * max(R.y, 0.0));
+	float room = 0.65 + 0.6 * max(R.y, 0.0);
+	if (fine > 0.5 && f * s > 0.003) room *= mix(0.45, 1.6, smoothstep(0.30, 0.75, textureLod(macro, R.xz * 0.35 + R.y * 0.2, 1.0).g));
 	return l * f * s * room * 3.2;
 }
 void light() {

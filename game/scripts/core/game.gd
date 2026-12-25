@@ -15,7 +15,7 @@ const WHO := {"ares": Color("ffb45e"), "zebra": Color("f2efe6"), "nibs": Color("
 	"ares_copy": Color("ffb45e"), "kepler_copy": Color("ffd98a"), "nibs_copy": Color("e8c990"), "okafor": Color("d8d2c4"), "okafor_copy": Color("d8d2c4"), "crewman": Color("d8d2c4"), "marsh": Color("e3c8a8"), "pruitt": Color("c4cdd2"), "delacroix": Color("d6d8b4"), "reg_copy": Color("e59a8c"), "gary_copy": Color("b7c98f"), "buttons_copy": Color("a9c7d6"), "spokes": Color("ff9a5c"), "reporter": Color("d8d2c4"), "control": Color("9fd0ff")}
 
 var settings := {"sensitivity": 1.0, "invert_y": false, "subtitles": true, "text_size": 1.0, "bob": 1.0, "vibration": true, "left_handed": false,
-	"button_size": 1.0, "difficulty": 1, "quality": 1, "volume": 1.0, "music": 0.8, "reduced_flash": false, "gyro": false, "show_fps": false}
+	"button_size": 1.0, "stick_size": 1.0, "help": true, "difficulty": 1, "quality": 1, "volume": 1.0, "music": 0.8, "reduced_flash": false, "gyro": false, "show_fps": false}
 var progress := {"chapter": "", "checkpoint": 0, "done": {}, "heard": [], "bones": 0, "back": {}}
 var crew := {}
 var last_said := ""                      # the last thing the player said aloud: what you hear when you're caught
@@ -50,6 +50,7 @@ func _ready() -> void:
 	_layer.add_child(_fade)
 	passage = Passage.new()
 	add_child(passage)
+	get_tree().node_added.connect(_arrived)
 	apply()
 
 static func read_json(p: String) -> Variant:
@@ -78,8 +79,10 @@ func _load() -> void:
 const SAVE := "user://save.json"
 
 ## Written beside the old one, and only then put in its place, so there's never a moment without a whole one.
+var measuring := false                    # the speed test: nothing it does counts
+
 func save() -> void:
-	if testing:
+	if testing or measuring:
 		return
 	var f := FileAccess.open(SAVE + ".new", FileAccess.WRITE)
 	if f == null:
@@ -106,20 +109,58 @@ func set_setting(k: String, v: Variant) -> void:
 
 func apply() -> void:
 	AudioServer.set_bus_volume_db(0, linear_to_db(maxf(0.0001, float(settings.volume))))
-	var q := int(settings.quality)
+	var q := clampi(int(settings.quality), 0, 2)
 	var vp := get_viewport()
 	vp.msaa_3d = [Viewport.MSAA_DISABLED, Viewport.MSAA_2X, Viewport.MSAA_4X][q]
-	_cap = [0.70, 0.85, 1.0][q]
+	vp.screen_space_aa = Viewport.SCREEN_SPACE_AA_FXAA if q == 0 else Viewport.SCREEN_SPACE_AA_DISABLED
+	_cap = [0.75, 0.88, 1.0][q]
 	vp.scaling_3d_scale = _cap
-	vp.mesh_lod_threshold = [5.0, 3.0, 1.5][q]
-	RenderingServer.directional_shadow_atlas_set_size([1536, 2560, 4096][q], true)
-	RenderingServer.directional_soft_shadow_filter_set_quality([RenderingServer.SHADOW_QUALITY_SOFT_VERY_LOW, RenderingServer.SHADOW_QUALITY_SOFT_LOW, RenderingServer.SHADOW_QUALITY_SOFT_MEDIUM][q])
-	RenderingServer.positional_soft_shadow_filter_set_quality([RenderingServer.SHADOW_QUALITY_SOFT_VERY_LOW, RenderingServer.SHADOW_QUALITY_SOFT_LOW, RenderingServer.SHADOW_QUALITY_SOFT_MEDIUM][q])
-	Engine.max_fps = 30 if q == 0 else 60
+	vp.mesh_lod_threshold = [5.0, 2.5, 1.0][q]
+	vp.positional_shadow_atlas_size = [1024, 2048, 4096][q]
+	RenderingServer.global_shader_parameter_set("fine", float(q))
+	RenderingServer.directional_shadow_atlas_set_size([1024, 2560, 4096][q], true)
+	RenderingServer.directional_soft_shadow_filter_set_quality([RenderingServer.SHADOW_QUALITY_HARD, RenderingServer.SHADOW_QUALITY_SOFT_LOW, RenderingServer.SHADOW_QUALITY_SOFT_MEDIUM][q])
+	RenderingServer.positional_soft_shadow_filter_set_quality([RenderingServer.SHADOW_QUALITY_HARD, RenderingServer.SHADOW_QUALITY_SOFT_LOW, RenderingServer.SHADOW_QUALITY_SOFT_MEDIUM][q])
+	Engine.max_fps = 60
+	for n in get_tree().get_nodes_in_group("costly"):
+		_trim(n)
+
+## Lights, air and dust all cost something. Each one turns itself down to suit the setting when it arrives, and again if the setting changes.
+func _arrived(n: Node) -> void:
+	if n is DirectionalLight3D or n is WorldEnvironment or n is GPUParticles3D or n is SpotLight3D:
+		n.add_to_group("costly")
+		_trim.call_deferred(n)
+
+func _trim(n: Variant) -> void:
+	if not is_instance_valid(n):
+		return
+	var q := clampi(int(settings.quality), 0, 2)
+	if n is DirectionalLight3D:
+		if not n.has_meta("was"):
+			n.set_meta("was", [n.directional_shadow_mode, n.directional_shadow_max_distance])
+		var w: Array = n.get_meta("was")
+		n.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL if q == 0 else w[0]
+		n.directional_shadow_max_distance = float(w[1]) * [0.42, 0.85, 1.2][q]
+	elif n is SpotLight3D:
+		if q == 0 and n.shadow_enabled:
+			n.shadow_enabled = false
+			n.set_meta("cut", true)
+		elif q > 0 and n.has_meta("cut"):
+			n.shadow_enabled = true
+			n.remove_meta("cut")
+	elif n is WorldEnvironment and n.environment:
+		if q == 0 and n.environment.glow_enabled:
+			n.environment.glow_enabled = false
+			n.set_meta("cut", true)
+		elif q > 0 and n.has_meta("cut"):
+			n.environment.glow_enabled = true
+			n.remove_meta("cut")
+	elif n is GPUParticles3D:
+		n.amount_ratio = [0.45, 0.85, 1.0][q]
 
 ## Sharpness gives way before smoothness does: a phone that's struggling draws fewer pixels until it isn't.
 func _process(dt: float) -> void:
-	if testing or not OS.has_feature("mobile") or get_tree().paused:
+	if testing or measuring or not OS.has_feature("mobile") or get_tree().paused:
 		return
 	var goal := float(Engine.max_fps)
 	var fps := Engine.get_frames_per_second()
@@ -132,6 +173,15 @@ func _process(dt: float) -> void:
 	elif _fast > 7.0 and vp.scaling_3d_scale < _cap:
 		_fast = 0.0
 		vp.scaling_3d_scale = minf(_cap, vp.scaling_3d_scale + 0.04)
+
+var fails := {}                           # "chapter:checkpoint" -> how many times it's gone wrong there since the game was opened
+
+func failed() -> int:
+	return int(fails.get("%s:%d" % [get_tree().current_scene.get("chapter") if get_tree().current_scene else "", checkpoint], 0))
+
+## After a few goes at the same place they lose a step, and nobody mentions it. Not on Page 40.
+func mercy() -> float:
+	return 1.0 if int(settings.difficulty) == 2 or not bool(settings.help) else clampf(1.0 - 0.09 * (failed() - 1), 0.64, 1.0)
 
 ## Hosts are slower in Story, and much quicker in Page 40.
 func difficulty() -> Dictionary:
@@ -157,14 +207,14 @@ func fade(to: float, secs := 0.6, color := Color.BLACK) -> void:
 
 func reach(chapter: String, point: int) -> void:
 	checkpoint = maxi(point, checkpoint)
-	_place(chapter, checkpoint)
+	place(chapter, checkpoint)
 	if checkpoint >= int(Passage.LAST.get(chapter, 99)):
 		passage.prepare(Passage.NEXT[chapter])
 
 const ORDER := ["opening", "launch", "mars", "wreck", "arrival", "climb", "hush", "bones"]
 
 ## Going back to an old chapter never moves your place in the story. It gets a bookmark of its own.
-func _place(chapter: String, point: int) -> void:
+func place(chapter: String, point: int) -> void:
 	var now := ORDER.find(chapter) * 100 + point
 	var far := ORDER.find(String(progress.chapter)) * 100 + int(progress.checkpoint)
 	if chapter in ORDER and now >= far:
@@ -194,7 +244,7 @@ func swap(scene: String) -> void:
 
 ## On to the next chapter, without letting go of the player's hand.
 func on_to(chapter: String, line := "", word := "") -> void:
-	_place(chapter, 0)
+	place(chapter, 0)
 	passage.cross(chapter, line, word)
 
 func again() -> void:
