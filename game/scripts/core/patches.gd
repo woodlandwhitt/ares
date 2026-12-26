@@ -40,6 +40,7 @@ const ALL := {
 	"tank": ["Read the Label", "Made it do more than it says on the label.", "b5301f", false],
 	"door": ["Knock Knock", "Opened a door to nowhere.", "276a66", true],
 	"gnome": ["I Know That Gnome", "He got here before you did.", "b5402a", true],
+	"gnomes": ["He's Been Here the Whole Time", "Found him in every single place he couldn't have been.", "3f6f9a", true],
 	"homer": ["Home Run", "Touched them all, in order, in a space suit.", "f1ece0", true],
 	"paddle": ["No Lifeguard on Duty", "Had a sit in the pool.", "3f6f9a", true],
 	"leaf": ["It's Growing", "Didn't step on it.", "6d8a4e", true],

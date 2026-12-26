@@ -60,11 +60,11 @@ func _country() -> void:
 		_box(q[0], q[1])
 	# the arch
 	var a := at("arch")
-	var arch := bit("arch", a.x, a.y, 0.5, 1.0, true, -0.9)
+	var arch := bit("arch", a.x, a.y, 0.5, 1.45, true, -1.6)
 	var gm := (ground.find_children("*", "MeshInstance3D", true, false)[0] as MeshInstance3D).material_override
 	arch.material_override = gm
 	arch.visibility_range_end = 0.0
-	arch_top = Vector3(a.x, arch.position.y + 9.3, a.y)
+	arch_top = Vector3(a.x, arch.position.y + 13.5, a.y)
 	# the boneyard
 	var b := at("boneyard")
 	for q: Array in [["probe_a", -7, -2, 0.4, 1.0], ["probe_b", 5, 7, 2.2, 1.0], ["probe_c", 9, -8, 0.0, 1.0], ["probe_d", -3, -13, 1.1, 1.0], ["probe_a", 14, 3, 1.9, 0.72], ["probe_d", -14, 9, -0.6, 0.85]]:

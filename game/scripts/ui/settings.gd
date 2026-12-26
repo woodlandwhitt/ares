@@ -35,7 +35,7 @@ func _rows() -> Array:
 	return PAGES.values()[page]
 
 func _process(_dt: float) -> void:
-	if not visible:
+	if not visible or (Game.dev and Game.dev.open):
 		return
 	var v := int(Input.is_action_just_pressed("back")) - int(Input.is_action_just_pressed("forward"))
 	focus = wrapi(focus + v, 0, _rows().size() + 1)

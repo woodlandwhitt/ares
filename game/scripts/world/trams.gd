@@ -18,6 +18,8 @@ var patient: Host
 var _things := {}
 var _near := 0
 var _calm := 0.0
+var _held := 0.0                           # how long the one he's on has been standing still
+var _from := 0.0
 var _winch: Node
 var _bits := {}
 var _mat: ShaderMaterial
@@ -117,6 +119,13 @@ func _lever(i: int) -> void:
 	l.position = Vector3(0, 0.80, -0.055)
 	l.rotation.y = PI
 	Fit.label(l, 0.30)
+	var lamp := OmniLight3D.new()
+	lamp.light_color = Color(1.0, 0.62, 0.34)
+	lamp.omni_range = 2.6
+	lamp.light_energy = 0.9
+	lamp.light_specular = 0.2
+	post.add_child(lamp)
+	lamp.position = Vector3(0.1, 1.5, -0.55)
 	_things["lever%d" % i] = {"post": post, "arm": arm, "thing": Thing.put(self, side + Vector3.UP * 1.0, "Change the points", _points.bind(i), 2.1)}
 
 func _points(i: int) -> void:
@@ -146,6 +155,8 @@ func _grab(h: Host) -> void:
 	if riding or level._busy or h == patient:
 		return
 	riding = h
+	_held = 0.0
+	_from = h.position.z
 	h.pace = FAST
 	h.awake = true
 	level.player.seated = true
@@ -378,15 +389,26 @@ func _patience(g: Dictionary) -> void:
 	if want == 3:
 		Voice.speak("gg11", null, "Suit")
 	elif want == 5:
-		Voice.speak("gg12", null, "Suit")
+		await Voice.speak("gg12", null, "Suit")
+		await level.wait(9.0)
+		if patient and not gates[1].open:
+			Voice.speak("gg13", null, "Suit")
 
 func tick(dt: float) -> void:
 	var pl: Player = level.player
 	if riding:
 		if Controls.tapped("use") or not is_instance_valid(riding) or not level.hud.playing:
 			let_go()
-		elif riding.walking:
-			_calm = 0.0
+		else:
+			var there: bool = horn() != null and riding.global_position.distance_to(Vector3(horn().x, riding.global_position.y, horn().z)) < 2.6
+			_held = 0.0 if riding.walking and not there else _held + dt / maxf(1.0, Engine.time_scale)
+			if _held > 1.6 and stop >= 0 and there:
+				_held = -30.0
+				level.hud.tell("That's as near as it's going.", 3.5)
+				if stop == 4 and level.once("crowd"):
+					Voice.speak("gg05", null, "Suit")
+			if riding.position.z < _from - 5.0 and level.once("back"):
+				Voice.speak("gg10", null, "Suit")
 	for h: Host in level.hosts:                           # up at the far end there's a crowd, and it makes room for him
 		if h.position.z > 68.0 and h != riding:
 			var a := h.position - pl.global_position

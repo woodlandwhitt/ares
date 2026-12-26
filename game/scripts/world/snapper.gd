@@ -122,7 +122,9 @@ func _expose() -> void:
 		_ghost.visible = false
 	if _me:
 		_me.visible = false
-	_now = {"picture": t}
+	_now = {"picture": t, "name": ""}
+	_up = 0.0
+	_show = 0.0
 	shots.append(_now)
 
 func _out(name_: String) -> void:
@@ -139,7 +141,7 @@ func _somebody(n: int) -> void:
 		_ghost = HostBody.new()
 		add_child(_ghost)
 		_only_in_pictures(_ghost)
-	var far: float = 1.15 if _after else {3: 21.0, 4: 10.0, 5: 4.6, 6: 0.0}.get(n, 0.0)
+	var far: float = 1.15 if _after else {3: 19.0, 4: 9.0, 5: 4.4, 6: 2.3}.get(n, 0.0)
 	_after = false
 	if far <= 0.0:
 		return
@@ -150,10 +152,12 @@ func _somebody(n: int) -> void:
 	var p := _cam.global_position + (f + f.cross(Vector3.UP) * side).normalized() * far
 	_ghost.visible = true
 	_ghost.global_position = _ground(p)
-	if far < 2.0:                                    # as tall as it needs to be
-		_ghost.global_position.y = _cam.global_position.y - 1.74
-	elif absf(_ghost.global_position.y - (_cam.global_position.y - 3.0)) > far * 0.6:
-		_ghost.global_position.y = _cam.global_position.y - 3.0        # nothing under it. You'd notice that second
+	# if that's off the edge of the picture, then it's wherever it has to be to be in it. There's nothing under it. You'd notice that second
+	var head := _cam.global_transform.affine_inverse() * (_ghost.global_position + Vector3.UP * 1.72)
+	var half := tan(deg_to_rad(_cam.fov * 0.5))
+	if head.z > -0.3 or absf(head.y / -head.z) > half * 0.62 or far < 3.0:
+		var x := side * 1.6 * half if far >= 2.0 else 0.0
+		_ghost.global_position = _cam.global_transform * (Vector3(x, -half * (0.42 if far > 2.0 else 0.05), -1.0) * far) - Vector3.UP * 1.72
 	var d := _cam.global_position - _ghost.global_position
 	_ghost.rotation.y = atan2(-d.x, -d.z)
 	_ghost.suit.gaze = _cam

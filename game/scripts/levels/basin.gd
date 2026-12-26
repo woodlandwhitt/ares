@@ -598,6 +598,7 @@ func _gnome() -> void:
 	else:
 		await say("ba96")
 	Patches.give("gnome")
+	Gnome.seen("basin")
 
 func _growing() -> void:
 	if who != "buttons":

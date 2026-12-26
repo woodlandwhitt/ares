@@ -124,6 +124,17 @@ func _fins() -> void:
 	check(await walk(71.0, 107.0), "through the first gap")
 	aim(L._where(L.lovely[1]))
 	await until(func(): aim(L._where(L.lovely[1])); return "j23" in said, 30.0, "there's frost")
+	aim(L._where(L.lovely[1]))
+	await tick(0.2)
+	check(L.snaps.on and L.hud.touch.buttons.photo[3], "there's a camera")
+	Controls.press("photo")
+	await tick(0.05)
+	Controls.release("photo")
+	await tick(0.5)
+	check(L.snaps.nice.has("frost") and L.snaps.shots.size() == 1, "a photograph of it: %s" % [L.snaps.nice.keys()])
+	await until(func(): return "jj01" in said and L.quiet(), 20.0, "keeping that one")
+	for id in ["camp", "loaf", "spoons", "star"]:           # and four more, on the way past
+		L.snaps.nice[id] = true
 	check(await walk(107.0, 132.0), "through the second")
 	await until(func(): return L.quiet() and not Radio.busy(), 30.0, "quiet")
 	check(L.hosts.size() == 2, "there's another one")
@@ -165,6 +176,17 @@ func _ledge() -> void:
 	var c: Node3D = L.hosts.filter(func(h): return h.id == "c")[0]
 	var d: Node3D = L.hosts.filter(func(h): return h.id == "d")[0]
 	await until(func(): return L.quiet() and not Radio.busy(), 30.0, "quiet")
+	if L.snaps.nice.size() == 5:
+		var devil: Dictionary = L.lovely.filter(func(q): return q.id == "devil")[0]
+		aim(L._where(devil))
+		await tick(0.1)
+		aim(L._where(devil))
+		L.snaps.snap()
+		await tick(0.3)
+		check(L.snaps.nice.size() == 6, "six lovely things")
+		await until(func(): return "jj08" in said, 30.0, "and one of the back of somebody")
+		check(Patches.have("album"), "a patch for them")
+		await until(func(): return L.quiet() and not Radio.busy(), 30.0, "quiet")
 	check(await walk(a, a + l * 0.20), "to the marker")
 	aim(L.things.marks[2].global_position)
 	await tick(0.1)
@@ -196,6 +218,7 @@ func _ledge() -> void:
 	check(not L.over, "or felt one")
 	var low: float = L.player.global_position.y
 	await walk(a + l, a + l + 5.4)
+	check(not L.over, "still here")
 	await until(func(): return L.stage == 3, 8.0, "up the step, which is as high as your chest, and it's the top")
 	check(L.player.global_position.y > low + 2.4, "%.1f metres of it" % (L.player.global_position.y - low))
 

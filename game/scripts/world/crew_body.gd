@@ -407,9 +407,11 @@ func _faces() -> void:
 	mm.use_custom_data = true
 	mm.mesh = _skull.mesh
 	mm.instance_count = n
+	var order: Array = range(n - 1, -1, -2)            # the first half of them are spread all the way up it, so half's still a coat
+	order.append_array(range(n - 2, -1, -2))
 	for i in n:
 		mm.set_instance_transform(i, Transform3D.IDENTITY)
-		mm.set_instance_custom_data(i, Color((i + 1.0) / n, 0, 0, 0))
+		mm.set_instance_custom_data(i, Color((order[i] + 1.0) / n, 0, 0, 0))
 	_fluff = MultiMeshInstance3D.new()
 	_fluff.multimesh = mm
 	_fluff.material_override = _mats[who + "_fluff"]
@@ -543,6 +545,11 @@ func _process(dt: float) -> void:
 		return
 	var d := _acc
 	_acc = 0.0
+	if _fluff:
+		var every := _fluff.multimesh.instance_count
+		var some := every if far < 1.7 else ceili(every * (0.5 if far < 4.0 else 0.3))
+		if _fluff.multimesh.visible_instance_count != some:
+			_fluff.multimesh.visible_instance_count = some
 	if adrift <= 0.0:
 		_travel(d)
 	var now := anim.current_animation

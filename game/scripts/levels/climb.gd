@@ -198,7 +198,7 @@ func _lovely() -> void:
 	add.call("camp", look.on_ground(0, -5, 3.0), ["j07", "j08"], func(): return stage == 0 and _u > 9.0 and _u < 50.0)
 	add.call("frost", look.on_ground(11.0, 85.2, 0.2), ["j23"], func(): return stage == 0 and player.global_position.distance_to(look.on_ground(11.0, 85.2)) < 11.0)
 	add.call("spoons", look.markers[1].to_global(Vector3(0, 2.05, 0)), ["j34"], func(): return stage <= 1 and player.global_position.distance_to(look.markers[1].position) < 13.0)
-	add.call("loaf", _loaf, [], func(): return stage <= 1 and _u > 96.0 and player.global_position.distance_to(_loaf) < 34.0)
+	add.call("loaf", _loaf, [], func(): return stage <= 1 and _u > 134.0 and player.global_position.distance_to(_loaf) < 34.0)
 	add.call("devil", func(): return look.devil.global_position + Vector3.UP * 16.0, ["j35"], func(): return stage == 2)
 	add.call("star", func(): return player.cam.global_position + ClimbLook.aim(0, 26) * 900.0, ["j36"], func(): return stage == 2 and _u > look.ledge.x + 22.0)
 	add.call("moon", func(): return player.cam.global_position + _phobos() * 900.0, ["j37"], func(): return stage == 2 and _u > look.ledge.x + 40.0)
@@ -207,26 +207,35 @@ func _lovely() -> void:
 	add.call("ship", look.providence.global_position + Vector3.UP * 8.0, ["j48", "j50"], func(): return stage == 3)
 	add.call("earth", func(): return player.cam.global_position + ClimbLook.aim(0, 26) * 900.0, [], func(): return stage == 7 and _above > 0.55)
 
-## One rock out of all of them, sat up on another one like it's cooling.
+## One rock out of all of them, sat there like it's cooling.
 func _bake() -> void:
-	var base := look.way(131.0, -9.0)
-	look.rock("boulder_a", base + Vector3(0, -0.5, 0), 0.4, Vector3(1.5, 0.9, 1.3))
-	_loaf = base + Vector3(0, 1.55, 0)
-	var crust := StandardMaterial3D.new()
-	crust.albedo_color = Color("9a5a30")
-	crust.roughness = 0.95
-	for i in 7:                                      # it's even sliced. Wind did that
+	var base := look.way(163.0, -8.0)
+	_loaf = base + Vector3(0, 0.36, 0)
+	var turn := Basis.from_euler(Vector3(0.05, 0.7, 0.03))
+	var loaf := MeshInstance3D.new()
+	var c := CapsuleMesh.new()
+	c.radius = 0.62
+	c.height = 2.5
+	c.radial_segments = 40
+	c.rings = 12
+	loaf.mesh = c
+	loaf.material_override = Props.rock_material("boulder_a")
+	add_child(loaf)
+	loaf.transform = Transform3D(turn * Basis(Vector3.FORWARD, PI * 0.5) * Basis.from_scale(Vector3(0.80, 1.0, 1.0)), _loaf)
+	var cut := StandardMaterial3D.new()
+	cut.albedo_color = Color("d9a06a")
+	cut.roughness = 1.0
+	for i in 5:                                      # somebody's even scored the top. Wind did that
 		var m := MeshInstance3D.new()
-		var s := CapsuleMesh.new()
-		s.radius = 0.52 - 0.012 * absf(i - 3.0)
-		s.height = 1.45
-		s.radial_segments = 20
-		m.mesh = s
-		m.material_override = crust
+		var k := CapsuleMesh.new()
+		k.radius = 0.055
+		k.height = 0.72
+		k.radial_segments = 12
+		m.mesh = k
+		m.material_override = cut
 		add_child(m)
-		m.position = _loaf + Vector3(cos(0.5), 0, -sin(0.5)) * (i - 3.0) * 0.30 + Vector3(0, 0.02 * sin(i * 2.1), 0)
-		m.rotation = Vector3(PI * 0.5, 0.5, 0)
-		m.scale = Vector3(0.36, 1.0, 1.0)
+		var x := (i - 2.0) * 0.40
+		m.transform = Transform3D(turn * Basis(Vector3.UP, 0.6) * Basis(Vector3.RIGHT, PI * 0.5), _loaf + turn * Vector3(x, 0.475 - 0.035 * absf(i - 2.0), 0.0))
 
 func _photographed(id: String, n: int) -> void:
 	hud.touch.buttons.photo[3] = snaps.on

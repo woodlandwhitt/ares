@@ -422,7 +422,7 @@ func _line(l: Dictionary, y: float, ts: float, s: Vector2, bold: Font, text: Fon
 func _captions(s: Vector2, f: Font) -> void:
 	var ts := float(Game.settings.text_size)
 	var fs := int(18 * ts)
-	var y := maxf((_low if not subs.is_empty() else s.y * 0.86) - 6.0 * ts, s.y * 0.44)
+	var y := maxf((_low if not subs.is_empty() and _low < s.y else s.y * 0.86) - 6.0 * ts, s.y * 0.44)       # nobody's words are up if subtitles are off
 	for i in range(caps.size() - 1, -1, -1):
 		var c: Dictionary = caps[i]
 		var a := clampf(c.left / 0.4, 0.0, 1.0)

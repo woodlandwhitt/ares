@@ -36,6 +36,10 @@ func base(id := "ares") -> void:
 		_after_that.call_deferred()
 	if not Controls.on_phone() and not Game.testing:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	if not chapter in ["bones", "actual"]:                 # those two get built later on
+		get_tree().create_timer(0.8).timeout.connect(func():
+			if is_inside_tree():
+				Gnome.hide_in(self))
 
 func wait(s: float) -> void:
 	await get_tree().create_timer(s, false).timeout

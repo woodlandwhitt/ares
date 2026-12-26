@@ -129,6 +129,7 @@ func ring(id: String) -> void:
 func _build_hall() -> void:
 	hall = Hall.new()
 	add_child(hall)
+	Gnome.hide_in(self, hall)
 	player.surface = "hull"
 	air_of("air_hall")
 	Voice.thin_air(false)

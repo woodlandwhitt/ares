@@ -111,7 +111,7 @@ NECK = {"cub": ("#cf8a2c", .046), "ares": ("#7a3a12", .072), "zebra": ("#efe8da"
 def neck(h, who, c):
 	"""What shows when the helmet's off."""
 	if who not in NECK: return
-	col, r = NECK[who]; d = -c["up"] / c["HS"]; kw = dict(mat=FUR, pat=1, color2="#16110e", ps=95) if who == "zebra" else dict(mat=FUR, pat=3, ps=30, color2="#4f220a" if who == "ares" else ("#b8701d" if who == "cub" else None))
+	col, r = NECK[who]; d = -c["up"] / c["HS"]; kw = dict(mat=FUR, pat=1, color2="#16110e", ps=30) if who == "zebra" else dict(mat=FUR, pat=3, ps=30, color2="#4f220a" if who == "ares" else ("#b8701d" if who == "cub" else None))
 	h.limb((0, d - .02, -c["fwd"]), (0, -.02, -.02), r * 1.12, r, col, k=.03, **kw)
 SKINC, SKIN2, NAVY, NAVY2, SHIRT = "#c99a78", "#b98566", "#2b3140", "#232836", "#ece9e1"
 def civilian(who, c):
@@ -169,8 +169,8 @@ def shelby(who, c):
 	"""A long blouse with dots on it, a belt, leggings, and flat shoes, because it's a lawn."""
 	J = joints(c); s = Shape(); g = c["g"]; hip, knee, ank, sh, el, wr, nk, ch, wa = joints_(J); m = dict(mirror=True); D, DOT, W, LG, LG2 = "#2f8580", "#f3ead2", "#f3ead2", "#1d1e26", "#30323f"; top = wa[1] - .02; hem = hip[1] - .085
 	# leggings: one shape from the hip to the ankle
-	lg = dict(pat=4, color2=LG2, ps=16); s.ball((0, hip[1] + .010, -.022), (.120, .100, .108), LG, FABRIC, k=.03, **lg); s.ball((.050, hip[1] - .020, -.062), (.066, .076, .064), LG, FABRIC, k=.04, **lg, **m)
-	s.limb(hip + [-.020, .010, -.006], knee + [-.034, .05, .004], .082, .055, LG, FABRIC, k=.035, **lg, **m); s.limb(knee + [-.034, .06, .006], knee + [-.036, -.05, .002], .054, .048, LG, FABRIC, k=.02, **lg, **m); s.ball(knee + [-.036, -.105, -.022], (.045, .090, .046), LG, FABRIC, k=.03, **lg, **m); s.limb(knee + [-.036, -.05, .0], ank + [-.040, .070, -.008], .046, .031, LG, FABRIC, k=.02, **lg, **m)
+	lg = dict(pat=4, color2=LG2, ps=16); s.ball((0, hip[1] - .004, -.018), (.106, .086, .096), LG, FABRIC, k=.006, **lg); s.ball((.047, hip[1] - .034, -.050), (.056, .066, .054), LG, FABRIC, k=.012, **lg, **m)
+	s.limb(hip + [-.036, -.062, -.006], knee + [-.034, .05, .004], .074, .055, LG, FABRIC, k=.012, **lg, **m); s.limb(knee + [-.034, .06, .006], knee + [-.036, -.05, .002], .054, .048, LG, FABRIC, k=.02, **lg, **m); s.ball(knee + [-.036, -.105, -.022], (.045, .090, .046), LG, FABRIC, k=.03, **lg, **m); s.limb(knee + [-.036, -.05, .0], ank + [-.040, .070, -.008], .046, .031, LG, FABRIC, k=.02, **lg, **m)
 	s.ring(ank + [-.040, .072, -.008], .0300, .0050, LG2, FABRIC, k=.002, **m); s.limb(ank + [-.040, .070, -.010], ank + [-.040, -.02, .0], .0285, .029, SH_SK, RUBBER, k=.004, **m)
 	s.ball(ank + [-.040, -.055, .052], (.037, .036, .112), ORANGE, SHELL, k=.012, **m); s.ball(ank + [-.040, -.028, .050], (.026, .028, .060), SH_SK, RUBBER, k=.004, **m); s.ball(ank + [-.040, -.092, .052], (.039, .011, .114), "#5a2a14", RUBBER, k=.003, **m)
 	# the blouse, let out below the belt
@@ -339,14 +339,14 @@ def heads_(who):
 	if who in ("ian", "shelby"): return person(who)
 	if who == "zebra":
 		W, B = "#efe8da", "#16110e"; st = dict(mat=FUR, pat=1); P = (0, 0, 0, 1.0)
-		def stripe(sh, *a, ps=95, **k): sh.add(*a, W, k=k.pop("k", .03), color2=B, ps=ps, **st, **k)
-		stripe(h, 0, (0, .045, -.01), (.083, .1, .1, 1)); h.limb((0, .025, .045), (0, -.052, .19), .07, .05, W, k=.03, color2=B, ps=80, **st); stripe(h, 0, (.045, -.015, .035), (.045, .062, .06, 1), **m)
+		def stripe(sh, *a, ps=29, **k): sh.add(*a, W, k=k.pop("k", .03), color2=B, ps=ps, **st, **k)
+		stripe(h, 0, (0, .045, -.01), (.083, .1, .1, 1)); h.limb((0, .025, .045), (0, -.052, .19), .07, .05, W, k=.03, color2=B, ps=27, **st); stripe(h, 0, (.045, -.015, .035), (.045, .062, .06, 1), **m)
 		h.ball((0, -.06, .205), (.05, .043, .038), "#2a2220", SKIN, k=.02); h.ball((.022, -.047, .238), (.009, .012, .012), "#0a0706", SKIN, op=1, k=.006, **m)
-		h.limb((.054, .125, -.03), (.082, .215, -.045), .028, .01, W, k=.014, color2=B, ps=60, **st, **m); h.ball((.074, .175, -.022), (.012, .035, .012), "#6b5a52", FUR, op=2, soft=.006, k=0, **m)
+		h.limb((.054, .125, -.03), (.082, .215, -.045), .028, .01, W, k=.014, color2=B, ps=31, **st, **m); h.ball((.074, .175, -.022), (.012, .035, .012), "#6b5a52", FUR, op=2, soft=.006, k=0, **m)
 		for i in range(12):
 			t = i / 11; a = .9 - t * 2.7; c = np.array([0, .045 + .098 * np.cos(a), -.01 + .1 * np.sin(a)]); e = c + np.array([0, .052 * np.cos(a * .7), .052 * np.sin(a * .7)]); h.limb(c, e, .017, .012, B if i % 3 else W, FUR, k=.006)
 		h.limb((.03, .092, .075), (.085, .082, .045), .013, .01, W, FUR, k=.01, **m); h.ball((.066, .05, .058), (.026, .024, .024), B, FUR, op=1, k=.01, **m)
-		j.limb((0, -.05, .03), (0, -.098, .165), .037, .03, W, k=.02, color2=B, ps=80, **st); j.ball((0, -.1, .18), (.036, .022, .028), "#2a2220", SKIN, k=.016)
+		j.limb((0, -.05, .03), (0, -.098, .165), .037, .03, W, k=.02, color2=B, ps=27, **st); j.ball((0, -.1, .18), (.036, .022, .028), "#2a2220", SKIN, k=.016)
 		return h, j, (0, -.03, .01), [((.062, .05, .058), .0225, "#3a2413", .55, 22)], "#e6dfd0", .38, 0
 	if who == "kepler":
 		W, B = "#e9cb93", "#a35a22"; sp = dict(mat=FUR, pat=2)

@@ -68,6 +68,7 @@ func setup(l: Level) -> void:
 	_part(self, board, _mat(Color("2c5e5a"), 0.7), Vector3(0, 5.7, 9.0))
 	for s: float in [-0.8, 0.8]:
 		_line(Vector3(s, 6.0, 9.0), Vector3(s, 6.45, 9.0), 0.008, rope)
+	Gnome.hide_in(l, self)
 	_hammock(rope)
 	_hat()
 
@@ -134,14 +135,21 @@ func _hammock(rope: Material) -> void:
 	cloth.cull_mode = BaseMaterial3D.CULL_DISABLED
 	_part(_bed, st.commit(), cloth)
 	for s: float in [-1.0, 1.0]:
-		_line(BED + Vector3(s * 1.35, 0.62, 0), Vector3(BED.x + s * 1.9, 14.68, BED.z), 0.018, rope)
+		_line(BED + Vector3(s * 1.35, 0.62, 0), Vector3(BED.x + s * 1.9, 14.66, BED.z + 0.2), 0.018, rope)
 	Props.put(_bed, "pillow", Vector3(-0.92, 0.36, 0), 1.4, 0.62)
 	# and what you'd see from it
 	var n := Label3D.new()
 	n.text = "HALE   MARSH   PRUITT\nDELACROIX   OKAFOR\nLINDQVIST"
-	_words(n, 0.42, Color("f4ecd8"), "title")
+	_words(n, 0.235, Color("f4ecd8"), "title")
 	add_child(n)
-	n.position = Vector3(BED.x, 14.63, BED.z)
+	n.position = Vector3(BED.x, 14.565, BED.z)
+	var lid := BoxMesh.new()                            # a packing-case lid, tied up under the crane
+	lid.size = Vector3(1.9, 0.05, 4.3)
+	_part(self, lid, _mat(Color("4a3a2c"), 0.9), Vector3(BED.x, 14.60, BED.z))
+	for z: float in [-1.3, 1.3]:
+		var slat := BoxMesh.new()
+		slat.size = Vector3(1.9, 0.05, 0.12)
+		_part(self, slat, _mat(Color("6b5540"), 0.9), Vector3(BED.x, 14.565, BED.z + z * 1.42))
 	n.rotation = Vector3(PI * 0.5, -PI * 0.5, 0)
 	var lamp := OmniLight3D.new()
 	lamp.light_color = Color(1.0, 0.80, 0.56)

@@ -20,7 +20,7 @@ func _ready() -> void:
 
 func _process(dt: float) -> void:
 	_t += dt
-	if not visible:
+	if not visible or (Game.dev and Game.dev.open):
 		return
 	var v := int(Input.is_action_just_pressed("back") or Input.is_action_just_pressed("look_down")) - int(Input.is_action_just_pressed("forward") or Input.is_action_just_pressed("look_up"))
 	if v != 0 and not items.is_empty():

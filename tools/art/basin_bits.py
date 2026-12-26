@@ -78,7 +78,7 @@ m = Mesh("probe_d"); m.pipe([(-.9, 0, .35), (.9, .1, .52)], .30, CREAM, .75, 16)
 m = Mesh("horn"); m.pipe([(0, 0, -.3), (.02, 0, 2.1)], .030, IRON, .7, 8); m.lathe([(.035, .0), (.045, .10), (.085, .24), (.17, .38), (.29, .47), (.30, .48)], GREY, .75, 22, M=Matrix.Translation((.02, -.02, 2.1)) @ Matrix.Rotation(math.pi / 2, 4, "X"), thick=.01); m.box((.02, .06, 2.1), (.13, .12, .13), IRON, .6, bev=.01); m.pipe([(.02, .1, 2.05), (.05, .2, 1.0), (.04, .15, .05), (.3, .5, .02), (.9, .7, .015)], .008, DARK, .3, 5); m.out()
 # ---- somebody's idea of a holiday
 m = Mesh("pool")
-for k, (z, c) in enumerate(((.075, BLUE), (.205, WHITE), (.335, BLUE))): m.pipe([(1.35 * math.cos(tau * i / 40), 1.35 * math.sin(tau * i / 40), z) for i in range(41)], .085, c, .4, 12)
+for k, (z, c) in enumerate(((.075, BLUE), (.205, WHITE), (.335, BLUE))): m.lathe([(1.35 + .085 * math.cos(math.pi / 2 - tau * i / 14), z + .085 * math.sin(math.pi / 2 - tau * i / 14)) for i in range(15)], c, .4, 48)
 m.lathe([(.001, .19), (1.30, .19)], L("#b77a50"), .3, 40); m.out()
 # ---- the arch: one piece of rock with a hole in it. Red in the paint tells the ground's shader it's bare rock
 m = Mesh("arch"); b = bmesh.new(); N_, K = 54, 22; rings = []

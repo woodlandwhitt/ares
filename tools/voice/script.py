@@ -1061,7 +1061,7 @@ nn05|buttons|suit|sleepy|Ares is humming. Ares doesn't know he's humming.
 nn06|buttons|suit|sleepy|That's three alarm clocks.
 nn07|buttons|suit|sleepy|Four.
 nn08|buttons|suit|awake|That wasn't in here. Something outside's dripping back.
-nn09|buttons|suit|hushed|Shh. Shh, kettle.
+nn09|buttons|suit|hushed|Shush. Shush, kettle.
 
 # --- Chapter 7: up in the roof ---------------------------------------------------------------------
 qq01|reg|suit|calm|There's warm air coming up off the lamps. How thoughtful.

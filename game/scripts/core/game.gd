@@ -119,6 +119,10 @@ func patched(id: String) -> void:
 
 func set_setting(k: String, v: Variant) -> void:
 	settings[k] = v
+	if testing:
+		apply()
+		settings_changed.emit()
+		return
 	var f := ConfigFile.new()
 	for s in settings:
 		f.set_value("settings", s, settings[s])

@@ -308,33 +308,49 @@ func _gary(back: bool) -> void:
 	var clock := func(): secs[0] += get_process_delta_time() / Engine.time_scale
 	get_tree().process_frame.connect(clock)
 	await _walk(13.0)
+	print("       %3.0f s: _walk" % secs[0])
 	await _lever(0, 1)
+	print("       %3.0f s: _lever" % secs[0])
 	await _ride(24.5)
+	print("       %3.0f s: _ride" % secs[0])
 	check(L.player.global_position.z > 20.0, "carried as far as the bucket (%.0f)" % L.player.global_position.z)
 	await _door(0)
+	print("       %3.0f s: _door" % secs[0])
 	if back:
 		await _walk(27.6)
+		print("       %3.0f s: _walk" % secs[0])
 		await _lever(1, 2)
+		print("       %3.0f s: _lever" % secs[0])
 		await _ride(37.0)
+		print("       %3.0f s: _ride" % secs[0])
 		await go(L.tube.at(43.0, 0.28), 0.9, 200.0)
+		print("       %3.0f s: go" % secs[0])
 		await until(func(): return "ring10" in said.slice(talk), 90.0, "somebody say it back")
+		print("       %3.0f s: until" % secs[0])
 		await use("head_crewman")
 		await until(func(): return "q65" in said, 12.0, "night")
+		print("       %3.0f s: until" % secs[0])
 		await until(func(): return L._silence > 0.0, 12.0, "and it's quiet")
+		print("       %3.0f s: until" % secs[0])
 		var q: Vector3 = L.hosts[2].global_position
 		await tick(4.0)
 		check(L.hosts[2].global_position.distance_to(q) < 0.05, "all of them, standing still")
 		await until(func(): return not L._busy, 20.0, "and on")
+		print("       %3.0f s: until" % secs[0])
 	T.stop = 3
 	await _ride(54.0)
+	print("       %3.0f s: _ride" % secs[0])
 	check(L.player.global_position.z > 48.0, "carried as far as the sand (%.0f)" % L.player.global_position.z)
 	await _door(1)
+	print("       %3.0f s: _door" % secs[0])
 	check(T._pat_n >= 4 and "gg11" in heard_suit and "gg12" in heard_suit, "somebody waited with him")
 	await tick(6.0)
 	T.stop = 4
 	await _ride(76.0)
+	print("       %3.0f s: _ride" % secs[0])
 	check(L.player.global_position.z > 68.0 or L.stage == 8, "carried to the far end (%.0f)" % L.player.global_position.z)
 	await _walk(82.4)
+	print("       %3.0f s: _walk" % secs[0])
 	get_tree().process_frame.disconnect(clock)
 	print("       %.0f seconds, %d suits ridden, %d lengths of wire" % [secs[0], T.rode.size(), L._laid.size()])
 	check(secs[0] > 60.0 and secs[0] < 420.0, "not too long, and not too short")
@@ -375,6 +391,8 @@ func _lever(i: int, to: int) -> void:
 func _ride(z: float) -> void:
 	var T: Trams = L.trams
 	var s := 0.0
+	var still := 0.0
+	var at := 0.0
 	Controls.press("ability")
 	while s < 900.0 and L.player.global_position.z < z and L.stage == 7:
 		if T.riding == null:
@@ -389,6 +407,10 @@ func _ride(z: float) -> void:
 				Controls.bot_move = Vector2(0, 1) if L._bump == null else Vector2.ZERO
 		await get_tree().process_frame
 		s += get_process_delta_time()
+		if T.riding:
+			still = still + get_process_delta_time() if absf(T.riding.position.z - at) < 0.002 else 0.0
+			at = T.riding.position.z
+			if still > 12.0: break
 		if T.riding and T.riding.global_position.distance_to(T.horn() * Vector3(1, 0, 1)) < 1.6: break
 	Controls.bot_move = Vector2.ZERO
 	Controls.release("ability")

@@ -9,7 +9,8 @@ func _ready() -> void:
 	for i in 6: await get_tree().process_frame
 	L.stage = 0
 	L.hud.bars = 0.0
-	var spots := [[20.0, "camp"], [118.0, "loaf"], [150.0, "spoons"], [232.0, "devil"], [262.0, "star"], [272.0, "moon"]]
+	get_viewport().scaling_3d_scale = 0.25
+	var spots := [[149.5, "loaf"], [150.0, "spoons"], [20.0, "camp"], [232.0, "devil"], [262.0, "star"], [272.0, "moon"]]
 	var n := 0
 	for s: Array in spots:
 		L.player.global_position = L.look.way(s[0], 0.0) + Vector3.UP * 0.1
