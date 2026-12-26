@@ -461,7 +461,7 @@ func _to_the_board() -> void:
 	if board.left() < 1:
 		await ring("a22")
 	if stage == 1 and board.left() < Board.WANT:
-		hud.tell("Pull the levers until the needle's in the red. The ship needs nine.", 6.0)
+		hud.tell("Pull the levers until the needle passes nine, at the red end. The ship needs nine.", 6.0)
 
 ## Up out of the hatch: thirty years of the same twelve things.
 func _horns() -> void:

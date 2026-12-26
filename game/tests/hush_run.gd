@@ -16,11 +16,13 @@ func _ready() -> void:
 	Voice.started.connect(func(_l, id, _at): said.append(id))
 	Game.checkpoint = cp
 	Game.progress.done = {"words": 3, "lost_kepler": lost, "lost_nibs": end == "leave"}
+	preload("res://tests/story.gd").begin()
 	L = load("res://scenes/hush.tscn").instantiate()
 	add_child(L)
 	if end in ["idle", "blurt"]:
 		await _badly(end)
 		print("   FAILED %d" % bad if bad else "   all good")
+		preload("res://tests/story.gd").end("bones")
 		get_tree().quit(1 if bad else 0)
 		return
 	if cp == 0: await _dinner(lost)
@@ -30,6 +32,7 @@ func _ready() -> void:
 	if cp <= 4: await _knock(end, lost)
 	if end != "wrong": await _quiet(end, lost)
 	print("   FAILED %d" % bad if bad else "   all good")
+	preload("res://tests/story.gd").end("bones")
 	get_tree().quit(1 if bad else 0)
 
 func check(ok: bool, s: String) -> void:

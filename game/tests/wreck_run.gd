@@ -13,6 +13,7 @@ func _ready() -> void:
 	Game.settings.difficulty = 1
 	Game.checkpoint = cp
 	Game.progress.done = {}
+	preload("res://tests/story.gd").begin()
 	L = load("res://scenes/wreck.tscn").instantiate()
 	add_child(L)
 	if cp == 0:
@@ -24,6 +25,7 @@ func _ready() -> void:
 	if cp <= 3: await _bunks()
 	await _reg()
 	print("   FAILED %d" % bad if bad else "   all good")
+	preload("res://tests/story.gd").end("arrival")
 	get_tree().quit(1 if bad else 0)
 
 func check(ok: bool, s: String) -> void:

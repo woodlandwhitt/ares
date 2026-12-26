@@ -839,6 +839,7 @@ func _left() -> void:
 ## A thing you do by keeping hold of it.
 func _holding(t: Thing, secs: float, fn: Callable) -> void:
 	_hold_on = t
+	t.hold = true
 	_hold_t = 0.0
 	_hold_need = secs
 	_hold_fn = fn
@@ -848,12 +849,14 @@ func _hold(dt: float) -> void:
 		return
 	var still: bool = (Controls.held("use") or bot_hold) and player.target == _hold_on and _hold_on.on
 	if not still:
+		_hold_on.hold = false
 		_hold_on = null
 		hud.ring = -1.0
 		return
 	_hold_t += dt
 	hud.ring = clampf(_hold_t / _hold_need, 0.0, 1.0)
 	if _hold_t >= _hold_need:
+		_hold_on.hold = false
 		_hold_on = null
 		hud.ring = -1.0
 		_hold_fn.call()

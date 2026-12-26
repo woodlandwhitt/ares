@@ -1,6 +1,7 @@
 extends Node
 ## Which files a chapter wants, so they can be fetched before it's their turn. args: scene. Prints them, biggest first.
 func _ready() -> void:
+	Game.progress = {"chapter": "opening", "checkpoint": 0, "done": {}, "heard": [], "bones": 0, "back": {}}      # nobody missing
 	var sc := OS.get_cmdline_user_args()[0]
 	Game.testing = false
 	Game.set_meta("safe", true)

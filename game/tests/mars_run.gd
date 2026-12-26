@@ -7,6 +7,7 @@ var bad := 0
 func _ready() -> void:
 	Game.checkpoint = 0
 	Game.progress.done = {}
+	preload("res://tests/story.gd").begin()
 	L = load("res://scenes/mars.tscn").instantiate()
 	add_child(L)
 	pl = L.player
@@ -42,6 +43,7 @@ func _ready() -> void:
 		await go(Vector3(p[0], 0, p[1]), 1.6, 40.0, "the trail to %s" % p[1])
 	await until(func(): return Game.progress.done.get("mars", false), 90.0, "the ridge plays out")
 	print("air left ", snappedf(pl.air, 0.01), "   FAILED %d" % bad if bad else "   all good")
+	preload("res://tests/story.gd").end("wreck")
 	get_tree().quit(1 if bad else 0)
 
 func check(ok: bool, s: String) -> void:

@@ -11,6 +11,7 @@ func _ready() -> void:
 	if a.is_empty() or a[0] in ["launch", "all"]:
 		await _launch()
 	print("   FAILED %d" % bad if bad else "   all good")
+	preload("res://tests/story.gd").end("")
 	get_tree().quit(1 if bad else 0)
 
 func check(ok: bool, s: String) -> void:
@@ -26,11 +27,13 @@ func until(f: Callable, secs: float, s: String) -> void:
 
 func start(n: String, cp := 0) -> void:
 	if L:
+		preload("res://tests/story.gd").end()
 		L.queue_free()
 		await get_tree().process_frame
 	Radio.clear()
 	Game.checkpoint = cp
 	Game.progress.done = {}
+	preload("res://tests/story.gd").begin()
 	L = load("res://scenes/%s.tscn" % n).instantiate()
 	add_child(L)
 

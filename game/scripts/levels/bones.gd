@@ -1407,6 +1407,7 @@ func _finish() -> void:
 	Game.progress.done.words = maxi(5, int(Game.progress.done.get("words", 0)))
 	Game.save()
 	if Game.testing:
+		Game.place("actual", 0)
 		return
 	await wait(2.4)
 	for k in _loops.keys():

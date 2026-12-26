@@ -5,6 +5,10 @@ var caughts := 0
 func _ready() -> void:
 	var a := OS.get_cmdline_user_args()
 	seed(int(a[3]))
+	for k in ["captions", "outlines", "latch", "reduced_flash"]:
+		Game.settings[k] = randf() < 0.5
+	Game.settings.fov = [0.85, 1.0, 1.24].pick_random()
+	Game.settings.raise = [0.0, 0.18].pick_random()
 	Game.settings.difficulty = int(a[4]) if a.size() > 4 else 1
 	Game.progress.done = {"words": 1}
 	if a.size() > 5 and a[5] != "-":

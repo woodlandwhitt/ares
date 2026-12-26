@@ -10,6 +10,7 @@ var at := Vector2(0.075, 0.44)           # fraction of the screen
 var line := 62.0
 var size_ := 34
 var wide := 620.0
+var foot := 26.0                         # kept clear at the bottom
 var _t := 0.0
 
 func _ready() -> void:
@@ -58,7 +59,7 @@ func _draw() -> void:
 	var n := Game.font("text")
 	var x := size.x * at.x
 	var y := size.y * at.y
-	var room := size.y - y - 26.0                    # a long list gets smaller before it leaves the screen
+	var room := size.y - y - foot                    # a long list gets smaller before it leaves the screen
 	var line := minf(self.line, room / maxf(1.0, items.size()))
 	var size_ := int(minf(self.size_, line * 0.66))
 	for i in items.size():

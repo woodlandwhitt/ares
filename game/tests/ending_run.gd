@@ -27,6 +27,7 @@ func _ready() -> void:
 			for t: Array in Game.TAPES.values():
 				Game.progress.heard.append_array(t)
 			Game.progress.heard.erase("tp5")
+		preload("res://tests/story.gd").begin()
 		L = load("res://scenes/aboard.tscn").instantiate()
 		add_child(L)
 		await _aboard(e)
@@ -48,6 +49,7 @@ func _ready() -> void:
 		L.queue_free()
 		await get_tree().process_frame
 	print("   FAILED %d" % bad if bad else "   all good")
+	preload("res://tests/story.gd").end("")
 	get_tree().quit(1 if bad else 0)
 
 func _aboard(e: String) -> void:

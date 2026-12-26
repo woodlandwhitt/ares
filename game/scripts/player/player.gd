@@ -8,6 +8,7 @@ signal rescued(at: Vector3)
 
 const CONE := deg_to_rad(40.0)            # how far you can look around while the story has hold of the camera
 
+var _fov0 := 70.0                         # how wide this one sees, before the setting
 var who: Dictionary
 var cam: Camera3D
 var head: Node3D
@@ -87,12 +88,23 @@ func setup(id: String) -> void:
 	head.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	add_child(head)
 	cam = Camera3D.new()
+	_fov0 = float(who.fov)
+	who = who.duplicate()
+	who.fov = _fov0 * float(Game.settings.fov)
 	cam.fov = who.fov
+	Game.settings_changed.connect(_eyes)
 	cam.near = 0.04
 	cam.far = 6000.0
 	head.add_child(cam)
 	cam.current = true
 	add_to_group("player")
+
+## The field of view's a setting, and it can change while you're standing there.
+func _eyes() -> void:
+	var was := float(who.fov)
+	who.fov = _fov0 * float(Game.settings.fov)
+	if not is_equal_approx(was, who.fov):
+		cam.fov *= who.fov / was
 
 func face(y: float, p := 0.0) -> void:
 	reset_physics_interpolation()
@@ -182,7 +194,7 @@ func _bob(dt: float) -> void:
 	cam.position = Vector3(x, y - _dip, 0) * amount + j
 	if long and neck > 0.2:                        # it's a long way up, and it isn't stiff
 		var t := Time.get_ticks_msec() * 0.001
-		cam.position += Vector3(sin(t * 0.9) * 0.05 + sin(t * 1.7) * 0.02, sin(t * 1.3) * 0.02, 0) * neck * float(Game.settings.bob)
+		cam.position += Vector3(sin(t * 0.9) * 0.05 + sin(t * 1.7) * 0.02, sin(t * 1.3) * 0.02, 0) * neck * float(Game.settings.sway)
 	_lean.z = lerpf(_lean.z, -Controls.move().x * 0.012 * amount if free else 0.0, 1.0 - exp(-dt * 6.0))
 	if pilot == null:
 		roll = lerpf(roll, -Controls.move().x * 0.10 if afloat and free else 0.0, 1.0 - exp(-dt * 1.6))

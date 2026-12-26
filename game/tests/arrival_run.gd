@@ -15,6 +15,7 @@ func _ready() -> void:
 	Voice.started.connect(func(_l, id, _at): said.append(id))
 	Game.checkpoint = cp
 	Game.progress.done = {"told_door": a.size() > 2 and a[2] == "told", "words": 1}
+	preload("res://tests/story.gd").begin()
 	L = load("res://scenes/arrival.tscn").instantiate()
 	add_child(L)
 	if cp == 0: await _morning()
@@ -23,6 +24,7 @@ func _ready() -> void:
 	if cp <= 3: await _pages()
 	await _ask()
 	print("   FAILED %d" % bad if bad else "   all good")
+	preload("res://tests/story.gd").end("climb")
 	get_tree().quit(1 if bad else 0)
 
 func check(ok: bool, s: String) -> void:

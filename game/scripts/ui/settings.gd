@@ -1,16 +1,20 @@
 class_name Settings
 extends Control
-## Settings, four short pages of them. A row's left end turns it down and its right end turns it up; the middle does too.
+## Settings, five short pages of them. A row's left end turns it down and its right end turns it up; the middle does too.
 
 signal closed
 const PAGES := {
-	"Controls": [["sensitivity", "Look sensitivity", [0.4, 0.55, 0.7, 0.85, 1.0, 1.2, 1.45, 1.75, 2.1, 2.5]], ["stick_size", "Stick size", [0.7, 0.85, 1.0, 1.2, 1.4, 1.6]], ["button_size", "Button size", [0.7, 0.85, 1.0, 1.2, 1.4]],
+	"Controls": [["sensitivity", "Look sensitivity", [0.4, 0.55, 0.7, 0.85, 1.0, 1.2, 1.45, 1.75, 2.1, 2.5]], ["stick_size", "Stick size", [0.7, 0.85, 1.0, 1.2, 1.4, 1.6]], ["button_size", "Button size", [0.7, 0.85, 1.0, 1.2, 1.4]], ["raise", "Button height", [0.0, 0.06, 0.12, 0.18]],
 		["left_handed", "Left-handed", [false, true]], ["invert_y", "Invert look", [false, true]], ["gyro", "Tilt to look", [false, true]], ["vibration", "Vibration", [false, true]]],
-	"Picture": [["quality", "Graphics", ["Low", "Medium", "High"]], ["bob", "Head bob", [0.0, 0.5, 1.0]], ["reduced_flash", "Reduce flashing", [false, true]], ["show_fps", "Show frame rate", [false, true]]],
-	"Sound": [["volume", "Volume", [0.0, 0.2, 0.4, 0.6, 0.8, 1.0]], ["music", "Music", [0.0, 0.2, 0.4, 0.6, 0.8, 1.0]], ["subtitles", "Subtitles", [false, true]], ["text_size", "Text size", [1.0, 1.25, 1.5, 2.0]]],
+	"Picture": [["quality", "Graphics", ["Low", "Medium", "High"]], ["fov", "Field of view", [0.85, 0.92, 1.0, 1.08, 1.16, 1.24]], ["show_fps", "Show frame rate", [false, true]]],
+	"Comfort": [["bob", "Head bob", [0.0, 0.5, 1.0]], ["sway", "Kepler's sway", [0.0, 0.5, 1.0]], ["reduced_flash", "Reduce flashing", [false, true]], ["outlines", "Clear outlines", [false, true]], ["latch", "Tap instead of hold", [false, true]]],
+	"Sound": [["volume", "Volume", [0.0, 0.2, 0.4, 0.6, 0.8, 1.0]], ["music", "Music", [0.0, 0.2, 0.4, 0.6, 0.8, 1.0]], ["subtitles", "Subtitles", [false, true]], ["captions", "Sound captions", [false, true]], ["text_size", "Text size", [1.0, 1.25, 1.5, 2.0]]],
 	"Difficulty": [["difficulty", "Difficulty", ["Story", "Crew", "Page 40"]], ["help", "Help when I'm stuck", [false, true]]]}
 const NOTES := {"difficulty": ["Slow suits, and no running out of air. All of the story.", "The way it's meant to be: hard, and fair.", "In the event of mission failure."],
 	"quality": ["Smoothest, and easiest on the battery.", "A good balance for most phones.", "Everything on. For strong phones."],
+	"outlines": ["Things you can use are found by looking.", "A bright box goes round anything you can use, and says what it is."],
+	"latch": ["Hold a button down to keep going.", "Tap once to start, and again to stop."],
+	"captions": ["", "Knocks, footsteps and doors are written down, with which way they came from."],
 	"help": ["Off. You're on your own out there.", "On. If something keeps going wrong, somebody will say what might help."]}
 var speed := false                         # the title offers the speed test; the pause can't, or you'd lose your place
 var page := 0
@@ -89,7 +93,7 @@ func _gui_input(e: InputEvent) -> void:
 
 func _value(r: Array) -> String:
 	var v: Variant = Game.settings[r[0]]
-	return r[2][_index(r)] if r[2][0] is String else (("On" if v else "Off") if v is bool else "%d%%" % int(round(float(v) * 100)))
+	return r[2][_index(r)] if r[2][0] is String else ("Low" if float(v) < 0.01 else "+%d%%" % int(round(float(v) * 100))) if r[0] == "raise" else (("On" if v else "Off") if v is bool else "%d%%" % int(round(float(v) * 100)))
 
 func _draw() -> void:
 	var in_ := Fit.safe(self)

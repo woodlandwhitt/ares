@@ -513,7 +513,7 @@ func _process(dt: float) -> void:
 	if over:
 		return
 	var p := player.global_position
-	fire.light_energy = (1.15 + sin(Time.get_ticks_msec() * 0.021) * 0.5 + randf() * 0.4) if stage == 0 else 0.0
+	fire.light_energy = (1.3 + (0.0 if bool(Game.settings.reduced_flash) else sin(Time.get_ticks_msec() * 0.013) * 0.32 + sin(Time.get_ticks_msec() * 0.031) * 0.06)) if stage == 0 else 0.0
 	smoke.emitting = stage == 0
 	hud.touch.buttons.thumb[3] = stage >= 1 and hud.playing
 	if hud.playing and Controls.tapped("thumb"):

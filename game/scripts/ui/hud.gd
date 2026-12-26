@@ -54,6 +54,9 @@ var point_t := 0.0
 var dread := 0.0                          # something's coming: 0 no, 1 it's here
 var _low := 9999.0                        # the top of whatever's being said
 var _side := 0.0                          # the bottom of the left-hand column
+var caps: Array = []                       # sounds, written down: {text, n, left, at}
+var _things: Array = []                   # what could be used from about here: [Thing, how near]
+var _look_t := 0.0
 var _tags: Array[Rect2] = []              # labels already up, so the next one goes beside them
 
 func _ready() -> void:
@@ -85,6 +88,7 @@ func _ready() -> void:
 	Voice.started.connect(_sub)
 	Voice.skipped.connect(func(id: String): for q in subs: if q.id == id: q.left = minf(q.left, 0.12))
 	Voice.shushed.connect(func(id: String): for q in subs: if q.id == id: q.left = minf(q.left, 0.45))
+	Sfx.heard.connect(_cap)
 	Voice.silenced.connect(func(): for q in subs: q.left = minf(q.left, 0.2))
 
 func _sub(l: Dictionary, id: String, at: Variant) -> void:
@@ -93,6 +97,19 @@ func _sub(l: Dictionary, id: String, at: Variant) -> void:
 	subs.append({"name": l.name, "color": Game.WHO.get(l.who, Game.CREAM), "text": l.text, "left": Voice.length(id) + 0.7, "at": at, "click": l.click, "suit": l.ch == "suit", "id": id, "again": Voice.again.get(id, false)})
 	if subs.size() > 3:
 		subs.pop_front()
+
+func _cap(what: String, where: Variant) -> void:
+	if where is Vector3 and player and is_instance_valid(player) and player.global_position.distance_to(where) > 26.0:
+		return
+	for c in caps:
+		if c.text == what:                         # still going, or once more
+			c.n += 1
+			c.left = 2.4
+			c.at = where
+			return
+	caps.append({"text": what, "n": 1, "left": 2.4, "at": where})
+	if caps.size() > 2:
+		caps.pop_front()
 
 func title(top: String, big: String, secs := 3.6) -> void:
 	if Game.passage.waiting:                   # it's already up
@@ -158,6 +175,14 @@ func _process(dt: float) -> void:
 		s.left -= dt
 		if s.left <= 0.0:
 			subs.erase(s)
+	for c in caps.duplicate():
+		c.left -= dt
+		if c.left <= 0.0:
+			caps.erase(c)
+	_look_t -= dt
+	if _look_t <= 0.0:
+		_look_t = 0.2
+		_around()
 	if card:
 		card.t += dt
 	if not choices.is_empty():
@@ -288,6 +313,8 @@ func _paint() -> void:
 		draw_.draw_line(p, p + Vector2(0, claims.size() * row + 8), g, 2.0)
 		draw_.draw_colored_polygon(PackedVector2Array([p, p + Vector2(11, 5), p + Vector2(0, 10)]), g)
 		_side = y + claims.size() * row - 8.0
+	if not _things.is_empty() and playing and choices.is_empty() and not reading():
+		_outline(bold)
 	# the middle of the view
 	if playing and choices.is_empty() and not (reading() and holding.covers(s * 0.5)):
 		var c := s * 0.5
@@ -333,6 +360,8 @@ func _paint() -> void:
 				break                                    # the newest matters most, and the middle of the view's for looking through
 			y = _line(subs[i], y, ts, s, bold, text, mono)
 		_low = y if not subs.is_empty() else s.y * 0.92
+	if not caps.is_empty():
+		_captions(s, text)
 	if point_t > 0.0 and playing and not reading():
 		_point(s, mono)
 	if note_t > 0.0 and note != "":
@@ -385,6 +414,77 @@ func _line(l: Dictionary, y: float, ts: float, s: Vector2, bold: Font, text: Fon
 		_skip_id = l.id
 		_skip_at = Rect2(zx, top - ns, Fit.wide(mono, sk, zs), ns * 1.3).merge(Rect2(s.x * 0.5 - 120, top, 240, h))
 	return top - ns * 1.7
+
+## Sounds, in square brackets, above whatever's being said, each with an arrow to where it came from.
+func _captions(s: Vector2, f: Font) -> void:
+	var ts := float(Game.settings.text_size)
+	var fs := int(18 * ts)
+	var y := maxf((_low if not subs.is_empty() else s.y * 0.86) - 6.0 * ts, s.y * 0.44)
+	for i in range(caps.size() - 1, -1, -1):
+		var c: Dictionary = caps[i]
+		var a := clampf(c.left / 0.4, 0.0, 1.0)
+		var w: String = c.text
+		if w == "knock":
+			w = ", ".join(PackedStringArray(range(mini(c.n, 5)).map(func(_n): return "knock")))
+		w = "[ %s ]" % w
+		var n := Fit.size(f, w, fs, s.x * 0.5)
+		var hw := Fit.wide(f, w, n) * 0.5
+		draw_.draw_rect(Rect2(s.x * 0.5 - hw - 34.0 * ts, y - n * 1.05, hw * 2.0 + 46.0 * ts, n * 1.42), Color(Game.INK, 0.62 * a))
+		_text(f, Vector2(s.x * 0.5, y), w, n, Color(0.98, 0.90, 0.66, a), true, 4)
+		if c.at is Vector3 and player and is_instance_valid(player):
+			var d := player.to_local(c.at)
+			var ang := atan2(d.x, -d.z)
+			var u := Vector2(sin(ang), -cos(ang))
+			var p := Vector2(s.x * 0.5 - hw - 18.0 * ts, y - n * 0.35)
+			draw_.draw_colored_polygon(PackedVector2Array([p + u * 9.0 * ts, p + u.rotated(2.5) * 7.0 * ts, p + u.rotated(-2.5) * 7.0 * ts]), Color(0.98, 0.90, 0.66, a))
+		y -= n * 1.6
+	_low = minf(_low, y)
+
+## With "Clear outlines" on: everything here that a tap would do something to, as long as you could see it.
+func _around() -> void:
+	_things.clear()
+	if not bool(Game.settings.outlines) or player == null or not is_instance_valid(player) or not player.is_inside_tree() or not player.free or not playing:
+		return
+	var e := player.cam.global_position
+	var sp := player.get_world_3d().direct_space_state
+	for t: Thing in get_tree().get_nodes_in_group("things"):
+		if not t.on or not t.is_visible_in_tree():
+			continue
+		var l := t.global_position.distance_to(e)
+		if l > t.reach + 6.0:
+			continue
+		var q := PhysicsRayQueryParameters3D.create(e, t.global_position, 1)
+		q.exclude = [player.get_rid()]
+		var hit := sp.intersect_ray(q)
+		if hit and (hit.position as Vector3).distance_to(t.global_position) > 0.75:
+			continue
+		_things.append([t, l])
+	_things.sort_custom(func(a, b): return a[1] < b[1])
+	_things.resize(mini(_things.size(), 6))
+
+## Black, then white, then the four corners of a box: it shows up on anything, whatever colors you see.
+func _outline(bold: Font) -> void:
+	var cam := player.cam
+	for q: Array in _things:
+		if not is_instance_valid(q[0]) or not (q[0] as Thing).on or cam.is_position_behind(q[0].global_position):
+			continue
+		var t: Thing = q[0]
+		var l := t.global_position.distance_to(cam.global_position)
+		var c := cam.unproject_position(t.global_position)
+		var r := clampf((cam.unproject_position(t.global_position + cam.global_basis.x * 0.24) - c).length(), 16.0, 74.0)
+		if not _safe.grow(-r - 4.0).has_point(c):
+			continue
+		var now := t == player.target
+		var m := 0.42 if not now else 0.62
+		for pass_: Array in [[Color(0, 0, 0, 0.85), 8.0 if now else 6.0], [Color("ffe14a") if now else Color.WHITE, 4.0 if now else 2.5]]:
+			for k in [Vector2(-1, -1), Vector2(1, -1), Vector2(1, 1), Vector2(-1, 1)]:
+				var p: Vector2 = c + k * r
+				draw_.draw_polyline(PackedVector2Array([p - Vector2(k.x * r * m, 0), p, p - Vector2(0, k.y * r * m)]), pass_[0], pass_[1], true)
+		if not now and l < t.reach + 2.5:
+			var fs := int(15 * clampf(float(Game.settings.text_size), 1.0, 1.4))
+			var tp := _tag(c + Vector2(0, -r - fs * 0.8), Vector2(Fit.wide(bold, t.label, fs) * 0.5 + 4.0, fs * 0.6))
+			if tp != Vector2.INF:
+				_text(bold, tp + Vector2(0, fs * 0.35), t.label, fs, Color(1, 1, 1, 0.95), true, 6)
 
 ## A way to go, for a few seconds: a small arrow on the thing, or at the edge of the glass if it's behind you.
 func _point(s: Vector2, mono: Font) -> void:

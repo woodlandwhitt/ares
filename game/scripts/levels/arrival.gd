@@ -228,6 +228,7 @@ func _build() -> void:
 		rig.add_child(v)
 		v.position = Vector3([-0.4, 0.0, 0.4][i], 1.02, 0.18)
 		var t := Thing.put(self, rig.to_global(v.position), "Hold: %s valve" % names[i], _valve_tap.bind(i), 1.9)
+		t.hold = true
 		things.valves.append(t)
 	var body := StaticBody3D.new()
 	var shape := CollisionShape3D.new()

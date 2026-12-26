@@ -116,3 +116,9 @@ One line for each judgment call, newest last.
 - **The fanfare gets its last note** over the names, whichever ending it was.
 - **Background sounds don't fade when you walk away from where a chapter started.** They did, and nobody meant them to.
 - **Real and false Mission Control have the same name in the subtitles.** You have to listen for the click, like everybody else.
+- **"Previously, on ARES" only uses lines the player has heard.** Nothing new was written or recorded for it. Whoever's missing is always in it.
+- **A day away is counted from the last time you were in a chapter,** not the last time you looked at the title.
+- **Sound captions say what a sound is, not what it means.** "Something starts listening" is as far as they go. The click has always been in the subtitles.
+- **Tap instead of hold lets go by itself** when the button goes away or turns into something else, so nobody's left talking by accident.
+- **Outlines are black, then white, then four corners,** so they don't depend on telling colors apart. Yellow only means it's the one in front of you, and that one's thicker too.
+- **The blue star and the red end of the dial have a second description** that isn't a color.

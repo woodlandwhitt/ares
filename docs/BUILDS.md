@@ -107,3 +107,19 @@ This installs over builds 2 to 9.
 
 This installs over builds 2 to 10.
 
+
+## Build 12
+
+**Previously, on ARES.** Come back after more than a day away and Continue opens with about twenty seconds of what you did: pictures from the game, and lines you've already heard, chosen by who you saved and what you told people. A tap skips it. It's also on the title, as "The story so far".
+
+**A Comfort page in Settings.** Head bob, Kepler's sway on its own, less flashing, clear outlines around anything you can use, and tap instead of hold for every button you'd have to keep down.
+
+**Also in Settings:** field of view, button height, and sound captions, which write down knocks, footsteps and doors with an arrow to where they came from. If the game's volume is at zero, they come on by themselves.
+
+**The lamps at the end of Chapter 5 are lamps now.** They were glows hanging in the air. Everybody's holding a lantern.
+
+**Two lights that flickered too fast don't any more:** the welding in Chapter 3 and the fire in Chapter 2.
+
+**The whole game has been played in one go by robots,** one save carried from the press conference to the names: every combination of who's lost, all four endings, and all twenty recordings.
+
+This installs over build 11.

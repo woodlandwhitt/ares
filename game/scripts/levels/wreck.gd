@@ -888,7 +888,7 @@ func _open_last() -> void:
 		while t < 1.0:
 			t += get_process_delta_time() / 1.5
 			_sparks.global_position = (path[i] as Vector3).lerp(path[i + 1], minf(t, 1.0))
-			glare.light_energy = randf_range(1.0, 2.6) if not bool(Game.settings.reduced_flash) else 1.2
+			glare.light_energy = 1.9 + 0.35 * sin((i + t) * 1.5 * 11.0) if not bool(Game.settings.reduced_flash) else 1.4      # it's the sparks that dance. A light that did would be more than three flashes a second
 			await get_tree().process_frame
 	_sparks.emitting = false
 	glare.light_energy = 0.0

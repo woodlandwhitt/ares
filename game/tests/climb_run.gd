@@ -15,6 +15,7 @@ func _ready() -> void:
 	Voice.started.connect(func(_l, id, _at): said.append(id))
 	Game.checkpoint = cp
 	Game.progress.done = {"words": 2}
+	preload("res://tests/story.gd").begin()
 	L = load("res://scenes/climb.tscn").instantiate()
 	add_child(L)
 	if cp == 0: await _fins()
@@ -25,6 +26,7 @@ func _ready() -> void:
 	if cp <= 5: await _home()
 	await _last(lost)
 	print("   FAILED %d" % bad if bad else "   all good")
+	preload("res://tests/story.gd").end("hush")
 	get_tree().quit(1 if bad else 0)
 
 func check(ok: bool, s: String) -> void:

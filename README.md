@@ -28,6 +28,9 @@ A cinematic first-person sci-fi adventure for Android, from Ian Whittington's an
     godot --headless --fixed-fps 60 --path game res://tests/actual_run.tscn       # a robot plays chapter 8, up to the ship's door
     godot --headless --fixed-fps 60 --path game res://tests/ending_run.tscn       # a robot plays all four endings
     godot --headless --fixed-fps 60 --path game res://tests/leak_run.tscn         # tries to fall out of every chapter
+    godot --headless --fixed-fps 60 --path game res://tests/recap_run.tscn        # the recap for every kind of player, and the comfort settings
+    godot --headless --fixed-fps 60 --path game res://tests/tapes_run.tscn        # finds and plays all twenty recordings
+    tools/story.sh                                                                # the whole game, one save, every loss and every ending
     tools/check.sh                                                               # every script loads
     tools/shot.sh out.jpg tests/stage.tscn crew                                  # a photograph from the phone's renderer
 

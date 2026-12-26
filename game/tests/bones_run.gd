@@ -92,6 +92,7 @@ func _ready() -> void:
 	var how: String = A[1] if A.size() > 1 else "tell"
 	Game.checkpoint = cp
 	Game.progress.done = {"words": 4}
+	preload("res://tests/story.gd").begin()
 	if A.size() > 2:
 		for k in A[2].split(","):
 			Game.progress.done[k] = true
@@ -115,6 +116,7 @@ func _ready() -> void:
 		await _hatch()
 	await _gary(not "quiet" in A)
 	print("   FAILED %d" % bad if bad else "   all good")
+	preload("res://tests/story.gd").end("actual")
 	get_tree().quit(1 if bad else 0)
 
 func _fly() -> void:
@@ -201,7 +203,10 @@ func _call(how: String) -> void:
 	await until(func(): return not L.radio_choices().is_empty(), 5.0, "you can answer")
 	var ring: Vector3 = L.tube.ring
 	# somewhere with a way out: the far wall, past the ring
-	await go(L.tube.at(49.0, -0.5), 0.8, 40.0, true)
+	for i in 6:                                          # swept along with them? Let them go by, and walk back
+		if await go(L.tube.at(49.0, -0.5), 0.8, 40.0, true) or L.over:
+			break
+		await tick(4.0)
 	var gap := func() -> float: return L.hosts.map(func(h): return h.global_position.distance_to(L.player.global_position)).min()
 	await lurk(func(): return gap.call() > 20.0, 130.0, "they've all gone to the ladder")
 	for h: Host in L.hosts:

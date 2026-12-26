@@ -24,6 +24,7 @@ func _ready() -> void:
 	var how: String = A[1] if A.size() > 1 else "quiet"
 	Game.checkpoint = cp
 	Game.progress.done = {"words": 5}
+	preload("res://tests/story.gd").begin()
 	if A.size() > 2:
 		for k in A[2].split(","):
 			Game.progress.done[k] = true
@@ -53,6 +54,7 @@ func _ready() -> void:
 		await _tunnel(how)
 	await _door()
 	print("   FAILED %d" % bad if bad else "   all good")
+	preload("res://tests/story.gd").end("aboard")
 	get_tree().quit(1 if bad else 0)
 
 ## Round and round the hall, a line at a time.

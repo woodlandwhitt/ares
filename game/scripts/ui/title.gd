@@ -10,6 +10,8 @@ var face: Control
 var crew: Array[CrewBody] = []
 var _t := 0.0
 var _leaving := false
+var _music: Node
+var recap: Recap                          # previously, on ARES
 var _intro := 0.0
 
 func _ready() -> void:
@@ -41,7 +43,8 @@ func _ready() -> void:
 	face.draw.connect(_letters)
 	ui.add_child(face)
 	menu = Menu.new()
-	menu.at = Vector2(0.07, 0.48)
+	menu.at = Vector2(0.07, 0.46)
+	menu.foot = 62.0                                # who made it goes there
 	ui.add_child(menu)
 	menu.chosen.connect(_chosen)
 	_items()
@@ -52,7 +55,7 @@ func _ready() -> void:
 	set_.closed.connect(func():
 		set_.visible = false
 		menu.visible = true)
-	Sfx.loop("music_title", self, -8.0, "Music")
+	_music = Sfx.loop("music_title", self, -8.0, "Music")
 	Sfx.loop("wind", self, -26.0, "World")
 	Game.fade(1.0, 0.0)
 	Game.fade(0.0, 1.6)
@@ -74,11 +77,13 @@ func _items() -> void:
 	if not ends.is_empty() and p.chapter == "aboard":
 		_add("Choose again", "Three switches, and a door", func(): _go("aboard", 1))
 	elif p.chapter in CHAPTERS and (int(p.checkpoint) > 0 or p.chapter != "opening"):
-		_add("Continue", CHAPTERS[p.chapter], func(): _go(p.chapter, int(p.checkpoint)))
+		_add("Continue", CHAPTERS[p.chapter], func(): _go(p.chapter, int(p.checkpoint), Game.away()))
 	var back: Dictionary = p.get("back", {})
 	if back.get("chapter", "") in CHAPTERS:
 		_add("Go on replaying", CHAPTERS[back.chapter], func(): _go(back.chapter, int(back.checkpoint)))
 	_add("Play the pilot", "From the press conference", func(): _go("opening"))
+	if Recap.any(p):
+		_add("The story so far", "Previously, on ARES", _previously)
 	_add("Chapters", "", _chapters)
 	if not ends.is_empty():
 		_add("Endings", "%d of 4" % ends.size(), _endings)
@@ -147,7 +152,34 @@ func _add(a: String, b: String, f: Callable) -> void:
 	menu.items.append([a, b])
 	_do.append(f)
 
-func _go(scene: String, cp := 0) -> void:
+## Twenty seconds of what you did, and then back to the menu, or on with it.
+func _previously(then := Callable()) -> void:
+	_leaving = true
+	menu.visible = false
+	await Game.fade(1.0, 0.5)
+	if _music and is_instance_valid(_music):
+		_music.volume_db = -80.0
+	recap = Recap.new()
+	add_child(recap)
+	Game.fade(0.0, 0.4)
+	await recap.over
+	if then.is_valid():
+		then.call()
+		return
+	await Game.fade(1.0, 0.4)
+	recap.queue_free()
+	recap = null
+	if _music and is_instance_valid(_music):
+		_music.volume_db = -8.0
+	menu.visible = true
+	_leaving = false
+	Game.fade(0.0, 0.6)
+
+func _go(scene: String, cp := 0, remind := false) -> void:
+	if remind and Recap.any(Game.progress):
+		Game.passage.prepare(scene)
+		_previously(func(): Game.go("res://scenes/%s.tscn" % scene, cp, 0.5))
+		return
 	_leaving = true
 	Game.go("res://scenes/%s.tscn" % scene, cp, 1.0)
 
@@ -157,7 +189,9 @@ func _chosen(i: int) -> void:
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
-		if set_ and set_.visible:
+		if recap and is_instance_valid(recap):
+			recap.finish()
+		elif set_ and set_.visible:
 			set_.visible = false
 			menu.visible = true
 		elif _listing:
@@ -171,7 +205,7 @@ func _process(dt: float) -> void:
 	var b := look.on_ground(-13.0, -146.0) + Vector3(0.4 + sin(_t * 0.05) * 0.35, 1.25 + sin(_t * 0.037) * 0.08, 1.4)
 	cam.position = b
 	cam.look_at(look.on_ground(-13.0, -146.0) + Vector3(0.55, 1.42, -6.0))
-	face.visible = not set_.visible
+	face.visible = not set_.visible and recap == null
 	face.queue_redraw()
 
 func _letters() -> void:
@@ -191,13 +225,14 @@ func _letters() -> void:
 	var said := Game.log_line("ended" if not (Game.progress.get("ends", []) as Array).is_empty() and Game.progress.done.has("ending") else String(Game.progress.chapter))
 	if said != "":
 		var tx := Game.font("text")
-		var ls := Fit.lines(tx, said, 20, s.x * 0.32)
+		var fs2 := int(20 * clampf(float(Game.settings.text_size), 1.0, 1.4))
+		var ls := Fit.lines(tx, said, fs2, s.x * 0.32)
 		var y := s.y * 0.135          # up in the sky, where there's nobody standing
 		var b := a * smoothstep(0.6, 1.0, _intro)
-		face.draw_string_outline(Game.font("mono"), Vector2(s.x * 0.645, y - 26.0), "FROM ZEBRA'S BINDER", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, 6, Color(0, 0, 0, 0.55 * b))
-		face.draw_string(Game.font("mono"), Vector2(s.x * 0.645, y - 26.0), "FROM ZEBRA'S BINDER", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color(Game.ORANGE, 0.95 * b))
+		face.draw_string_outline(Game.font("mono"), Vector2(s.x * 0.645, y - 6.0 - fs2), "FROM ZEBRA'S BINDER", HORIZONTAL_ALIGNMENT_LEFT, -1, 15, 4, Color(0, 0, 0, 0.6 * b))
+		face.draw_string(Game.font("mono"), Vector2(s.x * 0.645, y - 6.0 - fs2), "FROM ZEBRA'S BINDER", HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Color(Color("ffb27a"), b))
 		for i in ls.size():
-			face.draw_string_outline(tx, Vector2(s.x * 0.645, y + i * 27.0), ls[i], HORIZONTAL_ALIGNMENT_LEFT, -1, 20, 5, Color(0, 0, 0, 0.5 * b))
-			face.draw_string(tx, Vector2(s.x * 0.645, y + i * 27.0), ls[i], HORIZONTAL_ALIGNMENT_LEFT, -1, 20, Color(Game.CREAM, 0.95 * b))
+			face.draw_string_outline(tx, Vector2(s.x * 0.645, y + i * fs2 * 1.35), ls[i], HORIZONTAL_ALIGNMENT_LEFT, -1, fs2, 5, Color(0, 0, 0, 0.5 * b))
+			face.draw_string(tx, Vector2(s.x * 0.645, y + i * fs2 * 1.35), ls[i], HORIZONTAL_ALIGNMENT_LEFT, -1, fs2, Color(Game.CREAM, 0.95 * b))
 	face.draw_string(Game.font("text"), Vector2(s.x * 0.070, s.y * 0.95), "Created by Ian Whittington     WhitCo Productions", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(Game.CREAM, 0.55 * a))
 	face.draw_string(Game.font("mono"), Vector2(s.x * 0.90, s.y * 0.95), "build %d" % int(Game.read_json("res://data/build.json").build), HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Color(Game.CREAM, 0.4 * a))

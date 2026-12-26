@@ -545,7 +545,7 @@ func _point(i: int) -> void:
 		await say("j56")
 		_wrong += 1
 		if _wrong >= [1, 2, 99][int(Game.settings.difficulty)]:
-			hud.tell("Low, over camp. Count the stars there, then count them on the chart." if _wrong < 4 else "It's the blue one.", 5.0)
+			hud.tell("Low, over camp. Count the stars there, then count them on the chart." if _wrong < 4 else "It's the blue one: the lowest of them, right over the orange light.", 5.0)
 		_busy = false
 		return
 	_locked()
@@ -910,6 +910,8 @@ func _home() -> void:
 	hud.touch.buttons.radio[3] = false
 	Game.progress.done.lost_kepler = false
 	lights[1].visible = false
+	lights[0].visible = false                      # near enough now to see whose hand it's in
+	Lantern.carry(crew.ares, 3.0, 3.6)
 	_storm_to = 0.82
 	player.neck_want = 0.0
 	player.watch(crew.ares.position + Vector3.UP * 1.7, 0.8)
@@ -919,7 +921,7 @@ func _home() -> void:
 		var at := _g([-10.4, -9.0, -16.6, -18.2, -7.4][i], [224.4, 222.6, 224.0, 222.8, 225.6][i])
 		var b := _stand(k, at, look_back(), "Idle_Lantern")
 		b.gaze = player.cam
-		_glow(at + Vector3(0.3, 1.2 if k != "nibs" else 0.8, 0.3), Color(1.0, 0.60, 0.26), 2.6)
+		Lantern.carry(b, 2.0, 0.0, 1.25 if k != "nibs" else 0.9)
 		i += 1
 	var warm := OmniLight3D.new()
 	warm.light_color = Color(1.0, 0.64, 0.34)

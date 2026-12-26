@@ -15,7 +15,8 @@ const WHO := {"ares": Color("ffb45e"), "zebra": Color("f2efe6"), "nibs": Color("
 	"ares_copy": Color("ffb45e"), "kepler_copy": Color("ffd98a"), "nibs_copy": Color("e8c990"), "okafor": Color("d8d2c4"), "okafor_copy": Color("d8d2c4"), "crewman": Color("d8d2c4"), "marsh": Color("e3c8a8"), "pruitt": Color("c4cdd2"), "delacroix": Color("d6d8b4"), "reg_copy": Color("e59a8c"), "gary_copy": Color("b7c98f"), "buttons_copy": Color("a9c7d6"), "spokes": Color("ff9a5c"), "spokes_copy": Color("ff9a5c"), "reporter": Color("d8d2c4"), "control": Color("9fd0ff")}
 
 var settings := {"sensitivity": 1.0, "invert_y": false, "subtitles": true, "text_size": 1.0, "bob": 1.0, "vibration": true, "left_handed": false,
-	"button_size": 1.0, "stick_size": 1.0, "help": true, "difficulty": 1, "quality": 1, "volume": 1.0, "music": 0.8, "reduced_flash": false, "gyro": false, "show_fps": false}
+	"button_size": 1.0, "stick_size": 1.0, "help": true, "difficulty": 1, "quality": 1, "volume": 1.0, "music": 0.8, "reduced_flash": false, "gyro": false, "show_fps": false,
+	"fov": 1.0, "sway": 1.0, "outlines": false, "captions": false, "latch": false, "raise": 0.0}
 var progress := {"chapter": "", "checkpoint": 0, "done": {}, "heard": [], "bones": 0, "back": {}}
 var crew := {}
 var last_said := ""                      # the last thing the player said aloud: what you hear when you're caught
@@ -74,6 +75,8 @@ func _load() -> void:
 			if j.parse(FileAccess.get_file_as_string(p)) == OK and j.data is Dictionary and (j.data as Dictionary).has("chapter"):
 				for k in j.data:
 					progress[k] = j.data[k]
+				if not progress.has("at"):                 # from before it was written down
+					progress.at = int(FileAccess.get_modified_time(p))
 				return
 
 const SAVE := "user://save.json"
@@ -84,6 +87,8 @@ var measuring := false                    # the speed test: nothing it does coun
 func save() -> void:
 	if testing or measuring:
 		return
+	if get_tree() and get_tree().current_scene and get_tree().current_scene.has_method("pause_now"):       # standing at the title isn't playing
+		progress.at = int(Time.get_unix_time_from_system())
 	var f := FileAccess.open(SAVE + ".new", FileAccess.WRITE)
 	if f == null:
 		return
@@ -210,6 +215,10 @@ func log_line(to: String) -> String:
 				return "Gary's across. Reg isn't back. I've left his page open."
 			return "Gary's across. He says one of them wanted a good night, so he said it." if bool(d.get("said_night", false)) else "Gary's across. He says one of them kept asking for something. He didn't like to interrupt."
 	return ""
+
+## More than a day since you were last here?
+func away() -> bool:
+	return progress.has("at") and Time.get_unix_time_from_system() - float(progress.at) > 86400.0
 
 var fails := {}                           # "chapter:checkpoint" -> how many times it's gone wrong there since the game was opened
 

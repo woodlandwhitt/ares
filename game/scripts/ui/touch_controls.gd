@@ -117,9 +117,26 @@ func _center(a: String) -> Vector2:
 	var p: Vector2 = buttons[a][1]
 	if bool(Game.settings.left_handed) and p.y > 0.2:
 		p.x = 1.0 - p.x
+	if p.y > 0.2:
+		p.y = maxf(minf(p.y, 0.27), p.y - float(Game.settings.raise))
 	var r := float(buttons[a][2]) * float(Game.settings.button_size) + 8.0
 	var in_ := Fit.safe(self).grow(4.0)
 	return Vector2(clampf(size.x * p.x, in_.position.x + r, in_.end.x - r), clampf(size.y * p.y, in_.position.y + r, in_.end.y - r))
+
+## With "Tap instead of hold", a button you'd have to keep down stays down by itself until it's tapped again.
+var _latched := ""
+var _latch_word := ""
+var _was_on := false
+
+func _latches(a: String) -> bool:
+	if not bool(Game.settings.latch) or not a in ["use", "ability"] or (a == "ability" and neck):
+		return false
+	return String(buttons[a][0]) in HOLDS or String(buttons[a][0]).begins_with("HOLD") or (a == "use" and hud.player != null and hud.player.target != null and hud.player.target.hold)
+
+func _unlatch() -> void:
+	var a := _latched
+	_latched = ""
+	Controls.release(a)
 
 func _hit(p: Vector2) -> String:
 	var best := ""
@@ -156,7 +173,11 @@ func _input(e: InputEvent) -> void:
 				Controls.buzz(10, 0.25)
 			elif a != "":
 				_fingers[e.index] = a
-				Controls.press(a)
+				_was_on = _latched == a
+				if _was_on:
+					_unlatch()
+				else:
+					Controls.press(a)
 				_learned(String(buttons[a][0]))
 				Controls.buzz(10, 0.25)
 			elif left and stick and _stick < 0:
@@ -177,7 +198,12 @@ func _input(e: InputEvent) -> void:
 					Controls.release("ability")
 				_fingers.erase(e.index)
 			if _fingers.has(e.index):
-				Controls.release(_fingers[e.index])
+				var up: String = _fingers[e.index]
+				if not _was_on and _latches(up):
+					_latched = up
+					_latch_word = String(buttons[up][0])
+				else:
+					Controls.release(up)
 				_fingers.erase(e.index)
 			if e.index == _stick:
 				_stick = -1
@@ -224,7 +250,11 @@ func _process(dt: float) -> void:
 		_look = -1
 		_fingers.clear()
 		_down.clear()
+		_latched = ""
 		Controls.release_all()
+	# a button that's gone, or means something else now, isn't being held any more
+	if _latched != "" and (not visible or not buttons[_latched][3] or String(buttons[_latched][0]) != _latch_word or not _latches(_latched)):
+		_unlatch()
 	# two fingers held still: "where was I going?"
 	_pair = _pair + dt if _down.size() >= 2 and _stick < 0 and _fingers.is_empty() else 0.0
 	if _pair > 0.7:
@@ -245,7 +275,7 @@ func _buttons() -> void:
 			continue
 		var c := _center(a)
 		var r := float(b[2]) * float(Game.settings.button_size)
-		var lit: bool = a in _fingers.values() or (a == "ability" and "neck" in _fingers.values())
+		var lit: bool = a == _latched or a in _fingers.values() or (a == "ability" and "neck" in _fingers.values())
 		if a == "ability" and neck and hud.player:
 			_slider(c, r, lit)
 			continue

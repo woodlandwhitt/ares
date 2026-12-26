@@ -4,12 +4,15 @@ func _ready() -> void:
 	var a := OS.get_cmdline_user_args()
 	Game.settings.quality = int(OS.get_environment("Q")) if OS.has_environment("Q") else 1
 	Game.testing = false
+	if OS.has_environment("SET"):
+		for q in JSON.parse_string(OS.get_environment("SET")).keys(): Game.settings[q] = JSON.parse_string(OS.get_environment("SET"))[q]
 	Game.set_meta("safe", true)
 	Controls.touch_active = false
 	Game.checkpoint = int(a[2])
 	Game.progress.done = JSON.parse_string(OS.get_environment("DONE")) if OS.has_environment("DONE") else {"words": 1}
 	var l = load("res://scenes/%s.tscn" % a[1]).instantiate()
 	add_child(l)
+	get_viewport().scaling_3d_scale = 0.2         # nobody's looking yet
 	for i in int(a[3]):
 		await get_tree().process_frame
 		for w: String in a.slice(4):
@@ -18,6 +21,7 @@ func _ready() -> void:
 				e.parse(w.split(":", true, 1)[1], ["l", "C", "S"])
 				e.execute([l, Controls, self])
 				if e.has_execute_failed(): print("bad: ", w, " ", e.get_error_text())
+	get_viewport().scaling_3d_scale = 1.0
 	var n := 0
 	if not OS.has_environment("HUD"):
 		for c in l.find_children("*", "CanvasLayer", true, false): c.visible = false
@@ -47,6 +51,16 @@ func _ready() -> void:
 				n += 1
 				if q[1] == "all" and n > 11: break
 				if q[1] != "all": break
+		elif q[0] == "near":                       # near:who:angle:how far:how high:fov[:look height]
+			for b: CrewBody in get_tree().get_nodes_in_group("crew"):
+				if b.who != q[1] or not b.is_visible_in_tree(): continue
+				var y := b.global_rotation.y + float(q[2])
+				cam.global_position = b.global_position + Vector3(-sin(y), 0, -cos(y)) * float(q[3]) + Vector3.UP * float(q[4])
+				cam.look_at(b.global_position + Vector3.UP * (float(q[6]) if q.size() > 6 else 1.0))
+				cam.fov = float(q[5])
+				await _snap(cam, a[0], n)
+				n += 1
+				break
 		elif q[0] == "as":                         # just as it is
 			await RenderingServer.frame_post_draw
 			get_viewport().get_texture().get_image().save_jpg("%s_%02d.jpg" % [a[0], n], 0.9)

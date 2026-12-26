@@ -65,7 +65,9 @@ func _bump(_other: Node) -> void:
 		return
 	_quiet = 0.16
 	var s: Array = SOUND.get(kind, ["clunk", 1.3])
+	Sfx.wordless = true
 	Sfx.at(s[0], global_position, clampf(-26.0 + v * 7.0, -26.0, -7.0), float(s[1]) * randf_range(0.93, 1.07))
+	Sfx.wordless = false
 	if v > 0.7:
 		get_tree().call_group("level", "puffed", global_position, clampf(v * 0.4, 0.2, 1.0))
 
@@ -73,7 +75,9 @@ func _bump(_other: Node) -> void:
 func kicked(by: float) -> void:
 	_quiet = 0.14
 	var s: Array = SOUND.get(kind, ["clunk", 1.3])
+	Sfx.wordless = true
 	Sfx.at(s[0], global_position, clampf(-17.0 + by * 4.0, -17.0, -5.0), float(s[1]) * randf_range(0.86, 0.96))
+	Sfx.wordless = false
 	if by > 1.4:
 		get_tree().call_group("level", "puffed", global_position, clampf(by * 0.35, 0.3, 1.0))
 
