@@ -142,7 +142,7 @@ func _chapters() -> void:
 		_go("arrival"))
 	_add("5: Has Anyone Looked Left", "A ridge, a star, a storm.", func(): _go("climb"))
 	_add("6: The Good Kind of Quiet", "One lamp, seven friends, no talking.", func(): _go("hush"))
-	_add("7: Interesting Bones", "Wings. Then two hundred and forty feet.", func(): _go("bones"))
+	_add("7: Interesting Bones", "Wings. Then public transport.", func(): _go("bones"))
 	_add("8: Ares Actual", "Power, a crew, and one voice on the radio.", func(): _go("actual"))
 	_add("Deck C", "The radio, and what it brings", func(): _go("deck"))
 	_add("Back", "", _items)

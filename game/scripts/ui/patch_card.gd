@@ -92,7 +92,7 @@ func _draw() -> void:
 	sew(self, Vector2(x + r + 4, y), r * (1.0 + 0.12 * (1.0 - smoothstep(0.2, 0.6, _t))), _id)
 	draw_string(f, Vector2(x + r * 2 + 26, y - 4), name_, HORIZONTAL_ALIGNMENT_LEFT, w + 8, Fit.size(f, name_, 27, w), Game.CREAM)
 	draw_string(t, Vector2(x + r * 2 + 26, y + 24), why, HORIZONTAL_ALIGNMENT_LEFT, w + 8, Fit.size(t, why, 19, w), Color(Game.CREAM, 0.75))
-	Fit.mark(why, Rect2(x + r * 2 + 26, y + 6, w, 22), Rect2(Vector2.ZERO, size))
+	if k > 0.98: Fit.mark(why, Rect2(x + r * 2 + 26, y + 6, w, 22), Rect2(Vector2.ZERO, size))
 
 func _plate() -> StyleBoxFlat:
 	var b := StyleBoxFlat.new()

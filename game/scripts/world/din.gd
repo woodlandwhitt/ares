@@ -21,11 +21,11 @@ var _host: Host
 func setup(l: Level) -> void:
 	level = l
 	den = l.den
-	_add("kettle", Vector3(-1.46, 0.40, -0.14), "Take the kettle off", 0.0, "kettle", -9.0)
+	_add("kettle", Vector3(-1.46, 0.382, -0.14), "Take the kettle off", 0.0, "kettle", -9.0)
 	_add("bell", Vector3(-1.48, 0.80, 1.44), "Stop the clock", 1.02, "clock_ring", -8.0)
-	_add("clock2", Vector3(-0.62, 0.05, 2.05), "Stop the clock", 1.02, "clock_ring", -8.0)
-	_add("clock3", Vector3(1.40, 0.32, 1.50), "Stop the clock", 1.02, "clock_ring", -8.0)
-	_add("clock4", Vector3(0.52, 1.02, -1.80), "Stop the clock", 1.02, "clock_ring", -8.0)
+	_add("clock2", Vector3(-0.62, 0.012, 2.05), "Stop the clock", 1.02, "clock_ring", -8.0)
+	_add("clock3", Vector3(1.16, 0.002, 2.06), "Stop the clock", 1.02, "clock_ring", -8.0)
+	_add("clock4", Vector3(-0.35, 0.752, -1.93), "Stop the clock", 1.02, "clock_ring", -8.0)
 	_add("drip", Vector3(1.34, 0.06, 0.92), "Put a bucket under it", 1.35, "drip", -6.0)
 	_add("tummy", Vector3(-1.02, 0.12, 1.92), "Eat a leaf", 4.2, "tummy", -7.0)
 	_add("ares", Vector3(0.95, 0.95, -0.55), "Pat Ares", 7.7, "humming", -8.0)
@@ -75,7 +75,7 @@ func _stop(id: String) -> void:
 	level._used = 0.7
 	if id == "drip" and _drips == 0:                # a bucket. That's worse
 		_drips = 1
-		_bucket = Props.put(den, "bucket", s.at + Vector3(0, -0.04, 0), 0.4, 0.62)
+		_bucket = Props.put(den, "bucket", s.at + Vector3(0, -0.058, 0), 0.4, 0.62)
 		level._layer(_bucket, 2)
 		s.sound = "land_metal"
 		s.db = -5.0

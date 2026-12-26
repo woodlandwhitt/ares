@@ -247,7 +247,7 @@ func _back() -> void:
 func _knock(end: String, lost: bool) -> void:
 	await until(func(): return L.stage == 9 and L.hud.playing, 15.0, "Buttons again, at a door")
 	await until(func(): return L.din != null, 12.0, "everybody's quiet, and something isn't")
-	var spots := {"kettle": Vector2(-0.62, 0.0), "bell": Vector2(-0.62, 1.2), "clock2": Vector2(-0.55, 1.5), "clock3": Vector2(0.55, 1.55), "clock4": Vector2(0.42, -0.72), "drip": Vector2(0.56, 1.0), "tummy": Vector2(-0.6, 1.55), "ares": Vector2(0.58, -0.4)}
+	var spots := {"kettle": Vector2(-0.62, 0.0), "bell": Vector2(-0.62, 1.2), "clock2": Vector2(-0.55, 1.5), "clock3": Vector2(0.52, 1.66), "clock4": Vector2(-0.50, -0.62), "drip": Vector2(0.56, 1.0), "tummy": Vector2(-0.6, 1.55), "ares": Vector2(0.58, -0.4)}
 	var t := 0.0
 	var top := 0.0
 	var n0 := 0

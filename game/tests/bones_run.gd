@@ -314,7 +314,7 @@ func _gary(back: bool) -> void:
 	await _ride(24.5)
 	print("       %3.0f s: _ride" % secs[0])
 	check(L.player.global_position.z > 20.0, "carried as far as the bucket (%.0f)" % L.player.global_position.z)
-	await _door(0)
+	await _slow_door(0)
 	print("       %3.0f s: _door" % secs[0])
 	if back:
 		await _walk(27.6)
@@ -341,7 +341,7 @@ func _gary(back: bool) -> void:
 	await _ride(54.0)
 	print("       %3.0f s: _ride" % secs[0])
 	check(L.player.global_position.z > 48.0, "carried as far as the sand (%.0f)" % L.player.global_position.z)
-	await _door(1)
+	await _slow_door(1)
 	print("       %3.0f s: _door" % secs[0])
 	check(T._pat_n >= 4 and "gg11" in heard_suit and "gg12" in heard_suit, "somebody waited with him")
 	await tick(6.0)
@@ -417,7 +417,7 @@ func _ride(z: float) -> void:
 	T.let_go()
 	await tick(0.6)
 
-func _door(k: int) -> void:
+func _slow_door(k: int) -> void:
 	var g: Dictionary = L.trams.gates[k]
 	check(not g.open, "it's shut")
 	L.trams._start(k)

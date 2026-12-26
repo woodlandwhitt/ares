@@ -9,6 +9,8 @@ func _ready() -> void:
 	Game.progress.ends = ["dead"]
 	Game.progress.done = {"told_door": true, "told_odds": true, "lost_kepler": false, "lost_nibs": true, "ending": "dead"}
 	Game.progress.said = []
+	Game.progress.patches = Patches.ALL.keys().slice(0, 17)
+	Game.progress.basin = {"bag": ["glasses", "thermos"]}
 	Game.progress.back = {"chapter": "mars", "checkpoint": 1}
 	var t = load("res://scenes/title.tscn").instantiate()
 	add_child(t)
@@ -18,6 +20,12 @@ func _ready() -> void:
 	for i in 8: await get_tree().process_frame
 	await _snap(o + "_list")
 	if OS.has_environment("LIST"): get_tree().quit(); return
+	t._patches()
+	t._kit._pick = 3
+	for i in 6: await get_tree().process_frame
+	await _snap(o + "_patches")
+	t._kit._close()
+	Game.settings.dev = true
 	t.menu.visible = false
 	t.set_.visible = true
 	for p in t.set_.PAGES.size():
