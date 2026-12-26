@@ -11,7 +11,7 @@ const WORDS := {"host_step": "heavy footsteps", "listen": "something starts list
 	"slam": "something slams shut", "breaker": "a breaker trips", "power_down": "the power goes down", "power_up": "the power comes up", "shred": "something being shredded", "fan_jam": "the fan jams",
 	"choke": "a vent chokes", "burst": "a vent bursts", "palm": "a hand on the glass", "grille": "a grille drops", "printer": "a printer", "air_in": "air rushing in", "air_out": "air rushing out",
 	"rumble": "a deep rumble", "roar_far": "a roar, from a long way off", "rattle": "windows rattling", "dog": "a dog barking", "mew": "a very small roar", "crash": "a crash", "ignition": "engines", "static": "static", "caught": "they've got you", "murmur": "a crowd, murmuring", "sandwalk": "sand shifting", "storm": "the storm",
-	"spoons": "spoons, clinking", "dust_fall": "dust falling", "vital": "a heart monitor", "chute": "a parachute opens", "heart": "your heart, loud", "cutoff": "the line goes dead", "strain": "metal straining"}
+	"spoons": "spoons, clinking", "pack": "", "hello_back": "something says hello back", "kettle": "a kettle, singing", "clock_ring": "an alarm clock", "drip": "a drip", "tummy": "a stomach", "humming": "somebody humming", "chute_pop": "a parachute, popping up", "crowd": "a crowd, a long way off", "dust_fall": "dust falling", "vital": "a heart monitor", "chute": "a parachute opens", "heart": "your heart, loud", "cutoff": "the line goes dead", "strain": "metal straining"}
 
 func _tell(n: String, where: Variant, db: float) -> void:
 	if wordless or db < -24.0 or not (Game.settings.captions or float(Game.settings.volume) < 0.01):
@@ -19,7 +19,7 @@ func _tell(n: String, where: Variant, db: float) -> void:
 	var k := n
 	if not WORDS.has(k) and k.length() > 2 and k[-2] == "_":
 		k = k.left(-2)
-	if WORDS.has(k):
+	if String(WORDS.get(k, "")) != "":
 		heard.emit(WORDS[k], where)
 
 func _ready() -> void:

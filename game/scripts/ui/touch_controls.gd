@@ -10,7 +10,7 @@ func _reach() -> float:
 	return STICK * float(Game.settings.stick_size)
 
 var buttons := {"jump": ["JUMP", Vector2(0.925, 0.80), 52.0, true], "use": ["USE", Vector2(0.925, 0.565), 48.0, false], "radio": ["RADIO", Vector2(0.815, 0.68), 50.0, true],
-	"ability": ["BIG VOICE", Vector2(0.815, 0.90), 42.0, true], "thumb": ["", Vector2(0.72, 0.92), 32.0, false], "pause": ["II", Vector2(0.955, 0.075), 26.0, true], "hint": ["?", Vector2(0.895, 0.075), 26.0, false]}
+	"ability": ["BIG VOICE", Vector2(0.815, 0.90), 42.0, true], "thumb": ["", Vector2(0.72, 0.92), 32.0, false], "photo": ["PHOTO", Vector2(0.71, 0.90), 40.0, false], "pause": ["II", Vector2(0.955, 0.075), 26.0, true], "hint": ["?", Vector2(0.895, 0.075), 26.0, false], "kit": ["KIT", Vector2(0.835, 0.075), 26.0, false]}
 var hud: Hud
 var neck := false                          # Kepler: the ability button is a slider, up for up
 var _slid := 0.0

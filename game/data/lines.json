@@ -7167,6 +7167,1182 @@
   "text": "Day forty-six. We've stopped using the radio. We've stopped saying names. If you find this, don't play it out loud.",
   "click": false
  },
+ "ba01": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "bright",
+  "text": "Ladies and gentlemen. It flies.",
+  "click": true
+ },
+ "ba02": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "flat",
+  "text": "It's two fire extinguishers and a harness. It falls, slowly, after going up.",
+  "click": true
+ },
+ "ba03": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "panic",
+  "text": "I've tested it! I've tested it by looking at it!",
+  "click": true
+ },
+ "ba04": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "crew",
+  "mood": "slow",
+  "text": "Goes up. Comes down.",
+  "click": true
+ },
+ "ba05": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "crew",
+  "mood": "calm",
+  "text": "Everything does, in the end.",
+  "click": true
+ },
+ "ba06": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "bright",
+  "text": "What's for dinner, Zebra?",
+  "click": true
+ },
+ "ba07": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "flat",
+  "text": "Beans.",
+  "click": true
+ },
+ "ba08": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "bright",
+  "text": "And what was for lunch?",
+  "click": true
+ },
+ "ba09": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "flat",
+  "text": "Beans, but earlier.",
+  "click": true
+ },
+ "ba10": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "crew",
+  "mood": "dreamy",
+  "text": "I've named that hill.",
+  "click": true
+ },
+ "ba11": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "flat",
+  "text": "That hill has a number.",
+  "click": true
+ },
+ "ba12": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "crew",
+  "mood": "dreamy",
+  "text": "It's called Susan now.",
+  "click": true
+ },
+ "ba13": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "crew",
+  "mood": "calm",
+  "text": "She does look like a Susan.",
+  "click": true
+ },
+ "ba14": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "panic",
+  "text": "Did anybody lock the door? Did anybody lock the front door?",
+  "click": true
+ },
+ "ba15": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "flat",
+  "text": "We're on Mars, Nibs.",
+  "click": true
+ },
+ "ba16": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "panic",
+  "text": "That isn't a yes!",
+  "click": true
+ },
+ "ba17": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "bright",
+  "text": "Buttons! Status report!",
+  "click": true
+ },
+ "ba18": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "crew",
+  "mood": "sleepy",
+  "text": "Horizontal.",
+  "click": true
+ },
+ "ba19": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "bright",
+  "text": "Does anybody know a song?",
+  "click": true
+ },
+ "ba20": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "crew",
+  "mood": "slow",
+  "text": "Yep. I know one.",
+  "click": true
+ },
+ "ba21": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "patient",
+  "text": "Gary? Are you going to sing it?",
+  "click": true
+ },
+ "ba22": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "crew",
+  "mood": "slow",
+  "text": "You said know.",
+  "click": true
+ },
+ "ba23": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "flat",
+  "text": "There are leaves in the water tank.",
+  "click": true
+ },
+ "ba24": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "crew",
+  "mood": "sleepy",
+  "text": "That's tea.",
+  "click": true
+ },
+ "ba25": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "flat",
+  "text": "There are leaves in the binder.",
+  "click": true
+ },
+ "ba26": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "crew",
+  "mood": "sleepy",
+  "text": "That's a bookmark.",
+  "click": true
+ },
+ "ba27": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "flat",
+  "text": "There's a leaf in my helmet. I'm wearing the helmet.",
+  "click": true
+ },
+ "ba28": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "crew",
+  "mood": "sleepy",
+  "text": "Is it a good one?",
+  "click": true
+ },
+ "ba29": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "crew",
+  "mood": "calm",
+  "text": "I've found a very interesting bone.",
+  "click": true
+ },
+ "ba30": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "flat",
+  "text": "It's a rock, Reg.",
+  "click": true
+ },
+ "ba31": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "crew",
+  "mood": "calm",
+  "text": "You haven't even seen it.",
+  "click": true
+ },
+ "ba32": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "flat",
+  "text": "Is it a rock?",
+  "click": true
+ },
+ "ba33": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "crew",
+  "mood": "calm",
+  "text": "It has a rock's confidence.",
+  "click": true
+ },
+ "ba34": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "panic",
+  "text": "I've updated the will. Everybody gets something.",
+  "click": true
+ },
+ "ba35": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "patient",
+  "text": "Nobody's dying, Nibs.",
+  "click": true
+ },
+ "ba36": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "panic",
+  "text": "You get the good parachute.",
+  "click": true
+ },
+ "ba37": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "bright",
+  "text": "How good?",
+  "click": true
+ },
+ "ba38": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "crew",
+  "mood": "dreamy",
+  "text": "If I stand on my toes, I can see tomorrow.",
+  "click": true
+ },
+ "ba39": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "panic",
+  "text": "What does it look like? Is it bad?",
+  "click": true
+ },
+ "ba40": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "crew",
+  "mood": "dreamy",
+  "text": "It's orange.",
+  "click": true
+ },
+ "ba41": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "bright",
+  "text": "I'm giving everybody a thumbs up!",
+  "click": true
+ },
+ "ba42": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "flat",
+  "text": "We can't see you, Commander.",
+  "click": true
+ },
+ "ba43": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "bright",
+  "text": "It's still up!",
+  "click": true
+ },
+ "ba44": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "bright",
+  "text": "Gary! Where are you?",
+  "click": true
+ },
+ "ba45": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "crew",
+  "mood": "slow",
+  "text": "I'm on my way.",
+  "click": true
+ },
+ "ba46": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "patient",
+  "text": "You left on Tuesday.",
+  "click": true
+ },
+ "ba47": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "crew",
+  "mood": "slow",
+  "text": "Nearly out the door.",
+  "click": true
+ },
+ "ba48": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "flat",
+  "text": "Here is the weather. Dust. And here is tomorrow's weather. See today.",
+  "click": true
+ },
+ "ba49": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "crew",
+  "mood": "sleepy",
+  "text": "Somebody's snoring on channel two.",
+  "click": true
+ },
+ "ba50": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "panic",
+  "text": "That's you, Buttons! That's you!",
+  "click": true
+ },
+ "ba51": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "crew",
+  "mood": "sleepy",
+  "text": "It's very good.",
+  "click": true
+ },
+ "ba52": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "crew",
+  "mood": "calm",
+  "text": "I weigh a third of what I used to.",
+  "click": true
+ },
+ "ba53": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "crew",
+  "mood": "dreamy",
+  "text": "You look lovely, Reg.",
+  "click": true
+ },
+ "ba54": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "crew",
+  "mood": "calm",
+  "text": "I look like soup, dear.",
+  "click": true
+ },
+ "ba55": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "panic",
+  "text": "One of the parachutes is missing!",
+  "click": true
+ },
+ "ba56": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "flat",
+  "text": "You're wearing it.",
+  "click": true
+ },
+ "ba57": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "panic",
+  "text": "Oh. Oh no. Then there's two missing!",
+  "click": true
+ },
+ "ba58": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "bright",
+  "text": "I once got eleven thousand people to do a wave!",
+  "click": true
+ },
+ "ba59": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "flat",
+  "text": "In which direction?",
+  "click": true
+ },
+ "ba60": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "bright",
+  "text": "Several!",
+  "click": true
+ },
+ "ba61": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "flat",
+  "text": "There's one card in the suggestion box. It says, more leaves.",
+  "click": true
+ },
+ "ba62": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "crew",
+  "mood": "sleepy",
+  "text": "I stand by that.",
+  "click": true
+ },
+ "ba63": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "crew",
+  "mood": "dreamy",
+  "text": "I waved at Earth.",
+  "click": true
+ },
+ "ba64": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "panic",
+  "text": "Did it wave back?",
+  "click": true
+ },
+ "ba65": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "crew",
+  "mood": "dreamy",
+  "text": "It's shy.",
+  "click": true
+ },
+ "ba66": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "flat",
+  "text": "Radios off after dark, please. That isn't a suggestion. It's on a sign.",
+  "click": true
+ },
+ "ba67": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "hushed",
+  "text": "If you can hear me, it can hear you.",
+  "click": true
+ },
+ "ba68": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "crew",
+  "mood": "slow",
+  "text": "Somebody's out there. They're just standing about.",
+  "click": true
+ },
+ "ba69": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "crew",
+  "mood": "hushed",
+  "text": "I'd turn that off, if I were you. I'd like to go on not being you.",
+  "click": true
+ },
+ "ba70": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "crew",
+  "mood": "dreamy",
+  "text": "There are five lovely things out there, and nobody's looked at any of them.",
+  "click": true
+ },
+ "ba71": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "crew",
+  "mood": "glad",
+  "text": "That's all five! They'll be so pleased.",
+  "click": true
+ },
+ "ba72": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "panic",
+  "text": "I want three shelters put up! Four would be showing off! Three!",
+  "click": true
+ },
+ "ba73": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "glad",
+  "text": "Three places to hide! I could sleep! I won't! But I could!",
+  "click": true
+ },
+ "ba74": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "crew",
+  "mood": "calm",
+  "text": "I've left my best rock out there somewhere. It's round. You'll know it when you see it.",
+  "click": true
+ },
+ "ba75": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "crew",
+  "mood": "calm",
+  "text": "Not that one.",
+  "click": true
+ },
+ "ba76": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "crew",
+  "mood": "calm",
+  "text": "No. That one's dull.",
+  "click": true
+ },
+ "ba77": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "crew",
+  "mood": "calm",
+  "text": "Goodness, no.",
+  "click": true
+ },
+ "ba78": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "crew",
+  "mood": "glad",
+  "text": "That's the one! Look at it. It's never let me down.",
+  "click": true
+ },
+ "ba79": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "flat",
+  "text": "There are six safety signs out there. I'd like to know if anybody's ever read one.",
+  "click": true
+ },
+ "ba80": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "glad",
+  "text": "Six out of six. You're the first. You're also the only one.",
+  "click": true
+ },
+ "ba81": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "crew",
+  "mood": "sleepy",
+  "text": "I've lost some leaves. About twenty. They know who they are.",
+  "click": true
+ },
+ "ba82": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "crew",
+  "mood": "awake",
+  "text": "That's all of them. Those are good leaves.",
+  "click": true
+ },
+ "ba83": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "crew",
+  "mood": "slow",
+  "text": "Could do with some lunch.",
+  "click": true
+ },
+ "ba84": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "crew",
+  "mood": "slow",
+  "text": "Beans. Nice.",
+  "click": true
+ },
+ "ba85": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "bright",
+  "text": "There are six high places out there, and not one of them's got our flag on it!",
+  "click": true
+ },
+ "ba86": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "glad",
+  "text": "Six flags! It's a country now!",
+  "click": true
+ },
+ "ba87": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "bright",
+  "text": "Big voice! Hello! Is there any treasure?",
+  "click": true
+ },
+ "ba88": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "flat",
+  "text": "According to page ninety, there's something over there.",
+  "click": true
+ },
+ "ba89": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "crew",
+  "mood": "dreamy",
+  "text": "Ooh. There's something nice, that way.",
+  "click": true
+ },
+ "ba90": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "crew",
+  "mood": "sleepy",
+  "text": "Mm. Leaves. That way.",
+  "click": true
+ },
+ "ba91": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "crew",
+  "mood": "calm",
+  "text": "Something interesting, over there. Or a rock.",
+  "click": true
+ },
+ "ba92": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "panic",
+  "text": "There's something over there! I don't like it!",
+  "click": true
+ },
+ "ba93": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "crew",
+  "mood": "slow",
+  "text": "Over there. No rush.",
+  "click": true
+ },
+ "ba94": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "crew",
+  "mood": "dreamy",
+  "text": "Somebody's left a door out here. Just the door.",
+  "click": true
+ },
+ "ba95": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "crew",
+  "mood": "calm",
+  "text": "That's a very polite knock, for a door with nothing behind it.",
+  "click": true
+ },
+ "ba96": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "quiet",
+  "text": "I know that gnome.",
+  "click": true
+ },
+ "ba97": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "quiet",
+  "text": "Sixty feet, six inches. Somebody's measured it.",
+  "click": true
+ },
+ "ba98": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "flat",
+  "text": "There's no pitcher, there's no crowd, and there's no air. Please don't slide into second.",
+  "click": true
+ },
+ "ba99": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "crew",
+  "mood": "awake",
+  "text": "There's one growing. There's a leaf out here, and it's growing.",
+  "click": true
+ },
+ "bb01": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "bright",
+  "text": "That's a patch! Sew it on! That's a win!",
+  "click": true
+ },
+ "bb02": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "bright",
+  "text": "Another patch! You're running out of sleeve!",
+  "click": true
+ },
+ "bb03": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "flat",
+  "text": "I've been asked to give you a patch. I've filed an objection.",
+  "click": true
+ },
+ "bb04": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "panic",
+  "text": "How did you survive that? Can you teach me?",
+  "click": true
+ },
+ "bb05": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "flat",
+  "text": "You ran out of push. It's on the label. The label says, don't.",
+  "click": true
+ },
+ "bb06": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "crew",
+  "mood": "calm",
+  "text": "Down's easier. It's the last inch that's the trouble.",
+  "click": true
+ },
+ "bb07": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "bright",
+  "text": "Going out? Good! Bring back something shiny!",
+  "click": true
+ },
+ "bb08": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "crew",
+  "mood": "slow",
+  "text": "Want to see it get dark? Won't take long.",
+  "click": true
+ },
+ "bb09": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "crew",
+  "mood": "slow",
+  "text": "There. That's an hour. That's the good bit gone.",
+  "click": true
+ },
+ "bb10": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "crew",
+  "mood": "awe",
+  "text": "You can see everything from up there. You can see where we fell.",
+  "click": true
+ },
+ "gg01": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "suit",
+  "mood": "slow",
+  "text": "That's a long way. I'll get a lift.",
+  "click": false
+ },
+ "gg02": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "suit",
+  "mood": "slow",
+  "text": "Room for one more?",
+  "click": false
+ },
+ "gg03": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "suit",
+  "mood": "slow",
+  "text": "This is me.",
+  "click": false
+ },
+ "gg04": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "suit",
+  "mood": "slow",
+  "text": "Is this the one for the far end?",
+  "click": false
+ },
+ "gg05": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "suit",
+  "mood": "slow",
+  "text": "Bit crowded.",
+  "click": false
+ },
+ "gg06": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "suit",
+  "mood": "slow",
+  "text": "Evening.",
+  "click": false
+ },
+ "gg07": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "suit",
+  "mood": "slow",
+  "text": "That'll take an hour. I've got an hour.",
+  "click": false
+ },
+ "gg08": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "suit",
+  "mood": "slow",
+  "text": "There it goes.",
+  "click": false
+ },
+ "gg09": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "suit",
+  "mood": "slow",
+  "text": "No, no. After you.",
+  "click": false
+ },
+ "gg10": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "suit",
+  "mood": "slow",
+  "text": "Wrong way. Nice, though.",
+  "click": false
+ },
+ "gg11": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "suit",
+  "mood": "slow",
+  "text": "He's stopped. I've stopped. That's new.",
+  "click": false
+ },
+ "gg12": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "suit",
+  "mood": "slow",
+  "text": "You're waiting for me. Nobody waits for me.",
+  "click": false
+ },
+ "gg13": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "suit",
+  "mood": "slow",
+  "text": "Go on, then. I'm not in a hurry.",
+  "click": false
+ },
+ "gg14": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "suit",
+  "mood": "slow",
+  "text": "Mind the gap.",
+  "click": false
+ },
+ "gg15": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "suit",
+  "mood": "slow",
+  "text": "Nobody ever looks up.",
+  "click": false
+ },
+ "gg16": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "suit",
+  "mood": "slow",
+  "text": "That one's got the wrong horn. I'll fix that.",
+  "click": false
+ },
+ "jj01": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "suit",
+  "mood": "dreamy",
+  "text": "That's lovely. I'm keeping that one.",
+  "click": false
+ },
+ "jj02": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "flat",
+  "text": "Kepler. We gave you that camera to photograph the antenna.",
+  "click": true
+ },
+ "jj03": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "crew",
+  "mood": "dreamy",
+  "text": "It's in the background of some of them.",
+  "click": true
+ },
+ "jj04": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "suit",
+  "mood": "dreamy",
+  "text": "That one looks like a loaf.",
+  "click": false
+ },
+ "jj05": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "suit",
+  "mood": "awake",
+  "text": "There's a smudge on this one. No. It's somebody standing.",
+  "click": false
+ },
+ "jj06": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "suit",
+  "mood": "awake",
+  "text": "There wasn't anybody there. I'd have said hello.",
+  "click": false
+ },
+ "jj07": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "suit",
+  "mood": "hushed",
+  "text": "They're closer in this one.",
+  "click": false
+ },
+ "jj08": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "suit",
+  "mood": "afraid",
+  "text": "I didn't take this one. I'm in it.",
+  "click": false
+ },
+ "nn01": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "sleepy",
+  "text": "The kettle's going to sing. They always want to sing.",
+  "click": false
+ },
+ "nn02": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "sleepy",
+  "text": "That's an alarm clock. Nibs sets four.",
+  "click": false
+ },
+ "nn03": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "sleepy",
+  "text": "Drip.",
+  "click": false
+ },
+ "nn04": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "sleepy",
+  "text": "That's my stomach. There's nothing I can do about that.",
+  "click": false
+ },
+ "nn05": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "sleepy",
+  "text": "Ares is humming. Ares doesn't know he's humming.",
+  "click": false
+ },
+ "nn06": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "sleepy",
+  "text": "That's three alarm clocks.",
+  "click": false
+ },
+ "nn07": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "sleepy",
+  "text": "Four.",
+  "click": false
+ },
+ "nn08": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "awake",
+  "text": "That wasn't in here. Something outside's dripping back.",
+  "click": false
+ },
+ "nn09": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "hushed",
+  "text": "Shh. Shh, kettle.",
+  "click": false
+ },
+ "qq01": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "suit",
+  "mood": "calm",
+  "text": "There's warm air coming up off the lamps. How thoughtful.",
+  "click": false
+ },
+ "qq02": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "suit",
+  "mood": "calm",
+  "text": "Somebody's slung a hammock up here. That's somebody who didn't like sharing.",
+  "click": false
+ },
+ "qq03": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "suit",
+  "mood": "calm",
+  "text": "A nest! No. It's a hat. It had ambitions.",
+  "click": false
+ },
+ "qq04": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "suit",
+  "mood": "glad",
+  "text": "Round again!",
+  "click": false
+ },
+ "qq05": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "suit",
+  "mood": "quiet",
+  "text": "They've written their names up here. All six. You'd have to fly to read it.",
+  "click": false
+ },
  "x1": {
   "who": "ares_copy",
   "name": "ARES",

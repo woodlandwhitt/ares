@@ -1,0 +1,60 @@
+class_name Patches
+extends RefCounted
+## Things worth sewing on. Every one's given by Ares, mostly for something that went wrong. [name, what for, color, is it a secret]
+const ALL := {
+	# the story
+	"late": ["Past Your Bedtime", "Stayed up to see it go.", "3f6f9a", false],
+	"awake": ["Next Question", "Stayed awake through a press conference. Most of it.", "2f7f7a", false],
+	"seven": ["Hour Seven", "Launched. Was told nothing.", "dc5f22", false],
+	"landing": ["Any Landing", "Got down. Fast.", "b5301f", false],
+	"smallest": ["Smallest First", "Went into somebody else's ship.", "c08a2c", false],
+	"letter": ["Open on Arrival", "Read the letter.", "6a7048", false],
+	"left": ["Looked Left", "Saw it. It was lovely.", "d98a4a", false],
+	"quiet": ["The Good Kind of Quiet", "Said nothing for longer than ever before.", "22304a", false],
+	"bones": ["Mostly Rocks", "Flew, and then walked, and then waited.", "9a968c", false],
+	"end_launch": ["Go for Launch", "Left without a word.", "dc5f22", true],
+	"end_goodwill": ["Goodwill Ambassador", "Left the line open.", "2f7f7a", true],
+	"end_dead": ["Dead Air", "Stayed. Planted something.", "6d8a4e", true],
+	"end_neighbors": ["Good Neighbors", "Taught it to ask.", "8fd0c4", true],
+	"four": ["All Four", "Chose everything, one at a time.", "f1ece0", true],
+	"tapes": ["Twenty Voices", "Stopped for every one of them.", "8c6a4a", false],
+	# inside the chapters
+	"album": ["Photographs of Nobody", "Six lovely things, and somebody in the back of three of them.", "d9a22a", true],
+	"kettle": ["Shh, Kettle", "Stopped every single thing in the cabin that makes a noise.", "6c6a66", true],
+	"roof": ["You'd Have to Fly", "Read what's written in the roof.", "8c4038", true],
+	"rides": ["Public Transport", "Rode all six of them.", "b7c98f", true],
+	"points": ["Wrong Horn", "Changed the points without anybody noticing.", "b88a3e", true],
+	# out in the Basin
+	"flies": ["It Flies", "Went up.", "b5301f", false],
+	"falls": ["It Falls", "Ran out of push a long way up.", "2a2622", true],
+	"flags": ["Six Flags", "It's a country now.", "dc5f22", false],
+	"nice": ["Five Nice Things", "Somebody finally looked at them.", "ffd98a", false],
+	"hide": ["Three Places to Hide", "Four would've been showing off.", "e8c990", false],
+	"rock": ["A Rock's Confidence", "Found the right one.", "a87858", false],
+	"signs": ["Read the Sign", "All six. You're the only one.", "f2efe6", false],
+	"leaves": ["They Know Who They Are", "Twenty leaves, home safe.", "7f9a63", false],
+	"lunch": ["Meals on Heels", "Found Gary. Gave him beans.", "b7c98f", false],
+	"seven_hats": ["Seven Hats", "Went out as every one of them.", "4fb3a5", false],
+	"night": ["Radio On", "Stood out there in the dark, chatting.", "14100e", false],
+	"rat": ["Bring Back Something Shiny", "Thirty things that weren't nailed down.", "c08a2c", false],
+	"tank": ["Read the Label", "Made it do more than it says on the label.", "b5301f", false],
+	"door": ["Knock Knock", "Opened a door to nowhere.", "276a66", true],
+	"gnome": ["I Know That Gnome", "He got here before you did.", "b5402a", true],
+	"homer": ["Home Run", "Touched them all, in order, in a space suit.", "f1ece0", true],
+	"paddle": ["No Lifeguard on Duty", "Had a sit in the pool.", "3f6f9a", true],
+	"leaf": ["It's Growing", "Didn't step on it.", "6d8a4e", true],
+	"fall": ["Down's Easier", "Fell a very long way and walked off.", "9a968c", true],
+	"pit": ["Hello Back", "Shouted down a hole. Got an answer.", "22304a", true]}
+
+static func have(id: String) -> bool:
+	return id in (Game.progress.get_or_add("patches", []) as Array)
+
+static func count() -> int:
+	return (Game.progress.get_or_add("patches", []) as Array).size()
+
+static func give(id: String) -> void:
+	if not ALL.has(id) or have(id):
+		return
+	(Game.progress.patches as Array).append(id)
+	Game.save()
+	Game.patched(id)

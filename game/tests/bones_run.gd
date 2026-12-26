@@ -2,6 +2,7 @@ extends Node
 ## Plays Chapter 7. args: checkpoint tell|rocks|more|patient [lost_kepler,lost_nibs] [quiet: don't say it back]
 var L: Node
 var said: Array = []
+var heard_suit: Array = []
 var bad := 0
 var A: PackedStringArray
 
@@ -96,7 +97,7 @@ func _ready() -> void:
 	if A.size() > 2:
 		for k in A[2].split(","):
 			Game.progress.done[k] = true
-	Voice.started.connect(func(_l, id, _a): said.append(id))
+	Voice.started.connect(func(_l, id, _a): said.append(id); heard_suit.append(id))
 	if A.is_empty():
 		Game.set_meta("safe", true)                    # nobody's looking over its shoulder on the build machine
 	L = load("res://scenes/bones.tscn").instantiate()
@@ -156,6 +157,40 @@ func _fly() -> void:
 	check(fast > 7.0, "as fast as %.1f metres a second" % fast)
 	check(L.got >= 8, "%d interesting bones" % L.got)
 	check(L.player.global_position.y > -0.5 and absf(L.player.global_position.x) < 13.0, "still in the hall")
+	# round the hoops
+	await _wings()
+	var shape := SphereShape3D.new()
+	shape.radius = 1.5
+	for i in Roof.HOOPS.size():
+		var q := PhysicsShapeQueryParameters3D.new()
+		q.shape = shape
+		q.transform.origin = Roof.HOOPS[i]
+		q.collision_mask = 1
+		var hit: Array = L.get_world_3d().direct_space_state.intersect_shape(q, 1)
+		check(hit.is_empty(), "hoop %d's got room round it" % (i + 1))
+	for i in Roof.HOOPS.size() + 0:
+		var r: Node3D = L.roof.rings[i]
+		var ahead: Vector3 = -r.global_basis.z
+		var into: Vector3 = r.global_position + ahead * 1.2
+		await _to(r.global_position - ahead * 3.0, 1.6)
+		await _to(into, 1.2)
+		if L.roof.at != (i + 1) % Roof.HOOPS.size() :
+			await _to(r.global_position - ahead * 3.0, 1.0)
+			await _to(into, 1.0)
+	check(L.roof.laps == 1, "round all of them (%d, %d laps, %.0fs)" % [L.roof.at, L.roof.laps, L.roof.best])
+	# and a lie down
+	await _to(Roof.BED + Vector3(0, 0.6, 2.4), 1.2)
+	L.roof._lie()
+	await tick(9.0)
+	check("qq05" in said and L.player.seated, "in the hammock, reading the ceiling")
+	check(Patches.have("roof"), "a patch for it")
+	Controls.press("use")
+	await tick(0.05)
+	Controls.release("use")
+	await tick(0.5)
+	check(L.flight.on and not L.player.seated, "and up")
+	await _to(Roof.NEST + Vector3(-2.0, 0.6, 0.0), 1.4)
+	await tick(1.5)
 	# straight down as hard as it goes: nothing bad happens
 	aim(L.player.global_position + Vector3(0.1, -6, 3))
 	Controls.bot_move = Vector2(0, 1)
@@ -265,41 +300,44 @@ func _hatch() -> void:
 func _gary(back: bool) -> void:
 	print("two hundred and forty feet")
 	await until(func(): return L.player.free, 10.0, "off he goes")
-	var t := 0.0
 	var talk := said.size()
+	var t0 := Time.get_ticks_msec()
+	var T: Trams = L.trams
 	check(L.player.global_position.y > 2.0, "from the ladder")
-	for i in range(1, L.tube.way.size()):
-		var w: Vector3 = L.tube.way[i]
-		for z in [19, 34, 50, 66]:
-			var k := "clip%d" % z
-			if L.things.has(k) and L.things[k].on and w.z > z:
-				await go(L.things[k].global_position, 0.75, 70.0)
-				await use(k)
-				await until(func(): return not L._busy, 8.0, "the wire's up at %d" % z)
-		if back and not L.said_back and w.z > 41.0:
-			await go(L.tube.at(43.0, 0.28), 0.5, 60.0)
-			var n: Node3D = L.tube.heads.filter(func(q): return q.who == "crewman")[0].node
-			await until(func(): return "ring10" in said.slice(talk), 60.0, "somebody say it back")
-			await use("head_crewman")
-			await until(func(): return "q65" in said, 12.0, "night")
-			await until(func(): return L._silence > 0.0, 12.0, "and it's quiet")
-			var q: Vector3 = L.hosts[2].global_position
-			await tick(4.0)
-			check(L.hosts[2].global_position.distance_to(q) < 0.05, "all of them, standing still")
-			await until(func(): return not L._busy, 20.0, "and on")
-		var s := 0.0
-		while Vector2(w.x - L.player.global_position.x, w.z - L.player.global_position.z).length() > 0.7 and s < 90.0 and L.stage == 7:
-			var d: Vector3 = w - L.player.global_position
-			L.player.yaw = atan2(-d.x, -d.z)
-			Controls.bot_move = Vector2(0, 1) if L._bump == null else Vector2.ZERO
-			await get_tree().process_frame
-			s += get_process_delta_time()
-			t += get_process_delta_time()
-		Controls.bot_move = Vector2.ZERO
-		if L.stage != 7:
-			break
-	print("       %.0f seconds of walking, %d of them bumped into him, %d lengths of wire" % [t, L._bumps, L._laid.size()])
-	check(t > 150.0 and t < 330.0, "about four minutes of it")
+	var secs := [0.0]
+	var clock := func(): secs[0] += get_process_delta_time() / Engine.time_scale
+	get_tree().process_frame.connect(clock)
+	await _walk(13.0)
+	await _lever(0, 1)
+	await _ride(24.5)
+	check(L.player.global_position.z > 20.0, "carried as far as the bucket (%.0f)" % L.player.global_position.z)
+	await _door(0)
+	if back:
+		await _walk(27.6)
+		await _lever(1, 2)
+		await _ride(37.0)
+		await go(L.tube.at(43.0, 0.28), 0.9, 200.0)
+		await until(func(): return "ring10" in said.slice(talk), 90.0, "somebody say it back")
+		await use("head_crewman")
+		await until(func(): return "q65" in said, 12.0, "night")
+		await until(func(): return L._silence > 0.0, 12.0, "and it's quiet")
+		var q: Vector3 = L.hosts[2].global_position
+		await tick(4.0)
+		check(L.hosts[2].global_position.distance_to(q) < 0.05, "all of them, standing still")
+		await until(func(): return not L._busy, 20.0, "and on")
+	T.stop = 3
+	await _ride(54.0)
+	check(L.player.global_position.z > 48.0, "carried as far as the sand (%.0f)" % L.player.global_position.z)
+	await _door(1)
+	check(T._pat_n >= 4 and "gg11" in heard_suit and "gg12" in heard_suit, "somebody waited with him")
+	await tick(6.0)
+	T.stop = 4
+	await _ride(76.0)
+	check(L.player.global_position.z > 68.0 or L.stage == 8, "carried to the far end (%.0f)" % L.player.global_position.z)
+	await _walk(82.4)
+	get_tree().process_frame.disconnect(clock)
+	print("       %.0f seconds, %d suits ridden, %d lengths of wire" % [secs[0], T.rode.size(), L._laid.size()])
+	check(secs[0] > 60.0 and secs[0] < 420.0, "not too long, and not too short")
 	var words := said.slice(talk).filter(func(q): return Voice.lines[q].who in ["ares", "zebra", "kepler", "nibs", "buttons", "reg"] and String(q).begins_with("q"))
 	check(words.is_empty() or L.stage == 8, "and nobody said a word %s" % [words])
 	await until(func(): return L.stage == 8, 60.0, "out the other side")
@@ -308,3 +346,86 @@ func _gary(back: bool) -> void:
 	check(int(Game.progress.done.words) == 5, "page 40 has five words")
 	check(bool(Game.progress.done.get("said_night", false)) == back, "it's written down whether he said it")
 	check(Engine.time_scale == 1.0, "the world's back to its own speed")
+
+## On foot, with the world going by.
+func _walk(z: float) -> void:
+	var s := 0.0
+	Controls.press("ability")
+	while L.player.global_position.z < z and s < 400.0 and L.stage == 7:
+		var w: Vector3 = L.tube.at(minf(L.player.global_position.z + 2.5, z + 0.5), 0.0)
+		if L.trams.gates.any(func(g): return not g.open and absf(g.z - L.player.global_position.z) < 1.2): break
+		var d: Vector3 = w - L.player.global_position
+		L.player.yaw = atan2(-d.x, -d.z)
+		Controls.bot_move = Vector2(0, 1) if L._bump == null else Vector2.ZERO
+		await get_tree().process_frame
+		s += get_process_delta_time()
+	Controls.bot_move = Vector2.ZERO
+	Controls.release("ability")
+
+func _lever(i: int, to: int) -> void:
+	L.trams._points(i)
+	await get_tree().process_frame
+	var k: int = L.trams.menu.find_custom(func(m): return String(m[0]).ends_with(String(Trams.STOPS[to][0]).to_lower()))
+	check(k >= 0, "a lever for %s" % Trams.STOPS[to][0])
+	L.hud._pick(k)
+	await tick(0.5)
+	check(L.trams.stop == to, "points changed")
+
+## Take hold of whichever one's nearest, and hang on till it gets there.
+func _ride(z: float) -> void:
+	var T: Trams = L.trams
+	var s := 0.0
+	Controls.press("ability")
+	while s < 900.0 and L.player.global_position.z < z and L.stage == 7:
+		if T.riding == null:
+			var best: Host = null
+			for h: Host in L.hosts:
+				if h.awake and h != T.patient and (best == null or h.global_position.distance_to(L.player.global_position) < best.global_position.distance_to(L.player.global_position)): best = h
+			if best and best.global_position.distance_to(L.player.global_position) < 2.0 and L._bump == null:
+				T._grab(best)
+			elif best:
+				var d: Vector3 = best.global_position - L.player.global_position
+				L.player.yaw = atan2(-d.x, -d.z)
+				Controls.bot_move = Vector2(0, 1) if L._bump == null else Vector2.ZERO
+		await get_tree().process_frame
+		s += get_process_delta_time()
+		if T.riding and T.riding.global_position.distance_to(T.horn() * Vector3(1, 0, 1)) < 1.6: break
+	Controls.bot_move = Vector2.ZERO
+	Controls.release("ability")
+	T.let_go()
+	await tick(0.6)
+
+func _door(k: int) -> void:
+	var g: Dictionary = L.trams.gates[k]
+	check(not g.open, "it's shut")
+	L.trams._start(k)
+	var s := 0.0
+	Controls.press("ability")
+	while not g.open and s < 200.0:
+		await get_tree().process_frame
+		s += get_process_delta_time()
+	Controls.release("ability")
+	check(g.open, "an hour later (%.0fs), it isn't" % s)
+	await tick(3.0)
+
+func _wings() -> void:
+	if not L.flight.on:
+		Controls.press("jump")
+		await tick(0.05)
+		Controls.release("jump")
+
+func _to(w: Vector3, near: float) -> void:
+	var s := 0.0
+	while L.player.cam.global_position.distance_to(w) > near and s < 14.0:
+		var d: Vector3 = w - L.player.cam.global_position
+		L.player.yaw = atan2(-d.x, -d.z)
+		L.player.pitch = clampf(atan2(d.y, Vector2(d.x, d.z).length()) + 0.10, -1.3, 1.3)
+		if L.flight.on:
+			if (d.y > 0.4 or L.flight.speed < 4.5) and L.flight._rest <= 0.0:
+				L.flight.flap()
+			Controls.bot_move = Vector2(0, -0.8) if d.length() < 5.0 and L.flight.speed > 5.0 else Vector2.ZERO
+		else:
+			await _wings()
+		await get_tree().process_frame
+		s += get_process_delta_time()
+	Controls.bot_move = Vector2.ZERO

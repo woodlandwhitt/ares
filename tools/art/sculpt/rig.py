@@ -1,6 +1,7 @@
 """Puts the sculpted pieces on Quaternius's skeleton, reshaped for each body, with the animations each one needs.
 python rig.py PARTS_DIR UAL1.glb UAL2.glb OUT_DIR [who,...]"""
 import bpy, sys, os, pickle, numpy as np
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import faces
 from mathutils import Vector, Matrix
 SRC, U1, U2, OUT = sys.argv[1:5]; WHO = sys.argv[5].split(",") if len(sys.argv) > 5 else sorted(os.listdir(SRC))
 SEAT = ["Sitting_Idle_Loop", "Swim_Idle_Loop"]          # strapped in, and adrift
@@ -19,7 +20,6 @@ def weights(v, J, c, who):
 	names = ["pelvis", "spine_01", "spine_02", "spine_03", "neck_01", "Head"] + [n + s for s in ("_l", "_r") for n in ("clavicle", "upperarm", "lowerarm", "hand", "thigh", "calf", "foot", "ball")]; W = {n: np.zeros(len(v)) for n in names}
 	x, y, z = v.T; ax = np.abs(x); left = x > 0; sh, el, wr, hip, kn, an, nk, ch, wa = (np.array(J[k]) for k in ("sh", "elbow", "wrist", "hip", "knee", "ankle", "neck", "chest", "waist"))
 	arm = sm(sh[0] - .035, sh[0] + .05, ax) * (y > ch[1] - .06) * (z > -.17) * (y < sh[1] + .16); leg = sm(hip[1] + .06, hip[1] - .09, y) * (ax < sh[0] + .1)
-	if who == "shelby": skirt = (y > kn[1] - .16) * (np.hypot(x, z) > .085) + (y > kn[1] + .06); leg = leg * np.where(skirt > 0, .30 * sm(hip[1], kn[1] - .1, y), 1.0)      # a skirt goes with the hips, and only a little with the knees
 	if who == "cub": leg = leg * (1 - sm(-.13, -.19, z)); 
 	rest = 1 - np.maximum(arm, leg); u, m = sm(el[0] - .055, el[0] + .055, ax), sm(wr[0] - .04, wr[0] + .02, ax); kk, aa, bb = sm(kn[1] + .06, kn[1] - .06, y), sm(an[1] + .09, an[1] + .0, y), sm(.07, .13, z)
 	for sd, on in (("_l", left), ("_r", ~left)):
@@ -84,6 +84,9 @@ for who in WHO:
 	o.parent = arm; md = o.modifiers.new("Armature", "ARMATURE"); md.object = arm
 	def pin(nm, part, at, yaw=0.0, k=1.0):
 		v, f, uv, n, _ = P[part]; o = mesh(nm, v * HS, f, uv, n, who + "_head"); o.parent = arm; o.parent_type = "BONE"; o.parent_bone = "Head"
+		if nm == "skull" and who in faces.F:          # how far each corner goes with the jaw, the lips, the brows and the smile; and how long the fur is
+			cc, L = faces.weights(who, v); ca = o.data.color_attributes.new("Color", "FLOAT_COLOR", "POINT"); ca.data.foreach_set("color", cc.reshape(-1)); o.data.color_attributes.active_color_name = "Color"; o.data.color_attributes.render_color_index = 0
+			li = np.zeros(len(o.data.loops), np.int32); o.data.loops.foreach_get("vertex_index", li); u2 = o.data.uv_layers.new(name="Fur"); q = np.zeros((len(li), 2), np.float32); q[:, 0] = L[li] * 20.0; q[:, 1] = 1.0; u2.data.foreach_set("uv", q.reshape(-1))
 		o.matrix_world = Matrix.Translation(B(head * S + np.array(at) * HS)) @ Matrix.Rotation(yaw, 4, "Z"); return o
 	if "skull" in P:
 		pin("skull", "skull", (0, 0, 0)); h = info["hinge"]; e = info.get("eye"); t = np.radians(info.get("turn", 0))

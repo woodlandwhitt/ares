@@ -17,6 +17,8 @@ var hosts: Array[Host] = []
 var things := {}
 var lovely: Array = []                    # {id, at, lines, seen, look, on}
 var hand: MeshInstance3D
+var snaps: Snapper
+var _loaf := Vector3.ZERO
 var shadow: CrewBody
 var sights := 0                           # how many times you've seen somebody standing there
 var fork := 0
@@ -66,6 +68,7 @@ func _ready() -> void:
 	hud.touch.buttons.radio[1] = Vector2(0.815, 0.60)          # out of the neck's way
 	Voice.started.connect(_mouths)
 	Voice.thin_air(true)
+	_bake()
 	_lovely()
 	_camp()
 	_markers()
@@ -82,6 +85,10 @@ func _ready() -> void:
 		_loops.wind = Sfx.loop("air_high", self, -16.0, "Air")
 		_loops.breath = Sfx.loop("breath", self, -26.0, "Suit")
 		_loops.spoons = Sfx.loop("spoons", look.markers[1], -4.0, "World", 7.0)
+	snaps = Snapper.new()
+	add_child(snaps)
+	snaps.setup(self)
+	snaps.took.connect(_photographed)
 	places = {}
 	for k in ["ares", "nibs", "zebra", "reg", "buttons", "gary"]:
 		places[k] = CAMP
@@ -191,6 +198,7 @@ func _lovely() -> void:
 	add.call("camp", look.on_ground(0, -5, 3.0), ["j07", "j08"], func(): return stage == 0 and _u > 9.0 and _u < 50.0)
 	add.call("frost", look.on_ground(11.0, 85.2, 0.2), ["j23"], func(): return stage == 0 and player.global_position.distance_to(look.on_ground(11.0, 85.2)) < 11.0)
 	add.call("spoons", look.markers[1].to_global(Vector3(0, 2.05, 0)), ["j34"], func(): return stage <= 1 and player.global_position.distance_to(look.markers[1].position) < 13.0)
+	add.call("loaf", _loaf, [], func(): return stage <= 1 and _u > 96.0 and player.global_position.distance_to(_loaf) < 34.0)
 	add.call("devil", func(): return look.devil.global_position + Vector3.UP * 16.0, ["j35"], func(): return stage == 2)
 	add.call("star", func(): return player.cam.global_position + ClimbLook.aim(0, 26) * 900.0, ["j36"], func(): return stage == 2 and _u > look.ledge.x + 22.0)
 	add.call("moon", func(): return player.cam.global_position + _phobos() * 900.0, ["j37"], func(): return stage == 2 and _u > look.ledge.x + 40.0)
@@ -198,6 +206,51 @@ func _lovely() -> void:
 	add.call("home", look.on_ground(0, -4, 2.0), ["j47", "j51", "j52"], func(): return stage == 3)
 	add.call("ship", look.providence.global_position + Vector3.UP * 8.0, ["j48", "j50"], func(): return stage == 3)
 	add.call("earth", func(): return player.cam.global_position + ClimbLook.aim(0, 26) * 900.0, [], func(): return stage == 7 and _above > 0.55)
+
+## One rock out of all of them, sat up on another one like it's cooling.
+func _bake() -> void:
+	var base := look.way(131.0, -9.0)
+	look.rock("boulder_a", base + Vector3(0, -0.5, 0), 0.4, Vector3(1.5, 0.9, 1.3))
+	_loaf = base + Vector3(0, 1.55, 0)
+	var crust := StandardMaterial3D.new()
+	crust.albedo_color = Color("9a5a30")
+	crust.roughness = 0.95
+	for i in 7:                                      # it's even sliced. Wind did that
+		var m := MeshInstance3D.new()
+		var s := CapsuleMesh.new()
+		s.radius = 0.52 - 0.012 * absf(i - 3.0)
+		s.height = 1.45
+		s.radial_segments = 20
+		m.mesh = s
+		m.material_override = crust
+		add_child(m)
+		m.position = _loaf + Vector3(cos(0.5), 0, -sin(0.5)) * (i - 3.0) * 0.30 + Vector3(0, 0.02 * sin(i * 2.1), 0)
+		m.rotation = Vector3(PI * 0.5, 0.5, 0)
+		m.scale = Vector3(0.36, 1.0, 1.0)
+
+func _photographed(id: String, n: int) -> void:
+	hud.touch.buttons.photo[3] = snaps.on
+	if id == "":
+		return
+	if id == "me":
+		Patches.give("album")
+		await wait(2.6)
+		await say("jj08")
+		return
+	await wait(1.5)
+	await settled()
+	if id == "loaf":
+		await say("jj04")
+	elif n == 1:
+		await say("jj01")
+		if stage <= 1:
+			chat(["jj02", "jj03"])
+	if n == 3:
+		await say("jj05")
+		await wait(0.5)
+		await say("jj06")
+	elif n == 4:
+		await say("jj07")
 
 func _phobos() -> Vector3:
 	return Vector3(0.42 - fmod(Time.get_ticks_msec() * 0.0000004, 1.0) * 0.5, 0.62, -0.62).normalized()
@@ -1173,6 +1226,8 @@ func _body(dt: float) -> void:
 ## Look at a lovely thing for long enough and you'll say so. You can't help it. Everyone can hear you.
 func _see(dt: float) -> void:
 	hud.lovely = []
+	snaps.on = stage <= 3 and not _busy and hud.bars < 0.3
+	hud.touch.buttons.photo[3] = snaps.on and hud.playing
 	if not hud.playing or stage in [4, 5, 6, 8, 9]:
 		return
 	var e := player.cam.global_position

@@ -1,0 +1,696 @@
+{
+"things": [
+{
+"id": "glasses",
+"name": "Somebody's glasses",
+"model": "spectacles",
+"size": 1.6,
+"by": "zebra",
+"note": "Whoever lost these couldn't read the sign. This explains a great deal.",
+"x": -46,
+"z": -40
+},
+{
+"id": "thermos",
+"name": "A thermos",
+"model": "thermos",
+"size": 1.0,
+"by": "buttons",
+"note": "Still warm. No. That's me.",
+"x": 22,
+"z": -34
+},
+{
+"id": "clock",
+"name": "An alarm clock",
+"model": "alarm",
+"size": 1.2,
+"by": "nibs",
+"note": "It's set for ten past four! WHY is it set for ten past four?",
+"x": 121,
+"z": -55
+},
+{
+"id": "chess",
+"name": "Most of a chess set",
+"model": "chess",
+"size": 0.8,
+"by": "kepler",
+"note": "The horse is the best one. It's looking left.",
+"x": 66,
+"z": 102
+},
+{
+"id": "uke",
+"name": "A small guitar",
+"model": "ukulele",
+"size": 1.0,
+"by": "ares",
+"note": "It has four strings, and I know three songs. We're nearly a band!",
+"x": 172,
+"z": 71
+},
+{
+"id": "cards",
+"name": "Postcards, never posted",
+"model": "postcards",
+"size": 1.2,
+"by": "reg",
+"note": "\"Wish you were here.\" Six of them, all to the same address. I suppose there wasn't a box.",
+"x": -31,
+"z": -205
+},
+{
+"id": "photo",
+"name": "A photograph",
+"model": "photo",
+"size": 1.3,
+"by": "zebra",
+"note": "Six people and a bird. The bird's the only one looking at the camera.",
+"x": -10,
+"z": -224
+},
+{
+"id": "pad",
+"name": "A list of songs",
+"model": "notepads",
+"size": 1.1,
+"by": "zebra",
+"note": "Everybody's favorite, for Friday. Five have got a name by them. The sixth just says \"no\".",
+"x": -48,
+"z": -226
+},
+{
+"id": "tape",
+"name": "A tape of nothing",
+"model": "tape",
+"size": 1.4,
+"by": "buttons",
+"note": "It's an hour of nobody saying anything. I listened to it twice.",
+"x": 138,
+"z": -196
+},
+{
+"id": "boombox",
+"name": "A boombox",
+"model": "boombox",
+"size": 0.9,
+"by": "ares",
+"note": "It plays one thing, and that thing is hiss. It's got a beat, though!",
+"x": 152,
+"z": -180
+},
+{
+"id": "camera",
+"name": "A press camera",
+"model": "press_camera",
+"size": 0.9,
+"by": "kepler",
+"note": "There's one picture left in it. I'm saving it for something with a moon in.",
+"x": 96,
+"z": 60
+},
+{
+"id": "kettle",
+"name": "A kettle",
+"model": "kettle",
+"size": 1.0,
+"by": "zebra",
+"note": "We have one already. One's too many.",
+"x": -60,
+"z": 22
+},
+{
+"id": "ball",
+"name": "A baseball",
+"model": "baseball",
+"size": 1.4,
+"by": "ares",
+"note": "Scuffed on one side. That's a foul, third base line. I'd know it anywhere.",
+"x": -2,
+"z": 136
+},
+{
+"id": "bat",
+"name": "A bat",
+"model": "bat",
+"size": 1.0,
+"by": "ares",
+"note": "A bit short. Everything's a bit short, when you're a lion in a lion suit.",
+"x": -11,
+"z": 117
+},
+{
+"id": "meds",
+"name": "Twelve plasters",
+"model": "medkit",
+"size": 0.9,
+"by": "nibs",
+"note": "That's twelve emergencies! That's not enough emergencies!",
+"x": 44,
+"z": -96
+},
+{
+"id": "binder",
+"name": "An empty binder",
+"model": "binder",
+"size": 0.9,
+"by": "zebra",
+"note": "It's empty. Somebody made an empty binder. I need to sit down.",
+"x": 140,
+"z": -44
+},
+{
+"id": "pillow",
+"name": "A pillow",
+"model": "pillow",
+"size": 0.8,
+"by": "gary",
+"note": "Nice.",
+"x": -150,
+"z": 120
+},
+{
+"id": "bucket",
+"name": "A bucket",
+"model": "bucket",
+"size": 1.0,
+"by": "reg",
+"note": "For carrying rocks. Or one very good rock.",
+"x": -112,
+"z": 78
+},
+{
+"id": "basket",
+"name": "A picnic basket",
+"model": "basket",
+"size": 1.0,
+"by": "kepler",
+"note": "There's nothing in it. It's going to be a lovely picnic.",
+"x": 80,
+"z": 88
+},
+{
+"id": "case",
+"name": "A suitcase",
+"model": "suitcase",
+"size": 0.8,
+"by": "nibs",
+"note": "It's packed. It's all folded. They were going HOME.",
+"x": -24,
+"z": -206
+},
+{
+"id": "tools",
+"name": "A toolbox",
+"model": "toolbox",
+"size": 0.8,
+"by": "zebra",
+"note": "Every one put back where it goes. I'd have liked this person.",
+"x": 112,
+"z": -30
+},
+{
+"id": "bottle",
+"name": "A fire extinguisher",
+"model": "extinguisher",
+"size": 0.9,
+"by": "zebra",
+"note": "Not for flying with. This one isn't, either.",
+"x": 60,
+"z": -100
+},
+{
+"id": "stool",
+"name": "A stool",
+"model": "stool",
+"size": 0.8,
+"by": "buttons",
+"note": "It's a chair, but worried.",
+"x": -150,
+"z": -68
+},
+{
+"id": "board",
+"name": "A clipboard",
+"model": "clipboard",
+"size": 1.2,
+"by": "zebra",
+"note": "Six names signed out. Nobody's signed back in.",
+"x": -6,
+"z": -236
+},
+{
+"id": "cans",
+"name": "Two cans and a string",
+"model": "can",
+"size": 1.4,
+"by": "buttons",
+"note": "I said hello into one. I'm not going to tell you what the other one said.",
+"x": -176,
+"z": -134
+},
+{
+"id": "tick",
+"name": "A box that ticks",
+"model": "instrument",
+"size": 0.8,
+"by": "nibs",
+"note": "It stops when I look at it! It STOPS when I LOOK at it!",
+"x": -176,
+"z": -203
+},
+{
+"id": "jug",
+"name": "A jug",
+"model": "jug",
+"size": 1.0,
+"by": "reg",
+"note": "Empty, but optimistic.",
+"x": -90,
+"z": 42
+},
+{
+"id": "duck",
+"name": "A rubber duck",
+"model": "duck",
+"size": 1.5,
+"by": "reg",
+"note": "Not a bone. I checked twice.",
+"x": -129,
+"z": 67
+},
+{
+"id": "tin",
+"name": "A tin of beans",
+"model": "cans",
+"size": 0.9,
+"by": "nibs",
+"note": "It's best before a date I don't like. Gary won't mind.",
+"x": 30,
+"z": 14
+},
+{
+"id": "pot",
+"name": "A saucepan",
+"model": "pot",
+"size": 1.0,
+"by": "gary",
+"note": "Good hat.",
+"x": -70,
+"z": -60
+},
+{
+"id": "music",
+"name": "A music box part",
+"model": "coil:bits",
+"size": 1.0,
+"by": "kepler",
+"note": "If you hold it up to your helmet and turn it, it's a waltz. I don't know why it made Ares go quiet.",
+"x": -8,
+"z": 96
+},
+{
+"id": "ticket",
+"name": "A bus ticket",
+"model": "notepads",
+"size": 0.6,
+"by": "gary",
+"note": "One way. Me too.",
+"x": 92,
+"z": -28
+}
+],
+"leaves": [
+[
+8,
+-14
+],
+[
+-14,
+6
+],
+[
+26,
+30
+],
+[
+-30,
+-22
+],
+[
+52,
+-20
+],
+[
+70,
+20
+],
+[
+102,
+-48
+],
+[
+126,
+-30
+],
+[
+150,
+-52
+],
+[
+146,
+-120
+],
+[
+130,
+-170
+],
+[
+156,
+-196
+],
+[
+18,
+-110
+],
+[
+-6,
+-150
+],
+[
+-40,
+-190
+],
+[
+-70,
+-52
+],
+[
+-128,
+-66
+],
+[
+-170,
+-88
+],
+[
+-100,
+30
+],
+[
+-140,
+96
+],
+[
+-156,
+132
+],
+[
+-36,
+84
+],
+[
+14,
+128
+],
+[
+48,
+112
+],
+[
+82,
+100
+],
+[
+140,
+84
+]
+],
+"crates": [
+[
+-20,
+18,
+"cell"
+],
+[
+48,
+-8,
+"coil"
+],
+[
+134,
+-60,
+"valve"
+],
+[
+118,
+-28,
+"cell"
+],
+[
+-104,
+-60,
+"tape_part"
+],
+[
+-182,
+-120,
+"valve"
+],
+[
+-96,
+58,
+"coil"
+],
+[
+-134,
+40,
+"cell"
+],
+[
+28,
+118,
+"tape_part"
+],
+[
+74,
+78,
+"valve"
+],
+[
+142,
+92,
+"cell"
+],
+[
+160,
+62,
+"coil"
+],
+[
+128,
+-206,
+"valve"
+],
+[
+-60,
+-230,
+"cell"
+],
+[
+24,
+-214,
+"tape_part"
+],
+[
+4,
+-132,
+"coil"
+],
+[
+-150,
+-190,
+"valve"
+],
+[
+-170,
+110,
+"tape_part"
+]
+],
+"flags": [
+[
+"ridge",
+14,
+-126,
+"The top of the ridge"
+],
+[
+"mesa",
+172,
+74,
+"The big one"
+],
+[
+"arch",
+78,
+96,
+"The top of the arch"
+],
+[
+"slot",
+-118,
+-40,
+"Over the crack"
+],
+[
+"lake",
+-128,
+16,
+"The edge of the lake"
+],
+[
+"pit",
+-153,
+-196,
+"By the hole"
+]
+],
+"signs": [
+[
+6,
+-9,
+2.7,
+"CAUTION",
+"MARS"
+],
+[
+-44,
+-38,
+0.7,
+"MIND THE GAP",
+"IF YOU ARE READING THIS IN THE GAP, SEE PAGE 44"
+],
+[
+-90,
+48,
+1.3,
+"NO SWIMMING",
+"NO WADING. NO LAKE."
+],
+[
+134,
+58,
+-1.1,
+"NO CLIMBING",
+"COMING DOWN IS NOT OPTIONAL"
+],
+[
+106,
+-36,
+-1.4,
+"DO NOT TOUCH",
+"THEY ARE VERY OLD AND SO IS THE PAINT"
+],
+[
+8,
+-118,
+3.1,
+"YOU ARE LEAVING THE SAFE PART",
+"THERE WAS NO SAFE PART"
+]
+],
+"rounds": [
+[
+-20,
+-14
+],
+[
+34,
+44
+],
+[
+60,
+-66
+],
+[
+110,
+-4
+],
+[
+-74,
+88
+],
+[
+36,
+88
+],
+[
+-126,
+-20
+],
+[
+150,
+-150
+],
+[
+-163,
+131
+]
+],
+"hides": [
+[
+"Under the ridge",
+-20,
+-46
+],
+[
+"By the bones",
+98,
+-60
+],
+[
+"Down by the lake",
+-74,
+62
+]
+],
+"nice": [
+[
+"arch",
+78,
+8,
+96,
+60
+],
+[
+"lake",
+-128,
+-2,
+66,
+95
+],
+[
+"wreck",
+-22,
+2,
+-238,
+130
+],
+[
+"mesa",
+172,
+34,
+74,
+120
+],
+[
+"probe",
+121,
+2.4,
+-44,
+22
+]
+]
+}

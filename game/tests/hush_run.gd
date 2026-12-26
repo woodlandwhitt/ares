@@ -246,6 +246,24 @@ func _back() -> void:
 
 func _knock(end: String, lost: bool) -> void:
 	await until(func(): return L.stage == 9 and L.hud.playing, 15.0, "Buttons again, at a door")
+	await until(func(): return L.din != null, 12.0, "everybody's quiet, and something isn't")
+	var spots := {"kettle": Vector2(-0.62, 0.0), "bell": Vector2(-0.62, 1.2), "clock2": Vector2(-0.55, 1.5), "clock3": Vector2(0.55, 1.55), "clock4": Vector2(0.42, -0.72), "drip": Vector2(0.56, 1.0), "tummy": Vector2(-0.6, 1.55), "ares": Vector2(0.58, -0.4)}
+	var t := 0.0
+	var top := 0.0
+	var n0 := 0
+	while not L.din.done and t < 400.0 and not L.over:
+		for id: String in L.din.src:
+			if L.din.src[id].on and not L.over:
+				var was: Array = [L.din.src[id].on, L.din._drips]
+				await use("din_" + id, spots[id])
+				await tick(0.2)
+				check(not L.din.src[id].on or L.din._drips != was[1], "stopped the " + id)
+				n0 += 1
+		top = maxf(top, L.din.near)
+		await get_tree().process_frame
+		t += 1.0 / 60.0
+	check(L.din.done, "every noise there is: %d of them, and it got %d%% of the way" % [n0, int(top * 100)])
+	check("nn08" in said and "nn07" in said, "and then one that wasn't in here")
 	for v in 3:
 		await until(func(): return L._visit == v and L.things.lever.on, 45.0, ["it says it's Ares", "it says it's Kepler", "it says it's Nibs"][v])
 		if v == 0 or v == 2:

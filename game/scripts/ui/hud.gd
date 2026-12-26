@@ -42,6 +42,7 @@ var chute := 0.0                          # 1 = under a parachute
 var chute_pull := Vector2.ZERO
 var _cloth: ColorRect
 var ring := -1.0                          # 0 to 1: how far along something held is
+var fuel := -1.0                          # the jetpack: how much push is left
 var dial := -1.0                          # 0 to 1 while a radio is being tuned
 var dial_lock := 0.0
 var _bars := 0.0
@@ -323,6 +324,8 @@ func _paint() -> void:
 			_text(bold, c + Vector2(0, 40), prompt, Fit.size(bold, prompt, 20, s.x * 0.5), Game.CREAM, true, 6)
 		else:
 			draw_.draw_circle(c, 2.0, Color(Game.CREAM, 0.55), true, -1.0, true)
+	if fuel >= 0.0 and playing:
+		_bottles(s)
 	if ring >= 0.0:
 		var rc := s * 0.5
 		draw_.draw_arc(rc, 26.0, 0, TAU, 48, Color(Game.CREAM, 0.25), 4.0, true)
@@ -569,6 +572,17 @@ func _beats(s: Vector2, mono: Font) -> void:
 			pts.append(p + Vector2(-34 + x * 68, -h))
 		draw_.draw_polyline(pts, c, 1.8, true)
 		_text(mono, p + Vector2(0, 20), tagged, 15, c, true, 4)
+
+## Two little bottles, side by side, going down.
+func _bottles(s: Vector2) -> void:
+	var c := Vector2(s.x * 0.5, s.y * 0.5 + 58.0)
+	for k in 2:
+		var r := Rect2(c + Vector2(-13.0 + k * 15.0, 0), Vector2(11, 38))
+		draw_.draw_rect(r, Color(0, 0, 0, 0.35))
+		var h := (r.size.y - 4.0) * clampf(fuel, 0.0, 1.0)
+		draw_.draw_rect(Rect2(r.position + Vector2(2, r.size.y - 2.0 - h), Vector2(r.size.x - 4.0, h)), Color("ff5a3c") if fuel < 0.25 else Color(Game.CREAM, 0.9))
+		draw_.draw_rect(r, Color(Game.CREAM, 0.7), false, 1.5)
+		draw_.draw_rect(Rect2(r.position + Vector2(3, -5), Vector2(5, 5)), Color(Game.CREAM, 0.7))
 
 ## Kepler's visor doesn't do objectives. It does this.
 func _beauty(s: Vector2, mono: Font) -> void:

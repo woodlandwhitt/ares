@@ -6,7 +6,7 @@ Everything from someone else is listed here. Anything not listed was made for th
 
 ## Engine
 
-- **Godot Engine 4.8** (godotengine.org), MIT licence.
+- **Godot Engine 4.9 (dev 1)** (godotengine.org), MIT licence.
 
 ## Scans, from Poly Haven (polyhaven.com), CC0 1.0
 

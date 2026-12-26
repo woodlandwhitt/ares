@@ -35,6 +35,9 @@ func _ready() -> void:
 	var ends: Array = Game.progress.get_or_add("ends", [])
 	if not ending in ends:
 		ends.append(ending)
+		Patches.give("end_" + ending)
+		if ends.size() >= 4:
+			Patches.give("four")
 	Game.save()
 	match ending:
 		"dead": _garden()

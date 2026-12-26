@@ -58,3 +58,8 @@ The show comes first. If the game contradicts this page, the game is wrong.
 - Zebra tears page 40 out of the binder, and later writes it again: "In the event of mission failure, all personnel are considered."
 - Four endings. *Go for Launch*: the line's shut and nobody says a word. *Goodwill Ambassadors*: the line's left open. *Dead Air*: everything's turned off, they stay, there's a statue on Earth and a garden on Mars. *Good Neighbors*: Gary teaches it to ask. No ending is the real one.
 - In *Good Neighbors*, "Goodnight. Gary." is the first name the Repeater has ever said, and the first time it's ever clicked.
+- The first crew played hoops in the roof of the cargo hall, and one of them (nobody says which) slung a hammock under the crane and chalked all six names where only somebody lying in it would see them.
+- Suits can be ridden, if you're Gary. One of them stands and waits with him while a door opens.
+- There's a figure in Kepler's photographs that wasn't there when they were taken.
+- Something outside the cabin can do a drip, and has a go at a kettle.
+- The Basin, "a day nobody wrote down": the first crew left crates, signs, a ball field, a swimming pool and a door out there.

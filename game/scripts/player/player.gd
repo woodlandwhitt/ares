@@ -8,6 +8,7 @@ signal rescued(at: Vector3)
 
 const CONE := deg_to_rad(40.0)            # how far you can look around while the story has hold of the camera
 
+static var cheat := {"speed": 1.0, "jump": 1.0, "fall": 1.0, "fly": false, "pack": false}      # the developer menu
 var _fov0 := 70.0                         # how wide this one sees, before the setting
 var who: Dictionary
 var cam: Camera3D
@@ -32,6 +33,14 @@ var limit := Vector2.ZERO                 # when strapped in: how far left and r
 var limit_at := 0.0
 var afloat := false                       # no gravity: the stick goes where you're looking
 var weight := 3.71                        # metres a second, every second. It's a third of what you're used to
+var pack := false                         # two fire extinguishers and a harness. Out in the Basin, and nowhere else
+var tank := 1.0                           # how much more they hold than they did
+var fuel := 1.0
+var thrust := 0.0
+var above := 0.0                          # how far up you are, while you're up
+var _dry := false
+var _hiss: Node
+signal ran_dry(high: float)
 var fall_cap := 99.0                      # a parachute
 var roll := 0.0
 var seated := false
@@ -99,6 +108,20 @@ func setup(id: String) -> void:
 	head.add_child(cam)
 	cam.current = true
 	add_to_group("player")
+
+## The same place, on somebody else's legs. Only from the developer menu.
+func turn_into(id: String) -> void:
+	who = (Game.crew[id] as Dictionary).duplicate()
+	_fov0 = float(who.fov)
+	who.fov = _fov0 * float(Game.settings.fov)
+	cam.fov = who.fov
+	long = id == "kepler"
+	neck = 0.0
+	neck_want = 0.0
+	var s := _stand.shape as CapsuleShape3D
+	s.radius = who.radius
+	s.height = float(who.eye) + 0.14
+	_stand.position.y = s.height * 0.5
 
 ## The field of view's a setting, and it can change while you're standing there.
 func _eyes() -> void:
@@ -267,6 +290,9 @@ func _drift(dt: float) -> void:
 		velocity = v.bounce(n) * 0.35
 
 func _physics_process(dt: float) -> void:
+	if cheat.fly:
+		_ghost(dt)
+		return
 	if _climbing or seated or slide:
 		return
 	if pilot:
@@ -275,7 +301,7 @@ func _physics_process(dt: float) -> void:
 	if afloat:
 		_drift(dt)
 		return
-	var g := weight
+	var g := weight * float(cheat.fall)
 	var m := Controls.move() if free else Vector2.ZERO
 	var push := m.length()
 	# a thumb gives any speed from a creep to a run; there's no one place on the stick where a walk turns into one
@@ -286,11 +312,13 @@ func _physics_process(dt: float) -> void:
 	_rush = move_toward(_rush, rush, dt * 3.4)
 	if phone and push > 0.001:
 		m = m / push * minf(1.0, push / 0.74)
-	var top := lerpf(float(who.walk), float(who.run), _rush) * speed_scale * (lerpf(1.0, 0.55, clampf(absf(neck) / 1.6, 0.0, 1.0)) if long else 1.0)
+	var top := lerpf(float(who.walk), float(who.run), _rush) * speed_scale * float(cheat.speed) * (lerpf(1.0, 0.55, clampf(absf(neck) / 1.6, 0.0, 1.0)) if long else 1.0)
 	var want := Basis(Vector3.UP, yaw + _loose.x) * Vector3(m.x, 0, -m.y) * top
 	want = _past(want, dt)
+	if pack or cheat.pack:
+		want *= _push(dt)
 	var h := Vector3(velocity.x, 0, velocity.z)
-	var grip := (8.0 if want.length() > h.length() - 0.05 else 10.5) if is_on_floor() else 1.6
+	var grip := (8.0 if want.length() > h.length() - 0.05 else 10.5) if is_on_floor() else (2.4 if pack else 1.6)
 	h = h.lerp(want, 1.0 - exp(-dt * grip))
 	velocity.x = h.x
 	velocity.z = h.z
@@ -308,7 +336,7 @@ func _physics_process(dt: float) -> void:
 	else:
 		_coyote -= dt
 		_aloft += dt
-		velocity.y = maxf(velocity.y - g * dt, -fall_cap)
+		velocity.y = maxf(velocity.y - g * dt, -(12.0 if pack else fall_cap))
 		_fall = velocity.y
 		if _aloft > 0.35 and fall_cap > 90.0:
 			_net()
@@ -316,7 +344,7 @@ func _physics_process(dt: float) -> void:
 	if free and Controls.tapped("jump"):
 		_hop = 0.14
 	if free and _hop > 0.0 and _coyote > 0.0:
-		velocity.y = who.jump
+		velocity.y = float(who.jump) * float(cheat.jump)
 		_coyote = 0.0
 		_hop = 0.0
 		Sfx.ui("suit_move", -16.0, randf_range(0.9, 1.1))
@@ -332,6 +360,53 @@ func _physics_process(dt: float) -> void:
 				velocity.z = going.z
 		_shove(going)
 		_squeeze(want, dt)
+
+## Not there at all, as far as the walls are concerned. Only from the developer menu.
+func _ghost(dt: float) -> void:
+	var m := Controls.move()
+	var b := cam.global_basis
+	velocity = Vector3.ZERO
+	_fall = 0.0
+	_soft = NAN
+	global_position += (-b.z * m.y + b.x * m.x + Vector3.UP * float(Controls.held("jump"))) * 6.0 * float(cheat.speed) * (3.0 if Controls.held("run") else 1.0) * dt
+
+## Hold JUMP in the air. It's four seconds of push and then it needs the ground. Returns how much further you can reach while you're up.
+func _push(dt: float) -> float:
+	if is_on_floor():
+		above = 0.0
+		fuel = minf(1.0, fuel + dt * 0.8 / tank)
+		_dry = _dry and fuel < 0.25
+		thrust = move_toward(thrust, 0.0, dt * 8.0)
+		_noise()
+		return 1.0
+	if _aloft > 0.05 and Engine.get_physics_frames() % 4 == 0:
+		var r := _ray(global_position + Vector3.UP * 0.2, global_position - Vector3.UP * 90.0)
+		above = global_position.y - (r.position as Vector3).y if r else 90.0
+	var on := free and Controls.held("jump") and _aloft > 0.16 and fuel > 0.0 and not _dry
+	thrust = move_toward(thrust, 1.0 if on else 0.0, dt * 7.0)
+	if thrust > 0.01:
+		# past a certain height there's less and less for it to push on. It says so on the label
+		var bite := smoothstep(34.0, 20.0, above)
+		velocity.y = minf(velocity.y + (weight + 7.4 * bite) * thrust * dt, maxf(velocity.y, 5.4))
+		if on:
+			fuel = maxf(0.0, fuel - dt / (3.8 * tank))
+			shake = maxf(shake, 0.10)
+			if fuel <= 0.0:
+				_dry = true
+				Sfx.ui("pack_out", -5.0)
+				Controls.buzz(60, 0.7)
+				ran_dry.emit(above)
+	_noise()
+	return 1.0 + 1.1 * clampf(_aloft * 2.0, 0.0, 1.0) * (0.55 + 0.45 * thrust)
+
+func _noise() -> void:
+	if Game.testing:
+		return
+	if _hiss == null and thrust > 0.02:
+		_hiss = Sfx.loop("pack", self, -60.0, "Suit")
+	if _hiss:
+		_hiss.volume_db = lerpf(-46.0, -9.0, sqrt(thrust)) if thrust > 0.02 else -80.0
+		_hiss.pitch_scale = 0.92 + 0.16 * thrust - 0.12 * (1.0 - smoothstep(0.0, 0.25, fuel))
 
 ## A thing you've kicked into a corner never pens you in. Lean on it for a moment and you get past.
 var _pinned := 0.0

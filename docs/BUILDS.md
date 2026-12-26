@@ -140,3 +140,23 @@ New games start there. If you're further on, it's on the title under Play the pi
 - The storm in Chapter 5 had a sum in it that some phones get wrong.
 
 This installs over builds 2 to 12.
+
+## Build 14
+
+**Faces.** Everybody's mouth moves now, with lips, teeth and a tongue, and their brows and the corners of their mouths go with what they're saying. The animals have fur you can see the edge of. Ian's bald. Shelby's a brunette, in leggings.
+
+**The Basin.** A big open piece of Mars to wander about in, once you've finished chapter 2. There's a jetpack: hold JUMP in the air. It has about four seconds of push in it and then it needs the ground. There's a map that fills in as you go, a bag, 32 things to find, 18 crates, 26 lost leaves, a job from each of the crew, a workbench, and some things that aren't on the map. Go as any of the seven. It gets dark, and in the dark it's better to be quiet.
+
+**Patches.** Forty of them, sewn on for things you've done. Some are secret.
+
+**Chapter 5** has Kepler's camera. Tap PHOTO at lovely things.
+
+**Chapter 6** has every other noise in the cabin, once nobody's talking.
+
+**Chapter 7** has hoops in the roof, a hammock and some names. And Gary doesn't walk two hundred and forty feet any more. He gets a lift. Take hold of a suit and it'll carry you; the levers choose which way they go; and there are two doors that take an hour to open, which is what GARY TIME is for.
+
+**A developer menu,** in Settings. Any chapter, any checkpoint, anybody; flying, free camera, time, weather, suits; every flag, thing, patch, line and sound; what the phone's doing; and a report to copy if something goes wrong. It keeps a copy of your save from before you touched anything.
+
+This one's made with Godot 4.9, which isn't finished yet. If anything's odd, build 13 is the way back.
+
+This installs over builds 2 to 13.

@@ -54,6 +54,7 @@ func _ready() -> void:
 	set_.closed.connect(func():
 		set_.visible = false
 		menu.visible = true)
+	Game.sew_up()
 	_music = Sfx.loop("music_title", self, -8.0, "Music")
 	Sfx.loop("wind", self, -26.0, "World")
 	Game.fade(1.0, 0.0)
@@ -62,6 +63,7 @@ func _ready() -> void:
 const CHAPTERS := {"backyard": "Past your bedtime", "opening": "The press conference", "launch": "Chapter 1", "mars": "Chapter 2", "wreck": "Chapter 3", "arrival": "Chapter 4", "climb": "Chapter 5", "hush": "Chapter 6", "bones": "Chapter 7", "actual": "Chapter 8", "aboard": "Chapter 8, aboard the ship", "deck": "Deck C"}
 const ENDS := {"launch": ["Go for Launch", "Shut the line. Then don't say it."], "goodwill": ["Goodwill Ambassadors", "Do what they asked you to."], "dead": ["Dead Air", "Turn it all off, and stay."], "neighbors": ["Good Neighbors", ""]}
 var _listing := false
+var _kit: Kit
 var _do: Array = []
 
 func _items() -> void:
@@ -84,15 +86,37 @@ func _items() -> void:
 	var back: Dictionary = p.get("back", {})
 	if back.get("chapter", "") in CHAPTERS:
 		_add("Go on replaying", CHAPTERS[back.chapter], func(): _go(back.chapter, int(back.checkpoint)))
-	_add("Play the pilot", "From the very beginning", func(): _go("backyard"))
+	if menu.items.is_empty():
+		_add("Play the pilot", "From the very beginning", func(): _go("backyard"))
 	if Recap.any(p):
 		_add("The story so far", "Previously, on ARES", _previously)
+	var far := Game.ORDER.find(String(p.chapter))
+	if far >= Game.ORDER.find("wreck") or not (p.get("basin", {}) as Dictionary).is_empty() or bool(Game.settings.dev):
+		var got: int = (Kit.save().bag as Array).size()
+		_add("The Basin", "%d of 32 things found" % got if got > 0 else "Go outside. There's a jetpack", func(): _go("basin"))
 	_add("Chapters", "", _chapters)
+	if far > 0:
+		_add("Patches", "%d of %d" % [Patches.count(), Patches.ALL.size()], _patches)
 	if not ends.is_empty():
 		_add("Endings", "%d of 4" % ends.size(), _endings)
 	_add("Settings", "", func():
 		menu.visible = false
 		set_.visible = true)
+	if menu.items.size() > 6:                          # room for a thumb on every one of them
+		menu.at.y = 0.435
+		menu.foot = 50.0
+
+func _patches() -> void:
+	menu.visible = false
+	_kit = Kit.new()
+	_kit.page = 3
+	ui.add_child(_kit)
+	Sfx.ui("paper", -8.0)
+	_kit.closed.connect(func():
+		_kit.queue_free()
+		_kit = null
+		menu.visible = true
+		_items())
 
 func _chapters() -> void:
 	_listing = true
@@ -196,9 +220,11 @@ func _chosen(i: int) -> void:
 		_do[i].call()
 
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST and not Game.dev.open:
 		if recap and is_instance_valid(recap):
 			recap.finish()
+		elif _kit and is_instance_valid(_kit):
+			_kit._close()
 		elif set_ and set_.visible:
 			set_.visible = false
 			menu.visible = true
@@ -213,7 +239,7 @@ func _process(dt: float) -> void:
 	var b := look.on_ground(-13.0, -146.0) + Vector3(0.4 + sin(_t * 0.05) * 0.35, 1.25 + sin(_t * 0.037) * 0.08, 1.4)
 	cam.position = b
 	cam.look_at(look.on_ground(-13.0, -146.0) + Vector3(0.55, 1.42, -6.0))
-	face.visible = not set_.visible and recap == null
+	face.visible = not set_.visible and recap == null and _kit == null
 	face.queue_redraw()
 
 func _letters() -> void:

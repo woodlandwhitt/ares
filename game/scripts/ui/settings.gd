@@ -9,11 +9,14 @@ const PAGES := {
 	"Picture": [["quality", "Graphics", ["Low", "Medium", "High"]], ["fov", "Field of view", [0.85, 0.92, 1.0, 1.08, 1.16, 1.24]], ["show_fps", "Show frame rate", [false, true]]],
 	"Comfort": [["bob", "Head bob", [0.0, 0.5, 1.0]], ["sway", "Kepler's sway", [0.0, 0.5, 1.0]], ["reduced_flash", "Reduce flashing", [false, true]], ["outlines", "Clear outlines", [false, true]], ["latch", "Tap instead of hold", [false, true]]],
 	"Sound": [["volume", "Volume", [0.0, 0.2, 0.4, 0.6, 0.8, 1.0]], ["music", "Music", [0.0, 0.2, 0.4, 0.6, 0.8, 1.0]], ["subtitles", "Subtitles", [false, true]], ["captions", "Sound captions", [false, true]], ["text_size", "Text size", [1.0, 1.25, 1.5, 2.0]]],
-	"Difficulty": [["difficulty", "Difficulty", ["Story", "Crew", "Page 40"]], ["help", "Help when I'm stuck", [false, true]]]}
+	"Difficulty": [["difficulty", "Difficulty", ["Story", "Crew", "Page 40"]], ["help", "Help when I'm stuck", [false, true]]],
+	"Developer": [["dev", "Developer menu", [false, true]], ["dev_button", "DEV button on the screen", [false, true]]]}
 const NOTES := {"difficulty": ["Slow suits, and no running out of air. All of the story.", "The way it's meant to be: hard, and fair.", "In the event of mission failure."],
 	"quality": ["Smoothest, and easiest on the battery.", "A good balance for most phones.", "Everything on. For strong phones."],
 	"outlines": ["Things you can use are found by looking.", "A bright box goes round anything you can use, and says what it is."],
 	"latch": ["Hold a button down to keep going.", "Tap once to start, and again to stop."],
+	"dev": ["Turn it on to jump to any chapter, fly, stop time, see what the phone's doing, and a great deal else.", "Everything in the game, on switches. A copy of your save is kept before you touch anything."],
+	"dev_button": ["Get to it from here, or from the pause menu.", "A small button at the top of the screen, wherever you are."],
 	"captions": ["", "Knocks, footsteps and doors are written down, with which way they came from."],
 	"help": ["Off. You're on your own out there.", "On. If something keeps going wrong, somebody will say what might help."]}
 var speed := false                         # the title offers the speed test; the pause can't, or you'd lose your place
@@ -76,8 +79,11 @@ func _gui_input(e: InputEvent) -> void:
 			Sfx.ui("button", -6.0)
 			closed.emit()
 			return
-		if speed and test.has_area() and test.grow(6).has_point(e.position):
+		if test.has_area() and test.grow(6).has_point(e.position):
 			Sfx.ui("button", -6.0)
+			if page == 5:
+				Game.dev.show_()
+				return
 			Game.go("res://scenes/speed.tscn", 0, 0.4)
 			return
 		for i in tabs.size():
@@ -162,7 +168,8 @@ func _draw() -> void:
 	draw_rect(back, Color(Game.ORANGE, 1.0 if focus == rows.size() else 0.85))
 	draw_string(b, back.position + Vector2(26, 38), "Done", HORIZONTAL_ALIGNMENT_LEFT, -1, 27, Game.INK)
 	test = Rect2()
-	if speed and page == 1:
+	if (speed and page == 1) or (page == 5 and bool(Game.settings.dev)):
+		var ts := "Run a speed test" if page == 1 else "Open the menu"
 		test = Rect2(left, size.y - 82, 250, 56)
 		draw_rect(test, Color(1, 0.95, 0.85, 0.14))
-		draw_string(b, test.position + Vector2(26, 38), "Run a speed test", HORIZONTAL_ALIGNMENT_LEFT, -1, 25, Game.CREAM)
+		draw_string(b, test.position + Vector2(26, 38), ts, HORIZONTAL_ALIGNMENT_LEFT, -1, 25, Game.CREAM)

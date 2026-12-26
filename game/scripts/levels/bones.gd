@@ -35,6 +35,8 @@ var _horn := 0
 var _echo: Echo
 var _hand: Node3D
 var _spool: Node3D
+var roof: Roof                            # what's up there
+var trams: Trams                          # how he gets about
 var snags: Array[Vector3] = [Vector3(7.14, 24, 0.32), Vector3(11.11, 29, 0.4), Vector3(0.48, 34, 0.35), Vector3(8.95, 39, 0.2), Vector3(5.78, 48, 0.35), Vector3(7.22, 50, 0.35), Vector3(4.93, 55, 0.45)]
 var _walked := 0.0
 var _in_hall := 0.0
@@ -348,6 +350,10 @@ func _enter() -> void:
 	player.cam.add_child(wings)
 	flight = Flight.new()
 	flight.start(player, wings)
+	roof = Roof.new()
+	hall.add_child(roof)
+	roof.setup(self)
+	things.bed = roof._bed_thing
 	for a: Array in hall.data.heat:
 		flight.heat.append(Vector3(a[0], 0, a[1]))
 	loop_("gust", "wind", -60.0, "Suit")
@@ -372,7 +378,10 @@ func _first_air() -> void:
 func _hall(dt: float) -> void:
 	if not _said.has("wings") or _busy:
 		return
-	if not flight.on:
+	roof.tick(dt)
+	if roof.lying:
+		pass
+	elif not flight.on:
 		if player.free and Controls.tapped("jump"):
 			_wings_out()
 		elif player.velocity.y < -2.4 and flight.flapped > 0:
@@ -385,7 +394,7 @@ func _hall(dt: float) -> void:
 		_loops.gust.pitch_scale = 0.9 + flight.speed * 0.05
 	_pick_up()
 	_in_hall += dt
-	if flight.up_time + maxf(0.0, _in_hall - flight.up_time) * 0.6 > 62.0 and once("under"):       # a good long go at it, even if he'd rather walk
+	if flight.up_time + maxf(0.0, _in_hall - flight.up_time) * 0.6 > 85.0 and not roof.lying and once("under"):       # a good long go at it, even if he'd rather walk
 		_under()
 	if player.global_position.z > 52.0 and player.global_position.y > 8.5 and once("window"):
 		chat(["q25"])
@@ -466,6 +475,8 @@ func _down() -> void:
 		return
 	_busy = true
 	things.hatch.on = false
+	if roof.lying:
+		roof.up()
 	if flight.on:
 		flight.land()
 	player.free = false
@@ -485,6 +496,7 @@ func _down() -> void:
 		return
 	for k in _loops.keys():
 		hush_(k, 0.2)
+	roof = null
 	_clear_things()
 	_clear_crew()
 	wings.queue_free()
@@ -576,7 +588,7 @@ func _round() -> void:
 		var id: String = t[0]
 		tube.glow(t[1], true)
 		_horn += 1
-		await Radio.say(id, tube.horns[ORDER[_horn % ORDER.size()]], {"world": true, "bus": "Ship", "copy": true, "tape": false})
+		await Radio.say(id, _next_horn(), {"world": true, "bus": "Ship", "copy": true, "tape": false})
 		if tube == null or over or mine != _gen:
 			return
 		tube.glow(t[1], false)
@@ -584,7 +596,7 @@ func _round() -> void:
 			if said_back:
 				await wait(0.5)
 				if _silence <= 0.0:
-					await Radio.say("ring18", tube.horns[ORDER[_horn % ORDER.size()]], {"world": true, "bus": "Ship", "copy": true, "tape": false})
+					await Radio.say("ring18", _next_horn(), {"world": true, "bus": "Ship", "copy": true, "tape": false})
 				await wait(0.6)
 			else:
 				if once("last") and stage == 3 and heard.size() >= 1:
@@ -593,12 +605,16 @@ func _round() -> void:
 		else:
 			await wait(randf_range(0.15, 0.55))
 
+func _next_horn() -> Vector3:
+	var h: Variant = trams.horn() if trams else null
+	return h if h != null else tube.horns[ORDER[_horn % ORDER.size()]]
+
 ## Under that, the new ones: things we've said.
 func _murmur() -> void:
 	var mine := _gen
 	while _talking and mine == _gen and not over and tube:
 		await wait(randf_range(2.5, 5.5))
-		if tube == null or over or not _talking or mine != _gen or _silence > 0.0:
+		if tube == null or over or not _talking or mine != _gen or _silence > 0.0 or (trams and trams.stop >= 0):
 			continue
 		var k: String = OURS.keys()[randi() % OURS.size()]
 		var id: String = OURS[k]
@@ -725,6 +741,8 @@ func _ares_calls() -> void:
 	_call_t = 2.2                                 # he's not going to stop. The horns have, to listen
 
 func radio_choices() -> Array:
+	if stage == 7:
+		return trams.menu if trams else []
 	if stage != 4 or _speaking or not _said.has("faced"):
 		return []
 	match told:
@@ -1041,6 +1059,10 @@ func _across() -> void:
 	if _loops.has("breath"):
 		_loops.breath.pitch_scale = 0.72
 	loop_("tube", "drone", -29.0, "Ship")
+	trams = Trams.new()
+	trams.level = self
+	add_child(trams)
+	trams.setup()
 	_horns(true)
 	Game.fade(1.0, 0.0)
 	Game.fade(0.0, 2.2)
@@ -1050,7 +1072,11 @@ func _across() -> void:
 	hud.note_t = 2.6
 	await wait(5.0)
 	if stage == 7:
-		hud.tell("They can't notice Gary. Hold GARY TIME to let the world go by." if Controls.on_phone() else "They can't notice Gary. Hold F to let the world go by.", 6.0)
+		await Voice.speak("gg01", null, "Suit")
+		hud.tell("They can't notice Gary. Take hold of one, and it'll carry you.", 6.5)
+		await wait(8.0)
+		if stage == 7 and trams.riding == null and once("gt"):
+			hud.tell("Hold GARY TIME and the world goes by a lot faster than he does." if Controls.on_phone() else "Hold F and the world goes by a lot faster than he does.", 6.0)
 
 func _stake(p: Vector3) -> void:
 	var m := StandardMaterial3D.new()
@@ -1224,7 +1250,7 @@ func _string() -> void:
 
 ## One of them's walked into him. It knows there's something there.
 func _met(h: Host) -> void:
-	if _bump or _bump_t > 0.0 or h == null or not h.awake:
+	if _bump or _bump_t > 0.0 or h == null or not h.awake or trams.riding or h == trams.patient or h.position.z > 68.0:
 		return
 	_bump = h
 	_bumps += 1
@@ -1262,7 +1288,8 @@ func _gary(dt: float) -> void:
 	# Gary Time: he isn't slow. Everything else is in a hurry
 	var want := 1.0 if Controls.held("ability") and not _busy else 0.0
 	_hurry = move_toward(_hurry, want, dt / maxf(0.2, Engine.time_scale) * 1.6)
-	var ts := lerpf(1.0, 5.0, _hurry * _hurry)
+	trams.tick(dt)
+	var ts := lerpf(1.0, trams.hurry(Vector2(player.velocity.x, player.velocity.z).length() < 0.02), _hurry * _hurry)
 	Engine.time_scale = ts
 	AudioServer.playback_speed_scale = lerpf(1.0, 1.7, _hurry)
 	player.speed_scale = GARY / float(player.who.walk) / ts
@@ -1350,6 +1377,7 @@ func _say_it_back() -> void:
 # ---- out the other side ------------------------------------------------------------------------------------------------
 
 func _out() -> void:
+	trams.let_go()
 	stage = 8
 	_busy = true
 	Engine.time_scale = 1.0
@@ -1449,7 +1477,11 @@ func goal() -> Variant:
 						best = things[k]
 			return best
 		5: return things.ladder
-		7: return tube.at(minf(player.global_position.z + 9.0, 82.0)) + Vector3.UP * 1.2
+		7:
+			for g: Dictionary in trams.gates:
+				if not g.open and player.global_position.z < float(g.z):
+					return (g.at as Vector3) + Vector3.UP * 1.0
+			return tube.at(minf(player.global_position.z + 9.0, 82.0)) + Vector3.UP * 1.2
 	return null
 
 func unhurried() -> bool:
@@ -1467,4 +1499,4 @@ func hint() -> void:
 		3: hud.tell("Listen to four of the helmets. Then use LAST ROUNDS." if heard.size() < 4 else "Use LAST ROUNDS by the ring.", 5.0)
 		4: hud.tell("They walk to whoever's talking. Say it somewhere with a way out.", 5.0)
 		5: hud.tell("The ladder's at the top of the slope, where you came in.", 4.0)
-		7: hud.tell("Keep going. Towards the light.", 4.0)
+		7: hud.tell("Take hold of a suit and it'll carry you. The levers choose where they go." if trams.riding == null else "Let go when you're near enough.", 5.0)

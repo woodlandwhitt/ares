@@ -16,7 +16,7 @@ const WHO := {"ares": Color("ffb45e"), "zebra": Color("f2efe6"), "nibs": Color("
 
 var settings := {"sensitivity": 1.0, "invert_y": false, "subtitles": true, "text_size": 1.0, "bob": 1.0, "vibration": true, "left_handed": false,
 	"button_size": 1.0, "stick_size": 1.0, "help": true, "difficulty": 1, "quality": 1, "volume": 1.0, "music": 0.8, "reduced_flash": false, "gyro": false, "show_fps": false,
-	"fov": 1.0, "sway": 1.0, "outlines": false, "captions": false, "latch": false, "raise": 0.0}
+	"fov": 1.0, "sway": 1.0, "outlines": false, "captions": false, "latch": false, "raise": 0.0, "fur": true, "dev": false, "dev_button": true}
 var progress := {"chapter": "", "checkpoint": 0, "done": {}, "heard": [], "bones": 0, "back": {}}
 var crew := {}
 var last_said := ""                      # the last thing the player said aloud: what you hear when you're caught
@@ -30,9 +30,12 @@ var _fast := 0.0
 var _fade: ColorRect
 var soft_until := 0                       # while the way in is still clearing, nothing else gets to go black
 var passage: Passage
+var _patch_card: PatchCard
 var _layer: CanvasLayer
+var dev: DevMenu
 
 func _ready() -> void:
+	DevMenu.listen()
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	testing = DisplayServer.get_name() == "headless"
 	Fit.checking = OS.has_environment("ARES_TEXT")
@@ -49,10 +52,17 @@ func _ready() -> void:
 	_fade.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_layer.add_child(_fade)
+	var over_ := CanvasLayer.new()
+	over_.layer = 84
+	add_child(over_)
+	_patch_card = PatchCard.new()
+	over_.add_child(_patch_card)
 	passage = Passage.new()
 	add_child(passage)
 	get_tree().node_added.connect(_arrived)
 	apply()
+	dev = DevMenu.new()
+	add_child(dev)
 
 static func read_json(p: String) -> Variant:
 	return JSON.parse_string(FileAccess.get_file_as_string(p))
@@ -101,6 +111,11 @@ func save() -> void:
 	if FileAccess.file_exists(SAVE):
 		DirAccess.rename_absolute(SAVE, SAVE + ".old")
 	DirAccess.rename_absolute(SAVE + ".new", SAVE)
+
+## Something to sew on. See patches.gd.
+func patched(id: String) -> void:
+	if _patch_card:
+		_patch_card.push(id)
 
 func set_setting(k: String, v: Variant) -> void:
 	settings[k] = v
@@ -248,6 +263,8 @@ func tapes() -> Dictionary:
 func heard(id: String) -> void:
 	if not id in progress.heard:
 		progress.heard.append(id)
+		if id.length() <= 4 and not Patches.have("tapes") and tapes().values().all(func(t): return t[0] >= t[1]):
+			Patches.give("tapes")
 
 func fade(to: float, secs := 0.6, color := Color.BLACK) -> void:
 	if Time.get_ticks_msec() < soft_until:
@@ -271,6 +288,21 @@ func reach(chapter: String, point: int) -> void:
 const ORDER := ["backyard", "opening", "launch", "mars", "wreck", "arrival", "climb", "hush", "bones", "actual", "aboard"]
 
 ## Going back to an old chapter never moves your place in the story. It gets a bookmark of its own.
+const SEWN := {"opening": "late", "launch": "awake", "mars": "seven", "wreck": "landing", "arrival": "smallest", "climb": "letter", "hush": "left", "bones": "quiet", "actual": "bones"}      # getting to here means you did that
+
+## Anything done before there were patches for it.
+func sew_up() -> void:
+	var p: Array = progress.get_or_add("patches", [])
+	var far := ORDER.find(String(progress.chapter))
+	for k: String in SEWN:
+		if ORDER.find(k) <= far and not SEWN[k] in p:
+			p.append(SEWN[k])
+	for e: String in progress.get("ends", []):
+		if not "end_" + e in p:
+			p.append("end_" + e)
+	if (progress.get("ends", []) as Array).size() >= 4 and not "four" in p:
+		p.append("four")
+
 func place(chapter: String, point: int) -> void:
 	var now := ORDER.find(chapter) * 100 + point
 	var far := ORDER.find(String(progress.chapter)) * 100 + int(progress.checkpoint)
@@ -280,6 +312,8 @@ func place(chapter: String, point: int) -> void:
 		progress.back = {}
 	else:
 		progress.back = {"chapter": chapter, "checkpoint": point}
+	if point == 0 and SEWN.has(chapter):
+		Patches.give(SEWN[chapter])
 	save()
 
 func go(scene: String, at := 0, secs := 0.7) -> void:

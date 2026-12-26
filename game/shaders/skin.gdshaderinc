@@ -19,6 +19,12 @@ void fragment() {
 		n.xy = clamp(n.xy + (g.rg - 0.5) * 0.75 * near, 0.0, 1.0);
 		rough = clamp(rough + (g.a - 0.5) * 0.35 * near, 0.05, 1.0);
 	}
+#ifdef MOUTH
+	// where a mouth opens, what's between the teeth and the tongue isn't more tooth. It's the dark
+	float pulled = min(length(dFdx(was)) / max(length(dFdx(is_)), 1e-7), length(dFdy(was)) / max(length(dFdy(is_)), 1e-7));
+	float dark = 1.0 - smoothstep(0.28, 0.50, pulled), tooth = smoothstep(0.42, 0.55, min(c.g, c.b)) * smoothstep(0.20, 0.13, c.r - c.b), wet = smoothstep(0.10, 0.05, c.g);
+	dark *= max(wet, tooth * smoothstep(0.24, 0.27, COLOR.r) * smoothstep(0.93, 0.90, COLOR.r)); c = mix(c, vec3(0.045, 0.006, 0.006), dark); rough = mix(rough, 0.9, dark);
+#endif
 	ALBEDO = c; NORMAL_MAP = n; ROUGHNESS = rough; METALLIC = o.b; AO = o.r; AO_LIGHT_AFFECT = occluded;
 	RIM = fuzz; RIM_TINT = 0.6;
 }

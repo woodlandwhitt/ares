@@ -132,3 +132,17 @@ One line for each judgment call, newest last.
 - **Ian and Shelby are drawn from nothing but the decade.** Rolled sleeves, a dress with dots on it. They aren't meant to look like anyone.
 - **The yard weighs what Earth weighs.** Everything after it weighs a third of that.
 - **The ballpark waltz is a music box here.**
+- **Faces are one mesh and four numbers.** How far each corner goes with the jaw, lips, brows and mouth corners is painted on it, and the shader does the pulling. No bones, so ten talking heads cost about what ten still ones did.
+- **What's between the teeth is the dark,** not more tooth. The shader notices where a mouth's been stretched and puts it out.
+- **The Basin is "a day nobody wrote down".** It isn't between any two chapters, so whoever's been lost is still there, and nothing in it changes the story.
+- **The jetpack can't break anything because it isn't anywhere else.** It fades out above twenty metres and says so on the label.
+- **Nothing in the Basin's needed.** No chapter asks whether you've been.
+- **Suits come to the Basin after dark, if the radio's on.** Turning it off is always enough.
+- **Gary takes the tram.** He's a sloth: holding on is the one thing he's built for, and the suits can't notice him. It's the same 240 feet, the same wire and the same "say it back".
+- **The two doors take an hour because he's got an hour.** GARY TIME was a way to skip a walk. Now it's a key.
+- **One suit waits with him.** It moves when the light goes, stops when he stops, and never touches him. It isn't explained.
+- **Somebody's in Kepler's photographs who wasn't there.** It's only ever in the photographs. It isn't explained either.
+- **In Chapter 6 the noises come after the voices.** You've spent the chapter getting six people to be quiet, and then there's a kettle.
+- **The hoops were there already.** The first crew hung them, for throwing things through.
+- **The developer menu's in every build,** switched off. It makes a copy of the save the first time it's opened.
+- **Godot 4.9 is a development snapshot.** Ian asked for it, knowing that. It moves to the finished one when there is one.

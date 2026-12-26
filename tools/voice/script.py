@@ -912,6 +912,163 @@ y2|okafor|tape|hushed|Day fifty-two. We're all in here. All six. So please, what
 L1|crewman|tape|tired|Day forty. Somebody keeps leaving the channel open. Everyone says it isn't them. It's a small ship. It's one of us.
 L2|crewman|tape|tired|Day forty-four. Pruitt called me from the hold and asked me to come down. Pruitt was standing next to me.
 L3|crewman|tape|hushed|Day forty-six. We've stopped using the radio. We've stopped saying names. If you find this, don't play it out loud.
+
+# --- The Basin: a day nobody wrote down ------------------------------------------------------------
+ba01|ares|crew|bright|Ladies and gentlemen. It flies.
+ba02|zebra|crew|flat|It's two fire extinguishers and a harness. It falls, slowly, after going up.
+ba03|nibs|crew|panic|I've tested it! I've tested it by looking at it!
+ba04|gary|crew|slow|Goes up. Comes down.
+ba05|reg|crew|calm|Everything does, in the end.
+ba06|ares|crew|bright|What's for dinner, Zebra?
+ba07|zebra|crew|flat|Beans.
+ba08|ares|crew|bright|And what was for lunch?
+ba09|zebra|crew|flat|Beans, but earlier.
+ba10|kepler|crew|dreamy|I've named that hill.
+ba11|zebra|crew|flat|That hill has a number.
+ba12|kepler|crew|dreamy|It's called Susan now.
+ba13|reg|crew|calm|She does look like a Susan.
+ba14|nibs|crew|panic|Did anybody lock the door? Did anybody lock the front door?
+ba15|zebra|crew|flat|We're on Mars, Nibs.
+ba16|nibs|crew|panic|That isn't a yes!
+ba17|ares|crew|bright|Buttons! Status report!
+ba18|buttons|crew|sleepy|Horizontal.
+ba19|ares|crew|bright|Does anybody know a song?
+ba20|gary|crew|slow|Yep. I know one.
+ba21|ares|crew|patient|Gary? Are you going to sing it?
+ba22|gary|crew|slow|You said know.
+ba23|zebra|crew|flat|There are leaves in the water tank.
+ba24|buttons|crew|sleepy|That's tea.
+ba25|zebra|crew|flat|There are leaves in the binder.
+ba26|buttons|crew|sleepy|That's a bookmark.
+ba27|zebra|crew|flat|There's a leaf in my helmet. I'm wearing the helmet.
+ba28|buttons|crew|sleepy|Is it a good one?
+ba29|reg|crew|calm|I've found a very interesting bone.
+ba30|zebra|crew|flat|It's a rock, Reg.
+ba31|reg|crew|calm|You haven't even seen it.
+ba32|zebra|crew|flat|Is it a rock?
+ba33|reg|crew|calm|It has a rock's confidence.
+ba34|nibs|crew|panic|I've updated the will. Everybody gets something.
+ba35|ares|crew|patient|Nobody's dying, Nibs.
+ba36|nibs|crew|panic|You get the good parachute.
+ba37|ares|crew|bright|How good?
+ba38|kepler|crew|dreamy|If I stand on my toes, I can see tomorrow.
+ba39|nibs|crew|panic|What does it look like? Is it bad?
+ba40|kepler|crew|dreamy|It's orange.
+ba41|ares|crew|bright|I'm giving everybody a thumbs up!
+ba42|zebra|crew|flat|We can't see you, Commander.
+ba43|ares|crew|bright|It's still up!
+ba44|ares|crew|bright|Gary! Where are you?
+ba45|gary|crew|slow|I'm on my way.
+ba46|ares|crew|patient|You left on Tuesday.
+ba47|gary|crew|slow|Nearly out the door.
+ba48|zebra|crew|flat|Here is the weather. Dust. And here is tomorrow's weather. See today.
+ba49|buttons|crew|sleepy|Somebody's snoring on channel two.
+ba50|nibs|crew|panic|That's you, Buttons! That's you!
+ba51|buttons|crew|sleepy|It's very good.
+ba52|reg|crew|calm|I weigh a third of what I used to.
+ba53|kepler|crew|dreamy|You look lovely, Reg.
+ba54|reg|crew|calm|I look like soup, dear.
+ba55|nibs|crew|panic|One of the parachutes is missing!
+ba56|zebra|crew|flat|You're wearing it.
+ba57|nibs|crew|panic|Oh. Oh no. Then there's two missing!
+ba58|ares|crew|bright|I once got eleven thousand people to do a wave!
+ba59|zebra|crew|flat|In which direction?
+ba60|ares|crew|bright|Several!
+ba61|zebra|crew|flat|There's one card in the suggestion box. It says, more leaves.
+ba62|buttons|crew|sleepy|I stand by that.
+ba63|kepler|crew|dreamy|I waved at Earth.
+ba64|nibs|crew|panic|Did it wave back?
+ba65|kepler|crew|dreamy|It's shy.
+ba66|zebra|crew|flat|Radios off after dark, please. That isn't a suggestion. It's on a sign.
+ba67|nibs|crew|hushed|If you can hear me, it can hear you.
+ba68|gary|crew|slow|Somebody's out there. They're just standing about.
+ba69|reg|crew|hushed|I'd turn that off, if I were you. I'd like to go on not being you.
+ba70|kepler|crew|dreamy|There are five lovely things out there, and nobody's looked at any of them.
+ba71|kepler|crew|glad|That's all five! They'll be so pleased.
+ba72|nibs|crew|panic|I want three shelters put up! Four would be showing off! Three!
+ba73|nibs|crew|glad|Three places to hide! I could sleep! I won't! But I could!
+ba74|reg|crew|calm|I've left my best rock out there somewhere. It's round. You'll know it when you see it.
+ba75|reg|crew|calm|Not that one.
+ba76|reg|crew|calm|No. That one's dull.
+ba77|reg|crew|calm|Goodness, no.
+ba78|reg|crew|glad|That's the one! Look at it. It's never let me down.
+ba79|zebra|crew|flat|There are six safety signs out there. I'd like to know if anybody's ever read one.
+ba80|zebra|crew|glad|Six out of six. You're the first. You're also the only one.
+ba81|buttons|crew|sleepy|I've lost some leaves. About twenty. They know who they are.
+ba82|buttons|crew|awake|That's all of them. Those are good leaves.
+ba83|gary|crew|slow|Could do with some lunch.
+ba84|gary|crew|slow|Beans. Nice.
+ba85|ares|crew|bright|There are six high places out there, and not one of them's got our flag on it!
+ba86|ares|crew|glad|Six flags! It's a country now!
+ba87|ares|crew|bright|Big voice! Hello! Is there any treasure?
+ba88|zebra|crew|flat|According to page ninety, there's something over there.
+ba89|kepler|crew|dreamy|Ooh. There's something nice, that way.
+ba90|buttons|crew|sleepy|Mm. Leaves. That way.
+ba91|reg|crew|calm|Something interesting, over there. Or a rock.
+ba92|nibs|crew|panic|There's something over there! I don't like it!
+ba93|gary|crew|slow|Over there. No rush.
+ba94|kepler|crew|dreamy|Somebody's left a door out here. Just the door.
+ba95|reg|crew|calm|That's a very polite knock, for a door with nothing behind it.
+ba96|ares|crew|quiet|I know that gnome.
+ba97|ares|crew|quiet|Sixty feet, six inches. Somebody's measured it.
+ba98|zebra|crew|flat|There's no pitcher, there's no crowd, and there's no air. Please don't slide into second.
+ba99|buttons|crew|awake|There's one growing. There's a leaf out here, and it's growing.
+bb01|ares|crew|bright|That's a patch! Sew it on! That's a win!
+bb02|ares|crew|bright|Another patch! You're running out of sleeve!
+bb03|zebra|crew|flat|I've been asked to give you a patch. I've filed an objection.
+bb04|nibs|crew|panic|How did you survive that? Can you teach me?
+bb05|zebra|crew|flat|You ran out of push. It's on the label. The label says, don't.
+bb06|reg|crew|calm|Down's easier. It's the last inch that's the trouble.
+bb07|ares|crew|bright|Going out? Good! Bring back something shiny!
+bb08|gary|crew|slow|Want to see it get dark? Won't take long.
+bb09|gary|crew|slow|There. That's an hour. That's the good bit gone.
+bb10|kepler|crew|awe|You can see everything from up there. You can see where we fell.
+
+# --- Chapter 7: Gary, and how he gets about --------------------------------------------------------
+gg01|gary|suit|slow|That's a long way. I'll get a lift.
+gg02|gary|suit|slow|Room for one more?
+gg03|gary|suit|slow|This is me.
+gg04|gary|suit|slow|Is this the one for the far end?
+gg05|gary|suit|slow|Bit crowded.
+gg06|gary|suit|slow|Evening.
+gg07|gary|suit|slow|That'll take an hour. I've got an hour.
+gg08|gary|suit|slow|There it goes.
+gg09|gary|suit|slow|No, no. After you.
+gg10|gary|suit|slow|Wrong way. Nice, though.
+gg11|gary|suit|slow|He's stopped. I've stopped. That's new.
+gg12|gary|suit|slow|You're waiting for me. Nobody waits for me.
+gg13|gary|suit|slow|Go on, then. I'm not in a hurry.
+gg14|gary|suit|slow|Mind the gap.
+gg15|gary|suit|slow|Nobody ever looks up.
+gg16|gary|suit|slow|That one's got the wrong horn. I'll fix that.
+
+# --- Chapter 5: the pictures -----------------------------------------------------------------------
+jj01|kepler|suit|dreamy|That's lovely. I'm keeping that one.
+jj02|zebra|crew|flat|Kepler. We gave you that camera to photograph the antenna.
+jj03|kepler|crew|dreamy|It's in the background of some of them.
+jj04|kepler|suit|dreamy|That one looks like a loaf.
+jj05|kepler|suit|awake|There's a smudge on this one. No. It's somebody standing.
+jj06|kepler|suit|awake|There wasn't anybody there. I'd have said hello.
+jj07|kepler|suit|hushed|They're closer in this one.
+jj08|kepler|suit|afraid|I didn't take this one. I'm in it.
+
+# --- Chapter 6: everything that makes a noise ------------------------------------------------------
+nn01|buttons|suit|sleepy|The kettle's going to sing. They always want to sing.
+nn02|buttons|suit|sleepy|That's an alarm clock. Nibs sets four.
+nn03|buttons|suit|sleepy|Drip.
+nn04|buttons|suit|sleepy|That's my stomach. There's nothing I can do about that.
+nn05|buttons|suit|sleepy|Ares is humming. Ares doesn't know he's humming.
+nn06|buttons|suit|sleepy|That's three alarm clocks.
+nn07|buttons|suit|sleepy|Four.
+nn08|buttons|suit|awake|That wasn't in here. Something outside's dripping back.
+nn09|buttons|suit|hushed|Shh. Shh, kettle.
+
+# --- Chapter 7: up in the roof ---------------------------------------------------------------------
+qq01|reg|suit|calm|There's warm air coming up off the lamps. How thoughtful.
+qq02|reg|suit|calm|Somebody's slung a hammock up here. That's somebody who didn't like sharing.
+qq03|reg|suit|calm|A nest! No. It's a hat. It had ambitions.
+qq04|reg|suit|glad|Round again!
+qq05|reg|suit|quiet|They've written their names up here. All six. You'd have to fly to read it.
 """
 NAMES = {"ares": "ARES", "zebra": "ZEBRA", "nibs": "NIBS", "kepler": "KEPLER", "reg": "REG", "buttons": "BUTTONS", "gary": "GARY",
 	"human": "VOICE", "ship": "SHIP", "zebra_copy": "ZEBRA", "crewman": "RECORDING", "okafor": "RECORDING", "marsh": "RECORDING", "pruitt": "RECORDING", "delacroix": "RECORDING", "spokes": "SPOKESPERSON", "reporter": "REPORTER", "control": "MISSION CONTROL", "ian": "IAN", "shelby": "SHELBY", "ballgame": "RADIO"}

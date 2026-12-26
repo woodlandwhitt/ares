@@ -48,6 +48,7 @@ var _token := 0
 var _gap := 1.0
 var _next := {}
 var _last := ""
+var din: Din                              # everything that isn't a voice
 var _panes: Array = []
 var _book: Node3D
 var _pages: Array[Node3D] = []
@@ -1286,12 +1287,34 @@ func _door() -> void:
 	await wait(2.0)
 	await say("n108")
 	await wait(2.6)
+	if not Game.returning:
+		Game.progress.done.erase("din")
+	if not bool(Game.progress.done.get("din", false)):
+		await _noises()
+		if over:
+			return
 	for v in 3:
 		await _visitor(v)
 		if over:
 			return
 	await wait(3.4)
 	_nobody()
+
+## Now that nobody's talking.
+func _noises() -> void:
+	din = Din.new()
+	add_child(din)
+	din.setup(self)
+	await din.run()
+	if over:
+		return
+	Game.progress.done.din = true
+	Game.save()
+	await wait(2.0)
+	var h := _of("b")
+	h.position = look.on_ground(SLOTS.b[0], SLOTS.b[1])
+	h.rotation.y = PI * 0.5
+	(h.body as HostBody).freeze()
 
 ## Everyone's as they were when Nibs left, which is quiet.
 func _hushed() -> void:
@@ -1498,7 +1521,8 @@ func _let_in() -> void:
 	_pose("nibs", "l", Vector3(-0.45, -0.35, -0.8), Vector3(0.55, 0.8, -0.1), 0.0, 0.8)
 	await wait(2.6)
 	b.mouth = 1.0
-	b._jaw.rotation.x = 0.3
+	if b._jaw:
+		b._jaw.rotation.x = 0.3
 	await wait(0.5)
 	b.shiver = 0.004
 	await wait(2.0)
@@ -1753,6 +1777,10 @@ func goal() -> Variant:
 		3: return things.loop
 		6: return look.on_ground(FAR.x, FAR.y, 1.0)
 		7: return look.on_ground(STEP.x, STEP.z, 1.2)
+		9:
+			if din and not din.done:
+				for s: Dictionary in din.src.values():
+					if s.on: return s.thing
 	return null
 
 func unhurried() -> bool:
@@ -1773,6 +1801,7 @@ func hint() -> void:
 		5: hud.tell("Listen.", 3.0)
 		6: hud.tell("Talk, and they come. Stop, and they stop. Follow the old boot prints.", 5.0)
 		7: hud.tell("Home's the way the prints came from. Hold it in.", 5.0)
+		9 when din and not din.done: hud.tell("Something's making a noise. Go and stop it.", 4.0)
 		9: hud.tell("Smell it. Look up at the glass. Think about when they move.", 5.0)
 
 func _what_would_help() -> void:
@@ -1908,6 +1937,8 @@ func _listen(dt: float) -> void:
 		v = maxf(v, 0.18 + m * randf_range(0.5, 0.95))
 	if _speaking > 0.5:
 		v = maxf(v, randf_range(0.3, 0.9))
+	if din and not din.done:
+		v = maxf(v, din.loud * randf_range(0.7, 1.0))
 	if n > 0:
 		v = maxf(v, 0.05 + 0.10 * absf(sin(Time.get_ticks_msec() * 0.004)) * (1.0 + 2.0 * lids))
 	hud.wave.append(v)

@@ -10,7 +10,7 @@ A cinematic first-person sci-fi adventure for Android, from Ian Whittington's an
 
 ## What's here
 
-- `game/`: the Godot 4.8 project. Open `game/project.godot`.
+- `game/`: the Godot 4.9 project. Open `game/project.godot`.
 - `game/data/`: the script, the crew, the map and the light. Change words and names here, not in code.
 - `tools/`: everything that makes the art, voices and sound. Each file says how to run it.
 - `docs/`: canon, and every decision made along the way.
@@ -28,6 +28,8 @@ A cinematic first-person sci-fi adventure for Android, from Ian Whittington's an
     godot --headless --fixed-fps 60 --path game res://tests/bones_run.tscn        # a robot plays chapter 7
     godot --headless --fixed-fps 60 --path game res://tests/actual_run.tscn       # a robot plays chapter 8, up to the ship's door
     godot --headless --fixed-fps 60 --path game res://tests/ending_run.tscn       # a robot plays all four endings
+    godot --headless --fixed-fps 60 --path game res://tests/basin_run.tscn        # a robot wanders about the Basin
+    godot --headless --fixed-fps 60 --path game res://tests/dev_run.tscn          # presses everything in the developer menu
     godot --headless --fixed-fps 60 --path game res://tests/leak_run.tscn         # tries to fall out of every chapter
     godot --headless --fixed-fps 60 --path game res://tests/recap_run.tscn        # the recap for every kind of player, and the comfort settings
     godot --headless --fixed-fps 60 --path game res://tests/tapes_run.tscn        # finds and plays all twenty recordings

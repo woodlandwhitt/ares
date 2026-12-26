@@ -4,17 +4,25 @@ extends Node3D
 ## Whatever a level does with a body (put it here, turn it there, slide it across the floor), what you see is somebody
 ## doing it on two legs: turns and starts are eased, strides match the ground covered, and boots are put down on things.
 
-const INFO := {"ares": [0.265, 1.0], "zebra": [0.262, 0.9215], "kepler": [0.262, 1.2544], "buttons": [0.262, 0.7936], "reg": [0.24, 0.924], "nibs": [0.225, 0.6], "gary": [0.235, 0.858], "human": [0.2, 1.03], "spokes": [0.2, 1.04], "cub": [0.25, 0.70], "ian": [0.2, 1.12], "shelby": [0.2, 1.05]}
-const LID := {"ares": 0.14, "zebra": 0.38, "kepler": 0.3, "buttons": 0.62, "reg": 0.42, "nibs": -0.06, "gary": 0.5, "human": 0.0, "spokes": 0.0, "cub": 0.0, "ian": 0.28, "shelby": 0.22}
+const INFO := {"ares": [0.265, 1.0], "zebra": [0.262, 0.9215], "kepler": [0.262, 1.2544], "buttons": [0.262, 0.7936], "reg": [0.24, 0.924], "nibs": [0.225, 0.6], "gary": [0.235, 0.858], "human": [0.2, 1.03], "spokes": [0.2, 1.04], "cub": [0.25, 0.70], "ian": [0.2, 1.3728], "shelby": [0.2, 1.3068]}
+const LID := {"ares": 0.14, "zebra": 0.38, "kepler": 0.3, "buttons": 0.62, "reg": 0.42, "nibs": -0.06, "gary": 0.5, "human": 0.0, "spokes": 0.0, "cub": 0.0, "ian": 0.24, "shelby": 0.14}
 const BODY := {"ares": [1.0, 1.14], "zebra": [0.97, 0.92], "kepler": [1.12, 0.95], "buttons": [0.62, 1.22], "reg": [0.88, 1.0], "nibs": [0.4, 0.92], "gary": [0.78, 1.1], "human": [1.03, 0.98], "spokes": [1.04, 0.96], "cub": [0.46, 1.02], "ian": [1.04, 0.94], "shelby": [0.99, 0.82]}      # size, girth
 # iris, the ring round it, how big it is, how big the pupil is, how wide the pupil is for its height, how much bigger than life
 const EYES := {"ares": [Color("c98a1e"), Color("5a2c08"), 0.70, 0.40, 1.0, 1.24], "zebra": [Color("6b4423"), Color("1c0f07"), 0.74, 0.50, 1.35, 1.28], "kepler": [Color("7a4d22"), Color("2a1408"), 0.72, 0.50, 1.3, 1.12],
 	"buttons": [Color("a8692c"), Color("3a1d0a"), 0.72, 0.42, 1.0, 1.30], "reg": [Color("e0b83a"), Color("6e3a10"), 0.66, 0.34, 1.0, 1.26], "nibs": [Color("8a5526"), Color("2c1508"), 0.74, 0.44, 1.0, 1.10], "gary": [Color("5d4128"), Color("1e110a"), 0.76, 0.52, 1.0, 1.24],
-	"cub": [Color("d0902a"), Color("6a3408"), 0.80, 0.52, 1.0, 1.16], "ian": [Color("5b7a4a"), Color("2a3a20"), 0.74, 0.46, 1.0, 1.04], "shelby": [Color("4f7f94"), Color("1f3a48"), 0.76, 0.46, 1.0, 1.04]}
+	"cub": [Color("d0902a"), Color("6a3408"), 0.80, 0.52, 1.0, 1.16], "ian": [Color("6d8a55"), Color("2a3a20"), 0.72, 0.46, 1.0, 1.0], "shelby": [Color("6b4526"), Color("2a180a"), 0.76, 0.48, 1.0, 1.0]}
+# how big the head was made, where the jaw's hung, how far open it was sculpted, how far it goes
+const FACE := {"ares": [1.0, Vector3(0, -0.045, 0.02), 0.173, 0.34], "zebra": [0.9215, Vector3(0, -0.03, 0.01), 0.101, 0.34], "kepler": [1.2544, Vector3(0, -0.025, 0.01), 0.113, 0.34], "buttons": [0.7936, Vector3(0, -0.05, 0.02), 0.276, 0.34], "reg": [0.924, Vector3(0, 0.012, 0.03), 0.0, 0.34], "nibs": [0.6, Vector3(0, -0.005, 0.02), 0.214, 0.34], "gary": [0.858, Vector3(0, -0.035, 0.015), 0.251, 0.34], "cub": [0.94, Vector3(0, -0.04, 0.018), 0.214, 0.34], "ian": [1.3728, Vector3(0, -0.016, 0.004), 0.207, 0.42], "shelby": [1.3068, Vector3(0, -0.016, 0.004), 0.218, 0.42]}
 const PEOPLE := ["spokes", "ian", "shelby"]              # skin, not fur, and nothing on their heads but hair
 const STILL := ["Idle", "Idle_Talking", "Idle_Lantern", "Idle_FoldArms", "Idle_No", "Zombie_Idle"]
 const STRIDE := ["Walk", "Jog_Fwd", "Zombie_Walk_Fwd"]
 const LOOSE := ["Swim_Idle", "Sitting_Idle", "Sitting_Talking", "Driving", "Dance"]        # not standing on anything
+# how each sound looks: how far open, how wide, how round
+const LIPS := {"A": [0.95, 0.15, 0.0], "O": [0.70, 0.0, 0.85], "E": [0.50, 0.75, 0.0], "I": [0.32, 0.85, 0.0], "W": [0.22, 0.0, 1.0], "U": [0.30, 0.0, 0.95], "K": [0.30, 0.25, 0.0], "R": [0.28, 0.0, 0.45], "L": [0.36, 0.25, 0.0], "T": [0.24, 0.35, 0.0], "S": [0.12, 0.60, 0.0], "F": [0.10, 0.20, 0.1], "M": [-0.10, 0.0, 0.1], "-": [0.0, 0.0, 0.0]}
+# what a face does when it's being said like that: smile, brows up, worried, cross
+const MOODS := {"bright": [0.7, 0.5, 0.0, 0.0], "glad": [1.0, 0.7, 0.0, 0.0], "calm": [0.30, 0.1, 0.0, 0.0], "patient": [0.40, 0.25, 0.15, 0.0], "flat": [0.0, 0.0, 0.0, 0.15], "quiet": [0.1, 0.1, 0.30, 0.0], "hushed": [0.0, 0.25, 0.55, 0.0], "whisper": [0.0, 0.3, 0.6, 0.0], "awe": [0.25, 1.0, 0.35, 0.0], "dreamy": [0.45, 0.45, 0.2, 0.0], "afraid": [-0.4, 0.6, 1.0, 0.0], "panic": [-0.3, 0.9, 1.0, 0.0], "scream": [-0.3, 1.0, 1.0, 0.0], "plea": [-0.2, 0.5, 1.0, 0.0], "sharp": [-0.2, 0.0, 0.0, 0.9], "shout": [0.2, 0.3, 0.0, 0.6], "brave": [0.55, 0.2, 0.2, 0.3], "sleepy": [0.1, -0.35, 0.2, 0.0], "slow": [0.35, 0.05, 0.0, 0.0], "tired": [-0.1, -0.2, 0.5, 0.0], "smooth": [0.8, 0.2, 0.0, 0.0], "awake": [0.2, 0.6, 0.0, 0.0]}
+# what it does the rest of the time
+const RESTS := {"ares": [0.55, 0.15, 0.0, 0.0], "zebra": [0.0, 0.1, 0.25, 0.1], "kepler": [0.45, 0.35, 0.0, 0.0], "buttons": [0.05, -0.3, 0.1, 0.0], "reg": [0.2, 0.1, 0.0, 0.0], "nibs": [-0.3, 0.7, 0.9, 0.0], "gary": [0.45, 0.0, 0.0, 0.0], "cub": [0.25, 0.55, 0.35, 0.0], "ian": [0.50, 0.25, 0.0, 0.0], "shelby": [0.45, 0.25, 0.05, 0.0]}
 const OPEN := {"A": 1.0, "O": 0.8, "E": 0.6, "I": 0.4, "W": 0.35, "K": 0.3, "R": 0.3, "L": 0.35, "T": 0.25, "S": 0.12, "F": 0.08, "M": 0.0, "-": 0.0}
 
 static var _mats := {}
@@ -46,6 +54,14 @@ var aims := {}                            # "l" or "r" -> [which way the upper a
 var _home := Transform3D.IDENTITY
 var _legs := {}                           # held still, for someone who only talks with his hands
 var _jaw: Node3D
+var _skull: MeshInstance3D                # the face: it's bent by a shader, from what's painted on its corners
+var _fluff: MultiMeshInstance3D           # and the fur that stands off it, close up
+var _lips := Vector3.ZERO                 # open, wide, round
+var mood := ""                            # how the last thing they said was said. It wears off
+var _mood_t := 0.0
+var _face := [0.0, 0.0, 0.0, 0.0]
+var _quirk := 0.0
+static var _strands: Texture2D
 var _eyes: Array[Node3D] = []
 var _lids: Array[Node3D] = []
 var _t := 0.0
@@ -102,6 +118,8 @@ static func mat(n: String) -> Material:
 		var fur := n.ends_with("_head") and not n.trim_suffix("_head") in PEOPLE
 		_mats[n] = skin("res://models/crew/%s_" % n, "fur" if fur else "weave", 5.0 if fur else 11.0, (0.55 if n == "reg_head" else 1.0) if fur else 0.8, 0.45)
 		(_mats[n] as ShaderMaterial).set_shader_parameter("fuzz", 0.22 if fur else 0.05)
+		if n.ends_with("_head") and not fur:                 # skin's smooth, and a little of the light goes through it
+			(_mats[n] as ShaderMaterial).set_shader_parameter("much", 0.0)
 	return _mats[n]
 
 static func make(id: String, bare_ := false) -> CrewBody:
@@ -128,6 +146,7 @@ func _ready() -> void:
 			m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF      # the helmet's shadow covers it
 		if bare and m.name.begins_with("suit"): m.mesh = _hatless(m)
 		if m.name.begins_with("jaw"): _jaw = m
+		if m.name.begins_with("skull"): _skull = m
 		if m.name.begins_with("eye"): _eyes.append(m)
 		if m.name.begins_with("lid"): _lids.append(m)
 	for a in anim.get_animation_list():
@@ -137,6 +156,7 @@ func _ready() -> void:
 		_bones[n] = skel.find_bone(n)
 	_sight()
 	_learn()
+	_faces()
 	if not bare and not who in PEOPLE:
 		_glass()
 	_t = randf() * 10.0
@@ -355,6 +375,55 @@ func _sight() -> void:
 		more.append(u)
 	_under = more
 
+## A face that bends, and fur you can see the edge of.
+func _faces() -> void:
+	if _skull == null or not RESTS.has(who):
+		return
+	var k := who + "_face"
+	if not _mats.has(k):
+		var m := mat(who + "_head").duplicate() as ShaderMaterial
+		m.shader = load("res://shaders/face.gdshader")
+		_shape(m)
+		m.set_shader_parameter("flesh", 1.0 if who in PEOPLE else 0.0)
+		_mats[k] = m
+	_skull.set_surface_override_material(0, _mats[k])
+	_face = (RESTS[who] as Array).duplicate()
+	if who in PEOPLE or who == "reg" or not Game.settings.get("fur", true):
+		return
+	var q := clampi(int(Game.settings.quality), 0, 2)
+	if q == 0:
+		return
+	if not _mats.has(who + "_fluff"):
+		var f := ShaderMaterial.new()
+		f.shader = load("res://shaders/fluff.gdshader")
+		f.set_shader_parameter("albedo", load("res://models/crew/%s_head_col.png" % who))
+		f.set_shader_parameter("strands", load("res://textures/strands.png"))
+		f.set_shader_parameter("reach", [0.0, 4.0, 6.5][q])
+		_shape(f)
+		_mats[who + "_fluff"] = f
+	var n: int = [0, 7, 12][q]
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.use_custom_data = true
+	mm.mesh = _skull.mesh
+	mm.instance_count = n
+	for i in n:
+		mm.set_instance_transform(i, Transform3D.IDENTITY)
+		mm.set_instance_custom_data(i, Color((i + 1.0) / n, 0, 0, 0))
+	_fluff = MultiMeshInstance3D.new()
+	_fluff.multimesh = mm
+	_fluff.material_override = _mats[who + "_fluff"]
+	_fluff.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_fluff.visibility_range_end = [0.0, 4.2, 6.8][q]
+	_skull.add_child(_fluff)
+
+func _shape(m: ShaderMaterial) -> void:
+	var made: Array = FACE[who]
+	m.set_shader_parameter("head", made[0])
+	m.set_shader_parameter("hinge", made[1])
+	m.set_shader_parameter("ajar", made[2])
+	m.set_shader_parameter("gape", made[3])
+
 ## Sit so that the hips are at a place, whatever size the body is.
 func sit(at: Vector3, yaw := 0.0, a := "Sitting_Idle") -> void:
 	play(a, 0.7 + randf() * 0.3, 0.0)
@@ -408,6 +477,8 @@ func say(id: String) -> void:
 		_mouths = Game.read_json("res://voice/mouths.json")
 	_track = _mouths.get(id, "")
 	_track_t = 0.0
+	mood = String(Voice.lines.get(id, {}).get("mood", "")) if Voice.lines.has(id) else ""
+	_mood_t = 1.6
 
 ## Something moved this body. Was it a step, or did the story pick it up and put it down somewhere else?
 func _travel(d: float) -> void:
@@ -561,6 +632,7 @@ func _process(dt: float) -> void:
 			u.basis = _rest[u] * Basis(Vector3.RIGHT, lerpf(-1.22, -0.55, maxf(closing, droop * 0.5)) - ride * 0.4 * (1.0 - closing))
 	# the mouth follows the sounds
 	var open := 0.0
+	var shape := Vector3.ZERO
 	if _track.length() > 1:
 		_track_t += d * 100.0
 		var acc := 0.0
@@ -569,6 +641,8 @@ func _process(dt: float) -> void:
 			acc += _track.unicode_at(i + 1) - 35
 			if acc > _track_t:
 				open = OPEN.get(_track[i], 0.3)
+				var l: Array = LIPS.get(_track[i], LIPS["K"])
+				shape = Vector3(l[0], l[1], l[2])
 				break
 			i += 2
 		if i + 1 >= _track.length():
@@ -576,6 +650,25 @@ func _process(dt: float) -> void:
 	mouth = lerpf(mouth, open, 0.75)
 	if _jaw:
 		_jaw.rotation = Vector3(mouth * 0.34, 0, 0)
+	if _skull and far < 40.0:
+		_lips = _lips.lerp(shape, 1.0 - exp(-d * 26.0))
+		if _track == "":
+			_mood_t -= d
+			if _mood_t < 0.0:
+				mood = ""
+		var want_f: Array = MOODS.get(mood, RESTS.get(who, [0.0, 0.0, 0.0, 0.0]))
+		for n in 4:
+			_face[n] = lerpf(_face[n], want_f[n], 1.0 - exp(-d * 6.0))
+		# brows jump a little on the loud parts, and now and then one goes up by itself
+		var hop := maxf(0.0, _lips.x - 0.45) * 0.7
+		_quirk = move_toward(_quirk, 1.0 if mood in ["flat", "patient", "sharp"] and fposmod(_t, 7.0) < 1.6 else 0.0, d * 5.0)
+		var sy := Vector4(maxf(_lips.x, -0.1), _lips.y, _lips.z, float(_face[0]) * (1.0 - _lips.z * 0.6))
+		var br := Vector4(float(_face[1]) + hop - closing * 0.35, _face[2], _face[3], _quirk)
+		_skull.set_instance_shader_parameter("say", sy)
+		_skull.set_instance_shader_parameter("brows", br)
+		if _fluff:
+			_fluff.set_instance_shader_parameter("say", sy)
+			_fluff.set_instance_shader_parameter("brows", br)
 
 # ---- legs -------------------------------------------------------------------------------------------------------------
 
