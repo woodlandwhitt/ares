@@ -100,8 +100,16 @@ def wing():
 		o = p + f * .028 + sd * (-.028 + .0195 * i); q = sd * (-.022 + .017 * i); a, b, c = o, o + f * .046 * l + q * .8 + up * .006, o + f * .115 * l + q * 2.0 - up * .006; s.limb(a, b, .0115, .0100, GLOVE, RUBBER, k=.008); s.limb(b, c, .0095, .0030, F_, FUR, k=.004)
 		dd = (c - b) / np.linalg.norm(c - b); X = np.cross(dd, up); X /= np.linalg.norm(X); m = (b + c) / 2 + dd * .012; s.add(0, m, [.0165, .0035, .046 * l, 1], F_, FUR, k=.004, R=np.stack([X, np.cross(dd, X) * -1, dd], 1)); s.add(0, m + dd * .02, [.010, .0045, .024 * l, 1], F2, FUR, op=2, soft=.004, k=0, R=np.stack([X, np.cross(dd, X) * -1, dd], 1))
 	o = p - f * .02 - sd * .032; finger(s, [o, o - sd * .022 + f * .02, o - sd * .028 + f * .05], .0125, True, K); return s, (-.04, -.64, -.66), (.49, .04, .04)
+def cub():
+	"""Ares's right paw, a long time ago, working out which one's the thumb."""
+	s = Shape(); G, G2, W = "#cf8a2c", "#b8701d", "#efdcb4"; fur = dict(mat=FUR, pat=3, ps=34, color2=G2); e, w = V(.255, -.40, -.05), V(.120, -.165, -.330); d = (w - e) / np.linalg.norm(w - e); s.limb(e, w, .058, .050, G, k=.01, **fur)
+	x = np.cross(d, V(0, 0, 1.)); x /= np.linalg.norm(x); R = np.stack([x, d, np.cross(x, d)], 1); s.limb(e - d * .02, e + d * .085, .072, .076, "#f0e6cd", FABRIC, k=.004); s.add(3, e + d * .085, [.068, .010, 1], ORANGE, FABRIC, k=.003, R=R)
+	c = w + V(-.012, .046, -.018); s.ball(c, (.047, .044, .046), G, k=.025, **fur); s.ball(c + V(-.012, -.004, .034), (.026, .024, .012), "#7a4a30", SKIN, k=.008)
+	for i in range(3): y = .024 - i * .026; a = c + V(-.030, y, -.018); s.limb(a, a + V(-.022, -.002, .022), .0185, .0180, G, k=.008, **fur); s.limb(a + V(-.022, -.002, .022), a + V(-.004, -.003, .046), .0180, .0165, G, k=.008, **fur); s.ball(a + V(.004, -.003, .050), (.012, .011, .009), "#7a4a30", SKIN, k=.004)
+	a = c + V(.004, .026, .006); s.limb(a, a + V(-.006, .034, .002), .0225, .0205, G, k=.012, **fur); s.limb(a + V(-.006, .034, .002), a + V(-.004, .062, -.004), .0205, .0185, G, k=.008, **fur); s.ball(a + V(-.006, .058, .012), (.013, .016, .009), "#7a4a30", SKIN, k=.005); s.limb(a + V(-.004, .074, -.010), a + V(-.004, .088, -.004), .0050, .0012, "#efe4cc", SKIN, k=.002)
+	return s, (-.04, -.52, -.46), (.36, .02, .06)
 bpy.ops.wm.read_factory_settings(use_empty=True)
-for name, fn in (("paw", paw), ("wing", wing), ("radio", radio), ("gauge", gauge), ("thumb", thumb), ("hold", hold), ("zebra", zebra), ("grip", grip), ("sloth", sloth), ("giraffe", giraffe), ("koala", koala), ("foam", foam)):
+for name, fn in (("cub", cub), ("paw", paw), ("wing", wing), ("radio", radio), ("gauge", gauge), ("thumb", thumb), ("hold", hold), ("zebra", zebra), ("grip", grip), ("sloth", sloth), ("giraffe", giraffe), ("koala", koala), ("foam", foam)):
 	if ONLY and name not in ONLY: continue
 	s, lo, hi = fn(); v, f = s.mesh(lo, hi, .0042 if name != "foam" else .0065, 9000 if name == "radio" else (5000 if name == "foam" else 6000)); (_, v, f, uv, n, _), = finish([(name, s, v, f)], 1024, "hand_" + name, OUT, reach=.01, fine=.0007)
 	bpy.ops.wm.read_factory_settings(use_empty=True); B = lambda p: (p[0], -p[2], p[1]); me = bpy.data.meshes.new(name); me.from_pydata([B(p) for p in v], [], f.tolist()); me.uv_layers.new(name="UVMap"); li = np.zeros(len(me.loops), np.int32); me.loops.foreach_get("vertex_index", li); u = uv[li].copy(); u[:, 1] = 1 - u[:, 1]; me.uv_layers[0].data.foreach_set("uv", u.reshape(-1)); me.polygons.foreach_set("use_smooth", [True] * len(me.polygons)); me.normals_split_custom_set_from_vertices([B(q) for q in n])

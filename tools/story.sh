@@ -3,11 +3,11 @@
 cd "$(dirname "$0")/.."; O=${1:-/tmp/story}; mkdir -p "$O"
 r(){ # from-save to-save robot args...
 	local a=$1 b=$2 t=$3; shift 3
-	if [ -n "$a" ]; then cp "$O/$a.json" "$O/$b.json" || return 1; else echo '{"chapter":"opening","checkpoint":0,"done":{},"heard":[],"said":[],"ends":[],"back":{},"bones":0}' > "$O/$b.json"; fi
+	if [ -n "$a" ]; then cp "$O/$a.json" "$O/$b.json" || return 1; else echo '{"chapter":"backyard","checkpoint":0,"done":{},"heard":[],"said":[],"ends":[],"back":{},"bones":0}' > "$O/$b.json"; fi
 	ARES_STORY="$O/$b.json" timeout 900 godot --headless --fixed-fps 60 --path game res://tests/${t}_run.tscn -- "$@" > "$O/$b.log" 2>&1
 	echo "$b: exit $?  $(grep -c 'SCRIPT ERROR' "$O/$b.log") errors  $(grep -c ' FAIL' "$O/$b.log") fails"
 }
-r "" 1 pilot all
+r "" 0 backyard; r 0 1 pilot all
 r 1 2 mars 0
 r 2 3 wreck 0
 r 3 4 arrival 0

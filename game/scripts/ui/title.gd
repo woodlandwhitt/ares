@@ -13,6 +13,7 @@ var _leaving := false
 var _music: Node
 var recap: Recap                          # previously, on ARES
 var _intro := 0.0
+var _page := ""                           # a page of its own, with nobody standing behind the words
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -43,8 +44,6 @@ func _ready() -> void:
 	face.draw.connect(_letters)
 	ui.add_child(face)
 	menu = Menu.new()
-	menu.at = Vector2(0.07, 0.46)
-	menu.foot = 62.0                                # who made it goes there
 	ui.add_child(menu)
 	menu.chosen.connect(_chosen)
 	_items()
@@ -60,7 +59,7 @@ func _ready() -> void:
 	Game.fade(1.0, 0.0)
 	Game.fade(0.0, 1.6)
 
-const CHAPTERS := {"opening": "The press conference", "launch": "Chapter 1", "mars": "Chapter 2", "wreck": "Chapter 3", "arrival": "Chapter 4", "climb": "Chapter 5", "hush": "Chapter 6", "bones": "Chapter 7", "actual": "Chapter 8", "aboard": "Chapter 8, aboard the ship", "deck": "Deck C"}
+const CHAPTERS := {"backyard": "Past your bedtime", "opening": "The press conference", "launch": "Chapter 1", "mars": "Chapter 2", "wreck": "Chapter 3", "arrival": "Chapter 4", "climb": "Chapter 5", "hush": "Chapter 6", "bones": "Chapter 7", "actual": "Chapter 8", "aboard": "Chapter 8, aboard the ship", "deck": "Deck C"}
 const ENDS := {"launch": ["Go for Launch", "Shut the line. Then don't say it."], "goodwill": ["Goodwill Ambassadors", "Do what they asked you to."], "dead": ["Dead Air", "Turn it all off, and stay."], "neighbors": ["Good Neighbors", ""]}
 var _listing := false
 var _do: Array = []
@@ -68,6 +67,10 @@ var _do: Array = []
 func _items() -> void:
 	var p := Game.progress
 	_listing = false
+	_page = ""
+	menu.cols = 1
+	menu.at = Vector2(0.07, 0.46)
+	menu.foot = 62.0                                # who made it goes there
 	menu.line = 62.0
 	menu.size_ = 34
 	menu.items = []
@@ -76,12 +79,12 @@ func _items() -> void:
 	var ends: Array = p.get("ends", [])
 	if not ends.is_empty() and p.chapter == "aboard":
 		_add("Choose again", "Three switches, and a door", func(): _go("aboard", 1))
-	elif p.chapter in CHAPTERS and (int(p.checkpoint) > 0 or p.chapter != "opening"):
+	elif p.chapter in CHAPTERS and (int(p.checkpoint) > 0 or p.chapter != "backyard"):
 		_add("Continue", CHAPTERS[p.chapter], func(): _go(p.chapter, int(p.checkpoint), Game.away()))
 	var back: Dictionary = p.get("back", {})
 	if back.get("chapter", "") in CHAPTERS:
 		_add("Go on replaying", CHAPTERS[back.chapter], func(): _go(back.chapter, int(back.checkpoint)))
-	_add("Play the pilot", "From the press conference", func(): _go("opening"))
+	_add("Play the pilot", "From the very beginning", func(): _go("backyard"))
 	if Recap.any(p):
 		_add("The story so far", "Previously, on ARES", _previously)
 	_add("Chapters", "", _chapters)
@@ -93,10 +96,15 @@ func _items() -> void:
 
 func _chapters() -> void:
 	_listing = true
-	menu.line = 35.0
-	menu.size_ = 23
+	_page = "CHAPTERS"
+	menu.cols = 2
+	menu.at = Vector2(0.07, 0.20)
+	menu.foot = 24.0
+	menu.line = 92.0
+	menu.size_ = 32
 	menu.items = []
 	_do = []
+	_add("Past Your Bedtime", "A backyard. Nineteen fifty-something.", func(): _go("backyard"))
 	_add("Next Question", "Stay awake. You're on television.", func(): _go("opening"))
 	_add("1: Go for What Now", "Launch. Leaves. Hour seven.", func(): _go("launch"))
 	_add("2: That's a Win", "Crash. Get up. Look confident.", func():
@@ -121,7 +129,7 @@ func _chapters() -> void:
 	for k: String in t:
 		any = any or t[k][0] > 0
 	if any:
-		for q: Array in [["wreck", 3], ["climb", 5], ["bones", 7], ["actual", 8], ["deck", 9]]:
+		for q: Array in [["wreck", 4], ["climb", 6], ["bones", 8], ["actual", 9], ["deck", 10]]:
 			var c: Array = t[q[0]].duplicate()
 			if q[0] == "actual":
 				c = [c[0] + t.aboard[0], c[1] + t.aboard[1]]
@@ -212,6 +220,11 @@ func _letters() -> void:
 	var s := face.size
 	var f := Game.font("title")
 	var a := smoothstep(0.1, 0.8, _intro)
+	if _page != "":
+		face.draw_rect(Rect2(Vector2.ZERO, s), Color(0.02, 0.014, 0.014, 0.80))
+		face.draw_string(f, Vector2(s.x * 0.069, s.y * 0.135), _page, HORIZONTAL_ALIGNMENT_LEFT, -1, int(s.y * 0.075), Game.CREAM)
+		face.draw_rect(Rect2(s.x * 0.070, s.y * 0.165, s.x * 0.86, 4), Game.ORANGE)
+		return
 	# a dark side for the words to sit on
 	var g := PackedColorArray([Color(0.02, 0.014, 0.014, 0.80), Color(0.02, 0.014, 0.014, 0.0), Color(0.02, 0.014, 0.014, 0.0), Color(0.02, 0.014, 0.014, 0.80)])
 	face.draw_polygon(PackedVector2Array([Vector2.ZERO, Vector2(s.x * 0.62, 0), Vector2(s.x * 0.62, s.y), Vector2(0, s.y)]), g)

@@ -12,7 +12,8 @@ SELF = {
 	"ares": "big, booming, warm showman's voice", "zebra": "dry, precise, crisp voice", "kepler": "soft, airy, gentle voice", "buttons": "low, gravelly, drowsy voice",
 	"reg": "elderly, deep, velvety, composed voice", "nibs": "tiny, squeaky, high-pitched, jittery voice", "gary": "extremely deep, slow, mellow voice", "spokes": "polished broadcaster's voice",
 	"reporter": "sharp, clear voice", "control": "level radio voice", "ship": "pleasant artificial announcement voice", "okafor": "low, tired, close voice", "crewman": "tired, shaken, close voice", "human": "weak, trembling voice",
-	"marsh": "warm, brisk, husky voice", "pruitt": "deep, steady, fatherly voice", "delacroix": "light, playful, grinning voice"}
+	"marsh": "warm, brisk, husky voice", "pruitt": "deep, steady, fatherly voice", "delacroix": "light, playful, grinning voice",
+	"ian": "warm, easygoing, mellow young husband's voice", "shelby": "warm, soft, slightly husky young wife's voice", "ballgame": "folksy, quick, nasal radio sportscaster's voice"}
 # and how this line is played
 PLAY = {
 	"dazed": "groggy and dazed, coming round slowly, talking to himself", "bright": "big cheerful confidence, upbeat, grinning", "flat": "deadpan, flat, matter-of-fact, unimpressed",

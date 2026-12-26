@@ -1,4 +1,196 @@
 {
+ "kid01": {
+  "who": "ballgame",
+  "name": "RADIO",
+  "ch": "tv",
+  "mood": "bright",
+  "text": "And that's the ball game, folks. The home team loses again. That's eleven in a row. Drive home safe, everybody.",
+  "click": false
+ },
+ "kid02": {
+  "who": "ian",
+  "name": "IAN",
+  "ch": "room",
+  "mood": "calm",
+  "text": "Well. Nobody got hurt. That's a win.",
+  "click": false
+ },
+ "kid03": {
+  "who": "shelby",
+  "name": "SHELBY",
+  "ch": "room",
+  "mood": "patient",
+  "text": "Ian, honey. It's half past nine. He ought to be in bed.",
+  "click": false
+ },
+ "kid04": {
+  "who": "ian",
+  "name": "IAN",
+  "ch": "room",
+  "mood": "calm",
+  "text": "He wants to see it go up.",
+  "click": false
+ },
+ "kid05": {
+  "who": "shelby",
+  "name": "SHELBY",
+  "ch": "room",
+  "mood": "flat",
+  "text": "See what go up? There's nothing in the paper.",
+  "click": false
+ },
+ "kid06": {
+  "who": "ian",
+  "name": "IAN",
+  "ch": "room",
+  "mood": "calm",
+  "text": "That's how you know it's a good one.",
+  "click": false
+ },
+ "kid07": {
+  "who": "shelby",
+  "name": "SHELBY",
+  "ch": "room",
+  "mood": "awe",
+  "text": "Oh. Oh, Ian. Look at that.",
+  "click": false
+ },
+ "kid08": {
+  "who": "ian",
+  "name": "IAN",
+  "ch": "room",
+  "mood": "awe",
+  "text": "There she goes. You see the light first. The noise has to walk.",
+  "click": false
+ },
+ "kid09": {
+  "who": "shelby",
+  "name": "SHELBY",
+  "ch": "room",
+  "mood": "hushed",
+  "text": "Is there somebody in it?",
+  "click": false
+ },
+ "kid10": {
+  "who": "ian",
+  "name": "IAN",
+  "ch": "room",
+  "mood": "calm",
+  "text": "Radio says there's no rocket.",
+  "click": false
+ },
+ "kid11": {
+  "who": "shelby",
+  "name": "SHELBY",
+  "ch": "room",
+  "mood": "flat",
+  "text": "Well, somebody ought to tell the rocket.",
+  "click": false
+ },
+ "kid12": {
+  "who": "ian",
+  "name": "IAN",
+  "ch": "room",
+  "mood": "glad",
+  "text": "My wife, ladies and gentlemen!",
+  "click": false
+ },
+ "kid13": {
+  "who": "shelby",
+  "name": "SHELBY",
+  "ch": "room",
+  "mood": "sharp",
+  "text": "Ian, he's shaking.",
+  "click": false
+ },
+ "kid14": {
+  "who": "ian",
+  "name": "IAN",
+  "ch": "room",
+  "mood": "patient",
+  "text": "He's not scared. He's excited! Aren't you, buddy?",
+  "click": false
+ },
+ "kid15": {
+  "who": "shelby",
+  "name": "SHELBY",
+  "ch": "room",
+  "mood": "quiet",
+  "text": "You're allowed to be scared, Ares. It's very loud.",
+  "click": false
+ },
+ "kid16": {
+  "who": "ian",
+  "name": "IAN",
+  "ch": "room",
+  "mood": "patient",
+  "text": "Hey. Look here. Thumbs up. That's how we'll know you're all right.",
+  "click": false
+ },
+ "kid17": {
+  "who": "shelby",
+  "name": "SHELBY",
+  "ch": "room",
+  "mood": "patient",
+  "text": "Give him a minute.",
+  "click": false
+ },
+ "kid18": {
+  "who": "ian",
+  "name": "IAN",
+  "ch": "room",
+  "mood": "glad",
+  "text": "There he is! Thumbs up!",
+  "click": false
+ },
+ "kid19": {
+  "who": "shelby",
+  "name": "SHELBY",
+  "ch": "room",
+  "mood": "quiet",
+  "text": "Look at him. He'd go tomorrow, if somebody asked him.",
+  "click": false
+ },
+ "kid20": {
+  "who": "ian",
+  "name": "IAN",
+  "ch": "room",
+  "mood": "calm",
+  "text": "Who's going to ask a lion?",
+  "click": false
+ },
+ "kid21": {
+  "who": "shelby",
+  "name": "SHELBY",
+  "ch": "room",
+  "mood": "patient",
+  "text": "Come on in, both of you. It's only a star now. Bedtime, Commander.",
+  "click": false
+ },
+ "kid22": {
+  "who": "ian",
+  "name": "IAN",
+  "ch": "room",
+  "mood": "glad",
+  "text": "Big voice, buddy! Big voice!",
+  "click": false
+ },
+ "kid23": {
+  "who": "shelby",
+  "name": "SHELBY",
+  "ch": "room",
+  "mood": "flat",
+  "text": "The whole street heard that one.",
+  "click": false
+ },
+ "kid24": {
+  "who": "ian",
+  "name": "IAN",
+  "ch": "room",
+  "mood": "bright",
+  "text": "Ha! They could use you down at the ballpark.",
+  "click": false
+ },
  "o01": {
   "who": "spokes",
   "name": "SPOKESPERSON",

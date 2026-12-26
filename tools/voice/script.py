@@ -3,6 +3,31 @@
 channel: suit (inside the helmet, nobody else hears it), room (out loud, helmets off), tv (on the broadcast), crew (the crew's radio), open (the open channel), pa (a ship speaker), tape."""
 import json, os
 S = """
+# --- Before all of it: Past Your Bedtime. A backyard, nineteen fifty-something ---------------------
+kid01|ballgame|tv|bright|And that's the ball game, folks. The home team loses again. That's eleven in a row. Drive home safe, everybody.
+kid02|ian|room|calm|Well. Nobody got hurt. That's a win.
+kid03|shelby|room|patient|Ian, honey. It's half past nine. He ought to be in bed.
+kid04|ian|room|calm|He wants to see it go up.
+kid05|shelby|room|flat|See what go up? There's nothing in the paper.
+kid06|ian|room|calm|That's how you know it's a good one.
+kid07|shelby|room|awe|Oh. Oh, Ian. Look at that.
+kid08|ian|room|awe|There she goes. You see the light first. The noise has to walk.
+kid09|shelby|room|hushed|Is there somebody in it?
+kid10|ian|room|calm|Radio says there's no rocket.
+kid11|shelby|room|flat|Well, somebody ought to tell the rocket.
+kid12|ian|room|glad|My wife, ladies and gentlemen!
+kid13|shelby|room|sharp|Ian, he's shaking.
+kid14|ian|room|patient|He's not scared. He's excited! Aren't you, buddy?
+kid15|shelby|room|quiet|You're allowed to be scared, Ares. It's very loud.
+kid16|ian|room|patient|Hey. Look here. Thumbs up. That's how we'll know you're all right.
+kid17|shelby|room|patient|Give him a minute.
+kid18|ian|room|glad|There he is! Thumbs up!
+kid19|shelby|room|quiet|Look at him. He'd go tomorrow, if somebody asked him.
+kid20|ian|room|calm|Who's going to ask a lion?
+kid21|shelby|room|patient|Come on in, both of you. It's only a star now. Bedtime, Commander.
+kid22|ian|room|glad|Big voice, buddy! Big voice!
+kid23|shelby|room|flat|The whole street heard that one.
+kid24|ian|room|bright|Ha! They could use you down at the ballpark.
 # --- Cold open: Next Question ---------------------------------------------------------------------
 o01|spokes|tv|smooth|Good morning. In a time of division, this great nation needed a symbol of unity.
 o02|spokes|room|smooth|So we asked ourselves, what says hope more than seven remarkable animals, volunteering to represent Earth, in space?
@@ -889,7 +914,7 @@ L2|crewman|tape|tired|Day forty-four. Pruitt called me from the hold and asked m
 L3|crewman|tape|hushed|Day forty-six. We've stopped using the radio. We've stopped saying names. If you find this, don't play it out loud.
 """
 NAMES = {"ares": "ARES", "zebra": "ZEBRA", "nibs": "NIBS", "kepler": "KEPLER", "reg": "REG", "buttons": "BUTTONS", "gary": "GARY",
-	"human": "VOICE", "ship": "SHIP", "zebra_copy": "ZEBRA", "crewman": "RECORDING", "okafor": "RECORDING", "marsh": "RECORDING", "pruitt": "RECORDING", "delacroix": "RECORDING", "spokes": "SPOKESPERSON", "reporter": "REPORTER", "control": "MISSION CONTROL"}
+	"human": "VOICE", "ship": "SHIP", "zebra_copy": "ZEBRA", "crewman": "RECORDING", "okafor": "RECORDING", "marsh": "RECORDING", "pruitt": "RECORDING", "delacroix": "RECORDING", "spokes": "SPOKESPERSON", "reporter": "REPORTER", "control": "MISSION CONTROL", "ian": "IAN", "shelby": "SHELBY", "ballgame": "RADIO"}
 WHOSE = {"six1": "HALE", "six2": "MARSH", "six3": "PRUITT", "six4": "DELACROIX", "six5": "OKAFOR", "six6": "LINDQVIST", "tp1": "DELACROIX", "tp2": "PRUITT", "tp3": "MARSH", "tp4": "OKAFOR", "tp5": "HALE"}      # these six are signed
 out = {}
 for l in S.strip().splitlines():

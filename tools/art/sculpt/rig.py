@@ -6,7 +6,8 @@ SRC, U1, U2, OUT = sys.argv[1:5]; WHO = sys.argv[5].split(",") if len(sys.argv) 
 SEAT = ["Sitting_Idle_Loop", "Swim_Idle_Loop"]          # strapped in, and adrift
 ANIMS = {"ares": ["Idle_Loop", "Walk_Loop", "Idle_Talking_Loop", "Dance_Loop", "Sitting_Talking_Loop"] + SEAT, "zebra": ["Idle_Loop", "Walk_Loop", "Idle_Lantern_Loop", "Idle_Talking_Loop"] + SEAT, "kepler": ["Idle_Loop", "Walk_Loop"] + SEAT,
 	"buttons": ["Idle_Loop", "Walk_Loop"] + SEAT, "reg": ["Idle_Loop", "Walk_Loop", "Fixing_Kneeling", "Idle_FoldArms_Loop"] + SEAT, "nibs": ["Idle_Loop", "Walk_Loop", "Jog_Fwd_Loop", "Idle_No_Loop", "Idle_Talking_Loop"] + SEAT,
-	"gary": ["Idle_Loop", "Walk_Loop", "Driving_Loop"] + SEAT, "spokes": ["Idle_Loop", "Idle_Talking_Loop"], "human": ["Idle_Loop", "Walk_Loop", "Zombie_Walk_Fwd_Loop", "Zombie_Idle_Loop", "Zombie_Scratch"]}
+	"gary": ["Idle_Loop", "Walk_Loop", "Driving_Loop"] + SEAT, "spokes": ["Idle_Loop", "Idle_Talking_Loop"],
+	"cub": ["Idle_Loop", "Walk_Loop", "Jog_Fwd_Loop", "Idle_Talking_Loop", "Sitting_Idle_Loop"], "ian": ["Idle_Loop", "Walk_Loop", "Idle_Talking_Loop", "Sitting_Idle_Loop", "Sitting_Talking_Loop"], "shelby": ["Idle_Loop", "Walk_Loop", "Idle_Talking_Loop", "Idle_FoldArms_Loop"], "human": ["Idle_Loop", "Walk_Loop", "Zombie_Walk_Fwd_Loop", "Zombie_Idle_Loop", "Zombie_Scratch"]}
 B = lambda p: Vector((p[0], -p[2], p[1]))
 def curves(a):
 	for l in a.layers:
@@ -18,11 +19,13 @@ def weights(v, J, c, who):
 	names = ["pelvis", "spine_01", "spine_02", "spine_03", "neck_01", "Head"] + [n + s for s in ("_l", "_r") for n in ("clavicle", "upperarm", "lowerarm", "hand", "thigh", "calf", "foot", "ball")]; W = {n: np.zeros(len(v)) for n in names}
 	x, y, z = v.T; ax = np.abs(x); left = x > 0; sh, el, wr, hip, kn, an, nk, ch, wa = (np.array(J[k]) for k in ("sh", "elbow", "wrist", "hip", "knee", "ankle", "neck", "chest", "waist"))
 	arm = sm(sh[0] - .035, sh[0] + .05, ax) * (y > ch[1] - .06) * (z > -.17) * (y < sh[1] + .16); leg = sm(hip[1] + .06, hip[1] - .09, y) * (ax < sh[0] + .1)
+	if who == "shelby": skirt = (y > kn[1] - .16) * (np.hypot(x, z) > .085) + (y > kn[1] + .06); leg = leg * np.where(skirt > 0, .30 * sm(hip[1], kn[1] - .1, y), 1.0)      # a skirt goes with the hips, and only a little with the knees
+	if who == "cub": leg = leg * (1 - sm(-.13, -.19, z)); 
 	rest = 1 - np.maximum(arm, leg); u, m = sm(el[0] - .055, el[0] + .055, ax), sm(wr[0] - .04, wr[0] + .02, ax); kk, aa, bb = sm(kn[1] + .06, kn[1] - .06, y), sm(an[1] + .09, an[1] + .0, y), sm(.07, .13, z)
 	for sd, on in (("_l", left), ("_r", ~left)):
 		W["upperarm" + sd] += arm * (1 - u) * on; W["lowerarm" + sd] += arm * u * (1 - m) * on; W["hand" + sd] += arm * m * on
 		W["thigh" + sd] += leg * (1 - kk) * on; W["calf" + sd] += leg * kk * (1 - aa) * on; W["foot" + sd] += leg * aa * (1 - bb) * on; W["ball" + sd] += leg * aa * bb * on
-	a = sm(hip[1] + .07, wa[1] - .02, y); b = sm(wa[1] - .02, wa[1] + .05, y); d = sm(ch[1] - .16 * c["torso"], ch[1] - .11 * c["torso"], y); d = np.where(z < -.15, 1, d)
+	a = sm(hip[1] + .07, wa[1] - .02, y); b = sm(wa[1] - .02, wa[1] + .05, y); d = sm(ch[1] - .16 * c["torso"], ch[1] - .11 * c["torso"], y); d = np.where((z < -.15) & (who not in ("cub", "ian", "shelby")), 1, d)
 	W["pelvis"] += rest * (1 - a) * (1 - d); W["spine_01"] += rest * a * (1 - b) * (1 - d); W["spine_02"] += rest * a * b * (1 - d)
 	n = sm(nk[1] + .03, nk[1] + (.5 if who == "kepler" else .06), y) * (z > -.2); W["spine_03"] += rest * d * (1 - n) + rest * (1 - d) * 0; W["neck_01"] += rest * d * n
 	M = np.stack([W[n] for n in names], 1); M /= np.maximum(M.sum(1, keepdims=True), 1e-6); return names, M

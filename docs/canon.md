@@ -17,6 +17,10 @@ The show comes first. If the game contradicts this page, the game is wrong.
 
 ## Proposed for the game (Ian can veto)
 
+- **The prologue, "Past Your Bedtime".** Ares grew up with Ian and Shelby, who are husband and wife, in a house with a backyard in the nineteen fifties. Asked for by Ian, 26 December 2026.
+- He slept in a lion house with his name on it, and his big voice was very small.
+- "That's a win", "He's excited", "Thumbs up" and "ladies and gentlemen" were Ian's first. So was the idea of the ballpark. Shelby called him Commander, and told him he was allowed to be scared.
+- One night a rocket went up from past the edge of town. It wasn't in the paper, and the radio said there wasn't one. The game never says which rocket it was.
 - The wreck is the *Providence*; its mission was Frontier Zero; six humans; erased from the record.
 - The Repeater: something under Mars that listens to radio and calls back. Approved by Ian, 23 December 2026.
 - Mission Control cut the link on purpose, by memo.

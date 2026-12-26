@@ -31,6 +31,7 @@ var look_scale := 1.0                     # Gary looks at things slowly
 var limit := Vector2.ZERO                 # when strapped in: how far left and right, and up and down, the head goes
 var limit_at := 0.0
 var afloat := false                       # no gravity: the stick goes where you're looking
+var weight := 3.71                        # metres a second, every second. It's a third of what you're used to
 var fall_cap := 99.0                      # a parachute
 var roll := 0.0
 var seated := false
@@ -274,7 +275,7 @@ func _physics_process(dt: float) -> void:
 	if afloat:
 		_drift(dt)
 		return
-	var g := 3.71
+	var g := weight
 	var m := Controls.move() if free else Vector2.ZERO
 	var push := m.length()
 	# a thumb gives any speed from a creep to a run; there's no one place on the stick where a walk turns into one

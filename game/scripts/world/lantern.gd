@@ -86,3 +86,4 @@ func _process(dt: float) -> void:
 	_lean = _lean.lerp((v * 0.12).limit_length(0.35), 1.0 - exp(-dt * 5.0))
 	var up := (Vector3.UP + _lean).normalized()
 	global_transform = Transform3D(Basis(Quaternion(Vector3.UP, up)).scaled(Vector3.ONE * float(get_meta("size"))), p)
+	(halo.material_override as ShaderMaterial).set_shader_parameter("foot", maxf(halo.global_position.y - body.global_position.y, 0.05))

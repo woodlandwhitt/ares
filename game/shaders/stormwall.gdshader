@@ -18,7 +18,7 @@ void fragment() {
 	if (uv.y > 0.985) s.a = 0.0;
 	vec2 n = vec2(s.r, s.g) * 2.0 - 1.0; float nz = sqrt(max(0.0, 1.0 - dot(n, n)));
 	vec2 to = vec2((0.5 - UV.x) * 7.0, 0.40 - UV.y); to /= length(to) + 0.08;
-	float sunny = exp(-pow((UV.x - 0.5) * 5.4, 2.0)), up = UV.y, deep = smoothstep(0.12, 0.92, s.b);
+	float sunny = exp(-(UV.x - 0.5) * (UV.x - 0.5) * 29.16), up = UV.y, deep = smoothstep(0.12, 0.92, s.b);
 	// near the top of it there's less in the way of the sun, so it glows there, and hardest right at the edge
 	float over1 = texture(storm, vec2(uv.x, 1.0 - uv.y - 0.030)).a, over2 = texture(storm, vec2(uv.x + 0.004, 1.0 - uv.y - 0.085)).a;
 	float thin = ((1.0 - over1) * 0.65 + (1.0 - over2) * 0.35) * mix(0.55, 1.25, texture(macro, uv * vec2(0.35, 0.6)).g);

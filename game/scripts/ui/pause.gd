@@ -12,7 +12,9 @@ func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	menu = Menu.new()
 	menu.items = [["Keep going", ""], ["Where was I?", ""], ["Settings", ""], ["Back to the last checkpoint", ""], ["Leave", "Your place is kept"]]
-	if level.chapter == "opening":
+	if level.chapter == "backyard":
+		menu.items[3] = ["Skip to the press conference", ""]
+	elif level.chapter == "opening":
 		menu.items[3] = ["Skip to the launch", ""]
 	if OS.has_feature("dev") or OS.has_feature("editor"):
 		menu.items.append(["Developer", "Test builds only"])
@@ -56,7 +58,9 @@ func _chosen(i: int) -> void:
 			set_.visible = true
 		3:
 			get_tree().paused = false
-			if level.chapter == "opening":
+			if level.chapter == "backyard":
+				Game.go("res://scenes/opening.tscn")
+			elif level.chapter == "opening":
 				Game.go("res://scenes/launch.tscn")
 			else:
 				Game.again()
@@ -82,8 +86,8 @@ func _dev() -> void:
 			0:
 				var top: int = {"mars": 3, "deck": 3, "launch": 4, "wreck": 5, "arrival": 4, "climb": 6, "hush": 5, "bones": 5, "actual": 6, "aboard": 1}.get(level.chapter, 0)
 				get_tree().paused = false
-				if level.chapter == "opening" or (level.chapter == "launch" and Game.checkpoint >= 4) or (level.chapter == "mars" and Game.checkpoint >= 3) or (level.chapter == "wreck" and Game.checkpoint >= 5) or (level.chapter == "arrival" and Game.checkpoint >= 4) or (level.chapter == "climb" and Game.checkpoint >= 6) or (level.chapter == "hush" and Game.checkpoint >= 5) or (level.chapter == "bones" and Game.checkpoint >= 5) or (level.chapter == "actual" and Game.checkpoint >= 6):
-					Game.go("res://scenes/%s.tscn" % {"opening": "launch", "launch": "mars", "mars": "wreck", "wreck": "arrival", "arrival": "climb", "climb": "hush", "hush": "bones", "bones": "actual", "actual": "aboard"}[level.chapter], 0, 0.3)
+				if level.chapter in ["backyard", "opening"] or (level.chapter == "launch" and Game.checkpoint >= 4) or (level.chapter == "mars" and Game.checkpoint >= 3) or (level.chapter == "wreck" and Game.checkpoint >= 5) or (level.chapter == "arrival" and Game.checkpoint >= 4) or (level.chapter == "climb" and Game.checkpoint >= 6) or (level.chapter == "hush" and Game.checkpoint >= 5) or (level.chapter == "bones" and Game.checkpoint >= 5) or (level.chapter == "actual" and Game.checkpoint >= 6):
+					Game.go("res://scenes/%s.tscn" % {"backyard": "opening", "opening": "launch", "launch": "mars", "mars": "wreck", "wreck": "arrival", "arrival": "climb", "climb": "hush", "hush": "bones", "bones": "actual", "actual": "aboard"}[level.chapter], 0, 0.3)
 				else:
 					Game.go("res://scenes/%s.tscn" % level.chapter, mini(Game.checkpoint + 1, top), 0.3)
 			1, 2:

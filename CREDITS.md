@@ -15,6 +15,7 @@ Everything from someone else is listed here. Anything not listed was made for th
 - **Cloth and wood:** velour_velvet, wood_floor_worn, fabric_leather_02, rough_linen.
 - **Rocks:** moon_rock_01 to moon_rock_07, namaqualand_boulder_03 to namaqualand_boulder_06, namaqualand_cliff_01, namaqualand_cliff_02.
 - **Things:** vintage_radio_transceiver, vintage_spacecraft_instrument, portable_cassette_player, old_military_crate, metal_toolbox, metal_tool_chest, mounted_fluorescent_lights, industrial_wall_lamp, steel_frame_shelves_01, utility_box_01, utility_box_02, power_box_01, barrel_03, industrial_storage_cart, medical_box, portable_searchlight, clipboard, old_military_compressor, industrial_pastic_container, worn_metal_rack, overhead_crane, small_lpg_tank, vintage_video_camera, Camera_01, binder_notebook, modified_thermos, throw_pillows_01, Television_01, potted_plant_04, korean_fire_extinguisher_01, metal_stool_02, chess_set, Ukulele_01, postcard_set_01, rubber_duck_toy, round_spectacles, baseball_01, standing_picture_frame_01, alarm_clock_01, russian_food_cans_01, pot_enamel_01, vintage_suitcase, office_notepads, boombox, metal_jug, vintage_electric_kettle.
+- **The backyard:** leafy_grass, painted_wooden_chair_01, side_table_01, garden_gnome, garden_sprinkler_01, watering_can_metal_01, old_tyre, wicker_basket_01, wooden_bucket_01, shrub_02, baseball_bat, metal_trash_can.
 
 Fetched by `tools/art/polyhaven.py`, thinned for phones by `tools/art/props.py` and recolored by the game's shaders.
 

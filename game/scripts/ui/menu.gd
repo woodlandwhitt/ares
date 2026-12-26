@@ -11,6 +11,7 @@ var line := 62.0
 var size_ := 34
 var wide := 620.0
 var foot := 26.0                         # kept clear at the bottom
+var cols := 1                            # a long list goes in two, with the note under the name
 var _t := 0.0
 
 func _ready() -> void:
@@ -60,6 +61,9 @@ func _draw() -> void:
 	var x := size.x * at.x
 	var y := size.y * at.y
 	var room := size.y - y - foot                    # a long list gets smaller before it leaves the screen
+	if cols > 1:
+		_columns(x, y, room, f, n)
+		return
 	var line := minf(self.line, room / maxf(1.0, items.size()))
 	var size_ := int(minf(self.size_, line * 0.66))
 	for i in items.size():
@@ -74,3 +78,24 @@ func _draw() -> void:
 			var ns := Fit.size(n, items[i][1], mini(19, size_ - 2), size.x * 0.97 - x - w - 24)
 			Fit.mark(items[i][1], Rect2(x + w + 24, r.position.y + line * 0.60 - ns, Fit.wide(n, items[i][1], ns), ns), Rect2(Vector2.ZERO, size))
 			draw_string(n, Vector2(x + w + 24, r.position.y + line * 0.60), items[i][1], HORIZONTAL_ALIGNMENT_LEFT, -1, ns, Color(Game.ORANGE if on else Game.CREAM, 0.9 if on else 0.42))
+
+func _columns(x: float, y: float, room: float, f: Font, n: Font) -> void:
+	var rows := ceili(items.size() / float(cols))
+	var h := minf(self.line, room / rows)
+	var fs := int(minf(size_, h * 0.42))
+	var w := (size.x - x * 2.0) / cols
+	for i in items.size():
+		var r := Rect2(x - 18 + (i / rows) * w, y + (i % rows) * h, w - 10, h - 6)
+		rects.append(r)
+		var on := i == focus
+		if on:
+			draw_rect(Rect2(r.position.x, r.position.y + 6, 5, r.size.y - 12), Game.ORANGE)
+		var note := String(items[i][1])
+		var base := r.position.y + r.size.y * (0.46 if note != "" else 0.62)
+		var ts := Fit.size(f, items[i][0], fs, r.size.x - 30)
+		draw_string(f, Vector2(r.position.x + 18, base), items[i][0], HORIZONTAL_ALIGNMENT_LEFT, -1, ts, Game.CREAM if on else Color(Game.CREAM, 0.80))
+		Fit.mark(items[i][0], Rect2(r.position.x + 18, base - ts, Fit.wide(f, items[i][0], ts), ts), Rect2(Vector2.ZERO, size))
+		if note != "":
+			var ns := Fit.size(n, note, 19, r.size.x - 30)
+			draw_string(n, Vector2(r.position.x + 18, base + ns * 1.35), note, HORIZONTAL_ALIGNMENT_LEFT, -1, ns, Color(Game.ORANGE if on else Game.CREAM, 0.95 if on else 0.62))
+			Fit.mark(note, Rect2(r.position.x + 18, base + ns * 0.35, Fit.wide(n, note, ns), ns), Rect2(Vector2.ZERO, size))

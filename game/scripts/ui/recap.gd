@@ -9,6 +9,7 @@ signal over
 static func beats(d: Dictionary) -> Array:
 	var gone := func(k: String) -> bool: return bool(d.get(k, false))
 	return [
+		["backyard", "yard", ["kid19"], 3],
 		["opening", "press", ["o04"], 1],
 		["launch", "capsule", ["e18", "e19"], 2],
 		["mars", "camp", ["m16"], 4],
@@ -27,7 +28,7 @@ const MOST := 21.0
 
 ## What to show somebody who's got this far. The latest first, whoever's missing always, and then back into order.
 static func pick(p: Dictionary) -> Array:
-	var far := Game.ORDER.find(String(p.get("chapter", "opening")))
+	var far := Game.ORDER.find(String(p.get("chapter", "backyard")))
 	var said: Array = p.get("said", [])
 	var all := []
 	var n := 0
@@ -188,5 +189,5 @@ func _paint() -> void:
 		var sk := "TAP TO SKIP" if Controls.on_phone() else "SPACE TO SKIP"
 		face.draw_string(mono, Vector2(safe.end.x - Fit.wide(mono, sk, 14) - 14.0, maxf(24.0, h * 0.62)), sk, HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color(Game.CREAM, 0.6))
 
-const CALLED := {"launch": "Go for What Now", "mars": "That's a Win", "wreck": "Somebody Else's Ship", "arrival": "Open on Arrival", "climb": "Has Anyone Looked Left", "hush": "The Good Kind of Quiet",
+const CALLED := {"opening": "Next Question", "launch": "Go for What Now", "mars": "That's a Win", "wreck": "Somebody Else's Ship", "arrival": "Open on Arrival", "climb": "Has Anyone Looked Left", "hush": "The Good Kind of Quiet",
 	"bones": "Interesting Bones", "actual": "Ares Actual", "aboard": "Ares Actual"}

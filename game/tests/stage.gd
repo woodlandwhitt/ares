@@ -432,3 +432,35 @@ func red(l: Node) -> void:
 		m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 		print(b.who, " ", b.patch.is_visible_in_tree(), " ", b.patch.global_transform, " ", b.patch.mesh, " layers ", b.patch.layers, " parent ", b.patch.get_parent(), " interp ", b.patch.physics_interpolation_mode)
 		b.patch.material_override = m
+
+func family(cam: Camera3D, x: Array) -> void:
+	var at := {"cub": [Vector3(0, 0, 0.6), "Idle"], "ian": [Vector3(-0.8, 0, 0), "Idle_Talking"], "shelby": [Vector3(0.75, 0, 0), "Idle_Talking"], "ares": [Vector3(1.9, 0, 0), "Idle"]}
+	for w: String in at:
+		var b := CrewBody.make(w, true)
+		add_child(b)
+		b.position = at[w][0]
+		b.rotation.y = PI
+		b.play(at[w][1])
+		b.gaze = cam
+	var v: String = x[0] if x.size() else "all"
+	match v:
+		"all":
+			cam.position = Vector3(0.4, 1.25, 4.4)
+			cam.look_at(Vector3(0.4, 0.95, 0))
+			cam.fov = 40
+		"cub":
+			cam.position = Vector3(0.45, 0.62, 1.9)
+			cam.look_at(Vector3(0, 0.38, 0.6))
+			cam.fov = 34
+		"cubside":
+			cam.position = Vector3(1.5, 0.6, 0.2)
+			cam.look_at(Vector3(0, 0.36, 0.6))
+			cam.fov = 34
+		"ian":
+			cam.position = Vector3(-0.6, 1.6, 1.3)
+			cam.look_at(Vector3(-0.8, 1.6, 0))
+			cam.fov = 40
+		"shelby":
+			cam.position = Vector3(0.55, 1.5, 1.3)
+			cam.look_at(Vector3(0.75, 1.45, 0))
+			cam.fov = 40

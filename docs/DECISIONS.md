@@ -122,3 +122,13 @@ One line for each judgment call, newest last.
 - **Tap instead of hold lets go by itself** when the button goes away or turns into something else, so nobody's left talking by accident.
 - **Outlines are black, then white, then four corners,** so they don't depend on telling colors apart. Yellow only means it's the one in front of you, and that one's thicker too.
 - **The blue star and the red end of the dial have a second description** that isn't a color.
+- **There's a prologue, because Ian asked for one:** Ares as a cub in the 1950s, watching a rocket from the backyard, with Ian and Shelby, who are married, talking behind him.
+- **Everything he says later, he heard first in that yard.** "That's a win", "He's excited", "Thumbs up", "ladies and gentlemen", "Commander", the big voice and the ballpark are all theirs. None of it's pointed out.
+- **Nobody says what the rocket is.** It isn't in the paper and the radio says there's no such thing. Anyone who's finished Chapter 3 can work it out.
+- **You see it before you hear it.** The light's instant and the noise takes about twelve seconds, and when it comes it crosses the lawn from the back fence.
+- **"You're allowed to be scared."** Shelby tells him that on the first night. He says it out loud himself at the ship's door, in Chapter 8.
+- **You can be asked for a thumbs-up and not give one.** They wait, and after a bit he does it anyway.
+- **It ends on a dot.** What's left of the rocket is a star, the star's the last spot on a screen that's been switched off, and then somebody switches it on.
+- **Ian and Shelby are drawn from nothing but the decade.** Rolled sleeves, a dress with dots on it. They aren't meant to look like anyone.
+- **The yard weighs what Earth weighs.** Everything after it weighs a third of that.
+- **The ballpark waltz is a music box here.**

@@ -252,6 +252,7 @@ func _lamp_() -> void:
 	var hm := ShaderMaterial.new()
 	hm.shader = load("res://shaders/lamp.gdshader")
 	hm.set_shader_parameter("tint", Color(1.0, 0.55, 0.20))
+	hm.set_shader_parameter("foot", 0.16)
 	h.material_override = hm
 	h.position.y = 0.16
 	h.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF

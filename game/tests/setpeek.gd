@@ -14,6 +14,10 @@ func _ready() -> void:
 	add_child(t)
 	for i in 40: await get_tree().process_frame
 	await _snap(o + "_title")
+	t._chapters()
+	for i in 8: await get_tree().process_frame
+	await _snap(o + "_list")
+	if OS.has_environment("LIST"): get_tree().quit(); return
 	t.menu.visible = false
 	t.set_.visible = true
 	for p in t.set_.PAGES.size():

@@ -9,6 +9,7 @@ TINS = ("e6dac0", "cfc3a6", "8a8578", "3d3a36", "d9622a", "2f7f7a", "b88a3e", "1
 PAL = [L(c) for c in TINS]
 CREAM, BONE, GREY, DARK, ORANGE, TEAL, BRASS, BLACK, RED, YELLOW, NAVY, WINE, WOOD, WHITE, GREEN, STEEL = range(16)
 def palette(tins): PAL[:] = [L(c) for c in tins]
+SKY = [0.0, 0.0, 0.0]                  # what comes in from outside, if there is an outside
 MATS = {}; LIGHTS = []; props = []; SC = None; big, small = {}, {}; READY = []       # READY: large things that come with their own second UVs
 def start(seed=3):
 	global SC
@@ -96,7 +97,7 @@ def bake(game, name, sizes, quick=False, spp=64):
 	"""Works out the light and writes models/<name>.glb, textures/<name>_{part,pw_part}.png and data/<name>_lights.json. Run finelight.py afterwards."""
 	t0 = time.time(); objs_b = [p.out() for p in big.values()] + list(READY); objs_s = [p.out() for p in small.values()]; print("built", {o.name: len(o.data.polygons) for o in objs_b + objs_s}, "scans", len(props), sum(len(o.data.polygons) for o, _ in props), flush=True)
 	SC.render.engine = "CYCLES"; SC.cycles.device = "CPU"; SC.cycles.max_bounces = 6; SC.cycles.diffuse_bounces = 5; SC.cycles.glossy_bounces = 0; SC.cycles.transmission_bounces = 0; SC.cycles.use_adaptive_sampling = False; SC.cycles.sample_clamp_indirect = 4; SC.render.threads_mode = "AUTO"
-	wd = bpy.data.worlds.new("w"); SC.world = wd; wd.use_nodes = True; wd.node_tree.nodes["Background"].inputs[0].default_value = (0, 0, 0, 1); lamps = {"E": [], "1": []}
+	wd = bpy.data.worlds.new("w"); SC.world = wd; wd.use_nodes = True; wd.node_tree.nodes["Background"].inputs[0].default_value = (*SKY, 1); lamps = {"E": [], "1": []}
 	for g, at_, size, col, watts, d, _ in LIGHTS:
 		l = bpy.data.lights.new("l", "AREA"); l.shape = "RECTANGLE"; l.size, l.size_y = size; l.energy = watts; l.color = col if g == "E" else (1, 1, 1); o = bpy.data.objects.new("l", l); SC.collection.objects.link(o); o.location = B(*at_); o.rotation_euler = B(*d).to_track_quat("-Z", "Y").to_euler(); lamps[g].append(o)
 	for o in objs_b:

@@ -12,7 +12,7 @@ const RED := Color("ff5a3c")
 const LISTENING := Color("c9b8ff")       # the Repeater's color. Nothing else in the game may use it.
 const WHO := {"ares": Color("ffb45e"), "zebra": Color("f2efe6"), "nibs": Color("e8c990"), "kepler": Color("ffd98a"), "reg": Color("e59a8c"),
 	"buttons": Color("a9c7d6"), "gary": Color("b7c98f"), "human": Color("d8d2c4"), "ship": Color("8fd0c4"), "zebra_copy": Color("f2efe6"),
-	"ares_copy": Color("ffb45e"), "kepler_copy": Color("ffd98a"), "nibs_copy": Color("e8c990"), "okafor": Color("d8d2c4"), "okafor_copy": Color("d8d2c4"), "crewman": Color("d8d2c4"), "marsh": Color("e3c8a8"), "pruitt": Color("c4cdd2"), "delacroix": Color("d6d8b4"), "reg_copy": Color("e59a8c"), "gary_copy": Color("b7c98f"), "buttons_copy": Color("a9c7d6"), "spokes": Color("ff9a5c"), "spokes_copy": Color("ff9a5c"), "reporter": Color("d8d2c4"), "control": Color("9fd0ff")}
+	"ares_copy": Color("ffb45e"), "kepler_copy": Color("ffd98a"), "nibs_copy": Color("e8c990"), "okafor": Color("d8d2c4"), "okafor_copy": Color("d8d2c4"), "crewman": Color("d8d2c4"), "marsh": Color("e3c8a8"), "pruitt": Color("c4cdd2"), "delacroix": Color("d6d8b4"), "reg_copy": Color("e59a8c"), "gary_copy": Color("b7c98f"), "buttons_copy": Color("a9c7d6"), "spokes": Color("ff9a5c"), "ian": Color("9fd0c4"), "shelby": Color("ffb3a0"), "ballgame": Color("d8d2c4"), "spokes_copy": Color("ff9a5c"), "reporter": Color("d8d2c4"), "control": Color("9fd0ff")}
 
 var settings := {"sensitivity": 1.0, "invert_y": false, "subtitles": true, "text_size": 1.0, "bob": 1.0, "vibration": true, "left_handed": false,
 	"button_size": 1.0, "stick_size": 1.0, "help": true, "difficulty": 1, "quality": 1, "volume": 1.0, "music": 0.8, "reduced_flash": false, "gyro": false, "show_fps": false,
@@ -39,7 +39,7 @@ func _ready() -> void:
 	_load()
 	if Fit.checking and OS.has_environment("ARES_TEXT_SIZE"):
 		settings.text_size = float(OS.get_environment("ARES_TEXT_SIZE"))
-	for id in ["ares", "kepler", "zebra", "buttons", "reg", "nibs", "gary"]:
+	for id in ["ares", "kepler", "zebra", "buttons", "reg", "nibs", "gary", "cub"]:
 		crew[id] = read_json("res://data/crew/%s.json" % id)
 	_layer = CanvasLayer.new()
 	_layer.layer = 90
@@ -268,7 +268,7 @@ func reach(chapter: String, point: int) -> void:
 	if checkpoint >= int(Passage.LAST.get(chapter, 99)):
 		passage.prepare(Passage.NEXT[chapter])
 
-const ORDER := ["opening", "launch", "mars", "wreck", "arrival", "climb", "hush", "bones", "actual", "aboard"]
+const ORDER := ["backyard", "opening", "launch", "mars", "wreck", "arrival", "climb", "hush", "bones", "actual", "aboard"]
 
 ## Going back to an old chapter never moves your place in the story. It gets a bookmark of its own.
 func place(chapter: String, point: int) -> void:

@@ -26,15 +26,15 @@ func _ready() -> void:
 					if not Voice.lines.has(id) or Voice.stream(id) == null: ok(false, "no such line " + id)
 				if not ResourceLoader.exists("res://stills/%s.jpg" % b.still): ok(false, "no picture " + b.still)
 			n += 1
-			if c >= 5:
+			if c >= 6:
 				worst = [minf(worst[0], t), maxf(worst[1], t)]
-			if c > 7 and m & 16 and not r.any(func(b): return "q48" in b.lines): ok(false, "forgot Reg at %s %d" % [Game.ORDER[c], m])
-			if c > 6 and m & 8 and not r.any(func(b): return "n99" in b.lines): ok(false, "forgot Nibs at %s %d" % [Game.ORDER[c], m])
-			if c > 5 and m & 4 and not r.any(func(b): return "j57" in b.lines): ok(false, "forgot Kepler at %s %d" % [Game.ORDER[c], m])
-	ok(n == 320, "looked at %d players" % n)
+			if c > 8 and m & 16 and not r.any(func(b): return "q48" in b.lines): ok(false, "forgot Reg at %s %d" % [Game.ORDER[c], m])
+			if c > 7 and m & 8 and not r.any(func(b): return "n99" in b.lines): ok(false, "forgot Nibs at %s %d" % [Game.ORDER[c], m])
+			if c > 6 and m & 4 and not r.any(func(b): return "j57" in b.lines): ok(false, "forgot Kepler at %s %d" % [Game.ORDER[c], m])
+	ok(n == Game.ORDER.size() * 32, "looked at %d players" % n)
 	ok(worst[0] > 12.0 and worst[1] < 24.0, "it takes %.1f to %.1f seconds, plus the titles" % worst)
 	ok(seen.size() >= 12, "%d pictures used" % seen.size())
-	ok(Recap.pick({"chapter": "opening", "done": {}, "said": []}).is_empty(), "nothing to recap at the start")
+	ok(Recap.pick({"chapter": "backyard", "done": {}, "said": []}).is_empty(), "nothing to recap at the start")
 	# a day away
 	Game.progress.at = int(Time.get_unix_time_from_system()) - 90000
 	ok(Game.away(), "a day and an hour is away")

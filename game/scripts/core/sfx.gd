@@ -10,7 +10,7 @@ var wordless := false                          # just things bumping about: it d
 const WORDS := {"host_step": "heavy footsteps", "listen": "something starts listening", "knock": "knock", "creak": "metal creaks", "door": "a door moves", "hatch": "a hatch moves", "shutter": "a shutter moves",
 	"slam": "something slams shut", "breaker": "a breaker trips", "power_down": "the power goes down", "power_up": "the power comes up", "shred": "something being shredded", "fan_jam": "the fan jams",
 	"choke": "a vent chokes", "burst": "a vent bursts", "palm": "a hand on the glass", "grille": "a grille drops", "printer": "a printer", "air_in": "air rushing in", "air_out": "air rushing out",
-	"rumble": "a deep rumble", "crash": "a crash", "ignition": "engines", "static": "static", "caught": "they've got you", "murmur": "a crowd, murmuring", "sandwalk": "sand shifting", "storm": "the storm",
+	"rumble": "a deep rumble", "roar_far": "a roar, from a long way off", "rattle": "windows rattling", "dog": "a dog barking", "mew": "a very small roar", "crash": "a crash", "ignition": "engines", "static": "static", "caught": "they've got you", "murmur": "a crowd, murmuring", "sandwalk": "sand shifting", "storm": "the storm",
 	"spoons": "spoons, clinking", "dust_fall": "dust falling", "vital": "a heart monitor", "chute": "a parachute opens", "heart": "your heart, loud", "cutoff": "the line goes dead", "strain": "metal straining"}
 
 func _tell(n: String, where: Variant, db: float) -> void:

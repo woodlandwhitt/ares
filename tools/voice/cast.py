@@ -58,6 +58,16 @@ VOICES = {
 		"Okay, don't tell anybody, but I moved the clock forward ten minutes. Everybody's going to be so confused. I'm down in the hold if they ask."),
 	"human": (["Frightened young woman, trembling, weak pleading voice, on the edge of tears, whispering for help"],
 		"Hello? Is somebody there? Please, we've been waiting such a long time. It's so cold. Please don't leave us here."),
+	# the backyard. These two are invented like all the rest
+	"ian": (["Warm, easygoing American husband in his early thirties, friendly mid-range voice, gentle humour, a smile in it, relaxed on a summer evening in his own backyard",
+		"Good-natured young father, soft American accent, mellow baritone, amused and kind, talking quietly to his wife"],
+		"Well, that's another one gone. You know what? I had a good time anyway. Come and sit down, honey, the chair's still warm, and there's nobody else out here but us."),
+	"shelby": (["Warm, quick-witted American wife around thirty, clear medium-low voice, gentle teasing humour, affectionate, relaxed on a summer evening",
+		"Kind young American woman with a soft, smooth, slightly husky voice, dry wit, tender, talking quietly on the back porch"],
+		"You two are as bad as each other, do you know that? It's a beautiful night. I'm not complaining. I'm only saying that one of us has to be up in the morning."),
+	"ballgame": (["Old-time American baseball radio announcer, fast folksy patter, slightly nasal, tired but cheerful, end of a long game",
+		"Folksy middle-aged radio sportscaster, quick rhythm, bright nasal tenor, a grin through bad news"],
+		"High fly ball, way back, way back, and it's caught. Folks, I have been calling these games for nineteen years, and I have never seen anything quite like this. Stay tuned for the weather."),
 }
 if __name__ == "__main__":
 	import engine as E

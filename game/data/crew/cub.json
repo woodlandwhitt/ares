@@ -1,0 +1,18 @@
+{
+ "id": "cub",
+ "name": "Ares",
+ "species": "lion",
+ "role": "Up past his bedtime",
+ "eye": 0.5,
+ "walk": 1.55,
+ "run": 2.7,
+ "jump": 2.9,
+ "radius": 0.15,
+ "fov": 72,
+ "bob": 0.8,
+ "ability": "small_voice",
+ "ability_name": "Small Voice",
+ "display": "none",
+ "hands": "lion",
+ "playable": false
+}

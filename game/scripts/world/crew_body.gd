@@ -4,12 +4,14 @@ extends Node3D
 ## Whatever a level does with a body (put it here, turn it there, slide it across the floor), what you see is somebody
 ## doing it on two legs: turns and starts are eased, strides match the ground covered, and boots are put down on things.
 
-const INFO := {"ares": [0.265, 1.0], "zebra": [0.262, 0.9215], "kepler": [0.262, 1.2544], "buttons": [0.262, 0.7936], "reg": [0.24, 0.924], "nibs": [0.225, 0.6], "gary": [0.235, 0.858], "human": [0.2, 1.03], "spokes": [0.2, 1.04]}
-const LID := {"ares": 0.14, "zebra": 0.38, "kepler": 0.3, "buttons": 0.62, "reg": 0.42, "nibs": -0.06, "gary": 0.5, "human": 0.0, "spokes": 0.0}
-const BODY := {"ares": [1.0, 1.14], "zebra": [0.97, 0.92], "kepler": [1.12, 0.95], "buttons": [0.62, 1.22], "reg": [0.88, 1.0], "nibs": [0.4, 0.92], "gary": [0.78, 1.1], "human": [1.03, 0.98], "spokes": [1.04, 0.96]}      # size, girth
+const INFO := {"ares": [0.265, 1.0], "zebra": [0.262, 0.9215], "kepler": [0.262, 1.2544], "buttons": [0.262, 0.7936], "reg": [0.24, 0.924], "nibs": [0.225, 0.6], "gary": [0.235, 0.858], "human": [0.2, 1.03], "spokes": [0.2, 1.04], "cub": [0.25, 0.70], "ian": [0.2, 1.12], "shelby": [0.2, 1.05]}
+const LID := {"ares": 0.14, "zebra": 0.38, "kepler": 0.3, "buttons": 0.62, "reg": 0.42, "nibs": -0.06, "gary": 0.5, "human": 0.0, "spokes": 0.0, "cub": 0.0, "ian": 0.28, "shelby": 0.22}
+const BODY := {"ares": [1.0, 1.14], "zebra": [0.97, 0.92], "kepler": [1.12, 0.95], "buttons": [0.62, 1.22], "reg": [0.88, 1.0], "nibs": [0.4, 0.92], "gary": [0.78, 1.1], "human": [1.03, 0.98], "spokes": [1.04, 0.96], "cub": [0.46, 1.02], "ian": [1.04, 0.94], "shelby": [0.99, 0.82]}      # size, girth
 # iris, the ring round it, how big it is, how big the pupil is, how wide the pupil is for its height, how much bigger than life
 const EYES := {"ares": [Color("c98a1e"), Color("5a2c08"), 0.70, 0.40, 1.0, 1.24], "zebra": [Color("6b4423"), Color("1c0f07"), 0.74, 0.50, 1.35, 1.28], "kepler": [Color("7a4d22"), Color("2a1408"), 0.72, 0.50, 1.3, 1.12],
-	"buttons": [Color("a8692c"), Color("3a1d0a"), 0.72, 0.42, 1.0, 1.30], "reg": [Color("e0b83a"), Color("6e3a10"), 0.66, 0.34, 1.0, 1.26], "nibs": [Color("8a5526"), Color("2c1508"), 0.74, 0.44, 1.0, 1.10], "gary": [Color("5d4128"), Color("1e110a"), 0.76, 0.52, 1.0, 1.24]}
+	"buttons": [Color("a8692c"), Color("3a1d0a"), 0.72, 0.42, 1.0, 1.30], "reg": [Color("e0b83a"), Color("6e3a10"), 0.66, 0.34, 1.0, 1.26], "nibs": [Color("8a5526"), Color("2c1508"), 0.74, 0.44, 1.0, 1.10], "gary": [Color("5d4128"), Color("1e110a"), 0.76, 0.52, 1.0, 1.24],
+	"cub": [Color("d0902a"), Color("6a3408"), 0.80, 0.52, 1.0, 1.16], "ian": [Color("5b7a4a"), Color("2a3a20"), 0.74, 0.46, 1.0, 1.04], "shelby": [Color("4f7f94"), Color("1f3a48"), 0.76, 0.46, 1.0, 1.04]}
+const PEOPLE := ["spokes", "ian", "shelby"]              # skin, not fur, and nothing on their heads but hair
 const STILL := ["Idle", "Idle_Talking", "Idle_Lantern", "Idle_FoldArms", "Idle_No", "Zombie_Idle"]
 const STRIDE := ["Walk", "Jog_Fwd", "Zombie_Walk_Fwd"]
 const LOOSE := ["Swim_Idle", "Sitting_Idle", "Sitting_Talking", "Driving", "Dance"]        # not standing on anything
@@ -97,7 +99,7 @@ static func skin(p: String, grain: String, tile: float, much: float, ao: float, 
 
 static func mat(n: String) -> Material:
 	if not _mats.has(n):
-		var fur := n.ends_with("_head") and not n.begins_with("spokes")
+		var fur := n.ends_with("_head") and not n.trim_suffix("_head") in PEOPLE
 		_mats[n] = skin("res://models/crew/%s_" % n, "fur" if fur else "weave", 5.0 if fur else 11.0, (0.55 if n == "reg_head" else 1.0) if fur else 0.8, 0.45)
 		(_mats[n] as ShaderMaterial).set_shader_parameter("fuzz", 0.22 if fur else 0.05)
 	return _mats[n]
@@ -122,7 +124,7 @@ func _ready() -> void:
 	for m: MeshInstance3D in s.find_children("*", "MeshInstance3D", true, false):
 		m.set_surface_override_material(0, mat(who + ("_suit" if m.name.begins_with("suit") else "_head")))
 		m.visibility_range_end = 220.0
-		if not m.name.begins_with("suit") and (not bare or not m.name.begins_with("skull")) and who != "spokes":
+		if not m.name.begins_with("suit") and (not bare or not m.name.begins_with("skull")) and not who in PEOPLE:
 			m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF      # the helmet's shadow covers it
 		if bare and m.name.begins_with("suit"): m.mesh = _hatless(m)
 		if m.name.begins_with("jaw"): _jaw = m
@@ -135,7 +137,7 @@ func _ready() -> void:
 		_bones[n] = skel.find_bone(n)
 	_sight()
 	_learn()
-	if not bare and who != "spokes":
+	if not bare and not who in PEOPLE:
 		_glass()
 	_t = randf() * 10.0
 	if who != "human" and who != "spokes":

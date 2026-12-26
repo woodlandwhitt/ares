@@ -200,7 +200,7 @@ func moments(dt: float, all: Dictionary) -> void:
 # ---- what it's like here ----------------------------------------------------------------------------------------------
 
 ## The sound of a place. One at a time: the last one fades out as this one comes in.
-const AIR := {"air_mars": -17.0, "air_high": -16.0, "air_night": -17.0, "air_camp": -8.0, "air_deck": -15.0, "air_hall": -11.0, "air_tube": -14.0, "air_ship": -13.0, "air_capsule": -21.0, "air_den": -17.0, "air_duct": -16.0}
+const AIR := {"air_yard": -11.0, "air_mars": -17.0, "air_high": -16.0, "air_night": -17.0, "air_camp": -8.0, "air_deck": -15.0, "air_hall": -11.0, "air_tube": -14.0, "air_ship": -13.0, "air_capsule": -21.0, "air_den": -17.0, "air_duct": -16.0}
 var _airs := {}
 
 func air_of(n: String, by := 0.0, secs := 1.6) -> void:

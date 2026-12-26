@@ -123,3 +123,20 @@ This installs over builds 2 to 10.
 **The whole game has been played in one go by robots,** one save carried from the press conference to the names: every combination of who's lost, all four endings, and all twenty recordings.
 
 This installs over build 11.
+
+
+## Build 13
+
+**"Past Your Bedtime".** The game starts earlier now, in a backyard, nineteen fifty-something. You're Ares, and you're about knee high. Ian and Shelby are on the lawn behind you, the home team's just lost again on the radio, and something's about to go up that isn't in the paper.
+
+It's about a minute and a half. You can knock a baseball about, try out your big voice, and show them you're all right. Then the picture goes down to a dot, and the dot is the television the press conference is on.
+
+New games start there. If you're further on, it's on the title under Play the pilot, and first in Chapters.
+
+**Fixed**
+
+- The glow round a lantern doesn't stop dead at the ground any more. It fades out before it gets there.
+- The list of chapters had got too long for a thumb. It has a page of its own now, in two columns.
+- The storm in Chapter 5 had a sum in it that some phones get wrong.
+
+This installs over builds 2 to 12.

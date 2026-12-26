@@ -150,12 +150,12 @@ func _camp() -> void:
 		l.omni_range = q[2]
 		l.position = look.on_ground(q[0].x, q[0].z, q[0].y)
 		add_child(l)
-	var g := _glow(look.on_ground(0, -5.2, 2.4), Color(1.0, 0.58, 0.26), 9.0)
+	var g := _glow(look.on_ground(0, -5.2, 2.4), Color(1.0, 0.58, 0.26), 9.0, 2.4)
 	g.name = "Lantern"
 	for q: Array in [["ares", 3.4, 8.8, 2.4, "Idle_Talking"], ["zebra", 1.6, 8.2, 2.75, "Idle"], ["nibs", 4.6, 7.2, 2.2, "Idle_Talking"], ["reg", -0.6, 6.4, 2.9, "Idle"], ["buttons", 2.8, 5.2, 2.7, "Idle"], ["gary", 0.6, 4.4, 2.9, "Idle"]]:
 		_stand(q[0], look.on_ground(q[1], q[2]), q[3] + PI - 0.4, q[4])
 
-func _glow(at: Vector3, c: Color, size: float) -> MeshInstance3D:
+func _glow(at: Vector3, c: Color, size: float, foot := 0.0) -> MeshInstance3D:
 	var m := MeshInstance3D.new()
 	var q := QuadMesh.new()
 	q.size = Vector2.ONE
@@ -163,6 +163,7 @@ func _glow(at: Vector3, c: Color, size: float) -> MeshInstance3D:
 	var s := ShaderMaterial.new()
 	s.shader = load("res://shaders/lamp.gdshader")
 	s.set_shader_parameter("tint", c)
+	s.set_shader_parameter("foot", foot)
 	m.material_override = s
 	m.scale = Vector3.ONE * size
 	m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -805,7 +806,7 @@ func _two_of_him() -> void:
 		var n := Node3D.new()
 		add_child(n)
 		n.position = at
-		var g := _glow(Vector3.ZERO, [Color(1.0, 0.60, 0.26), Color(0.74, 0.76, 1.0)][i], 5.5)
+		var g := _glow(Vector3.ZERO, [Color(1.0, 0.60, 0.26), Color(0.74, 0.76, 1.0)][i], 5.5, 1.9)
 		g.reparent(n, false)
 		g.position = Vector3.ZERO
 		var l := OmniLight3D.new()
