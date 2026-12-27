@@ -79,7 +79,16 @@ func _items() -> void:
 	menu.focus = 0
 	_do = []
 	var ends: Array = p.get("ends", [])
-	if not ends.is_empty():
+	if _road_open():
+		var trip: Dictionary = p.get("road",{})
+		var action := "Continue" if trip.has("run") else ("Replay" if trip.has("answer") else "Start")
+		var text := "Are We There Yet"
+		if trip.has("run"):
+			text = "Stop %d of 3" % (int(trip.run.leg)+1)
+		elif trip.has("best"):
+			text = "Best %d / 15 gates   •   %d / 2 endings" % [int(trip.best), trip.replies.size()]
+		_add(action+" Chapter 10", text, func(): _go("road"))
+	elif not ends.is_empty():
 		var logbook: Dictionary = p.get("walk", {})
 		var label := "Continue Chapter 9" if logbook.has("run") else "Chapter 9"
 		var detail := "Good Morning, Probably"
@@ -111,6 +120,9 @@ func _items() -> void:
 	if menu.items.size() > 6:                          # room for a thumb on every one of them
 		menu.at.y = 0.435
 		menu.foot = 50.0
+
+func _road_open() -> bool:
+	return (Game.progress.get("walk",{}) as Dictionary).has("best") or Patches.have("morning") or Game.progress.has("road")
 
 func _patrol() -> void:
 	_listing = true
@@ -173,6 +185,8 @@ func _chapters() -> void:
 	_add("Deck C", "The radio, and what it brings", func(): _go("deck"))
 	if not (Game.progress.get("ends", []) as Array).is_empty() or Game.settings.dev:
 		_add("9: Good Morning, Probably", "Seven bunks. Eight stops.", _patrol)
+	if _road_open() or Game.settings.dev:
+		_add("10: Are We There Yet", "Gary drives. Nibs gets out.", func(): _go("road"))
 	_add("Back", "", _items)
 	menu.focus = 0
 	# how many of the first crew's recordings you've stopped for, once there's been one to stop for

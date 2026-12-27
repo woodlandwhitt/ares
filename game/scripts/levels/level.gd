@@ -161,10 +161,16 @@ func _helping(dt: float) -> void:
 ## Something's walking, and it isn't far. You hear it in your own chest before you hear it.
 func _near_things(dt: float) -> void:
 	var near := 99.0
+	var nearest_step := 14.0
+	hud.bearing = Vector2.ZERO
 	for h: Host in get_tree().get_nodes_in_group("hosts"):
 		if h.is_visible_in_tree() and h.awake:
 			var d := h.global_position.distance_to(player.global_position)
 			near = minf(near, d if h.walking else d * 1.8 + 1.0)
+			if Game.settings.warning_arc and h.walking and d < nearest_step:
+				nearest_step = d
+				var rel := (h.global_position-player.global_position).rotated(Vector3.UP,-player.rotation.y)
+				hud.bearing = Vector2(rel.x,rel.z).normalized() * (1.0-d/16.0)
 	var want := smoothstep(11.0, 1.5, near) if hud.playing else 0.0
 	hud.dread = lerpf(hud.dread, want, 1.0 - exp(-dt * (3.0 if want > hud.dread else 0.9)))
 	if Game.testing:

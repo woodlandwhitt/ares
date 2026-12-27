@@ -3,6 +3,7 @@ extends Control
 var level: Level
 var menu: Menu
 var set_: Settings
+var log_panel: ColorRect
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
@@ -20,6 +21,7 @@ func _ready() -> void:
 		menu.items[4] = ["Go in", "Back to the title. It'll all still be here"]
 	elif level.chapter == "opening":
 		menu.items[3] = ["Skip to the launch", ""]
+	menu.items.append(["Radio log", "Read the last 40 lines"])
 	if bool(Game.settings.dev):
 		menu.items.append(["Developer", "Everything, on switches"])
 	menu.at = Vector2(0.09, 0.34)
@@ -35,11 +37,14 @@ func _ready() -> void:
 func _input(e: InputEvent) -> void:
 	if e.is_action_pressed("pause") and not set_.visible and not Game.dev.open:
 		get_viewport().set_input_as_handled()
-		_close()
+		if log_panel: _dismiss_log()
+		else: _close()
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_GO_BACK_REQUEST and not Game.dev.open:
-		if set_.visible:
+		if log_panel:
+			_dismiss_log()
+		elif set_.visible:
 			set_.visible = false
 			menu.visible = true
 		else:
@@ -71,7 +76,53 @@ func _chosen(i: int) -> void:
 		4:
 			Game.save()
 			Game.go("res://scenes/title.tscn")
-		5: Game.dev.show_()
+		5: _log()
+		6: Game.dev.show_()
+
+func _dismiss_log() -> void:
+	log_panel.queue_free()
+	log_panel = null
+	menu.visible = true
+
+func _log() -> void:
+	menu.visible = false
+	log_panel = ColorRect.new()
+	log_panel.color = Game.INK
+	log_panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(log_panel)
+	var back := Button.new()
+	back.text = "‹    RADIO LOG    /    BACK"
+	back.add_theme_font_override("font",Game.font("bold"))
+	back.add_theme_font_size_override("font_size",23)
+	back.position = Vector2(size.x*0.08,23)
+	back.size = Vector2(340,65)
+	log_panel.add_child(back)
+	back.pressed.connect(_dismiss_log)
+	var scroll := ScrollContainer.new()
+	scroll.position = Vector2(size.x*0.08,110)
+	scroll.size = Vector2(size.x*0.84,size.y-135)
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	log_panel.add_child(scroll)
+	var stack := VBoxContainer.new()
+	stack.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	stack.add_theme_constant_override("separation",18)
+	scroll.add_child(stack)
+	var ids := level.hud.history
+	var header := Label.new()
+	header.text = "Nothing received yet." if ids.is_empty() else "MOST RECENT FIRST"
+	header.add_theme_color_override("font_color",Game.ORANGE)
+	header.add_theme_font_override("font",Game.font("mono"))
+	stack.add_child(header)
+	for id in ids:
+		var l: Dictionary = Voice.lines[id]
+		var line := Label.new()
+		line.text = l.name + "    /    " + l.text
+		line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		line.add_theme_font_override("font",Game.font("text"))
+		line.add_theme_font_size_override("font_size",roundi(22*float(Game.settings.text_size)))
+		line.add_theme_color_override("font_color",Game.CREAM)
+		line.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		stack.add_child(line)
 
 func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO, size), Color(0.03, 0.022, 0.02, 0.74))

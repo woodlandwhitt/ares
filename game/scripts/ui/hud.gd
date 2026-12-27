@@ -5,6 +5,8 @@ extends CanvasLayer
 
 signal picked(i: int)
 
+var bearing := Vector2.ZERO
+var history: Array[String] = []
 var playing := false
 var player: Player
 var touch: TouchControls
@@ -95,6 +97,9 @@ func _ready() -> void:
 func _sub(l: Dictionary, id: String, at: Variant) -> void:
 	if id in unwritten:
 		return
+	history.push_front(id)
+	if history.size() > 40:
+		history.pop_back()
 	subs.append({"name": l.name, "color": Game.WHO.get(l.who, Game.CREAM), "text": l.text, "left": Voice.length(id) + 0.7, "at": at, "click": l.click, "suit": l.ch == "suit", "id": id, "again": Voice.again.get(id, false)})
 	if subs.size() > 3:
 		subs.pop_front()
@@ -324,6 +329,12 @@ func _paint() -> void:
 			_text(bold, c + Vector2(0, 40), prompt, Fit.size(bold, prompt, 20, s.x * 0.5), Game.CREAM, true, 6)
 		else:
 			draw_.draw_circle(c, 2.0, Color(Game.CREAM, 0.55), true, -1.0, true)
+	if playing and not bearing.is_zero_approx() and choices.is_empty() and not reading():
+		var a := bearing.angle()
+		var c := Game.ORANGE.lerp(Game.RED,bearing.length())
+		var radius := s.y*0.153
+		draw_.draw_arc(s*0.5,radius,a-0.34,a+0.34,24,Color(Game.INK,0.77),9,true)
+		draw_.draw_arc(s*0.5,radius,a-0.33,a+0.33,24,Color(c,0.55+0.45*bearing.length()),5,true)
 	if fuel >= 0.0 and playing:
 		_bottles(s)
 	if ring >= 0.0:

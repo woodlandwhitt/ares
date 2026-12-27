@@ -1,0 +1,104 @@
+extends "res://tests/basin_run.gd"
+## Drive with the ordinary controls, then check each on-foot interaction.
+func tap(button: String) -> void:
+	Controls.press(button)
+	await tick(0.07)
+	Controls.release(button)
+	await tick(0.07)
+
+func load_trip() -> void:
+	if L:
+		L.queue_free()
+		await get_tree().process_frame
+		Game.progress = JSON.parse_string(JSON.stringify(Game.progress))
+	L = load("res://scenes/road.tscn").instantiate()
+	add_child(L)
+	await tick(0.6)
+
+func board() -> void:
+	await to(L.hatch.global_position + Vector3(1.4,-0.65,0))
+	L.player.face(PI/2)
+	await tick(0.25)
+	check(L.player.target == L.hatch,"rover hatch reachable")
+	await tap("use")
+
+func _ready() -> void:
+	Game.testing = true
+	Game.settings.difficulty = 0 if "story" in OS.get_cmdline_user_args() else 1
+	Game.settings.warning_arc = true
+	Game.progress = {"chapter":"aboard","checkpoint":1,"done":{"ending":"dead"},"ends":["dead"],"walk":{"best":120},"said":[],"heard":[],"back":{},"bones":0}
+	await load_trip()
+	var route: int = L.run.seed
+	for leg in 3:
+		check(L.player.seated and L.leg == leg,"driving leg %d" % (leg+1))
+		await tap("jump")
+		check(L.cruise,"cruise")
+		await tap("ability")
+		check(L.boost > 0,"floor it")
+		for frame in 3000:
+			if L.stage == 1:
+				break
+			if L.next_mark < 5:
+				var offset: float = L.beacons[L.next_mark].position.x - L.rover.position.x
+				Controls.bot_move = Vector2(clampf(offset*0.6,-1,1),0)
+			else:
+				Controls.bot_move = Vector2.ZERO
+			await get_tree().physics_frame
+		Controls.bot_move = Vector2.ZERO
+		check(L.stage == 1 and not L.player.seated,"parked")
+		if L.stage != 1:
+			get_tree().quit(1)
+			return
+		check(L.run.leg_tags == 5,"steered through all gates")
+		if leg == 0:
+			await L.caught(L.hosts[0])
+			check(L.run.rescues == 1 and L.player.free,"rescue at current stop")
+		if leg == 2:
+			L._take()
+			check(not L.run.loaded,"radio guarded before decoy")
+		await tap("ability")
+		await tick(3.6)
+		if leg == 0:
+			L.pause_now()
+			L._pause._chosen(5)
+			check(L._pause.log_panel.visible and not L.hud.history.is_empty(),"read the radio log")
+			L._pause._dismiss_log()
+			L._pause._close()
+		check(L.hosts[0].position.distance_to(L.prize.position)>5,"lured the suit away")
+		await to(L.prize.global_position+Vector3(0,-0.65,1.45))
+		L.player.face(0)
+		await tick(0.25)
+		check(L.player.target == L.prize,"part reachable")
+		if leg == 1:
+			for i in 360:
+				if L.pressure < 0.24:
+					break
+				await get_tree().physics_frame
+			await tap("use")
+			check(not L.run.loaded,"reject low pressure")
+			for i in 360:
+				if absf(L.pressure-0.5)<0.04:
+					break
+				await get_tree().physics_frame
+		await tap("use")
+		check(L.run.loaded and L.hatch.on,"loaded")
+		if leg > 0:
+			await load_trip()
+			check(L.stage==1 and L.hatch.on and L.leg==leg,"resume with part")
+		await board()
+	var before := JSON.stringify(Game.progress)
+	check(L.hud.choices.size()==2 and L.rider.visible and L.player.seated,"two replies from inside the cab")
+	L.hud._pick(1)
+	await tick(19)
+	check(Game.progress.road.get("answer")=="lock" and Patches.have("posts") and L.rider.at_glass,"lock and bank score")
+	var record: Dictionary = Game.progress.road.duplicate(true)
+	await load_trip()
+	check(L.run.seed != route,"new layout on replay")
+	record.run = JSON.parse_string(before).road.run
+	Game.progress.road = record
+	await load_trip()
+	await board()
+	L.hud._pick(0)
+	await tick(19)
+	check(Game.progress.road.get("answer")=="ride" and Patches.have("hitch") and not L.rider.visible,"other reply and patch")
+	get_tree().quit(1 if bad else 0)

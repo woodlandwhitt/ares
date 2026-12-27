@@ -2,6 +2,10 @@ class_name Patches
 extends RefCounted
 ## Things worth sewing on. Every one's given by Ares, mostly for something that went wrong. [name, what for, color, is it a secret]
 const ALL := {
+	"road": ["Are We There Yet", "Four miles an hour. A thousand miles.", "ae492c", false],
+	"posts": ["Green Lights", "Thread twelve gates on one trip.", "218975", false],
+	"bodywork": ["Factory Finish", "Finish without a collision or rescue.", "44749d", true],
+	"hitch": ["Room for One More", "Answer the hitchhiker both ways.", "9c8368", true],
 	# the story
 	"late": ["Past Your Bedtime", "Stayed up to see it go.", "3f6f9a", false],
 	"awake": ["Next Question", "Stayed awake through a press conference. Most of it.", "2f7f7a", false],

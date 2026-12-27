@@ -6,12 +6,14 @@ signal closed
 const PAGES := {
 	"Controls": [["sensitivity", "Look sensitivity", [0.4, 0.55, 0.7, 0.85, 1.0, 1.2, 1.45, 1.75, 2.1, 2.5]], ["stick_size", "Stick size", [0.7, 0.85, 1.0, 1.2, 1.4, 1.6]], ["button_size", "Button size", [0.7, 0.85, 1.0, 1.2, 1.4]], ["raise", "Button height", [0.0, 0.06, 0.12, 0.18]],
 		["left_handed", "Left-handed", [false, true]], ["invert_y", "Invert look", [false, true]], ["gyro", "Tilt to look", [false, true]], ["vibration", "Vibration", [false, true]]],
-	"Picture": [["quality", "Graphics", ["Low", "Medium", "High"]], ["fov", "Field of view", [0.85, 0.92, 1.0, 1.08, 1.16, 1.24]], ["show_fps", "Show frame rate", [false, true]]],
-	"Comfort": [["bob", "Head bob", [0.0, 0.5, 1.0]], ["sway", "Kepler's sway", [0.0, 0.5, 1.0]], ["reduced_flash", "Reduce flashing", [false, true]], ["outlines", "Clear outlines", [false, true]], ["latch", "Tap instead of hold", [false, true]]],
-	"Sound": [["volume", "Volume", [0.0, 0.2, 0.4, 0.6, 0.8, 1.0]], ["music", "Music", [0.0, 0.2, 0.4, 0.6, 0.8, 1.0]], ["subtitles", "Subtitles", [false, true]], ["captions", "Sound captions", [false, true]], ["text_size", "Text size", [1.0, 1.25, 1.5, 2.0]]],
+	"Picture": [["frame_cap", "Frame limit", ["30 FPS", "60 FPS", "90 FPS", "120 FPS"]], ["quality", "Graphics", ["Low", "Medium", "High"]], ["fov", "Field of view", [0.85, 0.92, 1.0, 1.08, 1.16, 1.24]], ["show_fps", "Show frame rate", [false, true]]],
+	"Comfort": [["warning_arc", "Suit direction", [false, true]], ["bob", "Head bob", [0.0, 0.5, 1.0]], ["sway", "Kepler's sway", [0.0, 0.5, 1.0]], ["reduced_flash", "Reduce flashing", [false, true]], ["outlines", "Clear outlines", [false, true]], ["latch", "Tap instead of hold", [false, true]]],
+	"Sound": [["dialogue_focus", "Dialogue focus", [false, true]], ["volume", "Volume", [0.0, 0.2, 0.4, 0.6, 0.8, 1.0]], ["music", "Music", [0.0, 0.2, 0.4, 0.6, 0.8, 1.0]], ["subtitles", "Subtitles", [false, true]], ["captions", "Sound captions", [false, true]], ["text_size", "Text size", [1.0, 1.25, 1.5, 2.0]]],
 	"Difficulty": [["difficulty", "Difficulty", ["Story", "Crew", "Page 40"]], ["help", "Help when I'm stuck", [false, true]]],
 	"Developer": [["dev", "Developer menu", [false, true]], ["dev_button", "DEV button on the screen", [false, true]]]}
-const NOTES := {"difficulty": ["Slow suits, and no running out of air. All of the story.", "The way it's meant to be: hard, and fair.", "In the event of mission failure."],
+const NOTES := {"warning_arc": ["", "An arc points toward the closest moving suit within 14 metres."],
+	"dialogue_focus": ["", "Reduce music and background effects while someone speaks."],
+	"difficulty": ["Slow suits, and no running out of air. All of the story.", "The way it's meant to be: hard, and fair.", "In the event of mission failure."],
 	"quality": ["Smoothest, and easiest on the battery.", "A good balance for most phones.", "Everything on. For strong phones."],
 	"outlines": ["Things you can use are found by looking.", "A bright box goes round anything you can use, and says what it is."],
 	"latch": ["Hold a button down to keep going.", "Tap once to start, and again to stop."],

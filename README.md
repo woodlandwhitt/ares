@@ -6,9 +6,11 @@ A cinematic first-person sci-fi adventure for Android, from Ian Whittington's an
 
 **The rule:** while anyone is on the radio, the empty suits walk toward the nearest voice. When the air is quiet, they don't move at all.
 
-**Playable here.** The backyard, the press conference, Chapters 1 to 8, all four endings, Deck C, and the start of Part Two.
+**Playable here.** The backyard, the press conference, Chapters 1 to 8, all four endings, Deck C, and the first two chapters of Walkabout.
 
 **Chapter 9, Good Morning, Probably.** Finish any ending, then pick Chapter 9 on the title screen and choose who goes on watch. Older saves with an ending work too. Check seven bunks, find the extra stop and follow the orange arrow. The kit map marks the current destination. Ordinary Basin trips are still available separately.
+
+**Chapter 10, Are We There Yet.** Finish Chapter 9 and start the road trip from the title. Tap CRUISE and steer Gary through the green posts. Pull back to brake. FLOOR IT gives the rover a short boost. When Nibs gets out, DECOY throws a recorded voice across the road. Watch the valve pressure and listen for the same passenger at every stop. Resume a trip from the title or choose an earlier chapter under Chapters.
 
 **On a second trip.** The route, task order and knock pattern can change. Look for the CH 8 dial in Chapters 1, 2, 3, 4 and aboard the ship in 8. Turn until it locks, then hold still. Each signal stays found across saves. All five unlock a third reply at camp.
 

@@ -174,3 +174,15 @@ Routes draw from six places. A new run starts somewhere different. Your fastest 
 **For the trip back.** The visor sometimes picks up a stray signal. Turn until the dial centres and hold still. There's one among the breakers, one on the cylinder hunt, one on Reg's rounds, one during Zebra's morning jobs and one at the final switches. Find all five and the radio at camp has one more answer.
 
 **Fixes.** The Basin radio drops old conversation choices. The ridge lets go of the spare marker and frost models. Crew boots settle on flat ground without repeatedly trying to rotate around an invalid axis.
+
+## Build 16
+
+**Are We There Yet.** Gary says he's got it floored. The needle says four. A thousand miles of Mars stand between the crew and lunch, and the same empty suit keeps asking for a lift.
+
+Finish Chapter 9 and choose **Start Chapter 10** on the title screen. A completed watch from Build 15 counts.
+
+- Drive the six-wheeler through first light, a dust front and the dark. Tap CRUISE to drive, steer through the green posts for a boost and pull back to brake. Watch for red markers on the rocks.
+- Get out as Nibs. Find the last power cell, time the pressure valve and recover the radio. Tap DECOY to throw a voice across the road. The suits will follow it until the recording ends.
+- The game remembers each stop and the part you've collected. A rescue keeps the part. A new trip changes the road. Try for 15 gates, both answers to the hitchhiker and four new patches.
+
+**Across the game** you can read the last 40 lines in the pause menu, turn on Suit direction under Comfort, or adjust Dialogue focus under Sound. Picture now offers 30, 60, 90 and 120 FPS limits. The default is 60. Actual performance depends on your phone.

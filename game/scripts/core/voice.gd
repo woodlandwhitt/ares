@@ -51,7 +51,8 @@ func _process(dt: float) -> void:
 	_under = move_toward(_under, on, dt * (3.6 if on > _under else 0.7))
 	var k := _under * _under * (3.0 - 2.0 * _under)
 	var v := float(Game.settings.music)
-	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Music"), (linear_to_db(v / 0.8) if v > 0.001 else -80.0) - 2.0 - 7.0 * k)
+	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Music"), (linear_to_db(v / 0.8) if v > 0.001 else -80.0) - 2.0 - (11.0 if Game.settings.dialogue_focus else 7.0) * k)
+	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("World"), -3.0 * k if Game.settings.dialogue_focus else 0.0)
 	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Air"), -3.5 * k)
 
 func _fx(bus: int, e: AudioEffect, props: Dictionary) -> void:

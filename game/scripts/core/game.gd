@@ -14,7 +14,7 @@ const WHO := {"ares": Color("ffb45e"), "zebra": Color("f2efe6"), "nibs": Color("
 	"buttons": Color("a9c7d6"), "gary": Color("b7c98f"), "human": Color("d8d2c4"), "ship": Color("8fd0c4"), "zebra_copy": Color("f2efe6"),
 	"ares_copy": Color("ffb45e"), "kepler_copy": Color("ffd98a"), "nibs_copy": Color("e8c990"), "okafor": Color("d8d2c4"), "okafor_copy": Color("d8d2c4"), "crewman": Color("d8d2c4"), "marsh": Color("e3c8a8"), "pruitt": Color("c4cdd2"), "delacroix": Color("d6d8b4"), "reg_copy": Color("e59a8c"), "gary_copy": Color("b7c98f"), "buttons_copy": Color("a9c7d6"), "spokes": Color("ff9a5c"), "ian": Color("9fd0c4"), "shelby": Color("ffb3a0"), "ballgame": Color("d8d2c4"), "spokes_copy": Color("ff9a5c"), "reporter": Color("d8d2c4"), "control": Color("9fd0ff")}
 
-var settings := {"sensitivity": 1.0, "invert_y": false, "subtitles": true, "text_size": 1.0, "bob": 1.0, "vibration": true, "left_handed": false,
+var settings := {"frame_cap": 1, "warning_arc": false, "dialogue_focus": true, "sensitivity": 1.0, "invert_y": false, "subtitles": true, "text_size": 1.0, "bob": 1.0, "vibration": true, "left_handed": false,
 	"button_size": 1.0, "stick_size": 1.0, "help": true, "difficulty": 1, "quality": 1, "volume": 1.0, "music": 0.8, "reduced_flash": false, "gyro": false, "show_fps": false,
 	"fov": 1.0, "sway": 1.0, "outlines": false, "captions": false, "latch": false, "raise": 0.0, "fur": true, "dev": false, "dev_button": true}
 var progress := {"chapter": "", "checkpoint": 0, "done": {}, "heard": [], "bones": 0, "back": {}}
@@ -145,7 +145,9 @@ func apply() -> void:
 	RenderingServer.directional_shadow_atlas_set_size([1024, 2560, 4096][q], true)
 	RenderingServer.directional_soft_shadow_filter_set_quality([RenderingServer.SHADOW_QUALITY_HARD, RenderingServer.SHADOW_QUALITY_SOFT_LOW, RenderingServer.SHADOW_QUALITY_SOFT_MEDIUM][q])
 	RenderingServer.positional_soft_shadow_filter_set_quality([RenderingServer.SHADOW_QUALITY_HARD, RenderingServer.SHADOW_QUALITY_SOFT_LOW, RenderingServer.SHADOW_QUALITY_SOFT_MEDIUM][q])
-	Engine.max_fps = 60
+	Engine.max_fps = [30, 60, 90, 120][clampi(int(settings.frame_cap), 0, 3)]
+	_fast = 0.0
+	_slow = 0.0
 	for n in get_tree().get_nodes_in_group("costly"):
 		_trim(n)
 
@@ -187,6 +189,11 @@ func _process(dt: float) -> void:
 	if testing or measuring or not OS.has_feature("mobile") or get_tree().paused:
 		return
 	var goal := float(Engine.max_fps)
+	var refresh := DisplayServer.screen_get_refresh_rate()
+	if refresh > 1:
+		goal = minf(goal, refresh)
+	if goal <= 0:
+		return
 	var fps := Engine.get_frames_per_second()
 	_slow = _slow + dt if fps < goal * 0.86 else 0.0
 	_fast = _fast + dt if fps > goal * 0.96 else 0.0
