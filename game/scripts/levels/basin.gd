@@ -2,6 +2,10 @@ extends Level
 ## The Basin. A day nobody wrote down: go anywhere, as anyone, with two fire extinguishers on your back.
 ## Nothing out here can end the story. Somebody comes and gets you.
 
+var time_switch: Thing
+var camp_lamp: Node3D
+var _waiting := false
+
 const WHOS := ["ares", "zebra", "kepler", "buttons", "reg", "nibs", "gary"]
 const SPOTS := {"ares": [1.6, -7.6, 3.0, "Idle_Talking"], "zebra": [-3.6, -4.6, 2.3, "Idle_Lantern"], "kepler": [6.8, -8.6, 2.6, "Idle"], "buttons": [-0.4, -4.2, 2.9, "Idle"], "reg": [4.9, -5.0, 2.0, "Idle_FoldArms"], "nibs": [-6.4, -6.6, 2.4, "Idle_Talking"]}
 const JOB := {"ares": "flags", "zebra": "signs", "kepler": "nice", "buttons": "leaves", "reg": "rock", "nibs": "hide", "gary": "lunch"}
@@ -211,13 +215,19 @@ func say(id: String, opts := {}) -> void:
 # ---- dark, and what's in it -------------------------------------------------------------------------------------------
 
 func _pass_time() -> void:
+	if _waiting:
+		return
+	_waiting = true
+	time_switch.on = false
 	await say("bb08")
-	_dark(not night)
-	await wait(1.6)
+	await _dark(not night)
 	await say("bb09")
 
 func _dark(on: bool) -> void:
+	_waiting = true
+	time_switch.on = false
 	night = on
+	time_switch.label = "Wait for dawn" if on else "Wait until night"
 	await Game.fade(1.0, 0.8)
 	_gary_u = minf(2.0, _gary_u + 0.18)
 	_put_gary()
@@ -240,6 +250,8 @@ func _dark(on: bool) -> void:
 		_host(player.global_position + Vector3(cos(a), 0, sin(a)) * 46.0)
 	await wait(0.5)
 	Game.fade(0.0, 1.4)
+	_waiting = false
+	time_switch.on = true
 	if on:
 		await wait(4.0)
 		chat(["ba66", "ba67"] if who != "nibs" else ["ba66", "ba69"])
@@ -326,8 +338,9 @@ func _lay_out() -> void:
 			n = look.rest(Props.put(look, t.model, Vector3(t.x, 0, t.z), 1.2, t.size, 80.0), 0.02)
 		else:
 			n = look.rest(Props.put(look, t.model, Vector3(t.x, 0, t.z), float(hash(t.id) % 628) * 0.01, t.size, 80.0), 0.02)
-		var g := _twinkle(n, 0.30)
-		_things[t.id] = {"node": n, "glint": g, "thing": Thing.put(self, n.global_position + Vector3.UP * 0.22, "Pick up: %s" % t.name, _take.bind(t), 2.8)}
+		var g := _twinkle(n, 0.0)
+		g.global_position = Props.top(n) + Vector3.UP * 0.025
+		_things[t.id] = {"node": n, "glint": g, "thing": Thing.put(self, Props.center(n), "Pick up: %s" % t.name, _take.bind(t), 2.8)}
 	for i in (stuff.leaves as Array).size():
 		if i in (sv.leaves as Array).map(func(q): return int(q)):
 			continue
@@ -382,11 +395,10 @@ func _lay_out() -> void:
 		if m.material_override == null and m.mesh and m.mesh.surface_get_material(0) == null:
 			m.material_override = MarsLook.hull_material(1.4, 0.1)
 	Thing.put(self, s.position + Vector3.UP * 0.3, "Look closer", _growing, 2.8)
-	# the lamp at home
-	Thing.put(self, look.on_ground(-1.2, -5.4, 0.6), "Sit till dark", _sit_up, 2.4)
-	var lamp := Props.put(look, "cage_light", look.on_ground(-1.2, -5.4, 0.42), 0.0, 1.0)
-	look.set_down("crate", -1.2, -5.4, 0.8, 0.55, 0.03)
-	lamp.position.y += 0.02
+	var surface := Props.lid(look.set_down("crate", -1.2, -5.4, 0.8, 0.55, 0.008))
+	camp_lamp = Props.place_base(Props.put(surface, "cage_light", Vector3.ZERO, -0.8), Vector3.ZERO)
+	look.fire.global_position = Props.center(camp_lamp)
+	time_switch = Thing.put(self, look.fire.global_position, "Wait until night", _sit_up, 2.7)
 
 func _leaf(x: float, z: float) -> Node3D:
 	var m := MeshInstance3D.new()
@@ -611,6 +623,8 @@ func _growing() -> void:
 	Patches.give("leaf")
 
 func _sit_up() -> void:
+	if _waiting:
+		return
 	player.free = false
 	await _dark(not night)
 	player.free = true

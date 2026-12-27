@@ -39,6 +39,9 @@ func _ready() -> void:
 	Kit.save().bag.append("tin")
 	await open()
 	var first: String = L.run.route[0]
+	check(L.time_switch.label=="Read Gary's watch","the patrol clock cannot skip night")
+	check(L._bunk_note("reg").contains("back through a vent"),"missing crew returns")
+	check(L.radio_box.global_position.distance_to(L.camp.receiver.to_global(L.camp.receiver.get_meta("lens")))<0.01,"lamp on the receiver")
 	check(L.run.ending == "dead" and L.crew.size() == 6, "the morning after Dead Air")
 	check(not L.radio_box.on and L.bunks.size() == 7, "seven stops before the eighth")
 	await tick(3.5)
@@ -101,6 +104,7 @@ func _ready() -> void:
 	Controls.release("run")
 	await tick(0.3)
 	print("   step ", L.run.step, " charge ", L.charge, " rescues + wrong answers ", L.run.errors)
+	check(L.run.evidence.size()==3,"all three recordings enter the journal")
 	check(L.run.step == 3 and L.hosts.is_empty(), "escaped the patrol")
 	if L.run.step != 3:
 		get_tree().quit(1)
@@ -122,6 +126,7 @@ func _ready() -> void:
 	check(L.hud.choices.size() == 4, "five scraps unlock a third reply")
 	L.hud._pick(2)
 	await tick(16.5)
+	check(L.book.answer=="return","the latest reply carries to the rover")
 	check("return" in L.book.replies and Patches.have("untouched"), "secret reply and a clean run")
 	print("   FAILED %d" % bad if bad else "   all good")
 	get_tree().quit(1 if bad else 0)

@@ -2,6 +2,7 @@ class_name Decoy
 extends Node3D
 ## The tape player. It keeps the last thing anybody transmitted. Thrown, it waits three seconds and says it.
 
+var clearance := 0.04
 var line := ""
 var out := false
 var playing := false
@@ -34,7 +35,7 @@ func _physics_process(dt: float) -> void:
 			Sfx.at("clunk", global_position, -4.0, randf_range(1.0, 1.3))
 			if hit.normal.y > 0.7 and _v.length() < 0.9:
 				_rest = true
-				global_position = hit.position + Vector3.UP * 0.04
+				global_position = hit.position + Vector3.UP * clearance
 				rotation = Vector3(0, rotation.y, 0)
 		else:
 			global_position = to

@@ -32,10 +32,14 @@ var _side_trip := false
 
 func _ready() -> void:
 	chapter = "street"
+	Game.progress.walkabout_current = "street"
 	book = Game.progress.get_or_add("street",{})
 	if not book.has("run"):
 		_new_shift()
 	run = book.run
+	run.get_or_add("passenger", Game.progress.get("road",{}).get("answer","lock"))
+	run.get_or_add("link", "silent" if int(run.step)==3 else "")
+	Game.save()
 	stage = int(run.step)
 	base("nibs")
 	Game.returning = false
@@ -69,7 +73,7 @@ func _ready() -> void:
 	if stage==0 and run.checks.is_empty():
 		_intro()
 	else:
-		hud.tell("The lamps you fixed are still on. The seats have moved.",4)
+		hud.tell("The recycler is running. Check the diner." if stage==3 else "The lamps you fixed are still on. The seats have moved.",4)
 
 func _new_shift() -> void:
 	var order := [0,1,2]
@@ -94,8 +98,11 @@ func _intro() -> void:
 	await hud.chapter_title("street",3.4)
 	if mode != "walk" or stage > 0:
 		return
-	hud.tell("Three dark streets. Follow the arrow to a red breaker. Blue booths print claim checks.",7)
-	if Game.progress.get("road",{}).get("answer","")=="ride":
+	var greeting: String = {"ride":"The cab is empty. Wet footprints lead to the diner.",
+		"lock":"We locked it out. The lift log says three passengers.",
+		"knock":"The suit left you the first switch code."}.get(run.passenger,"We're below the surface.")
+	hud.tell(greeting+" Find three red breakers to restart camp air.",7)
+	if run.passenger=="ride":
 		Sfx.at("knock",player.position+Vector3(0,1,2),-3)
 		Radio.say("n3",player)
 	else:
@@ -212,11 +219,14 @@ func _play_code() -> void:
 
 func _prompt() -> void:
 	if mode=="enter":
-		var clue := "   /   "+_code_text() if Game.settings.difficulty==0 or int(run.faults)>=2 and Game.settings.help else ""
+		var helped: bool = stage==0 and run.passenger=="knock"
+		var clue := "   /   "+_code_text() if helped or Game.settings.difficulty==0 or int(run.faults)>=2 and Game.settings.help else ""
 		hud.tell("Switch %d of %d" % [entered+1,run.codes[stage].size()]+clue,60)
 	hud.choose(radio_choices().map(func(c): return c[0]))
 
 func radio_choices() -> Array:
+	if mode=="link":
+		return [["Call camp. Risk the suits.",_connect_grid.bind("call")],["Send a silent pulse.",_connect_grid.bind("silent")]]
 	if mode=="enter":
 		return [["Switch 1",_push.bind(1)],["Switch 2",_push.bind(2)],["Switch 3",_push.bind(3)],["Show me again",_play_code],["Step back",_back]]
 	if mode=="dinner":
@@ -250,7 +260,18 @@ func _push(n: int) -> void:
 	if entered < run.codes[stage].size():
 		_prompt()
 		return
+	if stage==2:
+		mode = "link"
+		hud.tell("The line is ready. Nibs promised Buttons he'd call. The microphone will wake the suits.",60)
+		_prompt()
+		return
+	_connect_grid("")
+
+func _connect_grid(link: String) -> void:
+	if mode not in ["enter","link"]:
+		return
 	mode = "blink"
+	run.link = link
 	stage += 1
 	run.step = stage
 	Game.save()
@@ -260,11 +281,22 @@ func _push(n: int) -> void:
 	player.watch(Vector3(signf(player.position.x)*12,1.66,Town.Z[int(run.order[stage-1])]),0.5)
 	await wait(0.4)
 	await _dark()
-	var story: String = ["Three dummies in each window. There were gaps between them.","Their shoulders are almost touching.","Someone is waiting at the counter."][stage-1]
 	_back()
-	hud.tell(story,5)
 	echo = 8.0
-	Radio.say(["n67","n3","u38"][stage-1],player,{"tape":false})
+	if stage==3:
+		if run.link=="call":
+			_transmit()
+			hud.tell("‘Buttons? It's me.’ The fans start. ‘I know,’ says Buttons, from every window. CUT MIC!",7)
+		else:
+			Sfx.ui("knock",-4)
+			hud.tell("Air online. Nibs taps their old code on the pipe. One sleepy tap comes back. He can finally sit down.",7)
+			echo = 20.0
+	else:
+		var story := "Auxiliary power. A child's height marks inside the shop window. The last one is dated tomorrow."
+		if stage==2:
+			story = "The fans twitch. The mannequins squeeze together to make room for a meerkat."
+		hud.tell(story,6)
+		Radio.say(["n67","n3"][stage-1],player,{"tape":false})
 
 func _dark() -> void:
 	Sfx.ui("power_down",-6)
@@ -284,7 +316,10 @@ func _serve() -> void:
 	player.free = false
 	player.watch(Town.BELL+Vector3(0,0.55,-1.1),0.65)
 	Sfx.ui("clock_ring",-9,1.32)
-	hud.tell("Today's special is thirty years old. The till takes claim checks.",10)
+	var receipts := {"ride":"An extra bowl. It's wearing Gary's seat belt.",
+		"lock":"The coat check has the keys to the locked rover.",
+		"knock":"Two taps from the till. Nibs taps back once."}
+	hud.tell(receipts.get(run.passenger,"The soup is warm.")+" Three checks buy the cage.",10)
 	hud.point_t = 0
 	_prompt()
 
@@ -295,6 +330,7 @@ func _finish(answer: String) -> void:
 	hud.list = []
 	hud.note_t = 0
 	book.answer = answer
+	book.link = run.link
 	book.best = minf(float(run.time),float(book.get("best",INF)))
 	book.last = run.order[0]
 	var replies: Array = book.get_or_add("replies",[])
@@ -311,13 +347,13 @@ func _finish(answer: String) -> void:
 		Patches.give("regular")
 	Sfx.at("spoons",Town.BELL,-3)
 	await Game.fade(1,0.6)
-	town.special.position = Vector3(0,0.2,-46.95)
+	town.special.position = Vector3(0,0.915,-46.95)
 	Sfx.ui("knock",-4,0.65)
 	await Game.fade(0,0.8)
 	hud.tell(OUTCOMES[answer],5)
 	await wait(5)
 	await hud.title("MAIN STREET, MARS    /    %d OF 3 CHECKS" % run.checks.size(),"OPEN ALL NIGHT",3.1)
-	hud.tell("A whistle comes from the service tunnel. Reg goes to find out who answered.",5.5)
+	hud.tell("Reg hears the bird whistle from the empty cage. The tunnel whistles back." if answer=="claim" else "A whistle comes from the service tunnel. Reg goes to find out who answered.",5.5)
 	await wait(5.6)
 	if not Game.testing:
 		Game.go("res://scenes/title.tscn")
@@ -388,7 +424,7 @@ func _process(dt: float) -> void:
 	if over:
 		return
 	run.time = float(run.time)+dt
-	if mode in ["enter","dinner"] and hud.choices.is_empty():
+	if mode in ["enter","link","dinner"] and hud.choices.is_empty():
 		_prompt()
 	hud.touch.buttons.jump[3] = mode=="walk"
 	hud.touch.buttons.ability[3] = mode=="walk" and (Radio.busy() or run.checks.size()<3)

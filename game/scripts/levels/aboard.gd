@@ -379,9 +379,9 @@ func _up_to_you() -> void:
 	things.line = Thing.put(self, pod.line_.global_position + Vector3(0, 0.02, 0.05), "Shut the line", _line, 1.35)
 	things.go = Thing.put(self, pod.go_.global_position + Vector3(0, 0, 0.08), "Tell them you're go", _go_aloud, 1.35)
 	things.off = Thing.put(self, pod.off_.global_position + Vector3(0, 0, 0.04), "Lift the cover", _off, 1.35)
-	var tape := pod.to_global(Vector3(sin(deg_to_rad(140)) * 1.62, 0.0, cos(deg_to_rad(140)) * 1.62))
-	Props.put(self, "tape", tape + Vector3.UP * 0.215, 0.9, 1.0, 40.0)
-	things.tp5 = Thing.put(self, tape + Vector3.UP * 0.30, "Play the recording", func(): pass, 1.6)
+	var tape := Props.top(pod.set_.parts.pr_medkit_1)
+	var player_ := Props.place_base(Props.put(self,"tape",tape,0.9,1.0,40.0),to_local(tape))
+	things.tp5 = Thing.put(self, Props.center(player_), "Play the recording", func(): pass, 1.6)
 	things.tp5.used = func():
 		things.tp5.on = false
 		Sfx.ui("button", -6.0)

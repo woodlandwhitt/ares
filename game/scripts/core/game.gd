@@ -231,6 +231,15 @@ func log_line(to: String) -> String:
 		"aboard":
 			return "The Commander's afraid. I've written it down, so that it's allowed."
 		"ended":
+			var current := String(progress.get("walkabout_current",""))
+			var logbook: Dictionary = progress.get(current,{})
+			if not logbook.has("run"):
+				if current=="street" and logbook.has("answer"):
+					return "The recycler's running. Reg says the tunnel can whistle. He refuses to say who taught it."
+				if current=="road" and logbook.has("answer"):
+					return {"ride":"Two left camp. Three went down in the lift.","lock":"Gary locked the cab. Someone knocked from inside.","knock":"Two taps. One back. Gary says that's a conversation."}.get(logbook.answer,"")
+				if current=="walk" and logbook.has("best"):
+					return "Twelve days of air left. Gary has a driving licence. The date on it is a little alarming."
 			match String(d.get("ending", "")):
 				"launch": return "Leaving: done. Nobody said a word, the whole way. I was so proud I nearly mentioned it."
 				"goodwill": return "We left the line open, as asked. The Commander says things now that he doesn't remember saying."
@@ -344,9 +353,19 @@ func swap(scene: String) -> void:
 	get_tree().paused = false
 	get_tree().change_scene_to_file(scene)
 
+const FieldNotes := preload("res://scripts/ui/field_notes.gd")
+
+func field_note(id: String) -> void:
+	var sheet := FieldNotes.new()
+	add_child(sheet)
+	sheet.open(id)
+	await sheet.closed
+
 ## On to the next chapter, without letting go of the player's hand.
 func on_to(chapter: String, line := "", word := "") -> void:
 	place(chapter, 0)
+	if not testing and chapter in FieldNotes.BEFORE:
+		await field_note(FieldNotes.BEFORE[chapter])
 	passage.cross(chapter, line, word)
 
 func again() -> void:

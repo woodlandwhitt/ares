@@ -22,6 +22,7 @@ func _ready() -> void:
 	elif level.chapter == "opening":
 		menu.items[3] = ["Skip to the launch", ""]
 	menu.items.append(["Radio log", "Read the last 40 lines"])
+	menu.items.append(["Crew journal", "Decisions and evidence"])
 	if bool(Game.settings.dev):
 		menu.items.append(["Developer", "Everything, on switches"])
 	menu.at = Vector2(0.09, 0.34)
@@ -77,25 +78,26 @@ func _chosen(i: int) -> void:
 			Game.save()
 			Game.go("res://scenes/title.tscn")
 		5: _log()
-		6: Game.dev.show_()
+		6: _log(true)
+		7: Game.dev.show_()
 
 func _dismiss_log() -> void:
 	log_panel.queue_free()
 	log_panel = null
 	menu.visible = true
 
-func _log() -> void:
+func _log(journal := false) -> void:
 	menu.visible = false
 	log_panel = ColorRect.new()
 	log_panel.color = Game.INK
 	log_panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(log_panel)
 	var back := Button.new()
-	back.text = "‹    RADIO LOG    /    BACK"
+	back.text = "‹    CREW JOURNAL    /    BACK" if journal else "‹    RADIO LOG    /    BACK"
 	back.add_theme_font_override("font",Game.font("bold"))
 	back.add_theme_font_size_override("font_size",23)
 	back.position = Vector2(size.x*0.08,23)
-	back.size = Vector2(340,65)
+	back.size = Vector2(430,65)
 	log_panel.add_child(back)
 	back.pressed.connect(_dismiss_log)
 	var scroll := ScrollContainer.new()
@@ -108,15 +110,31 @@ func _log() -> void:
 	stack.add_theme_constant_override("separation",18)
 	scroll.add_child(stack)
 	var ids := level.hud.history
+	var entries := PackedStringArray()
+	if journal:
+		for slot in ["road","walk"]:
+			var section: Dictionary = Game.progress.get(slot,{})
+			var trip: Dictionary = section.get("run",section)
+			for item in trip.get("evidence",[]) + trip.get("observations",[]) + trip.get("reports",[]):
+				entries.append(item)
+		var notes: Dictionary = Game.progress.get("journal", {})
+		for id in Menu.Chapters.BOOK:
+			if notes.has(id):
+				entries.append(Menu.Chapters.BOOK[id][0]+"    /    "+notes[id])
+	else:
+		for id in ids:
+			var l: Dictionary = Voice.lines[id]
+			entries.append(l.name+"    /    "+l.text)
 	var header := Label.new()
-	header.text = "Nothing received yet." if ids.is_empty() else "MOST RECENT FIRST"
+	header.text = "CREW AND FIELD NOTES" if journal else "MOST RECENT FIRST"
+	if entries.is_empty():
+		header.text = "Choose what to write at a chapter break." if journal else "Nothing received yet."
 	header.add_theme_color_override("font_color",Game.ORANGE)
 	header.add_theme_font_override("font",Game.font("mono"))
 	stack.add_child(header)
-	for id in ids:
-		var l: Dictionary = Voice.lines[id]
+	for entry in entries:
 		var line := Label.new()
-		line.text = l.name + "    /    " + l.text
+		line.text = entry
 		line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		line.add_theme_font_override("font",Game.font("text"))
 		line.add_theme_font_size_override("font_size",roundi(22*float(Game.settings.text_size)))

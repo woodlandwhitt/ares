@@ -23,6 +23,8 @@ var keys := {}
 var slips := {}
 var digits := {}
 var sign: Label3D
+var meter: Label3D
+var counter_items: Array[Node3D] = []
 var special: Node3D
 var env: Environment
 
@@ -102,7 +104,7 @@ func build(sides: Array) -> void:
 	world.environment = env
 	world.add_to_group("costly")
 	add_child(world)
-	_part(Vector3(0,-0.17,-19),Vector3(35,0.32,62),INK)
+	_part(Vector3(0,-0.16,-19),Vector3(35,0.32,62),INK)
 	_solid(Vector3(0,-0.5,-19),Vector3(35,1,62))
 	for end in [10,-49]:
 		_part(Vector3(0,4,end),Vector3(34,10,1),JADE)
@@ -127,11 +129,14 @@ func build(sides: Array) -> void:
 			for j in int(length):
 				_part(Vector3(side*4.96,2.3,gap-length/2+j+0.5),Vector3(0.14,4.6,0.10),STEEL)
 			for y in [0.25,3.5,5.4]:
-				_part(Vector3(side*4.88,y,gap),Vector3(0.18,0.13,length),BRASS)
-			_part(Vector3(side*4.81,0.19,gap),Vector3(0.05,0.055,length),LIGHT)
-			_part(Vector3(side*4.9,3.27,gap),Vector3(0.05,0.12,length),RED)
+				_part(Vector3(side*4.91,y,gap),Vector3(0.21,0.13,length),BRASS)
+			_part(Vector3(side*4.81,0.19,gap),Vector3(0.06,0.055,length),LIGHT)
+			_part(Vector3(side*4.96,3.27,gap),Vector3(0.10,0.12,length),RED)
 		for j in 3:
-			_part(Vector3(side*4.95,6.5,Z[j]),Vector3(0.26,1.8,0.26),STEEL)
+			# Hangers extend from the sign to a crossbar under the vaulted roof.
+			_part(Vector3(side*4.95,7.8,Z[j]),Vector3(0.19,3.6,0.19),STEEL)
+			_part(Vector3(side*4.13,10.37,Z[j]),Vector3(0.15,2.13,0.15),STEEL)
+			_part(Vector3(side*4.16,9.61,Z[j]),Vector3(2.0,0.21,0.35),STEEL)
 	_flush(self)
 	for i in 3:
 		var lights := Node3D.new()
@@ -140,7 +145,7 @@ func build(sides: Array) -> void:
 		var z: float = Z[i]
 		_part(Vector3(0,5.8,z),Vector3(10.4,1.0,0.38),INK)
 		_word(self,Vector3(0,5.8,z+0.20),STREETS[i]+"   /   0"+str(i+1),LIGHT,7)
-		_part(Vector3(0,5.25,z),Vector3(9.8,0.07,0.2),LIGHT)
+		_part(Vector3(0,5.27,z),Vector3(9.8,0.08,0.2),LIGHT)
 		_light(lights,Vector3(0,4,z),LIGHT,3.4,10)
 		for side in [-1,1]:
 			_frame = Transform3D(Basis(Vector3.UP,-side*PI/2),Vector3(side*12,0,z))
@@ -163,10 +168,10 @@ func _store(i: int, side: int, panel: bool, lights: Node3D) -> void:
 	var store: String = STORES[i][0 if side<0 else 1]
 	_word(self,Vector3(0,3.23,0.19),store,TILE,6.9)
 	for j in 3:
-		_part(Vector3(0,0.008,2+j*0.4),Vector3(6.8,0.008,0.065),TILE)
+		_part(Vector3(0,0.004,2+j*0.4),Vector3(6.8,0.010,0.065),TILE)
 	_flush(self)
 	_part(Vector3(0,3.85,0.19),Vector3(7.9,0.10,0.10),ICE)
-	_part(Vector3(0,2.32,0.42),Vector3(7.6,0.08,0.10),LIGHT)
+	_part(Vector3(0,2.37,0.42),Vector3(7.6,0.12,0.10),LIGHT)
 	_light(lights,Vector3(0,2.1,0.9),LIGHT,2.2,6)
 	_flush(lights)
 	var window := Node3D.new()
@@ -179,6 +184,7 @@ func _store(i: int, side: int, panel: bool, lights: Node3D) -> void:
 		_dummy(window,j)
 	_frame = saved
 	var at := Vector3(1.85 if panel else -1.85,0.84,0.48)
+	_part(at+Vector3(0,-0.77,0),Vector3(1.48,0.15,0.52),STEEL)
 	_part(at,Vector3(1.40,1.58,0.42),INK)
 	_part(at+Vector3(0,0,0.22),Vector3(1.28,1.43,0.04),STEEL)
 	_solid(at,Vector3(1.4,1.65,0.45))
@@ -250,7 +256,11 @@ func _diner() -> void:
 	for i in 12:
 		for j in 14:
 			_part(Vector3((i-5.5)*0.8,0.006,-37.75-j*0.8),Vector3(0.795,0.01,0.795),TILE if (i+j)%2 else INK)
+	for side in [-1,1]:
+		_part(Vector3(side*4.77,2.25,-37),Vector3(0.22,4.5,0.28),STEEL)
 	_part(Vector3(0,4.5,-37),Vector3(10,1.4,0.3),RED)
+	_part(Vector3(0,3.51,-37),Vector3(4.2,0.62,0.23),INK)
+	meter = _word(self,Vector3(0,3.51,-36.877),"BASIN AIR   /   OFFLINE",ICE,3.96)
 	_word(self,Vector3(0,4.5,-36.8),"ALL NIGHT DINER",LIGHT,8.8,0.012)
 	for side in [-1,1]:
 		for z in [-40,-43.6]:
@@ -259,17 +269,18 @@ func _diner() -> void:
 			_part(p+Vector3.UP*0.4,Vector3(0.32,0.80,0.32),STEEL,2)
 			_solid(p+Vector3.UP*0.65,Vector3(2.6,1.3,3.1))
 			for edge in [-1,1]:
+				_part(p+Vector3(0,0.09,1.12*edge),Vector3(2.32,0.18,0.56),STEEL)
 				_part(p+Vector3(0,0.37,1.12*edge),Vector3(2.5,0.42,0.65),RED)
 				_part(p+Vector3(0,0.8,1.4*edge),Vector3(2.5,0.85,0.23),RED)
 				_part(p+Vector3(0,1.18,1.4*edge),Vector3(2.51,0.06,0.24),TILE)
 				for seat in [-1,1]:
-					var plate := p+Vector3(0.57*seat,0.93,edge*0.31)
+					var plate := p+Vector3(0.57*seat,0.92,edge*0.31)
 					_part(plate,Vector3(0.36,0.05,0.36),STEEL,2)
 					_part(plate+Vector3.UP*0.025,Vector3(0.31,0.03,0.31),TILE,2)
-					_part(plate+Vector3(0.26,0,0),Vector3(0.033,0.018,0.23),BRASS)
-					_part(plate+Vector3(-0.27,0.05,0),Vector3(0.12,0.18,0.12),RED,2)
+					_part(plate+Vector3(0.26,-0.016,0),Vector3(0.033,0.018,0.23),BRASS)
+					_part(plate+Vector3(-0.27,0.065,0),Vector3(0.12,0.18,0.12),RED,2)
 			_part(p+Vector3.UP*3.2,Vector3(0.8,0.3,0.8),LIGHT,2)
-			_part(p+Vector3.UP*6.2,Vector3(0.05,6,0.05),STEEL,2)
+			_part(p+Vector3.UP*7.45,Vector3(0.05,8.60,0.05),STEEL,2)
 	_part(Vector3(0,0.42,-47),Vector3(9.8,0.84,1.35),RED)
 	_part(Vector3(0,0.86,-47),Vector3(9.8,0.10,1.41),TILE)
 	_solid(Vector3(0,0.48,-47.4),Vector3(10,1,2.1))
@@ -279,14 +290,15 @@ func _diner() -> void:
 	sign = _word(self,Vector3(0,1.84,-48.29),"BACK IN 30 YEARS",TILE,5)
 	_light(self,Vector3(0,3,-44),PINK,2.3,9)
 	_light(self,Vector3(0,3,-38),LIGHT,2.0,8)
-	Props.put(self,"kettle",Vector3(1.2,0.95,-46.9))
-	Props.put(self,"radio",Vector3(-1.25,0.95,-46.9))
+	for item in ["kettle","radio"]:
+		var at := Vector3(1.2 if item=="kettle" else -1.25,0.91,-46.9)
+		counter_items.append(Props.place_base(Props.put(self,item,at),at))
 	_flush(self)
 	special = Node3D.new()
 	add_child(special)
 	_frame = Transform3D.IDENTITY
 	_dummy(special,1)
-	special.position = Vector3(0,0.2,-47.99)
+	special.position = Vector3(0,0.016,-47.99)
 
 func power(order: Array, step: int) -> void:
 	for i in 3:
@@ -294,7 +306,8 @@ func power(order: Array, step: int) -> void:
 	for window in _figures:
 		for j in 3:
 			var person := window.get_child(j) as Node3D
-			person.position = Vector3((j-1)*(2.74-step*0.72),0.53,-1.24+step*0.24)
+			person.position = Vector3((j-1)*(2.74-step*0.72),0.525,-1.24+step*0.24)
 			person.rotation.y = (1-j)*(0.25-step*0.08)
+	meter.text = ["BASIN AIR   /   OFFLINE","BASIN AIR   /   AUX","BASIN AIR   /   READY","BASIN AIR   /   ONLINE"][step]
 	special.visible = step==3
 	sign.text = "SOUP   /   AGED 30 YEARS" if step==3 else "BACK IN 30 YEARS"

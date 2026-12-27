@@ -339,8 +339,10 @@ func _place_suit(at: Vector3, yaw: float) -> void:
 	suit.freeze()
 
 func _recording(at: Vector3, id: String) -> Thing:
-	Props.put(ship, "tape", at, randf() * TAU, 1.0, 9.0)
-	var t := Thing.put(self, at + Vector3(0, 0.05, 0), "Play the recording", func(): pass, 1.1)
+	# The west bench and bunk cabinet have different top surfaces.
+	at.y = 0.455 if id=="y1" else 1.10
+	var recorder := Props.place_base(Props.put(ship,"tape",at,randf()*TAU,1.0,9.0),at)
+	var t := Thing.put(self, Props.center(recorder), "Play the recording", func(): pass, 1.1)
 	t.used = func():
 		t.on = false
 		Sfx.ui("button", -6.0)

@@ -23,6 +23,16 @@ func _ready() -> void:
 	Game.progress.road = {"answer":"ride","best":14,"replies":["ride"]}
 	L._items()
 	check(menu.items[0][0]=="Start Chapter 11","old road save unlocks Main Street")
+	Game.progress.walk.run = {"step":1}
+	Game.progress.walkabout_current = "walk"
+	L._items()
+	check(menu.items[0][0]=="Continue Chapter 9","the live patrol takes priority over a later unlock")
+	Game.progress.road.run = {"leg":2}
+	Game.progress.walkabout_current = "road"
+	L._items()
+	check(menu.items[0][0]=="Continue Chapter 10","resume the active drive")
+	Game.progress.walk.erase("run")
+	Game.progress.road.erase("run")
 	L._chapters()
 	check("2/3" in menu.items[13][3] and "2/5" in menu.items[9][3] and "SIGNAL" in menu.items[9][3],"tapes and signals follow their own chapter")
 	check(not menu.items[12][4] and menu.items[12][2]=="11","street unlocked after the rover")

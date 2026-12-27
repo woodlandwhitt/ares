@@ -81,7 +81,14 @@ func _items() -> void:
 	menu.focus = 0
 	_do = []
 	var ends: Array = p.get("ends", [])
-	if _street_open():
+	var active := String(p.get("walkabout_current", ""))
+	if not p.get(active, {}).has("run"):
+		active = ""
+		for key in ["street", "road", "walk"]:
+			if p.get(key, {}).has("run"):
+				active = key
+				break
+	if _street_open() and active in ["", "street"]:
 		var town: Dictionary = p.get("street",{})
 		var action := "Continue" if town.has("run") else ("Replay" if town.has("answer") else "Start")
 		var detail := "Main Street, Mars"
@@ -90,14 +97,14 @@ func _items() -> void:
 		elif town.has("answer"):
 			detail = "%d / 3 replies   •   Best %ds" % [town.replies.size(),int(town.best)]
 		_add(action+" Chapter 11", detail, func(): _go("street"))
-	elif _road_open():
+	elif _road_open() and active in ["","road"]:
 		var trip: Dictionary = p.get("road",{})
 		var action := "Continue" if trip.has("run") else ("Replay" if trip.has("answer") else "Start")
 		var text := "Are We There Yet"
 		if trip.has("run"):
 			text = "Stop %d of 3" % (int(trip.run.leg)+1)
 		elif trip.has("best"):
-			text = "Best %d / 15 gates   •   %d / 2 endings" % [int(trip.best), trip.replies.size()]
+			text = "Best %d / 15 signals   •   %d / 3 endings" % [int(trip.best), trip.replies.size()]
 		_add(action+" Chapter 10", text, func(): _go("road"))
 	elif not ends.is_empty():
 		var logbook: Dictionary = p.get("walk", {})

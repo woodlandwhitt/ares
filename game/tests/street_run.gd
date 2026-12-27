@@ -68,6 +68,9 @@ func _ready() -> void:
 		for n in L.run.codes[j]:
 			L.hud._pick(int(n)-1)
 			await tick(0.12)
+		if j==2:
+			check(L.mode=="link" and L.hud.choices.size()==2,"choose how to tell camp")
+			L.hud._pick(0)
 		await tick(2.8)
 		check(L.stage==j+1 and L.town._lit[i].visible and not L.panels[i].on,"power restored")
 		check(L.town._figures[0].get_child(2).position.x<old_x,"the window changed")
@@ -79,6 +82,10 @@ func _ready() -> void:
 			await L.caught(L.hosts[0])
 			await load_town()
 			check(L.run.rescues==1 and L.stage==1 and not L.checks[first].on and L.town._lit[first].visible,"rescue and reload preserve the lit grid and ticket")
+	check(L.town.meter.text.ends_with("ONLINE") and L.run.link=="call","the camp has air")
+	for item in L.town.counter_items:
+		var bounds: AABB = item.transform * Props.box(item)
+		check(absf(bounds.position.y-0.91)<0.002,"flush with diner counter")
 	check(L.bell.on and L.town.special.visible,"service at the counter")
 	var saved: Dictionary = L.run.duplicate(true)
 	for i in 3:
@@ -91,6 +98,17 @@ func _ready() -> void:
 		await tick(16.0)
 		check(L.book.replies.size()==i+1 and not L.book.has("run"),"reply recorded")
 	check(Patches.have("regular") and Patches.have("counter") and not Patches.have("fuse"),"regular customer with one blown fuse")
+	Game.progress.road.answer = "knock"
 	await load_town()
+	check(L.run.passenger=="knock","the road answer follows Nibs")
+	L.mode = "enter"
+	L._prompt()
+	check(L.hud.note.contains(L._code_text()), "knocks give the first code")
+	L.stage = 2
+	L.mode = "link"
+	L._prompt()
+	L.hud._pick(1)
+	await tick(2.8)
+	check(L.stage==3 and L.run.link=="silent" and L.echo>15,"a silent restart buys time")
 	check(int(L.run.order[0])!=first and Game.progress.road.best==14,"new first street, earlier score intact")
 	get_tree().quit(1 if bad else 0)

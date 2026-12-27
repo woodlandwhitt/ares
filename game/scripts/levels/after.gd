@@ -32,6 +32,7 @@ func _ready() -> void:
 		hud.touch.buttons[b][3] = false
 	hud.claims = {}
 	hud.display = 0.0
+	Game.progress.erase("walkabout_current")
 	var ends: Array = Game.progress.get_or_add("ends", [])
 	if not ending in ends:
 		ends.append(ending)
@@ -564,6 +565,7 @@ func _names() -> void:
 		return
 	await _roll.finished
 	await Game.fade(1.0, 1.2)
+	await Game.field_note("actual")
 	Game.go("res://scenes/title.tscn", 0, 0.05)
 
 func _physics_process(_dt: float) -> void:

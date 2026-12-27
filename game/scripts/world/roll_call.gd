@@ -84,21 +84,25 @@ func pitch(ground: BasinLook, names: Array) -> void:
 		for side in [-1, 1]:
 			_part(t, Vector3(side * 0.46, 0.30, 0), Vector3(0.045, 0.06, 2.25), metal)
 			for end in [-1, 1]:
-				_part(t, Vector3(side * 0.45, 0.12, end * 0.86), Vector3(0.055, 0.38, 0.055), metal)
-		_part(t, Vector3(0, 0.4, -0.93), Vector3(0.90, 0.12, 0.11), linen)
+				var foot := Vector3(side * 0.45, 0, end * 0.86)
+				var w := t * foot
+				var bottom := land.height(w.x, w.z) - w.y - 0.04
+				foot.y = (0.31 + bottom) * 0.5
+				_part(t, foot, Vector3(0.055, maxf(0.04, 0.31 - bottom), 0.055), metal)
+		_part(t, Vector3(0, 0.45, -1.07), Vector3(0.93, 0.24, 0.09), metal)
 		_solid(self, t.translated_local(Vector3(0, 0.22, 0)), Vector3(0.92, 0.44, 2.15))
 		beds.append(t * Vector3(0, 0.48, -0.70))
-		lamps.append(_mark(self, t * Vector3(-0.42, 0.53, -0.93), Game.ORANGE))
+		lamps.append(_mark(self, t * Vector3(-0.39, 0.59, -1.07), Game.ORANGE))
 		var tag := Label3D.new()
 		tag.text = String(names[i]).to_upper()
 		tag.font = Game.font("mono")
 		tag.font_size = 36
 		tag.pixel_size = 0.003
 		tag.outline_size = 6
-		tag.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		tag.basis = t.basis * Basis(Vector3.UP, PI)
 		tag.visibility_range_end = 12
 		add_child(tag)
-		tag.position = beds[i] + Vector3.UP * 0.32
+		tag.position = t * Vector3(0, 0.45, -1.118)
 	for color: Color in _parts:
 		Props.many(self, BoxMesh.new(), _paint(color), _parts[color], 75.0)
 	st.generate_tangents()
@@ -109,18 +113,20 @@ func pitch(ground: BasinLook, names: Array) -> void:
 	tracks.visibility_range_end = 52.0
 	add_child(tracks)
 	receiver = station(CAMP + Vector2.from_angle(-PI / 4) * 5.6)
-	_mark(receiver, Vector3(0, 1.08, 0), Game.LISTENING)
+	_mark(receiver, receiver.get_meta("lens"), Game.LISTENING)
 
 func station(site: Vector2) -> Node3D:
 	var rack := Node3D.new()
 	add_child(rack)
 	rack.position = land.on_ground(site.x, site.y)
-	var crate := Props.put(rack, "crate", Vector3.ZERO, 0.28, 1.25)
+	var crate := land.set_down("crate", site.x, site.y, 0.28, 1.25, 0.01)
+	crate.reparent(rack)
 	var box := Props.box(crate)
-	var top := Props.top(crate) - rack.global_position
-	_solid(rack, Transform3D(Basis(Vector3.UP, 0.28), crate.transform * box.get_center()), box.size * 1.25)
-	Props.put(rack, "tape", top, -0.36, 1.45)
-	Props.put(rack, "cage_light", top + Vector3(0.23, 0, -0.10), 0.0, 0.85)
+	_solid(rack, Transform3D(crate.basis.orthonormalized(), crate.transform * box.get_center()), box.size * 1.25)
+	var shelf := Props.lid(crate)
+	Props.place_base(Props.put(shelf, "tape", Vector3.ZERO, -0.36, 1.45), Vector3(-0.19, 0, 0))
+	var lamp := Props.place_base(Props.put(shelf, "cage_light", Vector3.ZERO, 0, 0.85), Vector3(0.19, 0, 0))
+	rack.set_meta("lens", rack.to_local(Props.top(lamp)))
 	return rack
 
 func gate(site: Node3D) -> MeshInstance3D:

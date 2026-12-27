@@ -186,7 +186,7 @@ func _build_hall() -> void:
 	hall._block(bb, Vector3(0, 1.1, 0), Vector3(2.1, 2.2, 0.42), 0.0)
 	things.tp1 = _recording(Vector3(2.55, 0, 37.7), "tp1", true)
 	things.tp2 = _recording(board.to_global(Vector3(1.55, 0, 0.35)), "tp2", true)
-	things.tp3 = _recording(Vector3(3.36, 0.56, 12.0), "tp3", false)
+	things.tp3 = _recording(Props.top(hall.recorder_tray), "tp3", false)
 	_map()
 
 ## Somebody's recorder, left where they were standing. It's a voice, so it's also something to be looked for.
@@ -196,8 +196,9 @@ func _recording(at: Vector3, id: String, box: bool) -> Thing:
 		Props.chest(self, at, 0.7, 1.0)
 		_boxes.append(at)
 		y += 0.475
-	Props.put(self, "tape", Vector3(at.x, y, at.z), 2.0, 1.0, 40.0)
-	var t := Thing.put(self, Vector3(at.x, y + 0.06, at.z), "Play the recording", func(): pass, 1.7)
+	var base_ := Vector3(at.x,y,at.z)
+	var recorder := Props.place_base(Props.put(self,"tape",base_,2.0,1.0,40.0),base_)
+	var t := Thing.put(self, Props.center(recorder), "Play the recording", func(): pass, 1.7)
 	t.used = func():
 		t.on = false
 		Sfx.ui("button", -6.0)

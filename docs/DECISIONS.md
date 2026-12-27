@@ -158,3 +158,10 @@ One line for each judgment call, newest last.
 
 - **One chapter index.** The grid, opening cards and developer jumps share titles in `scripts/ui/chapters.gd`. The prologues occupy the first row. Chapters run left to right. Locked entries keep their places and show the unlock requirement. Deck C stays available as a bonus. Tape totals use scene keys, including the combined Chapter 8 recordings aboard the ship.
 - **A town waiting for customers.** After either rover reply, Nibs restores three streets. Only an active radio transmission moves a suit. Window figures change their seating during the power cuts. Story mode displays the sequence while the player enters it. Each step and each claim check is saved in `progress.street.run`. The best time, replies and previous opening street survive a replay.
+
+## Build 18
+
+- **Notes inside the cover.** The slips are personal and optional. They leave page 40, the 188-page count, the original dialogue and all four endings intact. A new patrol snapshots earlier losses and journal choices. Replaying a chapter cannot change the crew halfway through that patrol.
+- **The road runs on a clock.** The town grid supplies the camp recycler. Four miles per hour puts miles 320, 680 and 1,000 on days 4, 8 and 11. The playable stretches are the approaches, each in metres. Gary drives and Nibs services the rover. Time between depots passes offscreen.
+- **Contact.** The radio rule still applies. The roadside posts contain fragments of a recording. With twelve signals Gary can answer using the pipes’ knock code. This leaves the first breaker combination visible. After the final breaker Nibs can risk a call or send a silent pulse.
+- **Physical placement.** Place scans by the bottom of the measured mesh in the support’s coordinate system. The headless inspection scene keeps placement transforms for batched props because the dummy renderer can return identity transforms. The normal game keeps no extra copies.

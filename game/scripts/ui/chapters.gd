@@ -12,9 +12,9 @@ const BOOK := {
 	"hush": ["06", "The Good Kind of Quiet", "One lamp. Seven friends. Silence.", "CHAPTER SIX"],
 	"bones": ["07", "Interesting Bones", "Wings. Then public transport.", "CHAPTER SEVEN"],
 	"actual": ["08", "Ares Actual", "One voice on the radio.", "CHAPTER EIGHT"],
-	"morning": ["09", "Good Morning, Probably", "Seven bunks. Eight stops.", "CHAPTER NINE"],
-	"road": ["10", "Are We There Yet", "Gary drives. Nibs gets out.", "CHAPTER TEN"],
-	"street": ["11", "Main Street, Mars", "Light the streets. Find a seat.", "CHAPTER ELEVEN"],
+	"morning": ["09", "Good Morning, Probably", "Seven bunks. Eight sets of tracks.", "CHAPTER NINE"],
+	"road": ["10", "Are We There Yet", "Twelve days of air. Four miles an hour.", "CHAPTER TEN"],
+	"street": ["11", "Main Street, Mars", "Power the recycler. Save a seat.", "CHAPTER ELEVEN"],
 	"deck": ["EX", "Deck C", "The radio and what it brings.", "BONUS CHAPTER"]
 }
 

@@ -87,6 +87,7 @@ func _ready() -> void:
 				var a := TAU*j/6
 				bolts.append(Transform3D(Basis.from_scale(Vector3(0.06,0.08,0.08)),Vector3(side*0.23,cos(a)*0.21,sin(a)*0.21)))
 			Props.many(wheel,BoxMesh.new(),rubber,bolts,16,false)
+	panel(Vector3(-0.29,1.445,-1.36),Vector3(0.085,0.085,0.39),STEEL,-0.37)
 	for c: Color in _blocks:
 		Props.many(self,BoxMesh.new(),paint(c,c == Game.CREAM),_blocks[c],100)
 	var rim := TorusMesh.new()
@@ -99,7 +100,7 @@ func _ready() -> void:
 	_mesh(tiller,bar,Vector3.ZERO,alloy)
 	gauge = Label3D.new()
 	add_child(gauge)
-	gauge.position = Vector3(0.18,1.39,-1.34)
+	gauge.position = Vector3(0.18,1.39,-1.356)
 	gauge.font = Game.font("mono")
 	gauge.font_size = 42
 	gauge.pixel_size = 0.0018
@@ -117,7 +118,7 @@ func _ready() -> void:
 func drive(sp: float, steer: float, dt: float) -> void:
 	for w in wheels:
 		w.rotation.x -= sp*dt/0.66
-	tiller.rotation.y = steer*1.2
-	var label := "%02d MPH" % roundi(sp/2.5)
+	tiller.basis = Basis(Vector3.RIGHT,PI*0.37)*Basis(Vector3.UP,steer*1.2)
+	var label := "%02d MPH" % mini(4,roundi(sp/2.5))
 	if gauge.text != label:
 		gauge.text = label

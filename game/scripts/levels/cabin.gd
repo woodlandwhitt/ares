@@ -36,6 +36,10 @@ func _ready() -> void:
 	add_child(set_)
 	set_.setup("cabin", 0.0, Color(1.0, 0.86, 0.68), 2.1)
 	set_.lights("cabin", 0.15, 3.6)
+	# A first-aid shelf meets the sloping hull. Buttons' pillow rests on his armrest.
+	Props.support(self, Vector3(-1.71,0.419,1.62),Vector3(0.48,0.044,0.56))
+	if set_.parts.has("pr_pillow_6"):
+		set_.parts.pr_pillow_6.position += Vector3(-0.18,0.013,0)
 	space = Space.new()
 	add_child(space)
 	space.env.fog_enabled = false

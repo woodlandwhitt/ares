@@ -30,6 +30,16 @@ const NOTES := {
 	"nibs": "A tripwire made of spoons. Somebody tied it back up.",
 	"gary": "Gary's alarm is set for Thursday. It has a snooze button."
 }
+const FOUND := {
+	"kepler": "We found Kepler under the ridge. He'd used the last flash to show us where to dig.",
+	"nibs": "Buttons heard spoons in a drain and crawled in after Nibs. They came out holding hands.",
+	"reg": "Reg came back through a vent at dawn. He flew straight into Gary and stayed there."
+}
+const RECORDS := {
+	"knock": "Three taps. The same three are stamped into a pipe marked BASIN AIR.",
+	"flight": "From above, the pipes spell out a service road. A thousand miles to a town under the dust.",
+	"listen": "Behind our voices, the camp alarm. The air recycler is down to twelve days of backup."
+}
 const VOICES := ["j15", "u75", "n97", "ba67"]
 const REPLY := {
 	"erase": "You erase the tape. From inside your helmet, eight heartbeats.",
@@ -57,6 +67,8 @@ var visitor: HostBody
 
 func _welcome() -> void:
 	chapter = "morning"
+	time_switch.label = "Read Gary's watch"
+	Game.progress.walkabout_current = "walk"
 	book = Game.progress.get_or_add("walk", {})
 	var fresh := not book.has("run")
 	if who == "gary":
@@ -76,6 +88,11 @@ func _welcome() -> void:
 			"bunks": [], "step": -1, "code": code, "errors": 0, "time": 0.0}
 		Game.save()
 	run = book.run
+	var d: Dictionary = Game.progress.done
+	run.get_or_add("crew", {"lost_kepler":d.get("lost_kepler",false),
+		"lost_nibs":d.get("lost_nibs",false),"lost_reg":d.get("lost_reg",false)})
+	run.get_or_add("notes", Game.progress.get("field_notes", {}).duplicate())
+	Game.save()
 	camp = Camp.new()
 	add_child(camp)
 	camp.pitch(look, WHOS)
@@ -84,7 +101,7 @@ func _welcome() -> void:
 		bunks.append(t)
 		if WHOS[i] in run.bunks:
 			_checked(i)
-	radio_box = Thing.put(camp.receiver, camp.receiver.position + Vector3.UP * 0.9, "Inspect the eighth stop", _receiver, 3.4)
+	radio_box = Thing.put(camp.receiver, camp.receiver.to_global(camp.receiver.get_meta("lens")), "Inspect the eighth stop", _receiver, 3.4)
 	if fresh:
 		var offset: Vector2 = {"dead": Vector2(-2, 0), "launch": Vector2(0, 2),
 			"goodwill": Vector2(2, 0), "neighbors": Vector2(0, -2)}[run.ending]
@@ -123,13 +140,44 @@ func _checked(i: int) -> void:
 	bunks[i].on = false
 	camp.lamps[i].material_override = camp.lit(Game.TEAL)
 
+func _bunk_note(id: String) -> String:
+	if FOUND.has(id) and run.crew.get("lost_" + id, false):
+		return FOUND[id]
+	var notes: Dictionary = run.notes
+	match id:
+		"zebra":
+			if notes.get("launch") == "names":
+				return "Seven names on the back of a boarding pass. Zebra checks them every morning. Today there's an eighth tick."
+		"ares":
+			if notes.get("actual") == "fear":
+				return "Ares left the badge on his pillow. Someone added ME TOO under his confession."
+			if notes.get("mars") == "pair":
+				return "The two-person rule is still pinned to his bunk. Two sets of boots beneath it. Both his size."
+		"reg":
+			if notes.get("wreck") == "drawing":
+				return "Reg's drawing of the weld has a new detail. A small hand on the other side."
+		"kepler":
+			if notes.get("climb") == "print":
+				return "The ridge print has changed again. Now the figure is bending down to look at us."
+		"nibs":
+			if notes.get("hush") == "relief":
+				return "Nibs slept through his alarm. Buttons kept watch until dawn. Somebody kept watch over Buttons."
+		"buttons":
+			if notes.get("arrival") == "letters":
+				return "Six letters to six families. Buttons put a leaf in each. A seventh envelope arrived overnight."
+		"gary":
+			if notes.get("bones") == "seat":
+				return "Gary kept his promise. There's a folding chair by his bed. A little red dust in the seat."
+	return NOTES[id]
+
 func _inspect(i: int) -> void:
 	if not bunks[i].on:
 		return
 	_checked(i)
+	run.get_or_add("observations", []).append(_bunk_note(WHOS[i]))
 	run.bunks.append(WHOS[i])
 	Sfx.ui("paper", -6.0)
-	hud.tell(NOTES[WHOS[i]], 4.5)
+	hud.tell(_bunk_note(WHOS[i]), 6.0)
 	Game.save()
 	var n: int = run.bunks.size()
 	if n == 3 or n == 6:
@@ -193,9 +241,9 @@ func _restore() -> void:
 		look.set_morning(0.06, 0.18)
 	if index >= 0 and index < 3:
 		post = camp.station(SITES[run.route[index]])
-		light = camp._mark(post, Vector3(0, 1.2, 0), Game.ORANGE)
+		light = camp._mark(post, post.get_meta("lens"), Game.ORANGE)
 		var labels := {"knock": "Play the knocks", "listen": "Start recording", "flight": "Raise the signal ring"}
-		button = Thing.put(post, post.position + Vector3.UP * 0.85, labels[_job()], _start_job, 3.4)
+		button = Thing.put(post, post.to_global(post.get_meta("lens")), labels[_job()], _start_job, 3.4)
 	_update_in = 0
 
 func _next() -> void:
@@ -226,6 +274,8 @@ func _start_job() -> void:
 			hoop = camp.gate(post)
 			if who == "kepler":
 				hoop.scale *= 1.5
+			if run.notes.get("climb") == "sky":
+				hoop.scale *= 1.25
 			hud.tell("Hold JUMP. Pass through the blue ring, then land by the light.", 7)
 		"listen":
 			_q.clear()
@@ -303,7 +353,9 @@ func _match_knocks(n: int) -> void:
 func _recovered(line: String) -> void:
 	silence()
 	Sfx.ui("power_up", -8)
-	hud.tell(line, 6.5)
+	var clue: String = RECORDS.get(_job(), line)
+	run.get_or_add("evidence", []).append(line+" "+clue)
+	hud.tell(clue, 7.0)
 	_next()
 
 func _answer(reply: String) -> void:
@@ -316,6 +368,9 @@ func _answer(reply: String) -> void:
 	var replies: Array = book.get_or_add("replies", [])
 	if not reply in replies:
 		replies.append(reply)
+	book.answer = reply
+	book.evidence = run.get("evidence", [])
+	book.observations = run.get("observations", [])
 	book.first = run.route[0]
 	book.best = minf(float(book.get("best", INF)), float(run.time))
 	book.runs = int(book.get("runs", 0)) + 1
@@ -358,7 +413,7 @@ func _answer(reply: String) -> void:
 	_lamp.visible = false
 	air_of("air_mars")
 	await hud.title("CHAPTER NINE    /    %ds     •     BEST %ds" % [int(run.time), int(book.best)], "SEVEN PRESENT", 3.1)
-	hud.tell("Nibs found tyre tracks. Gary's packed lunch for the road. Twelve lunches.", 6.0)
+	hud.tell("The town powers our recycler. Twelve days of air. Gary takes the wheel. Nibs packs eleven lunches.", 6.0)
 	await wait(6.5)
 	if not Game.testing:
 		Game.go("res://scenes/title.tscn")

@@ -5,6 +5,7 @@ extends Node3D
 const PAINT := ["c2b79c", "8f8672", "5f5a50", "3a3631", "a8441d", "c89030", "2c5e5a", "dcd3bc", "8a4a2a", "201e1c", "6c7a6e", "a9452a", "4b443c", "d5a13c", "28364a", "eee7d6"]
 var data: Dictionary = Game.read_json("res://data/hall.json")
 var set_: Baked
+var recorder_tray: MeshInstance3D
 var env: Environment
 var shine: Array[SpotLight3D] = []
 var bones: Array = []                     # {node, at, got, real}
@@ -20,6 +21,9 @@ func _ready() -> void:
 	add_child(set_)
 	set_.setup("hall", 0.75, Color(1, 1, 1), 2.35, PAINT, 45.0)
 	(set_.parts["vx_cloth"] as MeshInstance3D).get_active_material(0).set_shader_parameter("exposure", 5.6)
+	# The cargo stack is two open crates. Bridge the slats under the tape.
+	var upper := Props.top(set_.parts.pr_crate_8)
+	recorder_tray = Props.support(self,to_local(upper)+Vector3.UP*0.012,Vector3(0.52,0.032,0.49))
 	set_.apart = true
 	set_.lights("hall", 0.055, 7.0, false, 26.0)
 	_air()

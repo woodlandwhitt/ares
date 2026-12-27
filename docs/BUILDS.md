@@ -198,3 +198,15 @@ Finish either Chapter 10 route and select **Start Chapter 11**. A completed driv
 - Restored streets and collected checks survive a rescue or a reload. Try for four new patches and beat your best time.
 
 **Chapters.** Two prologues, eleven chapters and one bonus. Deck C always sits in the bottom right. Titles and descriptions share the same type sizes across the grid. Recording totals, signals and unlock instructions stay in their own spaces. Back is in the header. The developer chapter list includes the three Walkabout chapters.
+
+## Build 18
+
+**Twelve days of air**
+
+- Chapters 1–8 each have a new playable moment in Zebra’s binder. Leave a note, make a promise or keep a useful piece of equipment. Look for the Crew journal in the pause menu.
+- Chapter 9 remembers who went missing and explains how they came back. Three recovered recordings point to a failing air recycler and a way to save camp.
+- Chapter 10 follows Gary and Nibs across a thousand miles in eleven days. Drive the approaches to a battery bay, a pump house and a freight lift. Decode twelve of fifteen roadside signals for a third way to answer the hitchhiker.
+- Chapter 11 remembers your passenger decision. Bring the grid back online and decide whether to risk a live call home.
+- The Basin lamp follows the lid of its crate and shows the correct day or night action. Fixed misplaced equipment, tape players, light fittings, camp furniture and diner props. The title screen prioritizes an active Walkabout trip.
+
+Existing saves work. Replay a chapter to see the new choices.

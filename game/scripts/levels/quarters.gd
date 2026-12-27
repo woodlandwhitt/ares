@@ -27,6 +27,9 @@ func _ready() -> void:
 	set_ = Baked.new()
 	add_child(set_)
 	set_.setup("quarters", 1.0, Color(0.88, 0.95, 1.0), 5.5, Baked.WRECK, 13.0)
+	for id: String in set_.parts:
+		if id.begins_with("pr_strip_light_"):
+			Props.light_tray(self, set_.parts[id], 2.8)
 	set_.apart = true
 	set_.lights("quarters", 0.19, 4.2, false, 9.0)
 	_air()

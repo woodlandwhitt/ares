@@ -8,11 +8,15 @@ A cinematic first-person sci-fi adventure for Android, from Ian Whittington's an
 
 **Playable here.** The backyard, the press conference, Chapters 1 to 8, all four endings, Deck C, and the first three chapters of Walkabout.
 
+**Inside Zebra’s binder.** Chapters 1–8 each offer two ways to respond to a private moment with the crew. Choose an action or close the binder. Some choices change the equipment you take along. Read recorded decisions, observations and road tapes in the pause menu under Crew journal.
+
 **Chapter 9, Good Morning, Probably.** Finish any ending, then pick Chapter 9 on the title screen and choose who goes on watch. Older saves with an ending work too. Check seven bunks, find the extra stop and follow the orange arrow. The kit map marks the current destination. Ordinary Basin trips are still available separately.
 
-**Chapter 10, Are We There Yet.** Finish Chapter 9 and start the road trip from the title. Tap CRUISE and steer Gary through the green posts. Pull back to brake. FLOOR IT gives the rover a short boost. When Nibs gets out, DECOY throws a recorded voice across the road. Watch the valve pressure and listen for the same passenger at every stop. Resume a trip from the title or choose an earlier chapter under Chapters.
+**Chapter 10, Are We There Yet.** Camp has twelve days of backup air. Gary needs eleven to reach the underground grid. Play the last 340 metres of three approaches in time lapse. Tap CRUISE, steer through the teal posts and pull back to brake. FLOOR IT speeds up the approach. Twelve of fifteen signals let Gary answer the passenger in a new way.
 
-**Chapter 11, Main Street, Mars.** Finish Chapter 10 with either reply. Follow the street signs, repeat the light patterns at the red breakers and ring the diner bell. A live microphone brings the suits closer. Tap CUT MIC to stop them. While the line is quiet, use CHECKS to find optional claim checks at the blue booths. All three open another reply.
+As Nibs, use DECOY to send the suits after a roadside speaker. Bring a replacement battery back to the rover, fill a coolant flask at 40–65% pressure at the next stop and call the freight lift at the last. The title screen can resume the trip at a stop.
+
+**Chapter 11, Main Street, Mars.** Follow the red breakers underground to get the recycler running again. The passenger decision travels with you. Choose how to contact camp. Tap CUT MIC when you hear your voice. While the line is quiet, use CHECKS to find the blue booths. Three claim checks open another reply at the diner.
 
 **Chapters.** The two prologues come first. Read the numbered chapters from left to right. Deck C is the bonus in the bottom right, available from the start. Tape totals and signal markers appear beside their chapters.
 

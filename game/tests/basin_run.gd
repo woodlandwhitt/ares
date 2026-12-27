@@ -126,9 +126,15 @@ func _ready() -> void:
 	await L._paddle()
 	for k in ["door", "gnome", "leaf", "pit", "paddle", "rat"]:
 		check(Patches.have(k), "patch: %s" % k)
+	var lamp: Node3D = L.camp_lamp
+	var footprint := lamp.transform * Props.box(lamp)
+	check(absf(footprint.position.y)<0.002,"lamp touches the fitted lid")
+	check(L.time_switch.global_position.distance_to(Props.center(lamp))<0.002,"time switch and lamp agree")
+	check(L.look.fire.global_position.distance_to(Props.center(lamp))<0.002,"light follows the lamp")
 	# after dark
 	await to(L.look.on_ground(20, 20, 0.1))
 	await L._dark(true)
+	check(L.time_switch.on and L.time_switch.label=="Wait for dawn","correct night action")
 	check(L.hosts.size() == 1, "there's somebody out there")
 	Game.remove_meta("safe")
 	var h: Host = L.hosts[0]
@@ -147,6 +153,7 @@ func _ready() -> void:
 	await tick(3.0)
 	check(L.player.free and L.hud.playing and L.player.global_position.length() < 14.0, "and you're all right")
 	await L._dark(false)
+	check(L.time_switch.on and L.time_switch.label=="Wait until night","correct daylight action")
 	check(L.hosts.is_empty(), "morning")
 	print("   patches %d" % Patches.count())
 	print("   FAILED %d" % bad if bad else "   all good")

@@ -43,6 +43,15 @@ func _ship() -> void:
 	var data: Dictionary = Game.read_json("res://data/deck_lights.json")
 	for n: MeshInstance3D in s.find_children("*", "MeshInstance3D", true, false):
 		var nm := String(n.name)
+		if nm.begins_with("pr_strip_light_"):
+			var y := (n.transform * n.mesh.get_aabb()).position.y
+			Props.light_tray(self,n,snappedf(y+0.065,0.1))
+		elif nm=="pr_crate_15":
+			var bounds := n.transform * n.mesh.get_aabb()
+			var top_ := bounds.get_center()
+			top_.y = bounds.end.y + 0.008
+			var tray := Props.support(self,top_,Vector3(0.68,0.022,0.41))
+			level.set_meta("tape_tray",tray)
 		n.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if nm.begins_with("lm_") else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		for i in n.mesh.get_surface_count():
 			var src := n.mesh.surface_get_material(i)
@@ -245,17 +254,24 @@ func _mouths(l: Dictionary, id: String, _a: Variant) -> void:
 
 func _loose() -> void:
 	tape = Props.put(level.decoy, "tape", Vector3.ZERO, 0.0, 1.5, 60.0)
+	level.decoy.clearance = -(tape.transform * Props.box(tape)).position.y
 	var blink := OmniLight3D.new()
 	blink.light_color = Color(1, 0.25, 0.1)
 	blink.omni_range = 1.4
 	blink.light_energy = 0.8
 	blink.position.y = 0.12
 	level.decoy.add_child(blink)
-	var on_table := Props.put(self, "tape", level.at("tape", 0.34), 0.4, 1.5, 60.0)
+	var surface: Vector3 = Props.top(level.get_meta("tape_tray"))
+	var on_table := Props.place_base(Props.put(self,"tape",surface,0.4,1.5,60.0),to_local(surface))
+	level.things.tape.global_position = Props.center(on_table)
 	level.set_meta("table_tape", on_table)
 	fuse = Node3D.new()
 	add_child(fuse)
 	fuse.position = level.at("fuse", 1.3) + Vector3(0, 0, -0.42)
+	level.things.fuse.global_position = fuse.global_position
+	Props.support(self, fuse.position+Vector3(0,-0.59,-0.12),Vector3(0.27,1.42,0.16))
+	for side in [-1,1]:
+		Props.support(self,fuse.position+Vector3(0,side*0.126,-0.026),Vector3(0.14,0.028,0.18))
 	var c := MeshInstance3D.new()
 	var y := CylinderMesh.new()
 	y.top_radius = 0.045

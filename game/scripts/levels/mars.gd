@@ -320,7 +320,10 @@ func _outside() -> void:
 	for i in 3:
 		if not (i in Game.progress.done.get("cyl", [])):
 			cylinders[i].thing.on = true
-			create_tween().tween_property(cylinders[i].light, "light_energy", 1.1, 1.5)
+			var signal_: bool = Game.progress.get("field_notes", {}).get("launch", "") == "lamp"
+			if signal_:
+				cylinders[i].light.omni_range *= 1.6
+			create_tween().tween_property(cylinders[i].light, "light_energy", 2.1 if signal_ else 1.1, 1.5)
 
 func _skip_to(cp: int) -> void:
 	Game.fade(1.0, 0.0)

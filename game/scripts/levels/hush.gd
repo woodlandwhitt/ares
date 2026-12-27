@@ -1119,8 +1119,9 @@ func _put_down() -> void:
 	var at := player.global_position - player.global_basis.z * 0.8
 	tape = Node3D.new()
 	add_child(tape)
-	tape.global_position = look.on_ground(at.x, at.z, 0.02)
-	Props.put(tape, "tape", Vector3.ZERO, 0.4, 1.3)
+	tape.global_position = look.on_ground(at.x, at.z)
+	tape.basis = Basis(Quaternion(Vector3.UP, look.normal(at.x, at.z)))
+	Props.place_base(Props.put(tape,"tape",Vector3.ZERO,0.4,1.3),Vector3.ZERO)
 	var g := OmniLight3D.new()
 	g.light_color = Color(1.0, 0.45, 0.20)
 	g.omni_range = 4.0
@@ -1745,8 +1746,9 @@ func _outside_again() -> void:
 	_of("b").rotation.y = PI * 0.5
 	tape = Node3D.new()
 	add_child(tape)
-	tape.global_position = look.on_ground(FAR.x, FAR.y, 0.02)
-	Props.put(tape, "tape", Vector3.ZERO, 0.4, 1.3)
+	tape.global_position = look.on_ground(FAR.x, FAR.y)
+	tape.basis = Basis(Quaternion(Vector3.UP, look.normal(FAR.x, FAR.y)))
+	Props.place_base(Props.put(tape,"tape",Vector3.ZERO,0.4,1.3),Vector3.ZERO)
 	var g := OmniLight3D.new()
 	g.light_color = Color(1.0, 0.45, 0.20)
 	g.omni_range = 4.0

@@ -4,6 +4,8 @@ extends Node
 func _ready() -> void:
 	var a := OS.get_cmdline_user_args()
 	Game.testing = false
+	Game.measuring = true
+	Game.set_meta("scan_placements",true)
 	Game.set_meta("safe", true)
 	Game.checkpoint = int(a[2])
 	Game.progress.done = JSON.parse_string(OS.get_environment("DONE")) if OS.has_environment("DONE") else {"words": 1}
@@ -28,8 +30,10 @@ func _ready() -> void:
 				continue
 			n += _out(f, m, m.mesh, m.global_transform, me, far)
 		elif m is MultiMeshInstance3D and m.is_visible_in_tree() and m.multimesh and m.multimesh.mesh:
+			var placements: Array = m.get_meta("placements", [])
 			for i in (m.multimesh.instance_count if m.multimesh.visible_instance_count < 0 else m.multimesh.visible_instance_count):
-				var t: Transform3D = m.global_transform * m.multimesh.get_instance_transform(i)
+				var local: Transform3D = placements[i] if i < placements.size() else m.multimesh.get_instance_transform(i)
+				var t: Transform3D = m.global_transform * local
 				if t.basis.get_scale().length() > 0.001 and t.origin.distance_to(me) < far:
 					n += _out(f, m, m.multimesh.mesh, t, me, far)
 	f.seek(0)
