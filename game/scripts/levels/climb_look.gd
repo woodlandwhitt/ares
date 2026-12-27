@@ -189,6 +189,11 @@ func _built() -> void:
 		var u := r.randf_range(215.0, 316.0)
 		spots.append(Transform3D(Basis(Vector3.UP, r.randf() * TAU).scaled(Vector3.ONE * r.randf_range(0.6, 1.9)), way(u, -r.randf_range(4.2, 6.5))))
 	Props.many(self, (parts.frost as MeshInstance3D).mesh, ice, spots, 70.0, false)
+	# The instances own their meshes now. The four detached source nodes
+	# would otherwise survive every return to this chapter.
+	for k in ["marker", "button", "lamp", "frost"]:
+		parts[k].free()
+		parts.erase(k)
 	# an arch, made by weather for somebody shorter
 	rock("slab", on_ground(18.0, 150.0) + Vector3(0, 2.62, 0), 0.2, Vector3(4.1, 2.3, 2.0), Vector2(0.04, -0.03))
 	rock("boulder_a", on_ground(14.6, 149.6, -0.6), 0.7, Vector3(1.5, 2.6, 1.6))

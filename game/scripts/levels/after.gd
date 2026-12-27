@@ -1,7 +1,7 @@
 extends Level
 ## What came of it. A garden, or a ring with one more place in it, and then everybody's names.
 
-const NAMES := {"launch": ["GO FOR LAUNCH", "You shut the line, and nobody said a word, all the way home."], "goodwill": ["GOODWILL AMBASSADORS", "You left the line open, the way they asked."],
+const NAMES := {"launch": ["GO FOR LAUNCH", "You shut the line, and nobody said a word, all the way up."], "goodwill": ["GOODWILL AMBASSADORS", "You left the line open, the way they asked."],
 	"dead": ["DEAD AIR", "You turned everything off, and stayed."], "neighbors": ["GOOD NEIGHBORS", "Everybody lived. You heard every one of them out. And Gary went back to say goodnight."]}
 
 var ending := ""

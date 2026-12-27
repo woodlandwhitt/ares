@@ -53,6 +53,8 @@ func prepare(scene: String) -> void:
 	_want = []
 	var all: Variant = Game.read_json("res://data/needs.json") if FileAccess.file_exists("res://data/needs.json") else {}
 	var which := scene if scene != "after" else "after_%s" % Game.progress.done.get("ending", "")
+	if which == "morning":
+		which = "basin"
 	for p: String in (all as Dictionary).get(which, []):
 		_want.append(p)
 	_want.append("res://scenes/%s.tscn" % scene)

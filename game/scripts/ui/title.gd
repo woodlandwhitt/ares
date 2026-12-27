@@ -79,8 +79,14 @@ func _items() -> void:
 	menu.focus = 0
 	_do = []
 	var ends: Array = p.get("ends", [])
-	if not ends.is_empty() and p.chapter == "aboard":
-		_add("Choose again", "Three switches, and a door", func(): _go("aboard", 1))
+	if not ends.is_empty():
+		var logbook: Dictionary = p.get("walk", {})
+		var label := "Continue Chapter 9" if logbook.has("run") else "Chapter 9"
+		var detail := "Good Morning, Probably"
+		if logbook.has("best") and not logbook.has("run"):
+			label = "Replay Chapter 9"
+			detail = "New route   /   Best %ds   /   Replies %d of 3" % [int(logbook.best), (logbook.replies as Array).size()]
+		_add(label, detail, _patrol)
 	elif p.chapter in CHAPTERS and (int(p.checkpoint) > 0 or p.chapter != "backyard"):
 		_add("Continue", CHAPTERS[p.chapter], func(): _go(p.chapter, int(p.checkpoint), Game.away()))
 	var back: Dictionary = p.get("back", {})
@@ -105,6 +111,26 @@ func _items() -> void:
 	if menu.items.size() > 6:                          # room for a thumb on every one of them
 		menu.at.y = 0.435
 		menu.foot = 50.0
+
+func _patrol() -> void:
+	_listing = true
+	_page = "WHO'S ON WATCH?"
+	menu.cols = 2
+	menu.at = Vector2(0.07, 0.22)
+	menu.foot = 44.0
+	menu.line = 100.0
+	menu.size_ = 34
+	menu.items = []
+	menu.focus = 0
+	_do = []
+	var perks := preload("res://scripts/levels/morning.gd").PERKS
+	for id: String in perks:
+		_add(id.capitalize(), perks[id], _watch.bind(id))
+	_add("Back", "Return to the title", _items)
+
+func _watch(id: String) -> void:
+	Kit.save().who = id
+	_go("morning")
 
 func _patches() -> void:
 	menu.visible = false
@@ -145,6 +171,8 @@ func _chapters() -> void:
 	_add("7: Interesting Bones", "Wings. Then public transport.", func(): _go("bones"))
 	_add("8: Ares Actual", "Power, a crew, and one voice on the radio.", func(): _go("actual"))
 	_add("Deck C", "The radio, and what it brings", func(): _go("deck"))
+	if not (Game.progress.get("ends", []) as Array).is_empty() or Game.settings.dev:
+		_add("9: Good Morning, Probably", "Seven bunks. Eight stops.", _patrol)
 	_add("Back", "", _items)
 	menu.focus = 0
 	# how many of the first crew's recordings you've stopped for, once there's been one to stop for
@@ -158,6 +186,10 @@ func _chapters() -> void:
 			if q[0] == "actual":
 				c = [c[0] + t.aboard[0], c[1] + t.aboard[1]]
 			menu.items[q[1]][1] = "%s   Recordings: %d of %d" % [menu.items[q[1]][1], c[0], c[1]]
+
+	for entry: Array in [[2, "launch"], [3, "mars"], [4, "wreck"], [5, "arrival"], [9, "aboard"]]:
+		if entry[1] in Game.progress.get("scraps", []):
+			menu.items[entry[0]][1] += "   Signal found"
 
 ## The ones you've had, and a word about the ones you haven't.
 func _endings() -> void:

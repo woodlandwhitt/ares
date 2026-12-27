@@ -686,7 +686,9 @@ func _down(at: Vector3, up: float, by: float) -> float:
 	var h := get_world_3d().direct_space_state.intersect_ray(q)
 	if h and h.normal.y > 0.4:
 		_hit_n = h.normal
-		_slope = _slope.slerp(h.normal, 0.3).normalized()
+		# Two nearly identical floor normals have no reliable rotation axis.
+		# Both point up, so their weighted average is always safe to normalize.
+		_slope = _slope.lerp(_hit_n, 0.3).normalized()
 		return h.position.y
 	return NAN
 

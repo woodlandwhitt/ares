@@ -102,5 +102,7 @@ func _page(s: Vector2) -> void:
 		n += ls[i].length() + 1
 		if show > 0:
 			_face.draw_string(mono, r.position + Vector2(62, h * 0.32 + i * 46.0), ls[i].substr(0, show), HORIZONTAL_ALIGNMENT_LEFT, -1, 29, ink)
+	if _t > 7.4:
+		_mid(mono, s.y * 0.965, "NEXT   /   9   GOOD MORNING, PROBABLY", 18, Color(Game.ORANGE, a * smoothstep(7.4, 8.2, _t)))
 	if _t > 6.4:
 		_face.draw_string(mono, r.position + Vector2(62, h * 0.90), "Z.", HORIZONTAL_ALIGNMENT_LEFT, -1, 26, Color(0.16, 0.20, 0.42, a * smoothstep(6.4, 6.9, _t)))

@@ -146,3 +146,8 @@ One line for each judgment call, newest last.
 - **The hoops were there already.** The first crew hung them, for throwing things through.
 - **The developer menu's in every build,** switched off. It makes a copy of the save the first time it's opened.
 - **Godot 4.9 is a development snapshot.** Ian asked for it, knowing that. It moves to the finished one when there is one.
+
+- **Chapter 9 is a morning after any ending.** The launch goes no further than orbit. The seven regroup at camp. Each ending has its own opening position and report. Old loss flags, recordings, completion records and chapter bookmarks stay intact. The chapter does not resolve who made the tracks.
+- **A separate watch log.** The Basin shares its bag and equipment with the patrol. The active route, completed bunks, task order, knock code, time and mistakes live in `progress.walk.run`. Closing the game keeps completed stops. The next watch draws three distinct sites and avoids the previous opener. The clock is for personal bests, with no deadline or story penalty.
+- **Readable in silence.** The knock test has words, light and vibration as well as pitch. The hidden dial uses the existing look controls. A recovered scrap is a visor reading, so it cannot start a suit walking. The live field recorder uses the ordinary radio and Host rules.
+- **Later story choices remain open.** This chapter ends with tyre tracks and a packed lunch. The rover journey and later revelations belong to subsequent chapters.

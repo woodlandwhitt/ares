@@ -6,7 +6,11 @@ A cinematic first-person sci-fi adventure for Android, from Ian Whittington's an
 
 **The rule:** while anyone is on the radio, the empty suits walk toward the nearest voice. When the air is quiet, they don't move at all.
 
-**So far:** all of it. A backyard in the 1950s, the press conference, chapters 1 to 8, four endings, and Deck C, which is a proof of the rule.
+**Playable here.** The backyard, the press conference, Chapters 1 to 8, all four endings, Deck C, and the start of Part Two.
+
+**Chapter 9, Good Morning, Probably.** Finish any ending, then pick Chapter 9 on the title screen and choose who goes on watch. Older saves with an ending work too. Check seven bunks, find the extra stop and follow the orange arrow. The kit map marks the current destination. Ordinary Basin trips are still available separately.
+
+**On a second trip.** The route, task order and knock pattern can change. Look for the CH 8 dial in Chapters 1, 2, 3, 4 and aboard the ship in 8. Turn until it locks, then hold still. Each signal stays found across saves. All five unlock a third reply at camp.
 
 ## What's here
 
@@ -29,6 +33,8 @@ A cinematic first-person sci-fi adventure for Android, from Ian Whittington's an
     godot --headless --fixed-fps 60 --path game res://tests/actual_run.tscn       # a robot plays chapter 8, up to the ship's door
     godot --headless --fixed-fps 60 --path game res://tests/ending_run.tscn       # a robot plays all four endings
     godot --headless --fixed-fps 60 --path game res://tests/basin_run.tscn        # a robot wanders about the Basin
+    godot --headless --fixed-fps 60 --path game res://tests/morning_run.tscn       # Chapter 9, a rescue, save and replay
+    godot --headless --fixed-fps 60 --path game res://tests/signal_run.tscn        # five optional signals
     godot --headless --fixed-fps 60 --path game res://tests/dev_run.tscn          # presses everything in the developer menu
     godot --headless --fixed-fps 60 --path game res://tests/leak_run.tscn         # tries to fall out of every chapter
     godot --headless --fixed-fps 60 --path game res://tests/recap_run.tscn        # the recap for every kind of player, and the comfort settings
@@ -37,7 +43,7 @@ A cinematic first-person sci-fi adventure for Android, from Ian Whittington's an
     tools/check.sh                                                               # every script loads
     tools/shot.sh out.jpg tests/stage.tscn crew                                  # a photograph from the phone's renderer
 
-Every push to `main` has robots play the game, then builds an APK and publishes it as a release.
+Game or workflow changes pushed to `main` trigger the tests and the Android release. For a preview, run **Build APK** manually on the feature branch and download the **ARES-apk** artifact. Only `main` publishes a release.
 
 ## Signing
 

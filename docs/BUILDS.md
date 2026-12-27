@@ -160,3 +160,17 @@ This installs over builds 2 to 12.
 This one's made with Godot 4.9, which isn't finished yet. If anything's odd, build 13 is the way back.
 
 This installs over builds 2 to 13.
+
+## Build 15
+
+**Good Morning, Probably.** Seven bunks. A trail of boot prints that stops at every one. It stops eight times.
+
+After any Chapter 8 ending, choose Chapter 9 at the title. Send any of the seven on watch. Gary takes his time, and so does anything following him. Zebra keeps notes. Nibs has a little more push.
+
+Three tapes are out there. Match a knock, fly through a ring and get a recording while two empty suits close in. The radio switch stops them, but it stops the tape too. Watch the range on your visor. A rescue costs you the current recording, never a finished tape.
+
+Routes draw from six places. A new run starts somewhere different. Your fastest time, the replies you tried and four new patches stay with you.
+
+**For the trip back.** The visor sometimes picks up a stray signal. Turn until the dial centres and hold still. There's one among the breakers, one on the cylinder hunt, one on Reg's rounds, one during Zebra's morning jobs and one at the final switches. Find all five and the radio at camp has one more answer.
+
+**Fixes.** The Basin radio drops old conversation choices. The ridge lets go of the spare marker and frost models. Crew boots settle on flat ground without repeatedly trying to rotate around an invalid axis.

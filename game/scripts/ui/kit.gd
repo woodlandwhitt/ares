@@ -224,6 +224,10 @@ func _over(c: Control) -> void:
 		said.append(Rect2(at - Vector2(0, size_), Vector2(w, size_ + 5)))
 		c.draw_string_outline(f, at, words, HORIZONTAL_ALIGNMENT_LEFT, -1, size_, 5, Color(BLANK, 0.8))
 		c.draw_string(f, at, words, HORIZONTAL_ALIGNMENT_LEFT, -1, size_, ink)
+	if level and level.has_method("route_mark"):
+		var stop: Array = level.route_mark()
+		if not stop.is_empty():
+			mark.call(stop[0].x, stop[0].z, stop[1], Game.ORANGE, 22)
 	for q: Array in [[0, 0, "us"], [-22, -238, "them"], [128, -42, "old friends"], [-128, 66, "not a lake"], [-8, 118, "ball field???"], [138, -188, "nobody talking"], [172, 74, "Susan"], [78, 96, "LOVELY"], [-176, -206, "a hole (nice)"], [14, -126, "good for looking"], [-158, 126, "holiday"], [-130, -74, "narrow"]]:
 		if known.call(q[0], q[1]):
 			mark.call(q[0], q[1], q[2], Color(0.62, 0.22, 0.12))

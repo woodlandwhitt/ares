@@ -90,6 +90,9 @@ func _ready() -> void:
 		_loops.music = Sfx.loop("music_basin", self, -17.0, "Music")
 	Game.returning = false
 	Game.fade(0.0, 1.2)
+	_welcome()
+
+func _welcome() -> void:
 	if not sv.get("met", false):
 		sv.met = true
 		hud.title("A DAY NOBODY WROTE DOWN", "THE BASIN", 3.4)
@@ -166,7 +169,7 @@ func _talk_to(k: String) -> void:
 	hud.choose(_menu.map(func(x): return x[0]))
 
 func radio_choices() -> Array:
-	return _menu
+	return _menu if not hud.choices.is_empty() or hud.picked_text != "" else []
 
 func _take_job(job: String, k: String) -> void:
 	sv[job + "_on"] = true
@@ -197,7 +200,7 @@ func _swap(k: String) -> void:
 	Game.set_meta("basin_at", (crew[k] as Node3D).global_position + Vector3.UP * 0.1)
 	await Game.fade(1.0, 0.35)
 	if not Game.testing:
-		Game.swap("res://scenes/basin.tscn")
+		Game.swap(scene_file_path)
 
 ## After dark, with the radio on, everything anybody says comes out of your helmet. That's what it walks to.
 func say(id: String, opts := {}) -> void:

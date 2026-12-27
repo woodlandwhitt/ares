@@ -24,6 +24,10 @@ const ALL := {
 	"roof": ["You'd Have to Fly", "Read what's written in the roof.", "8c4038", true],
 	"rides": ["Public Transport", "Rode all six of them.", "b7c98f", true],
 	"points": ["Wrong Horn", "Changed the points without anybody noticing.", "b88a3e", true],
+	"passenger": ["Passenger Eight", "Tuned in to all five stray signals.", "796b99", true],
+	"morning": ["Good Morning, Probably", "Counted the crew. Counted again.", "dc7936", false],
+	"untouched": ["Light Sleeper", "Got home without a bad reply or a rescue.", "356c77", false],
+	"answers": ["Return to Sender", "Gave the eighth caller three different answers.", "73433e", true],
 	# out in the Basin
 	"flies": ["It Flies", "Went up.", "b5301f", false],
 	"falls": ["It Falls", "Ran out of push a long way up.", "2a2622", true],

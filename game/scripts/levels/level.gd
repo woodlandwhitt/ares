@@ -30,6 +30,7 @@ func base(id := "ares") -> void:
 	hud = Hud.new()
 	add_child(hud)
 	hud.player = player
+	preload("res://scripts/ui/stray_signal.gd").listen(self)
 	hud.picked.connect(_picked)
 	player.used.connect(func(_t): _did += 1)
 	if Game.returning and bool(Game.settings.help) and not Game.testing:
