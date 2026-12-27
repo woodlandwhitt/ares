@@ -2,6 +2,10 @@ class_name Patches
 extends RefCounted
 ## Things worth sewing on. Every one's given by Ares, mostly for something that went wrong. [name, what for, color, is it a secret]
 const ALL := {
+	"street": ["Open All Night", "Restore power to Main Street.", "b74e38", false],
+	"fuse": ["Right First Time", "Light all three streets without a fault or rescue.", "338880", false],
+	"counter": ["Lost Property", "Exchange all three claim checks.", "8a593c", true],
+	"regular": ["The Usual", "Try all three replies at the counter.", "a27a42", true],
 	"road": ["Are We There Yet", "Four miles an hour. A thousand miles.", "ae492c", false],
 	"posts": ["Green Lights", "Thread twelve gates on one trip.", "218975", false],
 	"bodywork": ["Factory Finish", "Finish without a collision or rescue.", "44749d", true],

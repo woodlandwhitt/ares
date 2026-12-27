@@ -1,0 +1,55 @@
+extends "res://tests/basin_run.gd"
+
+func _ready() -> void:
+	Game.testing = true
+	Game.settings.dev = false
+	Game.progress = {"chapter":"backyard","checkpoint":0,"done":{},"ends":[],"said":[],"heard":[],"back":{},"bones":0}
+	L = load("res://scenes/title.tscn").instantiate()
+	add_child(L)
+	await tick(0.1)
+	L._chapters()
+	var menu: Menu = L.menu
+	check(menu.items.size()==15 and menu.items[13][0]=="Deck C" and menu.items[13][4]==false,"bonus stays after the numbered chapters")
+	check(menu.items[10][4] and menu.items[11][4] and menu.items[12][4],"unlock hints on a new save")
+	menu._go(12)
+	check(not L._leaving,"no early launch")
+	var normal := Rect2(14,6,1252,708)
+	menu.chapters.layout(normal, menu.items, 1.0)
+	var first := menu.chapters.slots.duplicate()
+	Game.progress.ends = ["dead"]
+	Game.progress.heard = ["L1","L2","y1","tp5","tp1"]
+	Game.progress.scraps = ["aboard","wreck","launch"]
+	Game.progress.walk = {"best":210}
+	Game.progress.road = {"answer":"ride","best":14,"replies":["ride"]}
+	L._items()
+	check(menu.items[0][0]=="Start Chapter 11","old road save unlocks Main Street")
+	L._chapters()
+	check("2/3" in menu.items[13][3] and "2/5" in menu.items[9][3] and "SIGNAL" in menu.items[9][3],"tapes and signals follow their own chapter")
+	check(not menu.items[12][4] and menu.items[12][2]=="11","street unlocked after the rover")
+	menu.chapters.layout(normal,menu.items,1.0)
+	check(first == menu.chapters.slots,"the grid never moves with progress")
+	for safe: Rect2 in [normal,Rect2(72,18,1120,674),Rect2(88,10,1410,688),Rect2(16,12,1248,936)]:
+		for zoom: float in [1.0,1.5,2.0]:
+			var grid := Menu.Chapters.new()
+			grid.layout(safe,menu.items,zoom)
+			var ok := grid.note_size >= 15 and grid.title_size >= 24
+			for i in grid.slots.size():
+				var r := grid.slots[i]
+				ok = ok and safe.encloses(r)
+				for j in i:
+					ok = ok and not r.intersects(grid.slots[j])
+				if i == grid.slots.size()-1:
+					continue
+				var item: Array = menu.items[i]
+				var room := r.size.x-grid.gap-16
+				ok = ok and Fit.wide(Game.font("bold"),item[0],grid.title_size) <= room
+				ok = ok and Fit.wide(Game.font("text"),item[1],grid.note_size)+Fit.wide(Game.font("mono"),item[3],grid.tag_size)+10 <= room
+				ok = ok and Menu.Chapters.card(Menu.Chapters.BOOK.keys()[i])[1]==item[0].to_upper()
+			check(ok,"safe %s / %.1fx, title %d, note %d" % [safe.size,zoom,grid.title_size,grid.note_size])
+	check(menu.chapters.navigate(12,1,0)==13 and menu.chapters.navigate(13,0,1)==14,"directional navigation reaches Deck C and Back")
+	menu._go(10)
+	check(menu.chapters == null and L._page=="WHO'S ON WATCH?","chapter 9 opens the watch menu")
+	L._chapters()
+	menu._go(14)
+	check(menu.chapters == null and not L._listing,"back resets the layout")
+	get_tree().quit(1 if bad else 0)

@@ -1,0 +1,410 @@
+extends Level
+## Walkabout, 11. A town all ready for the people who never came.
+const Town := preload("res://scripts/world/main_street.gd")
+const TICKETS := [
+	"Check 01. One coat, child's size. Both pockets full of red dust.",
+	"Check 02. A lunch tin for seven. Eight spoons inside.",
+	"Check 03. A birdcage. Return to owner if it starts talking."
+]
+const REPLIES := {
+	"soup": "Order the special.",
+	"wait": "Leave the table for the next crew.",
+	"claim": "Trade three checks for the cage."
+}
+const OUTCOMES := {
+	"soup":"The soup is thirty years old. The spoon is still warm.",
+	"wait":"The till prints a reservation for tomorrow. It has yesterday's date.",
+	"claim":"The cage comes up empty. Something inside it takes a breath."
+}
+var town: Town
+var book: Dictionary
+var run: Dictionary
+var panels: Array[Thing] = []
+var checks: Array[Thing] = []
+var bell: Thing
+var hosts: Array[Host] = []
+var stage := 0
+var mode := "walk"
+var entered := 0
+var echo := 12.0
+var _refresh := 0.0
+var _side_trip := false
+
+func _ready() -> void:
+	chapter = "street"
+	book = Game.progress.get_or_add("street",{})
+	if not book.has("run"):
+		_new_shift()
+	run = book.run
+	stage = int(run.step)
+	base("nibs")
+	Game.returning = false
+	town = Town.new()
+	add_child(town)
+	town.build(run.sides)
+	town.power(run.order,stage)
+	player.surface = "grate"
+	var torch := SpotLight3D.new()
+	player.cam.add_child(torch)
+	torch.light_color = Color("ffe1b2")
+	torch.light_energy = 4.0
+	torch.spot_angle = 36
+	torch.spot_range = 19
+	hud.claims = {}
+	hud.display = 1.0
+	hud.playing = true
+	hud.touch.buttons.radio[3] = false
+	hud.touch.buttons.ability[3] = true
+	hud.touch.buttons.ability[0] = "CUT MIC"
+	air_of("air_hall",-3)
+	for i in 3:
+		panels.append(Thing.put(self,town.keys[i],"Read the breaker",_inspect.bind(i),2.8))
+		checks.append(Thing.put(self,town.slips[i],"Take claim check",_collect.bind(i),2.8))
+		checks[i].on = not _found(i)
+	bell = Thing.put(self,Town.BELL,"Ring for service",_serve,2.9)
+	_sync()
+	_spawn()
+	_checkpoint()
+	Game.fade(0,0.8)
+	if stage==0 and run.checks.is_empty():
+		_intro()
+	else:
+		hud.tell("The lamps you fixed are still on. The seats have moved.",4)
+
+func _new_shift() -> void:
+	var order := [0,1,2]
+	order.shuffle()
+	if order[0] == int(book.get("last",-1)):
+		order.push_back(order.pop_front())
+	var sides := []
+	var codes := []
+	for i in 3:
+		sides.append(1 if randi()%2 else -1)
+		var seq := []
+		for j in i+2:
+			var n := randi_range(1,3)
+			if j>0 and n==seq.back():
+				n = n%3+1
+			seq.append(n)
+		codes.append(seq)
+	book.run = {"order":order,"sides":sides,"codes":codes,"step":0,"checks":[],"faults":0,"rescues":0,"time":0.0}
+	Game.save()
+
+func _intro() -> void:
+	await hud.chapter_title("street",3.4)
+	if mode != "walk" or stage > 0:
+		return
+	hud.tell("Three dark streets. Follow the arrow to a red breaker. Blue booths print claim checks.",7)
+	if Game.progress.get("road",{}).get("answer","")=="ride":
+		Sfx.at("knock",player.position+Vector3(0,1,2),-3)
+		Radio.say("n3",player)
+	else:
+		Radio.say("u82",player)
+
+func _checkpoint() -> void:
+	var z: float = 7.4 if stage==0 else Town.Z[int(run.order[stage-1])]
+	player.position = Vector3(0,0.06,z)
+	player.velocity = Vector3.ZERO
+	player.face(0,0.05)
+	for i in hosts.size():
+		var h := hosts[i]
+		var street := (i+stage)%3
+		h.position = Vector3(-int(run.sides[street])*7.8,0,Town.Z[street])
+		h.reset_physics_interpolation()
+	echo = 12.0
+
+func _spawn() -> void:
+	var count := 1 if Game.settings.difficulty==0 else (3 if Game.settings.difficulty==2 else 2)
+	for i in count:
+		var h := Host.new()
+		h.id = ["okafor","hale","marsh"][i]
+		h.level = self
+		h.pace = 0.88
+		add_child(h)
+		h.body = HostBody.new()
+		h.add_child(h.body)
+		hosts.append(h)
+
+# Take the middle aisle between side streets, away from the booth seats.
+func _junction(p: Vector3) -> float:
+	return clampf(snappedf(p.z,16.0),-32,0) if absf(p.x)>4.6 else p.z
+
+func path(a: Vector3,b: Vector3) -> PackedVector3Array:
+	var result := PackedVector3Array([a])
+	if absf(_junction(a)-_junction(b)) > 0.1:
+		if absf(a.x)>1.6:
+			result.append(Vector3(0,0,_junction(a)))
+		result.append(Vector3(0,0,_junction(b)))
+	result.append(b)
+	return result
+
+func open_at(p: Vector3) -> bool:
+	if p.z < -46.25 or p.z>9.35 or absf(p.x)>11.5:
+		return false
+	if p.z < -38 and absf(p.x)>1.85 and p.z > -45.3:
+		return false
+	return absf(p.x)<4.72 or absf(p.z-clampf(snappedf(p.z,16),-32,0))<3.75
+
+func _found(i: int) -> bool:
+	return run.checks.any(func(v): return int(v)==i)
+
+func _next() -> int:
+	return int(run.order[stage]) if stage<3 else -1
+
+func _sync() -> void:
+	for i in 3:
+		panels[i].on = not run.order.slice(0,stage).any(func(v):return int(v)==i)
+		panels[i].label = "Start the lights" if i==_next() else "Read the street sign"
+	bell.on = stage==3
+	_refresh = 0.0
+
+func _collect(i: int) -> void:
+	if mode!="walk" or _found(i):
+		return
+	run.checks.append(i)
+	checks[i].on = false
+	Game.save()
+	Sfx.ui("paper",-4)
+	hud.tell(TICKETS[i]+("   Bring all three to the diner." if run.checks.size()==3 else ""),6)
+	_side_trip = false
+	_refresh = 0
+
+func _inspect(i: int) -> void:
+	if mode!="walk":
+		return
+	if i!=_next():
+		hud.tell("No current. Restore "+Town.STREETS[_next()]+" first.",3.5)
+		return
+	_side_trip = false
+	player.free = false
+	player.watch(panels[i].position,0.45)
+	_play_code()
+
+func _code_text() -> String:
+	var digits := PackedStringArray()
+	for digit in run.codes[stage]:
+		digits.append(str(int(digit)))
+	return "   ".join(digits)
+
+func _play_code() -> void:
+	mode = "listen"
+	entered = 0
+	silence()
+	var i := _next()
+	hud.tell("Remember the order. Tap the same switches.",2.2)
+	await wait(0.7)
+	var shown := ""
+	for digit in run.codes[stage]:
+		var n := int(digit)
+		shown += str(n)+"   "
+		var light: Label3D = town.digits[i][n-1]
+		light.modulate = Game.ORANGE
+		light.text = "["+str(n)+"]"
+		hud.tell("BREAKER    /    "+shown,1.1)
+		Sfx.ui("ping",-6,0.68+n*0.23)
+		Controls.buzz(24,0.3)
+		await wait(0.64)
+		light.modulate = Town.TILE
+		light.text = str(n)
+		await wait(0.18)
+	mode = "enter"
+	_prompt()
+
+func _prompt() -> void:
+	if mode=="enter":
+		var clue := "   /   "+_code_text() if Game.settings.difficulty==0 or int(run.faults)>=2 and Game.settings.help else ""
+		hud.tell("Switch %d of %d" % [entered+1,run.codes[stage].size()]+clue,60)
+	hud.choose(radio_choices().map(func(c): return c[0]))
+
+func radio_choices() -> Array:
+	if mode=="enter":
+		return [["Switch 1",_push.bind(1)],["Switch 2",_push.bind(2)],["Switch 3",_push.bind(3)],["Show me again",_play_code],["Step back",_back]]
+	if mode=="dinner":
+		var opts := []
+		for id: String in REPLIES:
+			if id!="claim" or run.checks.size()==3:
+				opts.append([REPLIES[id],_finish.bind(id)])
+		opts.append(["Check the other booths",_back])
+		return opts
+	return []
+
+func _back() -> void:
+	_side_trip = mode=="dinner" and run.checks.size()<3
+	mode = "walk"
+	player.let_go()
+	player.free = true
+	hud.note_t = 0
+	_refresh = 0
+
+func _push(n: int) -> void:
+	if n != int(run.codes[stage][entered]):
+		run.faults = int(run.faults)+1
+		Game.save()
+		Sfx.ui("breaker",-5,0.6)
+		_back()
+		hud.tell("The line is live! Tap CUT MIC to stop the suits, then try again.",5)
+		_transmit()
+		return
+	Sfx.ui("switch",-4)
+	entered += 1
+	if entered < run.codes[stage].size():
+		_prompt()
+		return
+	mode = "blink"
+	stage += 1
+	run.step = stage
+	Game.save()
+	_sync()
+	hud.note_t = 0
+	hud.point_t = 0
+	player.watch(Vector3(signf(player.position.x)*12,1.66,Town.Z[int(run.order[stage-1])]),0.5)
+	await wait(0.4)
+	await _dark()
+	var story: String = ["Three dummies in each window. There were gaps between them.","Their shoulders are almost touching.","Someone is waiting at the counter."][stage-1]
+	_back()
+	hud.tell(story,5)
+	echo = 8.0
+	Radio.say(["n67","n3","u38"][stage-1],player,{"tape":false})
+
+func _dark() -> void:
+	Sfx.ui("power_down",-6)
+	var slow: bool = Game.settings.reduced_flash
+	await Game.fade(1,0.55 if slow else 0.19)
+	town.power(run.order,stage)
+	Sfx.at("creak",player.position+Vector3(0,1,1.8),-3,0.77)
+	await wait(0.46)
+	Sfx.ui("power_up",-7)
+	await Game.fade(0,0.75 if slow else 0.37)
+
+func _serve() -> void:
+	if mode!="walk" or stage!=3:
+		return
+	mode = "dinner"
+	silence()
+	player.free = false
+	player.watch(Town.BELL+Vector3(0,0.55,-1.1),0.65)
+	Sfx.ui("clock_ring",-9,1.32)
+	hud.tell("Today's special is thirty years old. The till takes claim checks.",10)
+	hud.point_t = 0
+	_prompt()
+
+func _finish(answer: String) -> void:
+	over = true
+	mode = "done"
+	hud.playing = false
+	hud.list = []
+	hud.note_t = 0
+	book.answer = answer
+	book.best = minf(float(run.time),float(book.get("best",INF)))
+	book.last = run.order[0]
+	var replies: Array = book.get_or_add("replies",[])
+	if not answer in replies:
+		replies.append(answer)
+	book.erase("run")
+	Game.save()
+	Patches.give("street")
+	if int(run.faults)==0 and int(run.rescues)==0:
+		Patches.give("fuse")
+	if answer=="claim":
+		Patches.give("counter")
+	if replies.size()==3:
+		Patches.give("regular")
+	Sfx.at("spoons",Town.BELL,-3)
+	await Game.fade(1,0.6)
+	town.special.position = Vector3(0,0.2,-46.95)
+	Sfx.ui("knock",-4,0.65)
+	await Game.fade(0,0.8)
+	hud.tell(OUTCOMES[answer],5)
+	await wait(5)
+	await hud.title("MAIN STREET, MARS    /    %d OF 3 CHECKS" % run.checks.size(),"OPEN ALL NIGHT",3.1)
+	hud.tell("A whistle comes from the service tunnel. Reg goes to find out who answered.",5.5)
+	await wait(5.6)
+	if not Game.testing:
+		Game.go("res://scenes/title.tscn")
+
+func _transmit() -> void:
+	silence()
+	Radio.say(["n82","n97","n83","n86"][stage],player,{"copy":true,"tape":false})
+	echo = 10.0 if Game.settings.difficulty==0 else 7.5
+
+func ability() -> void:
+	if mode!="walk" or over:
+		return
+	if Radio.busy():
+		silence()
+		Sfx.ui("cutoff",-5)
+		echo = 8.0
+	else:
+		_side_trip = not _side_trip and run.checks.size()<3
+		_refresh = 0
+
+func caught(_by: Node) -> void:
+	if mode!="walk" or over or Game.has_meta("safe"):
+		return
+	mode = "rescue"
+	run.rescues = int(run.rescues)+1
+	Game.save()
+	silence()
+	player.free = false
+	Sfx.ui("caught",-4)
+	await Game.fade(1,0.38)
+	_checkpoint()
+	await wait(0.5)
+	_back()
+	Game.fade(0,0.7)
+	hud.tell("The lights stayed on. Cut the microphone when you hear your own voice.",5)
+
+func goal() -> Variant:
+	if _side_trip:
+		var nearest: Thing
+		for item in checks:
+			if item.on and (not nearest or player.position.distance_to(item.position)<player.position.distance_to(nearest.position)):
+				nearest = item
+		if nearest:
+			return nearest
+	return panels[_next()] if stage<3 else bell
+
+# Guide around the corner instead of pointing straight through a storefront.
+func waypoint() -> Vector3:
+	var p := player.position
+	var dest: Vector3 = goal().position
+	var crossing := clampf(snappedf(dest.z,16),-32,0)
+	if dest.z < -38:
+		crossing = -43.0
+	if absf(p.z-crossing)<2.6:
+		return dest
+	if absf(p.x)>3.0:
+		return Vector3(0,0.72,_junction(p))
+	return Vector3(0,0.72,crossing)
+
+func hint() -> void:
+	if mode=="enter":
+		hud.tell("Switches    /    "+_code_text(),6)
+	elif mode=="walk":
+		hud.tell("Follow the orange arrow. CHECKS points to blue booths. CUT MIC stops the suits.",6)
+
+func _process(dt: float) -> void:
+	super(dt)
+	if over:
+		return
+	run.time = float(run.time)+dt
+	if mode in ["enter","dinner"] and hud.choices.is_empty():
+		_prompt()
+	hud.touch.buttons.jump[3] = mode=="walk"
+	hud.touch.buttons.ability[3] = mode=="walk" and (Radio.busy() or run.checks.size()<3)
+	if mode!="walk":
+		hud.point_t = 0
+		return
+	echo -= dt
+	if echo<=0 and not Radio.busy():
+		_transmit()
+	hud.touch.buttons.ability[0] = "CUT MIC" if Radio.busy() else ("STREET" if _side_trip else "CHECKS")
+	_refresh -= dt
+	if _refresh > 0:
+		return
+	_refresh = 0.12
+	hud.point_at = waypoint()
+	hud.point_t = 1.0
+	var target: String = "Claim check" if _side_trip else (Town.STREETS[_next()] if stage<3 else "Diner bell")
+	hud.list = [["POWER","%d / 3"%stage,false],["FIND",target,false],["CHECKS","%d / 3"%run.checks.size(),false],
+		["VOICE","CUT MIC" if Radio.busy() else "In %ds"%ceili(maxf(echo,0)),false,Radio.busy()]]

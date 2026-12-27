@@ -67,6 +67,8 @@ var _kit: Kit
 var _do: Array = []
 
 func _items() -> void:
+	menu.chapters = null
+	menu.rects = []
 	var p := Game.progress
 	_listing = false
 	_page = ""
@@ -79,7 +81,16 @@ func _items() -> void:
 	menu.focus = 0
 	_do = []
 	var ends: Array = p.get("ends", [])
-	if _road_open():
+	if _street_open():
+		var town: Dictionary = p.get("street",{})
+		var action := "Continue" if town.has("run") else ("Replay" if town.has("answer") else "Start")
+		var detail := "Main Street, Mars"
+		if town.has("run"):
+			detail = "%d / 3 streets lit" % int(town.run.step)
+		elif town.has("answer"):
+			detail = "%d / 3 replies   •   Best %ds" % [town.replies.size(),int(town.best)]
+		_add(action+" Chapter 11", detail, func(): _go("street"))
+	elif _road_open():
 		var trip: Dictionary = p.get("road",{})
 		var action := "Continue" if trip.has("run") else ("Replay" if trip.has("answer") else "Start")
 		var text := "Are We There Yet"
@@ -90,7 +101,7 @@ func _items() -> void:
 		_add(action+" Chapter 10", text, func(): _go("road"))
 	elif not ends.is_empty():
 		var logbook: Dictionary = p.get("walk", {})
-		var label := "Continue Chapter 9" if logbook.has("run") else "Chapter 9"
+		var label := "Continue Chapter 9" if logbook.has("run") else "Start Chapter 9"
 		var detail := "Good Morning, Probably"
 		if logbook.has("best") and not logbook.has("run"):
 			label = "Replay Chapter 9"
@@ -124,7 +135,12 @@ func _items() -> void:
 func _road_open() -> bool:
 	return (Game.progress.get("walk",{}) as Dictionary).has("best") or Patches.have("morning") or Game.progress.has("road")
 
+func _street_open() -> bool:
+	return (Game.progress.get("road",{}) as Dictionary).has("answer") or Game.progress.has("street")
+
 func _patrol() -> void:
+	menu.chapters = null
+	menu.rects = []
 	_listing = true
 	_page = "WHO'S ON WATCH?"
 	menu.cols = 2
@@ -159,51 +175,36 @@ func _patches() -> void:
 func _chapters() -> void:
 	_listing = true
 	_page = "CHAPTERS"
-	menu.cols = 2
-	menu.at = Vector2(0.07, 0.20)
-	menu.foot = 24.0
-	menu.line = 92.0
-	menu.size_ = 32
 	menu.items = []
+	menu.rects = []
+	menu.chapters = Menu.Chapters.new()
 	_do = []
-	_add("Past Your Bedtime", "A backyard. Nineteen fifty-something.", func(): _go("backyard"))
-	_add("Next Question", "Stay awake. You're on television.", func(): _go("opening"))
-	_add("1: Go for What Now", "Launch. Leaves. Hour seven.", func(): _go("launch"))
-	_add("2: That's a Win", "Crash. Get up. Look confident.", func():
-		Game.progress.done.erase("cyl")
-		_go("mars"))
-	_add("3: Somebody Else's Ship", "Ducts. Dust. A voice.", func():
-		Game.progress.done.erase("rooms")
-		_go("wreck"))
-	_add("4: Open on Arrival", "A box. A letter. Look again.", func():
-		Game.progress.done.erase("visits")
-		_go("arrival"))
-	_add("5: Has Anyone Looked Left", "A ridge, a star, a storm.", func(): _go("climb"))
-	_add("6: The Good Kind of Quiet", "One lamp, seven friends, no talking.", func(): _go("hush"))
-	_add("7: Interesting Bones", "Wings. Then public transport.", func(): _go("bones"))
-	_add("8: Ares Actual", "Power, a crew, and one voice on the radio.", func(): _go("actual"))
-	_add("Deck C", "The radio, and what it brings", func(): _go("deck"))
-	if not (Game.progress.get("ends", []) as Array).is_empty() or Game.settings.dev:
-		_add("9: Good Morning, Probably", "Seven bunks. Eight stops.", _patrol)
-	if _road_open() or Game.settings.dev:
-		_add("10: Are We There Yet", "Gary drives. Nibs gets out.", func(): _go("road"))
+	var tapes := Game.tapes()
+	var scraps: Array = Game.progress.get("scraps",[])
+	var gates := {"morning": not (Game.progress.get("ends",[]) as Array).is_empty(), "road": _road_open(), "street": _street_open()}
+	for key: String in Menu.Chapters.BOOK:
+		var entry: Array = Menu.Chapters.BOOK[key]
+		var locked: bool = not gates.get(key,true) and not Game.settings.dev
+		var note: String = "Finish Chapter %d to unlock." % (int(entry[0])-1) if locked else entry[2]
+		var tag := "LOCKED" if locked else Menu.Chapters.progress(key,tapes,scraps)
+		if key == "deck":
+			tag = "BONUS  ·  "+tag
+		menu.items.append([entry[1],note,entry[0],tag,locked])
+		_do.append(_select_chapter.bind(key,locked))
 	_add("Back", "", _items)
 	menu.focus = 0
-	# how many of the first crew's recordings you've stopped for, once there's been one to stop for
-	var t := Game.tapes()
-	var any := false
-	for k: String in t:
-		any = any or t[k][0] > 0
-	if any:
-		for q: Array in [["wreck", 4], ["climb", 6], ["bones", 8], ["actual", 9], ["deck", 10]]:
-			var c: Array = t[q[0]].duplicate()
-			if q[0] == "actual":
-				c = [c[0] + t.aboard[0], c[1] + t.aboard[1]]
-			menu.items[q[1]][1] = "%s   Recordings: %d of %d" % [menu.items[q[1]][1], c[0], c[1]]
 
-	for entry: Array in [[2, "launch"], [3, "mars"], [4, "wreck"], [5, "arrival"], [9, "aboard"]]:
-		if entry[1] in Game.progress.get("scraps", []):
-			menu.items[entry[0]][1] += "   Signal found"
+func _select_chapter(key: String, locked: bool) -> void:
+	if locked:
+		Sfx.ui("knock",-12)
+		return
+	if key == "morning":
+		_patrol()
+		return
+	var clear := {"mars":"cyl", "wreck":"rooms", "arrival":"visits"}
+	if key in clear:
+		Game.progress.done.erase(clear[key])
+	_go(key)
 
 ## The ones you've had, and a word about the ones you haven't.
 func _endings() -> void:
@@ -294,6 +295,8 @@ func _letters() -> void:
 	var a := smoothstep(0.1, 0.8, _intro)
 	if _page != "":
 		face.draw_rect(Rect2(Vector2.ZERO, s), Color(0.02, 0.014, 0.014, 0.80))
+		if menu.chapters:
+			return
 		face.draw_string(f, Vector2(s.x * 0.069, s.y * 0.135), _page, HORIZONTAL_ALIGNMENT_LEFT, -1, int(s.y * 0.075), Game.CREAM)
 		face.draw_rect(Rect2(s.x * 0.070, s.y * 0.165, s.x * 0.86, 4), Game.ORANGE)
 		return

@@ -3,6 +3,8 @@ extends Control
 ## A column of big, plain choices on a dark band. Used by the title, the pause and the settings.
 
 signal chosen(i: int)
+const Chapters := preload("res://scripts/ui/chapters.gd")
+var chapters: Chapters
 var items: Array = []                    # [text, note] or {setting}
 var focus := 0
 var rects: Array[Rect2] = []
@@ -23,7 +25,11 @@ func _process(dt: float) -> void:
 	if not visible or (Game.dev and Game.dev.open):
 		return
 	var v := int(Input.is_action_just_pressed("back") or Input.is_action_just_pressed("look_down")) - int(Input.is_action_just_pressed("forward") or Input.is_action_just_pressed("look_up"))
-	if v != 0 and not items.is_empty():
+	var dx := int(Input.is_action_just_pressed("right") or Input.is_action_just_pressed("look_right")) - int(Input.is_action_just_pressed("left") or Input.is_action_just_pressed("look_left"))
+	if chapters and (dx != 0 or v != 0):
+		focus = chapters.navigate(focus, dx, v)
+		Sfx.ui("tick", -14.0)
+	elif v != 0 and not items.is_empty():
 		focus = wrapi(focus + v, 0, items.size())
 		Sfx.ui("tick", -14.0)
 	if Input.is_action_just_pressed("jump") or Input.is_action_just_pressed("use"):
@@ -55,6 +61,11 @@ func _gui_input(e: InputEvent) -> void:
 				return
 
 func _draw() -> void:
+	if chapters:
+		chapters.layout(Fit.safe(self), items, float(Game.settings.text_size))
+		rects = chapters.slots
+		chapters.paint(self, items, focus)
+		return
 	rects = []
 	var f := Game.font("bold")
 	var n := Game.font("text")

@@ -115,7 +115,7 @@ func _seconds() -> float:
 	return 8.0 if who == "ares" else 10.0
 
 func _intro() -> void:
-	await hud.title("PART TWO    /    WALKABOUT     •     9", "GOOD MORNING, PROBABLY", 3.6)
+	await hud.chapter_title("morning", 3.6)
 	if (run.bunks as Array).is_empty():
 		hud.tell(OPEN[run.ending], 6.0)
 

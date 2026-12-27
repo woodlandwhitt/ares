@@ -298,7 +298,7 @@ func _begin() -> void:
 	player.free = false
 	Game.fade(1.0, 0.0)
 	if not Game.testing:
-		hud.title("A PROOF OF THE RADIO", "DECK C", 3.4)
+		hud.chapter_title("deck", 3.4)
 	Game.fade(0.0, 1.0)
 	await wait(3.4)
 	hud.playing = true

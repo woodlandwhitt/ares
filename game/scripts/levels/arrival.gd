@@ -334,7 +334,7 @@ func _wake() -> void:
 	book.held = true
 	if not Game.testing:
 		Game.fade(0.0, 0.0)
-		await hud.title("CHAPTER FOUR", "OPEN ON ARRIVAL", 3.6)
+		await hud.chapter_title("arrival", 3.6)
 	Game.fade(1.0, 0.0)
 	Game.fade(0.0, 1.8)
 	hud.bars = 1.0

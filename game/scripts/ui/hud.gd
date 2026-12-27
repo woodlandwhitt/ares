@@ -117,6 +117,10 @@ func _cap(what: String, where: Variant) -> void:
 	if caps.size() > 2:
 		caps.pop_front()
 
+func chapter_title(key: String, secs := 3.6) -> void:
+	var c := Passage.Chapters.card(key)
+	await title(c[0],c[1],secs)
+
 func title(top: String, big: String, secs := 3.6) -> void:
 	if Game.passage.waiting:                   # it's already up
 		await Game.passage.arrive(secs)

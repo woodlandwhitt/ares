@@ -146,7 +146,7 @@ func _pad() -> void:
 	Game.reach("launch", 0)
 	Game.fade(0.0, 0.0)
 	if not Game.testing:
-		await hud.title("CHAPTER ONE", "GO FOR WHAT NOW", 3.4)
+		await hud.chapter_title("launch", 3.4)
 	loop_("engine", "rumble", -26.0, "Ship")
 	hud.playing = true
 	binder.open_at(Binder.FORTY)

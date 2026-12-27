@@ -237,7 +237,7 @@ func _wake() -> void:
 	hud.lids = 1.0
 	Game.fade(0.0, 0.0)
 	if not Game.testing:
-		await hud.title("CHAPTER TWO", "THAT'S A WIN", 3.4)
+		await hud.chapter_title("mars", 3.4)
 	var t := create_tween()
 	t.tween_property(hud, "lids", 0.86, 0.5).set_delay(0.6)
 	t.tween_property(hud, "lids", 1.0, 0.25)

@@ -4,8 +4,8 @@ extends CanvasLayer
 ## screen, or F1. It's in every build, it costs nothing until it's opened, and it keeps a copy of your save from before you touched anything.
 
 const TABS := ["Go", "Me", "World", "Story", "Things", "Sound", "Show", "Picture", "Saves", "Log"]
-const CHAPTERS := [["backyard", "Past Your Bedtime", 0], ["opening", "Next Question", 1], ["launch", "1  Go for What Now", 4], ["mars", "2  That's a Win", 3], ["wreck", "3  Somebody Else's Ship", 5],
-	["arrival", "4  Open on Arrival", 4], ["climb", "5  Has Anyone Looked Left", 6], ["hush", "6  The Good Kind of Quiet", 5], ["bones", "7  Interesting Bones", 5], ["actual", "8  Ares Actual", 6], ["aboard", "8  Aboard the ship", 1], ["deck", "Deck C", 3]]
+const Chapters := preload("res://scripts/ui/chapters.gd")
+const POINTS := {"backyard":0,"opening":1,"launch":4,"mars":3,"wreck":5,"arrival":4,"climb":6,"hush":5,"bones":5,"actual":6,"aboard":1,"morning":0,"road":0,"street":0,"deck":3}
 const CREW := ["ares", "zebra", "nibs", "kepler", "reg", "buttons", "gary", "cub"]
 const FLAGS := {"lost_kepler": "Kepler was lost in the storm", "lost_nibs": "Nibs was lost in the quiet", "lost_reg": "Reg was lost in the roof", "told_door": "Reg told them about the door", "told_odds": "Zebra told Ares the number",
 	"bird": "Kepler found the bird", "answered": "Somebody answered", "said_night": "Gary said good night", "asked_who": "Asked who", "asked_many": "Asked how many", "asked_why": "Asked why"}
@@ -378,17 +378,18 @@ func _jump(ch: String, cp: int) -> void:
 
 func _p_go() -> void:
 	_head("Any chapter, from any checkpoint")
-	for c: Array in CHAPTERS:
+	for key: String in POINTS:
 		var f := _flow()
 		var l := Label.new()
-		l.text = c[1]
+		var entry: Array = Chapters.BOOK.get(key,["08","Aboard the ship"])
+		l.text = entry[0]+"  "+entry[1]
 		l.custom_minimum_size = Vector2(330, 46)
 		l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		f.add_child(l)
-		for i in int(c[2]) + 1:
-			var b := _button("Start" if i == 0 else str(i), _jump.bind(c[0], i), true)
+		for i in int(POINTS[key]) + 1:
+			var b := _button("Start" if i == 0 else str(i), _jump.bind(key, i), true)
 			b.custom_minimum_size.x = 60
-			b.set_pressed_no_signal(level() and level().get("chapter") == c[0] and Game.checkpoint == i)
+			b.set_pressed_no_signal(level() and level().get("chapter") == key and Game.checkpoint == i)
 			f.add_child(b)
 	_head("Everywhere else")
 	_do([["The Basin", _jump.bind("basin", 0)], ["Press conference, again", _jump.bind("press", 0)], ["Speed test", _jump.bind("speed", 0)], ["Title", _jump.bind("title", 0)],
@@ -654,7 +655,7 @@ func _p_story() -> void:
 			_pick(COUNTS[k], [["-", -1], [str(int(d.get(k, 0))), 0], ["+", 1]], 0, func(v): d[k] = maxi(0, int(d.get(k, 0)) + int(v)))
 	_head("How far")
 	var p := Game.progress
-	_pick("Chapter reached", CHAPTERS.slice(0, 11).map(func(c): return [String(c[1]).split("  ")[-1], c[0]]), p.chapter, func(v):
+	_pick("Chapter reached", Game.ORDER.map(func(key): return [Chapters.BOOK.get(key,["08","Aboard the ship"])[1],key]), p.chapter, func(v):
 		p.chapter = v
 		p.checkpoint = 0
 		p.back = {})

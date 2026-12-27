@@ -287,7 +287,7 @@ func _together() -> void:
 	if not Game.testing:
 		loop_("breath", "breath", -26.0, "Suit")
 		Game.fade(0.0, 0.0)
-		await hud.title("CHAPTER SEVEN", "INTERESTING BONES", 3.8)
+		await hud.chapter_title("bones", 3.8)
 	Game.fade(1.0, 0.0)
 	Game.fade(0.0, 1.6)
 	await wait(0.9)

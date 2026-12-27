@@ -186,3 +186,15 @@ Finish Chapter 9 and choose **Start Chapter 10** on the title screen. A complete
 - The game remembers each stop and the part you've collected. A rescue keeps the part. A new trip changes the road. Try for 15 gates, both answers to the hitchhiker and four new patches.
 
 **Across the game** you can read the last 40 lines in the pause menu, turn on Suit direction under Comfort, or adjust Dialogue focus under Sound. Picture now offers 30, 60, 90 and 120 FPS limits. The default is 60. Actual performance depends on your phone.
+
+## Build 17
+
+**Main Street, Mars.** Nibs finds an underground town with the tables set and nobody to eat at them. Each time a street lights up, the people in the shop windows sit a little closer together.
+
+Finish either Chapter 10 route and select **Start Chapter 11**. A completed drive from Build 16 counts.
+
+- Follow the arrow to each red breaker, watch the sequence and repeat it. Listen for your own voice on the radio. CUT MIC stops the suits.
+- While the line is quiet, tap CHECKS to find a blue booth. Collect all three claim checks for a third reply at the diner. The street order, breaker locations and sequences can change on replay.
+- Restored streets and collected checks survive a rescue or a reload. Try for four new patches and beat your best time.
+
+**Chapters.** Two prologues, eleven chapters and one bonus. Deck C always sits in the bottom right. Titles and descriptions share the same type sizes across the grid. Recording totals, signals and unlock instructions stay in their own spaces. Back is in the header. The developer chapter list includes the three Walkabout chapters.

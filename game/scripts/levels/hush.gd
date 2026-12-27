@@ -430,7 +430,7 @@ func _dinner() -> void:
 	_pose("ares", "l", Vector3(-0.35, -0.8, -0.5), Vector3(0.2, 0.25, -1.0), 0.7)
 	if not Game.testing:
 		Game.fade(0.0, 0.0)
-		await hud.title("CHAPTER SIX", "THE GOOD KIND OF QUIET", 4.0)
+		await hud.chapter_title("hush", 4.0)
 		_loops.music = Sfx.ui("music_den", -9.0, 1.0, "Music")
 	Game.fade(1.0, 0.0)
 	Game.fade(0.0, 1.0)

@@ -153,7 +153,7 @@ func _night() -> void:
 	if not Game.testing:
 		loop_("breath", "breath", -24.0, "Suit")
 		air_of("air_night")
-		await hud.title("CHAPTER THREE", "SOMEBODY ELSE'S SHIP", 3.6)
+		await hud.chapter_title("wreck", 3.6)
 	hud.playing = true
 	hud.display = 1.0
 	_warnings()

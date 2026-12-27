@@ -388,7 +388,7 @@ func _start() -> void:
 	player.free = false
 	if not Game.testing:
 		Game.fade(0.0, 0.0)
-		await hud.title("CHAPTER FIVE", "HAS ANYONE LOOKED LEFT", 3.8)
+		await hud.chapter_title("climb", 3.8)
 	Game.fade(1.0, 0.0)
 	Game.fade(0.0, 1.8)
 	hud.bars = 1.0

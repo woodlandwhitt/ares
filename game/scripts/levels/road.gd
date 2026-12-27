@@ -77,7 +77,7 @@ func _ready() -> void:
 	Game.fade(0.0,1.0)
 
 func _intro() -> void:
-	await hud.title("WALKABOUT     /     10","ARE WE THERE YET",3.1)
+	await hud.chapter_title("road", 3.1)
 	if stage == 0 and leg == 0:
 		hud.tell("Gary, floor it.     /     I am. This is four.",5)
 		chat(["g50","ba45"])

@@ -3,8 +3,7 @@ extends CanvasLayer
 ## What you see between one chapter and the next: a line of page 40, the next chapter's name, and dust going by.
 ## The next place is built behind it, and then it clears, and you're there. Nothing cuts, and nobody goes back to a menu.
 
-const CARDS := {"launch": ["CHAPTER ONE", "GO FOR WHAT NOW"], "mars": ["CHAPTER TWO", "THAT'S A WIN"], "wreck": ["CHAPTER THREE", "SOMEBODY ELSE'S SHIP"], "arrival": ["CHAPTER FOUR", "OPEN ON ARRIVAL"],
-	"climb": ["CHAPTER FIVE", "HAS ANYONE LOOKED LEFT"], "hush": ["CHAPTER SIX", "THE GOOD KIND OF QUIET"], "bones": ["CHAPTER SEVEN", "INTERESTING BONES"], "actual": ["CHAPTER EIGHT", "ARES ACTUAL"], "deck": ["A PROOF OF THE RADIO", "DECK C"]}
+const Chapters := preload("res://scripts/ui/chapters.gd")
 const NEXT := {"backyard": "opening", "opening": "launch", "launch": "mars", "mars": "wreck", "wreck": "arrival", "arrival": "climb", "climb": "hush", "hush": "bones", "bones": "actual", "actual": "aboard"}
 const LAST := {"backyard": 0, "opening": 1, "launch": 3, "mars": 2, "wreck": 4, "arrival": 3, "climb": 5, "hush": 4, "bones": 5, "actual": 6}      # when to start getting the next one ready
 # what the light's like where you're going: low, high
@@ -96,7 +95,7 @@ func cross(scene: String, line := "", word := "") -> void:
 		await _held(4.6)
 		cards[-1][3] = 0.0
 		await _held(0.9)
-	var c: Array = CARDS.get(scene, ["", ""])
+	var c: Array = Chapters.card(scene)
 	cards.append([c[0], c[1], 0.0, 1.0])
 	Sfx.ui("title_hit", -6.0, 0.94, "Music")
 	up_t = 0.0 if note == "" else -1.6          # long enough to read it
@@ -143,7 +142,7 @@ func _process(dt: float) -> void:
 	_t += dt
 	up_t += dt
 	on = move_toward(on, to, dt / fade_)
-	_note_a = move_toward(_note_a, 1.0 if cards.size() > 0 and cards[-1][1] == CARDS.get(showing, ["", "-"])[1] and up_t > -1.0 else (_note_a if showing == "" else 0.0), dt / 0.9)
+	_note_a = move_toward(_note_a, 1.0 if cards.size() > 0 and cards[-1][1] == Chapters.card(showing)[1] and up_t > -1.0 else (_note_a if showing == "" else 0.0), dt / 0.9)
 	for c: Array in cards:
 		c[2] = move_toward(c[2], c[3], dt / 0.7)
 	if on <= 0.0:

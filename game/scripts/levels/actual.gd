@@ -322,7 +322,7 @@ func _morning() -> void:
 	loop_("murmur", "murmur", -15.0, "Ship", hall.lid)
 	if not Game.testing:
 		Game.fade(0.0, 0.0)
-		await hud.title("CHAPTER EIGHT", "ARES ACTUAL", 3.4)
+		await hud.chapter_title("actual", 3.4)
 	Game.fade(1.0, 0.0)
 	Game.fade(0.0, 1.6)
 	await wait(1.6)
