@@ -320,8 +320,8 @@ func _connect_grid(link: String) -> void:
 	echo = 8.0
 	if stage==3:
 		if run.link=="call":
-			_transmit()
-			hud.tell("‘Buttons? It's me.’ The fans start. ‘I know,’ says Buttons, from every window. CUT MIC!",7)
+			hud.tell("The fans start. Your microphone is live. CUT MIC!",7)
+			_phone_home()
 		else:
 			Sfx.ui("knock",-4)
 			hud.tell("Air online. Nibs taps their old code on the pipe. One sleepy tap comes back. He can finally sit down.",7)
@@ -393,6 +393,14 @@ func _finish(answer: String) -> void:
 	await wait(5.6)
 	if not Game.testing:
 		Game.go("res://scenes/title.tscn")
+
+func _phone_home() -> void:
+	silence()
+	var epoch := _talk
+	await Radio.say("cab11",player,{"tape":false})
+	if epoch==_talk and not over:
+		# His reply comes from the town's speakers, right over your shoulder.
+		Radio.say("cab12",player.position+player.cam.global_basis.z*2.0,{"bus":"Ship","tape":false})
 
 func _transmit() -> void:
 	silence()

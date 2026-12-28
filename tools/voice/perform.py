@@ -3,7 +3,9 @@
 A whole session:  script.py (writes the lines), perform.py --takes 2, judge.py (scores them), mix.py (writes the game's files and lists the weak ones),
 then perform.py --takes 5 --from 5 --only those, judge.py, mix.py. The voices are in voices/ and were invented by cast.py. An actor's recording with the
 same file name in game/voice replaces any line. Needs: pip install voxcpm "torch==2.8.0" "torchaudio==2.8.0" faster-whisper speechbrain praat-parselmouth
-python perform.py MODEL_DIR TAKES_DIR [--takes 3] [--only id,who,...] [--from 0]"""
+python perform.py MODEL_DIR TAKES_DIR [--takes 3] [--only id,who,...] [--from 0]
+For a few lines on a shared CPU, try OMP_NUM_THREADS=3 OMP_WAIT_POLICY=PASSIVE and --only id,id,...
+Run script.py again after editing dialogue and pass the same IDs to mix.py --only to preserve the other mouth tracks."""
 import json, os, re, sys, torch, soundfile as sf
 from scipy.signal import resample_poly
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -36,12 +38,15 @@ if __name__ == "__main__":
 	import engine as E
 	path, out = sys.argv[1:3]; arg = lambda n, d: sys.argv[sys.argv.index(n) + 1] if n in sys.argv else d
 	N, only, first = int(arg("--takes", 3)), arg("--only", ""), int(arg("--from", 0)); only = only.split(",") if only else []
-	os.makedirs(out, exist_ok=True); L = script(); refs = {}; v = E.vae(path)
+	os.makedirs(out, exist_ok=True); L = script()
+	if only:
+		L = {k: x for k, x in L.items() if k in only or x["who"] in only}
+		if not L: sys.exit("No matching lines or characters")
+	refs = {}; v = E.vae(path)
 	for w in {base(x["who"]) for x in L.values()}:
 		a, sr = sf.read(os.path.join(HERE, "voices", w + ".ogg"), dtype="float32"); refs[w] = E.notes(v, resample_poly(a, v.sr_in, sr))
 	del v; rows = []
 	for k, x in L.items():
-		if only and k not in only and x["who"] not in only: continue
 		n = len(x["text"].split()); w = base(x["who"])
 		for t in range(first, first + N + (1 if n <= 3 else 0)):
 			f = "%s@%d" % (k, t)
@@ -55,5 +60,5 @@ if __name__ == "__main__":
 	for b in range(0, len(rows), B):
 		if time.time() - t0 > limit: print("stopping at", b, "of", len(rows), "- run it again to go on"); sys.exit()
 		for (_, f, _), z in zip(rows[b:b + B], s.say([r[2] for r in rows[b:b + B]], cfg=2.0, seed=int.from_bytes(rows[b][1].encode(), 'big') % 2 ** 31)): torch.save(z, "%s/%s.pt" % (out, f))
-		if (b // B) % 5 == 0: print(b, "/", len(rows), flush=True)
+		print(min(b+B, len(rows)), "/", len(rows), flush=True)
 	print("PERFORMED", flush=True)

@@ -483,26 +483,9 @@ func say(id: String) -> void:
 	mood = String(Voice.lines.get(id, {}).get("mood", "")) if Voice.lines.has(id) else ""
 	_mood_t = 1.6
 
-## Give the caption-only shots a jaw, vowels and pauses between phrases.
-## Recorded dialogue always uses the authored timing in mouths.json.
-func mime(words: String, seconds: float, feeling: String) -> void:
-	var shapes := ""
-	for ch in words.to_upper():
-		if ch in [" ",",",".","!","?","…"]:
-			shapes += "-" if ch==" " else "--"
-		elif ch in ["B","P","M"]:
-			shapes += "M"
-		elif LIPS.has(ch):
-			shapes += ch
-		else:
-			shapes += "K"
-	var unit := maxf(1.0,(seconds-0.45)*100.0/maxi(1,shapes.length()))
-	_track = " "
-	for i in shapes.length():
-		_track += shapes[i]+String.chr(35+roundi(unit*(i+1))-roundi(unit*i))
-	_track_t = 0
-	mood = feeling
-	_mood_t = 0.34
+func stop_speaking() -> void:
+	_track = ""
+	_mood_t = 0.0
 
 ## Something moved this body. Was it a step, or did the story pick it up and put it down somewhere else?
 func _travel(d: float) -> void:

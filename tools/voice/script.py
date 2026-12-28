@@ -1069,10 +1069,91 @@ qq02|reg|suit|calm|Somebody's slung a hammock up here. That's somebody who didn'
 qq03|reg|suit|calm|A nest! No. It's a hat. It had ambitions.
 qq04|reg|suit|glad|Round again!
 qq05|reg|suit|quiet|They've written their names up here. All six. You'd have to fly to read it.
+# Cab, the hitchhiker's knock and the last street
+cab01|nibs|suit|panic|Gary, floor it!
+cab02|gary|suit|slow|I am. This is four.
+cab03|nibs|suit|afraid|Two taps. That was the roof.
+cab04|gary|suit|slow|I know. I was hoping it was the floor.
+cab05|gary|suit|quiet|It waited till you came back.
+cab06|nibs|suit|panic|I'm trying very hard to find that sweet.
+cab07|nibs|suit|hushed|I think it's asking if we're still here.
+cab08|gary|suit|quiet|Then I'm glad we answered.
+cab09|gary|suit|patient|I'll take the next walk.
+cab10|nibs|suit|quiet|Just stay where I can see you.
+cab11|nibs|suit|quiet|Buttons? It's me.
+cab12|buttons|room|sleepy|I know.
+# Reg, the four witnesses and the night desk
+perch01|reg|suit|flat|Exhibit one. Where were you on day fifty-two? I see. Sedentary. An excellent alibi.
+perch02|reg|suit|sharp|Exhibit two has a seed under it. Whoever cleaned this place swept round the evidence.
+perch03|reg|suit|awake|Exhibit three was holding a door open. Scratches underneath. Someone small kept trying to get out.
+perch04|reg|suit|awe|Exhibit four. Same green paint as the perch. They took the cage apart to let her choose.
+perch05|delacroix|tape|tired|Three fifty-eight. I tap twice with the good spoon. She answers. I told the others she was scared of the dark.
+perch06|reg|suit|quiet|She was watching over you, wasn't she? I did the same for Gary. Told him I was checking his pulse.
+perch07|delacroix|tape|quiet|Day fifty-two. She flew back to the hold to be with us. Left the little door open.
+perch08|reg|suit|quiet|I called you an interesting bone. I'm sorry. It's easier to write that down than to say I was too late.
+perch09|reg|suit|tired|I counted six patients in that hold. I went right past you. I'm sorry, small one. Seven. I'll write seven.
+# Buttons and the press. Use the launch reporter for the leaf in the front row.
+tea01|nibs|suit|afraid|Buttons? It's been five minutes. I can't wake him up.
+tea02|reporter|room|sharp|You slept through the launch announcement. When you're pretending to sleep, who are you listening for?
+tea03|reporter|room|sharp|You kept those eyes open for the cameras. When you're pretending to sleep, who are you listening for?
+tea04|buttons|suit|quiet|Nibs. When he gets to the bottom of his list he starts again. I give him something to listen to between numbers.
+tea05|buttons|suit|tired|Me. If I'm asleep I can't be the one who missed a call. You can print that. Leave my name off it.
+tea06|nibs|suit|quiet|I got lost. I thought I was talking to myself out there. You were counting with me.
+tea07|nibs|suit|quiet|I never got to eighty-seven. You always brought the tea at eighty-six. You were counting with me.
+tea08|nibs|suit|panic|Still here. Cut your mic, then send my voice to a speaker away from you.
+tea09|buttons|room|hushed|I know how you take your tea. I know the names of all your fears. Why do you pretend you're asleep?
+tea10|buttons|suit|afraid|If I tell him I'm awake, he'll apologise for keeping me up. Then he won't tell me about number eighty-seven.
+tea11|buttons|suit|quiet|I listened to every second of that call. I was scared that the second I fell asleep I'd miss somebody asking for help.
+tea12|buttons|room|awake|Then who stays up for you? I don't know that one.
+tea13|nibs|suit|patient|You've done enough. Let me count this time.
+tea14|buttons|suit|quiet|All stations, check in. Please. I need to hear you.
+tea15|buttons|suit|awake|Who stays awake for you?
+# Kepler, Nibs and the dish
+far01|nibs|suit|quiet|Buttons slept till lunch. I watched. That's a thing I can do for him.
+far02|nibs|suit|awake|I checked the roll again. Whoever asked about the kettle isn't on it.
+far03|nibs|suit|hushed|I heard that chair too. It scraped twice. Like someone getting up.
+far04|nibs|suit|panic|Marvellous. The dish turned in its sleep. It's listening to our bunks.
+far05|kepler|suit|quiet|Then I'll turn it round. Nibs? If I say I'm fine, ask me what colour tomorrow is.
+far06|nibs|suit|afraid|Why did you ask me to turn the lights out?
+far07|kepler|suit|hushed|I didn't.
+far08|kepler|suit|dreamy|I used to tell the telescope what I could see. Silly. I know.
+far09|nibs|suit|bright|Did you ever let it get a word in?
+far10|kepler|suit|awe|There's a little light on a porch. Somebody's left it on for...
+far11|nibs|suit|hushed|It's trying to say that back. Listen. It hasn't got her voice yet.
+far12|kepler|suit|afraid|If I answer, it learns where to find her. How do I get back to Nibs?
+far13|nibs|suit|panic|I cut the bridge motors. Follow the floor stripes. The suits can still hear your radio.
+far14|kepler|suit|sharp|Follow my voice. Leave hers alone. Nibs, I'm coming!
+far15|nibs|suit|patient|I'm on the wire. I can send the echo down the far rail for you. Come home.
+far16|nibs|suit|afraid|Something just tried the door. I told it we weren't home. It sat down.
+far17|nibs|suit|panic|I cut the line!
+far18|nibs|suit|afraid|What colour's tomorrow?
+far19|kepler|suit|quiet|I don't know. I was scared to look.
+far20|nibs|suit|glad|Oh, thank goodness. It's you. You turned off the porch light. How did you find me?
+far21|nibs|suit|glad|Oh, thank goodness. It's you. I heard you describing every star. Twice. You ran out, didn't you?
+far22|nibs|suit|quiet|Oh, thank goodness. It's you. The private line worked. It didn't hear a word. I did.
+far23|zebra|suit|flat|Nobody open that door. I want to know who taught it manners.
+far24|pruitt|tape|bright|If you're going to sing in the shower, at least let me do harmony.
+far25|okafor|tape|quiet|On Friday nights my little girl thinks I'm home. I'd like to keep it that way.
+# Earth, delayed return
+desk01|control|room|awake|Seven heartbeats, sir. Who do I put on the rescue request?
+desk02|control|room|quiet|One of them keeps asking us to tell his mother he's all right.
+desk03|spokes|room|smooth|Mark her number as a test frequency. We need him to keep trying.
+# The time on Frontier Zero's chart. Put the public feed between this and input eight.
+desk04|control|room|quiet|It wants the time we lost contact.
+desk05|spokes|room|flat|Four ten in the morning.
+desk06|control|room|awake|Sir, they're still talking.
+desk07|spokes|room|smooth|They were last time, too.
+cab13|nibs|suit|brave|My turn to drive.
+perch10|reg|suit|quiet|They've had enough of being played back.
+tea16|ship|room|chime|Passenger present. Pulse absent.
 """
 NAMES = {"ares": "ARES", "zebra": "ZEBRA", "nibs": "NIBS", "kepler": "KEPLER", "reg": "REG", "buttons": "BUTTONS", "gary": "GARY",
 	"human": "VOICE", "ship": "SHIP", "zebra_copy": "ZEBRA", "crewman": "RECORDING", "okafor": "RECORDING", "marsh": "RECORDING", "pruitt": "RECORDING", "delacroix": "RECORDING", "spokes": "SPOKESPERSON", "reporter": "REPORTER", "control": "MISSION CONTROL", "ian": "IAN", "shelby": "SHELBY", "ballgame": "RADIO"}
 WHOSE = {"six1": "HALE", "six2": "MARSH", "six3": "PRUITT", "six4": "DELACROIX", "six5": "OKAFOR", "six6": "LINDQVIST", "tp1": "DELACROIX", "tp2": "PRUITT", "tp3": "MARSH", "tp4": "OKAFOR", "tp5": "HALE"}      # these six are signed
+WHOSE.update({"perch05": "DELACROIX", "perch07": "DELACROIX", "tea02": "LEAF", "tea03": "LEAF",
+	"tea09": "THE OTHER BUTTONS", "tea12": "THE OTHER BUTTONS", "far24": "PRUITT", "far25": "OKAFOR",
+	"desk01": "NIGHT DESK", "desk02": "NIGHT DESK", "desk03": "DIRECTOR", "desk04": "NIGHT DESK",
+	"desk05": "DIRECTOR", "desk06": "NIGHT DESK", "desk07": "DIRECTOR"})
 out = {}
 for l in S.strip().splitlines():
 	if not l.strip() or l.startswith("#"): continue

@@ -190,3 +190,9 @@ One line for each judgment call, newest last.
 - **The wire.** The incoming voice has no name on the receiver or in the radio log. The Repeater answers in a voice it already knows. Watch the glove when the radio cuts out.
 - **Replay.** A fresh trip reverses the side of the first lock and varies the drift and hoists. A resumed trip retains its bearing, splices and answer. Only play time counts toward a best trip.
 - **Android rendering.** Keep the mobile renderer and dynamic resolution. Trace a reflected ray from the glass against local spheres or planes in the paired shots and control room. The lowest graphics preset omits that branch. No RTX or NVIDIA runtime dependency.
+
+## Build 23
+
+- **Continuity of the cast.** The original VoxCPM2 voice references stay with their roles. The launch reporter asks the questions as the leaf. The desk operator keeps the Mission Control voice. The spokesperson reads the director’s part. The other Buttons uses Buttons’s voice from across the room.
+- **Continuity of the signal.** A suit conversation and a patch listened to privately never start a transmission. A call into Main Street does. Cutting the mic cancels the pending answer. A cutscene uses the length of the recording plus a short gap. Its actor and mouth track come from the line ID even when subtitles are off.
+- **The form.** The director supplies the time of death on the first crew’s charts. The public announcement is unchanged. The night shift hears both sides.

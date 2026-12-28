@@ -6,6 +6,8 @@ var order: Label3D
 var counter: Label3D
 var reels: Array[MeshInstance3D] = []
 var leak: OmniLight3D
+# Time between the two heartbeats closes with the two traces on the scope.
+const PULSES := [0.02,0.84,1.66,2.48,3.30]
 
 func _ready() -> void:
 	position.y = 400
@@ -24,10 +26,14 @@ func _ready() -> void:
 	header = "EARTH    /    MISSION CONTROL     •     DELAYED RETURN"
 	shots = [
 		[Vector3(-1.3,2.2,8.5),Vector3(-0.5,1.8,7.9),Vector3(0,1.72,0),50,5.3,"j60",""],
-		[Vector3(0.32,1.76,2.15),Vector3(-0.24,1.87,1.72),Vector3(0,1.92,0),39,4.2,"","NIGHT DESK    /    Seven heartbeats, sir. Who do I put on the rescue request?"],
+		[Vector3(0.32,1.76,2.15),Vector3(-0.24,1.87,1.72),Vector3(0,1.92,0),39,4.2,"desk01",""],
 		[Vector3(3.2,1.39,4.08),Vector3(2.86,1.35,3.92),Vector3(2.25,1.38,2.94),36,3.4,"f43",""],
-		[Vector3(-0.33,1.64,4.2),Vector3(0.12,1.53,4.12),Vector3(0,1.37,2.96),38,4.8,"","NIGHT DESK    /    One of them keeps asking us to tell his mother he's all right."],
-		[Vector3(0.12,1.53,4.12),Vector3(0.04,1.39,3.86),Vector3(0,1.37,2.96),38,4.8,"","DIRECTOR    /    Mark her number as a test frequency. We need him to keep trying."],
+		[Vector3(-0.33,1.64,4.2),Vector3(0.12,1.53,4.12),Vector3(0,1.37,2.96),38,4.8,"desk02",""],
+		[Vector3(0.12,1.53,4.12),Vector3(0.04,1.39,3.86),Vector3(0,1.37,2.96),38,4.8,"desk03",""],
+		[Vector3(-0.55,1.54,4.5),Vector3(-0.42,1.48,4.31),Vector3(0,1.37,2.98),33,2.35,"desk04",""],
+		[Vector3(0.04,1.39,3.86),Vector3(0.1,1.38,3.83),Vector3(0,1.37,2.98),37,2.15,"desk05",""],
+		[Vector3(-3.14,1.55,4.7),Vector3(-2.91,1.48,4.58),Vector3(-2.25,1.4,2.94),33,2.1,"desk06",""],
+		[Vector3(-2.91,1.48,4.58),Vector3(-2.78,1.47,4.47),Vector3(-2.25,1.4,2.94),27,2.55,"desk07",""],
 		[Vector3(1.0,1.74,7.8),Vector3(0.3,1.62,7.45),Vector3(0,1.89,0),52,3.8,"f03",""],
 		[Vector3(0.2,1.98,1.7),Vector3(0,1.93,1.41),Vector3(0,1.91,0),36,3.7,"","[ An eighth heartbeat falls into step with Kepler’s. ]"]
 	]
@@ -95,31 +101,44 @@ func _deck() -> void:
 
 func cut() -> void:
 	match shot:
-		0: Sfx.ui("click_on",-5)
+		0: cue("click_on",-5)
 		1:
 			header = "PRIVATE    /    MEDICAL TELEMETRY"
-			Sfx.ui("heart",-5)
-		2: Sfx.ui("switch",-6)
-		3: Sfx.ui("printer",-9)
+			cue("heart",-5)
+		2: cue("switch",-6)
+		3: cue("printer",-9)
 		4:
 			order.text = "FORM   40\nMISSING     00\nRECORD     ALL"
 			order.modulate = Color("9d1816")
 			counter.text = "NO CREW AT THIS LOCATION"
 			counter.modulate = RED
 			leak.light_color = RED
-			Sfx.ui("clunk",-4,0.68)
+			cue("clunk",-4,0.68)
 		5:
-			header = "PUBLIC    /    APPROVED FOR BROADCAST"
-			Sfx.ui("click_on",-5)
+			order.text = "FORM   40\nLAST CONTACT\n__:__"
 		6:
+			order.text = "FORM   40\nLAST CONTACT\n04:10"
+			cue("printer",-12)
+		9:
+			header = "PUBLIC    /    APPROVED FOR BROADCAST"
+			cue("click_on",-5)
+		10:
 			header = "PRIVATE    /    INPUT 08     •     NO CALL SIGN"
 			screens[3].set_shader_parameter("redacted",true)
-			Sfx.ui("heart",-1,0.8)
-			Sfx.ui("breath",-5,0.7)
+			cue("breath",-9,0.7)
 
 func _process(dt: float) -> void:
 	super(dt)
-	if shot==6:
-		screens[3].set_shader_parameter("delay",0.46*(1.0-smoothstep(0.18,2.97,elapsed)))
+	if shot==10:
+		screens[3].set_shader_parameter("delay",_lag(elapsed))
+		for beat: float in PULSES:
+			if elapsed-dt<beat and elapsed>=beat:
+				cue("heart",-10,1.07)
+			var second := beat+_lag(beat)
+			if elapsed-dt<second and elapsed>=second:
+				cue("heart",-9,0.78)
 	for spool in reels:
 		spool.rotation.z -= dt*1.85
+
+func _lag(t: float) -> float:
+	return 0.46*(1.0-smoothstep(0.18,2.97,t))

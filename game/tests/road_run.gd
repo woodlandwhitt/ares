@@ -71,7 +71,18 @@ func _ready() -> void:
 			L.pause_now()
 			L._pause._chosen(5)
 			check(L._pause.log_panel.visible and not L.hud.history.is_empty(),"read the radio log")
+			var recent: String = L.hud.history[0]
+			var before: Array = L.hud.history.duplicate()
+			var play: Button = L._pause.log_panel.find_children("*","Button",true,false)[1]
+			play.pressed.emit()
+			check(play.text=="STOP" and L._pause.playback.playing and L._pause.playback.stream==Voice.stream(recent),"play latest recording while paused")
+			check(L.hud.history==before and get_tree().paused,"no duplicate history or gameplay changes from playback")
+			play.pressed.emit()
+			check(not L._pause.playback.playing and play.text=="PLAY","stop replay")
+			play.pressed.emit()
+			var playback: AudioStreamPlayer = L._pause.playback
 			L._pause._dismiss_log()
+			check(not playback.playing and not L._pause.listening,"no sound left on returning to menu")
 			L._pause._chosen(6)
 			check(L._pause.log_panel.visible and L.run.evidence.size()==1,"road tape in the journal")
 			L._pause._dismiss_log()

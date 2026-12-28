@@ -76,6 +76,11 @@ func once(k: String) -> bool:
 	_said[k] = true
 	return true
 
+## Keep the field log readable, even with subtitles off.
+func transcript(id: String) -> String:
+	var l: Dictionary = Voice.lines[id]
+	return l.name+"   /   "+l.text
+
 ## Lines that wait their turn.
 func chat(ids: Array) -> void:
 	_q.append_array(ids)
@@ -83,11 +88,17 @@ func chat(ids: Array) -> void:
 		_talkers()
 
 func _talkers() -> void:
+	var epoch := _talk
 	_qrun = true
-	while not _q.is_empty() and not over:
-		await say(_q.pop_front())
+	while epoch==_talk and not _q.is_empty() and not over:
+		var id: String = _q.pop_front()
+		if Voice.lines[id].ch=="tape":
+			await Voice.speak(id)
+		else:
+			await say(id)
 		await wait(0.3)
-	_qrun = false
+	if epoch==_talk:
+		_qrun = false
 
 func quiet() -> bool:
 	return not _qrun and _q.is_empty()
@@ -99,6 +110,8 @@ func settled() -> void:
 ## Everyone stops, including whoever was about to answer.
 func silence() -> void:
 	_talk += 1
+	_q.clear()
+	_qrun = false
 	Radio.cut()
 	Voice.stop_all()
 

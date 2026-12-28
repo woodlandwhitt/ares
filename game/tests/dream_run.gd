@@ -126,7 +126,10 @@ func _ready() -> void:
 	await cross(2)
 	check(L.stage==4 and L.phase==0,"back to the press")
 	await use_item(L.other)
-	await tick(26)
+	for n in 225:
+		if L.mode=="answer":
+			break
+		await tick(0.2)
 	check(L.mode=="answer" and L.hud.choices.size()==3,"two replies and step away")
 	L.hud._pick(2)
 	await tick(0.2)

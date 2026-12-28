@@ -28,6 +28,8 @@ As Nibs, use DECOY to send the suits after a roadside speaker. Bring a replaceme
 
 **Back on the road.** Answer the second knock with HORN to shorten the decoy cooldown at your next stop. On Main Street each powered shop gives Nibs a PA announcement. Use it to move the suits out of your way.
 
+**Voices.** Listen for Nibs and Gary after you answer the horn, Delacroix on the night desk recorder and the second Buttons on the far side of the press room. The way the dream ends changes what Nibs tells Kepler next. Play the Mission Control intercept in Archive to hear the unedited exchange. Use Pause → Radio log to play a line again without opening the mic. Subtitles are optional. All voices play offline.
+
 **Chapters.** The two prologues come first. Read the numbered chapters from left to right. Deck C is the bonus in the bottom right, available from the start. Tape totals and signal markers appear beside their chapters.
 
 **On a second trip.** The route, task order and knock pattern can change. Look for the CH 8 dial in Chapters 1, 2, 3, 4 and aboard the ship in 8. Turn until it locks, then hold still. Each signal stays found across saves. All five unlock a third reply at camp.
@@ -35,7 +37,7 @@ As Nibs, use DECOY to send the suits after a roadside speaker. Bring a replaceme
 ## What's here
 
 - `game/`: the Godot 4.9 project. Open `game/project.godot`.
-- `game/data/`: the script, the crew, the map and the light. Change words and names here, not in code.
+- `game/data/` holds the crew, map, light and generated dialogue. Edit spoken lines in `tools/voice/script.py`, then record, score and mix the changed IDs as described in `tools/voice/perform.py`.
 - `tools/`: everything that makes the art, voices and sound. Each file says how to run it.
 - `docs/`: canon, and every decision made along the way.
 
@@ -55,6 +57,7 @@ As Nibs, use DECOY to send the suits after a roadside speaker. Bring a replaceme
     godot --headless --fixed-fps 60 --path game res://tests/basin_run.tscn        # a robot wanders about the Basin
     godot --headless --fixed-fps 60 --path game res://tests/morning_run.tscn       # Chapter 9, a rescue, save and replay
     godot --headless --fixed-fps 60 --path game res://tests/dream_run.tscn         # Chapter 13, blink doors, radio, escape and replies
+    godot --headless --fixed-fps 60 --path game res://tests/voices_run.tscn        # recorded lines, lip sync, subtitles off and cancelling queued replies
     godot --headless --fixed-fps 60 --path game res://tests/dish_run.tscn          # Chapter 14, signals, checkpoints and three replies
     godot --headless --fixed-fps 60 --path game res://tests/bird_run.tscn          # Chapter 12, the call, the ward, saves and all three replies
     godot --headless --fixed-fps 60 --path game res://tests/signal_run.tscn        # five optional signals

@@ -39,7 +39,7 @@ func _next() -> void:
 	var row: Array = shots[shot]
 	# Camera from, to, subject, field of view, minimum seconds, line id, silent insert.
 	line = row[5]
-	caption = row[6]
+	caption = row[6] if Game.settings.subtitles else ""
 	cam.fov = row[3]
 	duration = row[4]
 	if line!="":
@@ -61,6 +61,11 @@ func _next() -> void:
 	cut()
 	_dolly()
 	card.queue_redraw()
+
+# Long sounds such as the bridge motor and the last breath must pause and
+# leave with the scene. The ordinary global UI player runs even in menus.
+func cue(id: String, db: float, pitch := 1.0) -> void:
+	Sfx.ui(id,db,pitch,"Suit",self)
 
 func cut() -> void:
 	pass
@@ -84,7 +89,9 @@ func finish() -> void:
 	if done:
 		return
 	done = true
-	if line!="" and not preview:
+	if preview and tape:
+		tape.stop()
+	elif line!="" and not preview:
 		Voice.shush(line)
 	card.visible = false
 	finished.emit()

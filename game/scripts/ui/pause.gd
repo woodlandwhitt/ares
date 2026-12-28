@@ -4,6 +4,8 @@ var level: Level
 var menu: Menu
 var set_: Settings
 var log_panel: ColorRect
+var playback: AudioStreamPlayer
+var listening: Button
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
@@ -21,7 +23,7 @@ func _ready() -> void:
 		menu.items[4] = ["Go in", "Back to the title. It'll all still be here"]
 	elif level.chapter == "opening":
 		menu.items[3] = ["Skip to the launch", ""]
-	menu.items.append(["Radio log", "Read the last 40 lines"])
+	menu.items.append(["Radio log", "Play or read the last 40 lines"])
 	menu.items.append(["Crew journal", "Decisions and evidence"])
 	if bool(Game.settings.dev):
 		menu.items.append(["Developer", "Everything, on switches"])
@@ -52,6 +54,7 @@ func _notification(what: int) -> void:
 			_close()
 
 func _close() -> void:
+	_stop_replay()
 	get_tree().paused = false
 	if not Controls.on_phone():
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -81,7 +84,32 @@ func _chosen(i: int) -> void:
 		6: _log(true)
 		7: Game.dev.show_()
 
+# Audition one received line locally, with gameplay still paused. Going
+# through Radio or Voice.speak here would move the suits or rewrite history.
+func _stop_replay() -> void:
+	if is_instance_valid(playback):
+		playback.stop()
+	if is_instance_valid(listening):
+		listening.text = "PLAY"
+		listening.remove_theme_color_override("font_color")
+	listening = null
+
+func _replay(id: String, button: Button) -> void:
+	var same := listening==button
+	_stop_replay()
+	if same:
+		return
+	playback.stream = Voice.stream(id)
+	if not playback.stream:
+		return
+	listening = button
+	listening.text = "STOP"
+	listening.add_theme_color_override("font_color",Game.ORANGE)
+	playback.play()
+
 func _dismiss_log() -> void:
+	_stop_replay()
+	playback = null
 	log_panel.queue_free()
 	log_panel = null
 	menu.visible = true
@@ -122,6 +150,11 @@ func _log(journal := false) -> void:
 			if notes.has(id):
 				entries.append(Menu.Chapters.BOOK[id][0]+"    /    "+notes[id])
 	else:
+		playback = AudioStreamPlayer.new()
+		playback.process_mode = Node.PROCESS_MODE_WHEN_PAUSED
+		playback.bus = "Suit"
+		log_panel.add_child(playback)
+		playback.finished.connect(_stop_replay)
 		for id in ids:
 			var l: Dictionary = Voice.lines[id]
 			entries.append(l.name+"    /    "+l.text)
@@ -132,15 +165,31 @@ func _log(journal := false) -> void:
 	header.add_theme_color_override("font_color",Game.ORANGE)
 	header.add_theme_font_override("font",Game.font("mono"))
 	stack.add_child(header)
-	for entry in entries:
+	for i in entries.size():
 		var line := Label.new()
-		line.text = entry
+		line.text = entries[i]
 		line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		line.add_theme_font_override("font",Game.font("text"))
 		line.add_theme_font_size_override("font_size",roundi(22*float(Game.settings.text_size)))
 		line.add_theme_color_override("font_color",Game.CREAM)
 		line.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		stack.add_child(line)
+		if journal:
+			stack.add_child(line)
+			continue
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation",20)
+		stack.add_child(row)
+		var button := Button.new()
+		button.text = "PLAY"
+		button.custom_minimum_size = Vector2(112,64)
+		button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		button.add_theme_font_override("font",Game.font("bold"))
+		button.add_theme_font_size_override("font_size",21)
+		button.pressed.connect(_replay.bind(ids[i],button))
+		row.add_child(button)
+		line.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		line.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		row.add_child(line)
 
 func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO, size), Color(0.03, 0.022, 0.02, 0.74))

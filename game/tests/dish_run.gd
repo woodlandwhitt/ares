@@ -18,6 +18,14 @@ func skip() -> void:
 		L.film.finish()
 		await tick(0.16)
 
+func reach_shot(index: int) -> void:
+	# A performance can change the length of a shot.
+	for n in 600:
+		if L.film==null or L.film.shot>=index:
+			break
+		await tick(0.1)
+	check(L.film!=null and L.film.shot==index,"reach shot "+str(index))
+
 func steer() -> void:
 	var before: int = L.stage
 	for i in 390:
@@ -39,6 +47,7 @@ func _ready() -> void:
 	await tick(4)
 	check(L.film!=null and L.set_.kepler.visible and "chair" in L.film.caption,"last answer survives the cut")
 	await skip()
+	check(L.set_.nibs._track=="","skip stops the mouth as well as the voice")
 	check(L.mode=="walk" and L.player.cam.current and L.player.free and L.player.is_on_floor(),"returns to Kepler")
 	L.run.phase = -L.run.time*0.83
 	await to(Vector3(0,0.06,-13))
@@ -80,18 +89,18 @@ func _ready() -> void:
 	L._pause._close()
 	await tick(0.2)
 	check(L.film.card.visible and not get_tree().paused,"intercept resumes")
-	await tick(22.2)
-	check("NO CREW" in L.film.counter.text and L.film.shot>=4,"the record is altered on screen")
+	await reach_shot(6)
+	check("NO CREW" in L.film.counter.text and "04:10" in L.film.order.text and L.film.line=="desk05","the record is altered on screen")
 	await skip()
 	check(L.mode=="aim" and L.scope.moving and L.eye.current,"second target moves")
 	await load_case()
 	check(L.stage==L.DRIFT and L.player.position.z< -70,"first lock checkpoint")
 	await use_item(L.panel)
 	await steer()
-	await tick(12.0)
+	await reach_shot(3)
 	check(L.film!=null and L.film.line=="kid17" and "UNKNOWN" in L.film.caption and "kid17" not in L.hud.history,"unidentified voice never leaks a speaker name")
 	await skip()
-	check(L.mode=="reply" and L.hud.choices.size()==3,"a voice needs an answer")
+	check("far12" in Game.progress.said and L.mode=="reply" and L.hud.choices.size()==3,"a voice needs an answer")
 	await tap("pick3")
 	check(L.mode=="walk" and L.stage==L.REPLY and L.goal()==L.slips[1],"exploration before committing")
 	await use_item(L.slips[1],Vector3(-2,0,0))
@@ -118,13 +127,17 @@ func _ready() -> void:
 		await tick(0.25)
 		await load_case()
 		check(L.stage==L.LAST and L.hatch.on and L.run.answer==replies[i],"last checkpoint keeps route")
+		Game.settings.subtitles = i==0
 		await use_item(L.hatch,Vector3(0,0,-2.42))
 		check(L.over and not L.book.has("run") and L.book.replies.size()==i+1,"airlock records the reply once")
+		await reach_shot(2)
+		check(L.film.line==["far22","far21","far20"][i] and (L.film.caption!="")==Game.settings.subtitles,"recorded answer with optional subtitles")
+		check(L.set_.nibs._track!="" and L.film.duration>Voice.length(L.film.line),"mouth timing and room to finish")
 		if i==0:
-			await tick(10.2)
+			await reach_shot(3)
 			check(L.film!=null and L.film.shot==3 and L.film.visitor.visible,"a visitor at the outer pane")
 			await tick(1.2)
-			check(L.film.tapped and not Radio.busy() and not L.film.visitor.suit.is_processing(),"the hand freezes in silence")
+			check(L.film.knocks==2 and not Radio.busy() and not L.film.visitor.suit.is_processing(),"two knocks, then the hand freezes in silence")
 		await skip()
 	check(Patches.have("switchboard") and Patches.have("far_side") and not Patches.have("clearance"),"replay patches and no false perfect run")
 	var last: int = L.book.last

@@ -162,4 +162,5 @@ func stop_all() -> void:
 		if is_instance_valid(p):
 			p.queue_free()
 	_busy.clear()
+	_saying.clear()
 	silenced.emit()

@@ -31,7 +31,7 @@ func get_stream(n: String) -> AudioStream:
 		_cache[n] = load(p) if ResourceLoader.exists(p) else null
 	return _cache[n]
 
-func ui(n: String, db := 0.0, pitch := 1.0, bus := "Suit") -> AudioStreamPlayer:
+func ui(n: String, db := 0.0, pitch := 1.0, bus := "Suit", parent: Node = null) -> AudioStreamPlayer:
 	_tell(n, null, db)
 	var s := get_stream(n)
 	if s == null or Game.testing:
@@ -41,7 +41,8 @@ func ui(n: String, db := 0.0, pitch := 1.0, bus := "Suit") -> AudioStreamPlayer:
 	p.volume_db = db
 	p.pitch_scale = pitch
 	p.bus = bus
-	add_child(p)
+	var source: Node = parent if parent else self
+	source.add_child(p)
 	p.play()
 	p.finished.connect(p.queue_free)
 	return p

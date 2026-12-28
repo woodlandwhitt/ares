@@ -60,10 +60,7 @@ var _rescue := false
 var _decision := false
 var _turn := 0.0
 var reply_timer := -1.0
-const CALLS := [
-	"NIBS    /    Two taps. That was the roof.     GARY    /    I know. I was hoping it was the floor.",
-	"GARY    /    It waited till you came back.     NIBS    /    I’m trying very hard to find that sweet.",
-	"NIBS    /    I think it’s asking if we’re still here.     GARY    /    Then I’m glad we answered."]
+const CALLS := [["cab03","cab04"],["cab05","cab06"],["cab07","cab08"]]
 
 func _ready() -> void:
 	chapter = "road"
@@ -117,7 +114,9 @@ func _intro() -> void:
 		chat(["g50","ba45"])
 		await wait(7)
 		if stage == 0 and leg == 0 and _score() < 4:
-			hud.tell(RECEPTION.get(run.reply, "Gary, floor it.     /     I am. This is four."),5)
+			if RECEPTION.has(run.reply):
+				hud.tell(RECEPTION[run.reply],5)
+			chat(["cab01","cab02"])
 
 func _leg() -> void:
 	reply_timer = -1.0
@@ -432,7 +431,10 @@ func _take() -> void:
 	run.loaded = true
 	_service_state()
 	Sfx.ui("pick",-3)
-	hud.tell(TAKEN[leg],6)
+	if leg==1:
+		chat(["cab09","cab10"])
+	else:
+		hud.tell(TAKEN[leg],6)
 	run.get_or_add("reports", []).append(TAKEN[leg])
 	Game.save()
 	echo = 1.2
@@ -559,7 +561,8 @@ func _finish(answer: String) -> void:
 	await wait(4)
 	Sfx.ui("rumble",-7,0.75)
 	await hud.title("DAY 11    /    1,000 MILES    /    %d OF 15 SIGNALS"%score,"ARE WE THERE YET",3)
-	hud.tell("The lift drops under Mars. Three dark streets and a diner. Nibs takes the torch. ‘My turn to drive.’",6)
+	hud.tell("The lift drops under Mars. Three dark streets and a diner. Nibs takes the torch.",6)
+	Voice.speak("cab13")
 	await wait(6)
 	if not Game.testing:
 		Game.go("res://scenes/title.tscn")
@@ -624,8 +627,9 @@ func _roof(dt: float) -> void:
 		Sfx.ui("horn",-5)
 		Controls.buzz(65,0.4)
 		run.knocks.append(str(leg))
-		run.get_or_add("reports",[]).append(CALLS[leg])
-		hud.tell(CALLS[leg],5.5)
+		var pair: Array = CALLS[leg]
+		run.get_or_add("reports",[]).append(transcript(pair[0])+"     "+transcript(pair[1]))
+		chat(pair)
 		_update = 0
 		if run.knocks.size()==3:
 			Patches.give("road_call")
@@ -651,7 +655,7 @@ func _process(dt: float) -> void:
 		var rate := 0.61 if int(Game.settings.difficulty)==0 else 0.84
 		pressure = roundf(50+50*sin(clock*rate))/100.0
 		echo -= dt
-		if echo <= 0 and not Radio.busy():
+		if echo <= 0 and quiet() and not Radio.busy():
 			Radio.say(["n105","n97","ba67"][leg],player,{"copy":true,"tape":false})
 			echo = 6.8
 	_update -= dt

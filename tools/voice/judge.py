@@ -23,7 +23,8 @@ class Ear:
 	def __init__(self, tools):
 		import parselmouth; self.pm = parselmouth
 		from faster_whisper import WhisperModel
-		self.asr = WhisperModel("small.en", device="cpu", compute_type="int8", cpu_threads=2)
+		local = os.path.join(tools, "whisper")
+		self.asr = WhisperModel(local if os.path.isfile(os.path.join(local, "model.bin")) else "small.en", device="cpu", compute_type="int8", cpu_threads=2)
 		from speechbrain.lobes.models.ECAPA_TDNN import ECAPA_TDNN
 		from speechbrain.lobes.features import Fbank
 		self.fb = Fbank(n_mels=80); self.ec = ECAPA_TDNN(80, 192, channels=[1024, 1024, 1024, 1024, 3072], kernel_sizes=[5, 3, 3, 3, 1], dilations=[1, 2, 3, 4, 1], attention_channels=128)
@@ -51,9 +52,11 @@ def from_script(takes):
 if __name__ == "__main__":
 	import engine as E
 	path, takes, tools, wj, out = sys.argv[1:6]; T = json.load(open(wj)) if wj != "script" else from_script(takes); done = json.load(open(out)) if os.path.exists(out) else {}
-	todo = [k for k in T if k not in done and os.path.exists("%s/%s.pt" % (takes, k))]; v = E.vae(path)
+	todo = [k for k in T if k not in done and os.path.exists("%s/%s.pt" % (takes, k))]; v = None
 	for k in todo:                                       # first all the sound, then all the listening
-		if not os.path.exists("%s/%s.wav" % (takes, k)): sf.write("%s/%s.wav" % (takes, k), E.sound(v, torch.load("%s/%s.pt" % (takes, k))), v.sr_out)
+		if os.path.exists("%s/%s.wav" % (takes, k)): continue
+		if v is None: v = E.vae(path)
+		sf.write("%s/%s.wav" % (takes, k), E.sound(v, torch.load("%s/%s.pt" % (takes, k))), v.sr_out)
 	del v; ear = Ear(tools)
 	import time; t0 = time.time(); most = float(sys.argv[sys.argv.index("--minutes") + 1]) * 60 if "--minutes" in sys.argv else 1e9
 	for n, k in enumerate(todo):

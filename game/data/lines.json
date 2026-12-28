@@ -8343,6 +8343,574 @@
   "text": "They've written their names up here. All six. You'd have to fly to read it.",
   "click": false
  },
+ "cab01": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "panic",
+  "text": "Gary, floor it!",
+  "click": false
+ },
+ "cab02": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "suit",
+  "mood": "slow",
+  "text": "I am. This is four.",
+  "click": false
+ },
+ "cab03": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "afraid",
+  "text": "Two taps. That was the roof.",
+  "click": false
+ },
+ "cab04": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "suit",
+  "mood": "slow",
+  "text": "I know. I was hoping it was the floor.",
+  "click": false
+ },
+ "cab05": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "suit",
+  "mood": "quiet",
+  "text": "It waited till you came back.",
+  "click": false
+ },
+ "cab06": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "panic",
+  "text": "I'm trying very hard to find that sweet.",
+  "click": false
+ },
+ "cab07": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "hushed",
+  "text": "I think it's asking if we're still here.",
+  "click": false
+ },
+ "cab08": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "suit",
+  "mood": "quiet",
+  "text": "Then I'm glad we answered.",
+  "click": false
+ },
+ "cab09": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "suit",
+  "mood": "patient",
+  "text": "I'll take the next walk.",
+  "click": false
+ },
+ "cab10": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "quiet",
+  "text": "Just stay where I can see you.",
+  "click": false
+ },
+ "cab11": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "quiet",
+  "text": "Buttons? It's me.",
+  "click": false
+ },
+ "cab12": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "room",
+  "mood": "sleepy",
+  "text": "I know.",
+  "click": false
+ },
+ "perch01": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "suit",
+  "mood": "flat",
+  "text": "Exhibit one. Where were you on day fifty-two? I see. Sedentary. An excellent alibi.",
+  "click": false
+ },
+ "perch02": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "suit",
+  "mood": "sharp",
+  "text": "Exhibit two has a seed under it. Whoever cleaned this place swept round the evidence.",
+  "click": false
+ },
+ "perch03": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "suit",
+  "mood": "awake",
+  "text": "Exhibit three was holding a door open. Scratches underneath. Someone small kept trying to get out.",
+  "click": false
+ },
+ "perch04": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "suit",
+  "mood": "awe",
+  "text": "Exhibit four. Same green paint as the perch. They took the cage apart to let her choose.",
+  "click": false
+ },
+ "perch05": {
+  "who": "delacroix",
+  "name": "DELACROIX",
+  "ch": "tape",
+  "mood": "tired",
+  "text": "Three fifty-eight. I tap twice with the good spoon. She answers. I told the others she was scared of the dark.",
+  "click": false
+ },
+ "perch06": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "suit",
+  "mood": "quiet",
+  "text": "She was watching over you, wasn't she? I did the same for Gary. Told him I was checking his pulse.",
+  "click": false
+ },
+ "perch07": {
+  "who": "delacroix",
+  "name": "DELACROIX",
+  "ch": "tape",
+  "mood": "quiet",
+  "text": "Day fifty-two. She flew back to the hold to be with us. Left the little door open.",
+  "click": false
+ },
+ "perch08": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "suit",
+  "mood": "quiet",
+  "text": "I called you an interesting bone. I'm sorry. It's easier to write that down than to say I was too late.",
+  "click": false
+ },
+ "perch09": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "suit",
+  "mood": "tired",
+  "text": "I counted six patients in that hold. I went right past you. I'm sorry, small one. Seven. I'll write seven.",
+  "click": false
+ },
+ "tea01": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "afraid",
+  "text": "Buttons? It's been five minutes. I can't wake him up.",
+  "click": false
+ },
+ "tea02": {
+  "who": "reporter",
+  "name": "LEAF",
+  "ch": "room",
+  "mood": "sharp",
+  "text": "You slept through the launch announcement. When you're pretending to sleep, who are you listening for?",
+  "click": false
+ },
+ "tea03": {
+  "who": "reporter",
+  "name": "LEAF",
+  "ch": "room",
+  "mood": "sharp",
+  "text": "You kept those eyes open for the cameras. When you're pretending to sleep, who are you listening for?",
+  "click": false
+ },
+ "tea04": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "quiet",
+  "text": "Nibs. When he gets to the bottom of his list he starts again. I give him something to listen to between numbers.",
+  "click": false
+ },
+ "tea05": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "tired",
+  "text": "Me. If I'm asleep I can't be the one who missed a call. You can print that. Leave my name off it.",
+  "click": false
+ },
+ "tea06": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "quiet",
+  "text": "I got lost. I thought I was talking to myself out there. You were counting with me.",
+  "click": false
+ },
+ "tea07": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "quiet",
+  "text": "I never got to eighty-seven. You always brought the tea at eighty-six. You were counting with me.",
+  "click": false
+ },
+ "tea08": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "panic",
+  "text": "Still here. Cut your mic, then send my voice to a speaker away from you.",
+  "click": false
+ },
+ "tea09": {
+  "who": "buttons",
+  "name": "THE OTHER BUTTONS",
+  "ch": "room",
+  "mood": "hushed",
+  "text": "I know how you take your tea. I know the names of all your fears. Why do you pretend you're asleep?",
+  "click": false
+ },
+ "tea10": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "afraid",
+  "text": "If I tell him I'm awake, he'll apologise for keeping me up. Then he won't tell me about number eighty-seven.",
+  "click": false
+ },
+ "tea11": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "quiet",
+  "text": "I listened to every second of that call. I was scared that the second I fell asleep I'd miss somebody asking for help.",
+  "click": false
+ },
+ "tea12": {
+  "who": "buttons",
+  "name": "THE OTHER BUTTONS",
+  "ch": "room",
+  "mood": "awake",
+  "text": "Then who stays up for you? I don't know that one.",
+  "click": false
+ },
+ "tea13": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "patient",
+  "text": "You've done enough. Let me count this time.",
+  "click": false
+ },
+ "tea14": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "quiet",
+  "text": "All stations, check in. Please. I need to hear you.",
+  "click": false
+ },
+ "tea15": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "awake",
+  "text": "Who stays awake for you?",
+  "click": false
+ },
+ "far01": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "quiet",
+  "text": "Buttons slept till lunch. I watched. That's a thing I can do for him.",
+  "click": false
+ },
+ "far02": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "awake",
+  "text": "I checked the roll again. Whoever asked about the kettle isn't on it.",
+  "click": false
+ },
+ "far03": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "hushed",
+  "text": "I heard that chair too. It scraped twice. Like someone getting up.",
+  "click": false
+ },
+ "far04": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "panic",
+  "text": "Marvellous. The dish turned in its sleep. It's listening to our bunks.",
+  "click": false
+ },
+ "far05": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "suit",
+  "mood": "quiet",
+  "text": "Then I'll turn it round. Nibs? If I say I'm fine, ask me what colour tomorrow is.",
+  "click": false
+ },
+ "far06": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "afraid",
+  "text": "Why did you ask me to turn the lights out?",
+  "click": false
+ },
+ "far07": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "suit",
+  "mood": "hushed",
+  "text": "I didn't.",
+  "click": false
+ },
+ "far08": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "suit",
+  "mood": "dreamy",
+  "text": "I used to tell the telescope what I could see. Silly. I know.",
+  "click": false
+ },
+ "far09": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "bright",
+  "text": "Did you ever let it get a word in?",
+  "click": false
+ },
+ "far10": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "suit",
+  "mood": "awe",
+  "text": "There's a little light on a porch. Somebody's left it on for...",
+  "click": false
+ },
+ "far11": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "hushed",
+  "text": "It's trying to say that back. Listen. It hasn't got her voice yet.",
+  "click": false
+ },
+ "far12": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "suit",
+  "mood": "afraid",
+  "text": "If I answer, it learns where to find her. How do I get back to Nibs?",
+  "click": false
+ },
+ "far13": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "panic",
+  "text": "I cut the bridge motors. Follow the floor stripes. The suits can still hear your radio.",
+  "click": false
+ },
+ "far14": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "suit",
+  "mood": "sharp",
+  "text": "Follow my voice. Leave hers alone. Nibs, I'm coming!",
+  "click": false
+ },
+ "far15": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "patient",
+  "text": "I'm on the wire. I can send the echo down the far rail for you. Come home.",
+  "click": false
+ },
+ "far16": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "afraid",
+  "text": "Something just tried the door. I told it we weren't home. It sat down.",
+  "click": false
+ },
+ "far17": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "panic",
+  "text": "I cut the line!",
+  "click": false
+ },
+ "far18": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "afraid",
+  "text": "What colour's tomorrow?",
+  "click": false
+ },
+ "far19": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "suit",
+  "mood": "quiet",
+  "text": "I don't know. I was scared to look.",
+  "click": false
+ },
+ "far20": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "glad",
+  "text": "Oh, thank goodness. It's you. You turned off the porch light. How did you find me?",
+  "click": false
+ },
+ "far21": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "glad",
+  "text": "Oh, thank goodness. It's you. I heard you describing every star. Twice. You ran out, didn't you?",
+  "click": false
+ },
+ "far22": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "quiet",
+  "text": "Oh, thank goodness. It's you. The private line worked. It didn't hear a word. I did.",
+  "click": false
+ },
+ "far23": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "suit",
+  "mood": "flat",
+  "text": "Nobody open that door. I want to know who taught it manners.",
+  "click": false
+ },
+ "far24": {
+  "who": "pruitt",
+  "name": "PRUITT",
+  "ch": "tape",
+  "mood": "bright",
+  "text": "If you're going to sing in the shower, at least let me do harmony.",
+  "click": false
+ },
+ "far25": {
+  "who": "okafor",
+  "name": "OKAFOR",
+  "ch": "tape",
+  "mood": "quiet",
+  "text": "On Friday nights my little girl thinks I'm home. I'd like to keep it that way.",
+  "click": false
+ },
+ "desk01": {
+  "who": "control",
+  "name": "NIGHT DESK",
+  "ch": "room",
+  "mood": "awake",
+  "text": "Seven heartbeats, sir. Who do I put on the rescue request?",
+  "click": false
+ },
+ "desk02": {
+  "who": "control",
+  "name": "NIGHT DESK",
+  "ch": "room",
+  "mood": "quiet",
+  "text": "One of them keeps asking us to tell his mother he's all right.",
+  "click": false
+ },
+ "desk03": {
+  "who": "spokes",
+  "name": "DIRECTOR",
+  "ch": "room",
+  "mood": "smooth",
+  "text": "Mark her number as a test frequency. We need him to keep trying.",
+  "click": false
+ },
+ "desk04": {
+  "who": "control",
+  "name": "NIGHT DESK",
+  "ch": "room",
+  "mood": "quiet",
+  "text": "It wants the time we lost contact.",
+  "click": false
+ },
+ "desk05": {
+  "who": "spokes",
+  "name": "DIRECTOR",
+  "ch": "room",
+  "mood": "flat",
+  "text": "Four ten in the morning.",
+  "click": false
+ },
+ "desk06": {
+  "who": "control",
+  "name": "NIGHT DESK",
+  "ch": "room",
+  "mood": "awake",
+  "text": "Sir, they're still talking.",
+  "click": false
+ },
+ "desk07": {
+  "who": "spokes",
+  "name": "DIRECTOR",
+  "ch": "room",
+  "mood": "smooth",
+  "text": "They were last time, too.",
+  "click": false
+ },
+ "cab13": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "brave",
+  "text": "My turn to drive.",
+  "click": false
+ },
+ "perch10": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "suit",
+  "mood": "quiet",
+  "text": "They've had enough of being played back.",
+  "click": false
+ },
+ "tea16": {
+  "who": "ship",
+  "name": "SHIP",
+  "ch": "room",
+  "mood": "chime",
+  "text": "Passenger present. Pulse absent.",
+  "click": false
+ },
  "x1": {
   "who": "ares_copy",
   "name": "ARES",

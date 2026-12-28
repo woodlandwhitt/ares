@@ -117,7 +117,10 @@ func _ready() -> void:
 	await load_case()
 	check(not L.fourth.on and L.run.evidence.back().begins_with("REG"),"both sides of the log survive reload")
 	await use_item(L.nest)
-	await tick(25.5)
+	for n in 225:
+		if L.mode=="answer":
+			break
+		await tick(0.2)
 	check(L.mode=="answer" and L.hud.choices.size()==3,"two answers or step away")
 	L.hud._pick(2)
 	await tick(0.2)

@@ -5,6 +5,11 @@ import torch, torch.nn as nn, torch.nn.functional as F
 warnings.filterwarnings("ignore")
 HALF = torch.bfloat16
 
+def _threads():
+	# Respect explicit CPU limits, particularly on hosts sharing physical cores.
+	if not os.getenv("OMP_NUM_THREADS") and not os.getenv("MKL_NUM_THREADS"):
+		torch.set_num_threads(os.cpu_count() or 1)
+
 class Packed(nn.Module):
 	def __init__(self, w, b):
 		super().__init__()
@@ -18,7 +23,7 @@ def _config(path):
 def vae(path):
 	"""Only the part that turns sound into the model's notes and back."""
 	from voxcpm.modules.audiovae import AudioVAEV2
-	torch.set_num_threads(os.cpu_count())
+	_threads()
 	c = _config(path); v = AudioVAEV2(config=c.audio_vae_config) if c.audio_vae_config else AudioVAEV2()
 	s = torch.load(os.path.join(path, "audiovae.pth"), map_location="cpu", weights_only=True, mmap=True); v.load_state_dict(s.get("state_dict", s)); v.eval()
 	v.patch = c.patch_size; v.sr_in = v.sample_rate; v.sr_out = getattr(v, "out_sample_rate", v.sample_rate)
@@ -43,7 +48,7 @@ def sound(v, feat, piece=40, lap=8):
 
 class Speaker:
 	def __init__(self, path):
-		torch.set_num_threads(os.cpu_count())
+		_threads()
 		from voxcpm.model import voxcpm2 as V
 		from transformers import LlamaTokenizerFast
 		from safetensors import safe_open

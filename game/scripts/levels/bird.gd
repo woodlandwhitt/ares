@@ -4,12 +4,7 @@ const Gallery := preload("res://scripts/world/song_gallery.gd")
 enum { INTAKE, WIND, WARD, LISTEN, NEST, RETURN, OUT }
 const STEPS := ["Find the rising call","Cross the duct","Inspect the cage","Trace the call","Behind the grille","Get back to the diner"]
 const LETTERS := ["A","B","C"]
-const WITNESS := [
-	"REG   /   Exhibit one. Where were you on day fifty-two? I see. Sedentary. An excellent alibi.",
-	"REG   /   Exhibit two has a seed under it. Whoever cleaned this place swept round the evidence.",
-	"REG   /   Exhibit three was holding a door open. Scratches underneath. Someone small kept trying to get out.",
-	"REG   /   Exhibit four. Same green paint as the perch. They took the cage apart to let her choose."
-]
+const WITNESS := ["perch01","perch02","perch03","perch04"]
 const TRAIL := [
 	"The water dish is dry. A feather is caught in the valve. Someone kept filling it after the crew stopped eating.",
 	"A ration tin with six sets of initials. A seventh line is made of little dents along the lid.",
@@ -23,7 +18,7 @@ const MEMORY := {
 }
 const REPLY := {
 	"send":"Reg opens the line. The diner hears her. A second shutter lifts, and every suit in the ward turns his way.",
-	"keep":"Reg pulls the tape. ‘They've had enough of being played back.’ He can keep the line quiet if he stands still.",
+	"keep":"Reg pulls the tape. Stand still to keep the line quiet.",
 	"free":"Every shutter lifts. Reg sends his own voice down a side pipe. The suits can follow it. She gets the rest of the sky."
 }
 const ENDING := {
@@ -229,7 +224,8 @@ func _found(i: int) -> bool:
 func _record(line: String, seconds := 6.0) -> void:
 	if not line in run.evidence:
 		run.evidence.append(line)
-	hud.tell(line,seconds)
+	if seconds>0:
+		hud.tell(line,seconds)
 	Game.save()
 
 func _interview(i: int) -> void:
@@ -238,17 +234,17 @@ func _interview(i: int) -> void:
 	run.found.append(i)
 	stones[i].on = false
 	Sfx.ui("paper",-7)
-	_record(WITNESS[i])
+	_record(transcript(WITNESS[i]),0)
+	chat([WITNESS[i]])
 	if run.found.size()==4:
 		Patches.give("witness")
 		_fourth()
-	if not Radio.busy():
-		Voice.speak(["q19","q20","q21","ba78"][i],null,"Suit")
 	_refresh = 0
 
 func _fourth() -> void:
-	await wait(5.85)
-	if mode=="walk" and stage<RETURN and hud.note==WITNESS[int(run.found.back())]:
+	var epoch := _talk
+	await settled()
+	if epoch==_talk and mode=="walk" and stage<RETURN and hud.note_t<=0:
 		hud.tell("Four witnesses agree. The little door swung both ways. Reg can open the air return.",6)
 
 func _try_gate(i: int) -> void:
@@ -438,7 +434,8 @@ func _hang_up(cut: bool) -> void:
 		run.night = true
 		echo = 17.0
 		Sfx.at("spoons",fourth.position,-3)
-		_record("DELACROIX   /   03.58. I tap twice with the good spoon. She answers. I told the others she was scared of the dark.",8)
+		_record(transcript("perch05"),0)
+		_record(transcript("perch06"),0)
 		_record_after()
 		Patches.give("night_desk")
 	else:
@@ -447,13 +444,12 @@ func _hang_up(cut: bool) -> void:
 	_refresh = 0
 
 func _record_after() -> void:
-	var reply := "REG   /   She was watching over you, wasn’t she? I did the same for Gary. Told him I was checking his pulse."
-	run.evidence.append(reply)
-	Game.save()
-	await wait(7.9)
-	if stage==NEST and mode=="walk" and hud.note.begins_with("DELACROIX"):
+	var epoch := _talk
+	await Voice.speak("perch05")
+	await wait(0.35)
+	if epoch==_talk and stage==NEST and mode=="walk":
 		Sfx.at("bird_call",Gallery.CAGE,-3,1,17)
-		hud.tell(reply,7.5)
+		Voice.speak("perch06")
 
 func _meet() -> void:
 	if stage!=NEST or mode!="walk" or switch_time>=0:
@@ -465,19 +461,20 @@ func _meet() -> void:
 	hud.point_t = 0
 	hud.list = []
 	if not run.get("met",false):
-		_record("Delacroix kept a flight log in the nest. ‘Day 52. She flew back to the hold to be with us. Left the little door open.’",6)
-		await wait(5.7)
+		_record("Delacroix kept a flight log in the nest. ‘"+String(Voice.lines.perch07.text)+"’",0)
+		hud.tell("Delacroix’s flight log    /    Day 52",4.0)
+		await Voice.speak("perch07")
+		await wait(0.5)
 		Voice.speak("q24",null,"Suit")
 		await wait(3.8)
 		Sfx.at("bird_call",Gallery.NEST,-2.0,1,8)
 		await wait(1.7)
 		_record("Two chirps. A little rising ‘hello’. Her own voice. Reg turns the recorder over. It has no microphone.",6.0)
 		await wait(5.9)
-		if run.found_bird:
-			_record("REG   /   I called you an interesting bone. I'm sorry. It's easier to write that down than to say I was too late.",7)
-		else:
-			_record("REG   /   I counted six patients in that hold. I went right past you. I'm sorry, small one. Seven. I'll write seven.",7)
-		await wait(6.5)
+		var apology := "perch08" if run.found_bird else "perch09"
+		_record(transcript(apology),0)
+		await Voice.speak(apology)
+		await wait(0.55)
 		Sfx.at("flap_2",player.position+player.cam.global_basis.z*1.6,-3)
 		Controls.buzz(44,0.45)
 		run.met = true
@@ -519,6 +516,8 @@ func _reply(answer: String) -> void:
 	_escape_state()
 	if answer=="send":
 		_transmit()
+	elif answer=="keep":
+		Voice.speak("perch10")
 	elif answer=="free":
 		Sfx.at("bird_call",Gallery.NEST,-4,1,8)
 		# The side pipe starts transmitting as Reg enters the ward.
@@ -610,7 +609,7 @@ func _warden(dt: float) -> void:
 				Radio.say("q24",Gallery.PIPES[0],{"loud":true,"world":true,"tape":false})
 			return
 	echo -= dt
-	if echo<=0:
+	if echo<=0 and quiet():
 		_transmit()
 
 func path(a: Vector3,b: Vector3) -> PackedVector3Array:

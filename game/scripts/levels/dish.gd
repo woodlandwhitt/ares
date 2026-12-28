@@ -6,9 +6,8 @@ const Intercept := preload("res://scripts/world/intercept.gd")
 const Take := preload("res://scripts/world/dish_reel.gd")
 enum { BRIDGE, SPAN, FIXED, DRIFT, REPLY, RUN, LAST, OUT }
 const STEPS := ["Reach the first span","Cross to the motors","Null the echo","Catch the drift","Who gets to listen?","Get back to Nibs","The airlock"]
-const SLIPS := [
-	"PATCH 01   /   Pruitt wired the maintenance phones straight through the bridge. ‘If you’re going to sing in the shower, at least let me do harmony.’",
-	"PATCH 02   /   Okafor cut the phone from the recorder. ‘On Friday nights my little girl thinks I’m home. I’d like to keep it that way.’"]
+const SLIPS := ["PATCH 01   /   Pruitt wired the maintenance phones straight through the bridge.",
+	"PATCH 02   /   Okafor cut the phone from the recorder."]
 const RESULTS := {
 	"dark":"We killed the porch light and kept the stranger off the tape. Nibs found me by counting out loud against the glass.",
 	"open":"I told her the names of our stars. Before I finished, all six helmets were looking up.",
@@ -54,6 +53,8 @@ func _ready() -> void:
 	set_ = ArraySet.new()
 	add_child(set_)
 	set_.build()
+	Voice.started.connect(_bridge_voice)
+	Voice.silenced.connect(set_.nibs.stop_speaking)
 	add_child(eye)
 	eye.position = Vector3(0,22,-45)
 	eye.look_at(ArraySet.AXIS)
@@ -95,6 +96,10 @@ func _ready() -> void:
 	_walk()
 	hint()
 
+func _bridge_voice(row: Dictionary, id: String, _at: Variant) -> void:
+	if mode!="film" and row.who=="nibs" and row.ch=="suit":
+		set_.nibs.say(id)
+
 func _save() -> void:
 	run.step = stage
 	Game.save()
@@ -133,6 +138,8 @@ func _movie(part: String) -> void:
 	player.visible = true
 	set_.visible = true
 	set_.kepler.visible = false
+	set_.kepler.stop_speaking()
+	set_.nibs.stop_speaking()
 	set_.nibs.play("Idle")
 	set_.nibs.gaze = player.cam
 	hud.subs.clear()
@@ -210,9 +217,11 @@ func _splice(i: int) -> void:
 	if mode!="walk" or not slips[i].on:
 		return
 	run.slips.append(str(i))
-	run.evidence.append(SLIPS[i])
+	var id := "far24" if i==0 else "far25"
+	run.evidence.append(SLIPS[i]+"  ‘"+String(Voice.lines[id].text)+"’")
 	Sfx.ui("latch",-4)
 	hud.tell(SLIPS[i],6.6)
+	_suit_loop([id])
 	if run.slips.size()==2:
 		Patches.give("home_line")
 	_restore()
@@ -313,7 +322,8 @@ func _ask() -> void:
 	hud.touch.buttons.jump[3] = false
 	hud.touch.buttons.ability[3] = false
 	hud.list = []
-	hud.tell("KEPLER   /   If I answer, it learns where to find her. How do I get back to Nibs?",90)
+	Voice.speak("far12")
+	hud.tell("Choose a way back to Nibs.",90)
 	hud.choose(radio_choices().map(func(q): return q[0]))
 
 func radio_choices() -> Array:
@@ -331,12 +341,14 @@ func radio_choices() -> Array:
 	return [["Play voice on west rail",_decoy.bind(-1)],["Play voice on east rail",_decoy.bind(1)]]
 
 func _defer() -> void:
+	Voice.shush("far12")
 	_walk()
 	hud.tell("Look for the gold panels on the west and east rails. Return here to answer.",5.5)
 
 func _answer(answer: String) -> void:
 	if mode!="reply":
 		return
+	Voice.shush("far12")
 	run.answer = answer
 	run.evidence.append("RAW FEED   /   A woman said ‘Give him a minute.’ No call sign. No trace of her in the Repeater’s answer.")
 	_step(RUN)
@@ -344,9 +356,18 @@ func _answer(answer: String) -> void:
 	player.face(PI,-0.076)
 	echo = 3.4
 	Sfx.ui("power_down" if answer=="dark" else "switch",-4)
-	hud.tell({"dark":"NIBS   /   I cut the bridge motors. Follow the floor stripes. The suits can still hear your radio.",
-		"open":"KEPLER   /   Follow my voice. Leave hers alone. Nibs, I'm coming. Use RADIO to cut the echo.",
-		"wire":"NIBS   /   I’m on the wire. I can send the echo down the far rail for you. Come home."}[answer],6)
+	_suit_loop([{"dark":"far13","open":"far14","wire":"far15"}[answer]])
+	if answer=="open":
+		hud.tell("Use RADIO to cut the echo.",5)
+
+# Helmet conversations and patch playback never go out over the rail speakers.
+# Leave room before the next automatic transmission. Manual decoys still interrupt.
+func _suit_loop(ids: Array) -> void:
+	var seconds := 0.4
+	for id: String in ids:
+		seconds += Voice.length(id)+0.3
+	echo = maxf(echo,seconds)
+	chat(ids)
 
 func _mute() -> void:
 	silence()
@@ -386,13 +407,13 @@ func _bridge(dt: float) -> void:
 	if not home and stage==BRIDGE and p.z< -37:
 		_step(SPAN)
 		Sfx.at("knock",Vector3(0,3,-41),-4,0.6)
-		hud.tell("NIBS   /   Why did you ask me to turn the lights out?     KEPLER   /   I didn’t.",4)
+		_suit_loop(["far06","far07"])
 	elif stage==SPAN and p.z< -69.8:
 		_step(FIXED)
 	elif stage==RUN and p.z> -38.0:
 		_step(LAST)
 		Sfx.ui("hatch",-5,0.64)
-		hud.tell("NIBS   /   Something just tried the door. I told it we weren’t home. It sat down.",4.1)
+		_suit_loop(["far16"])
 	for i in set_.cranes.size():
 		var crane := set_.cranes[i]
 		var rate := 0.83+0.13*(i%3)
@@ -435,7 +456,9 @@ func caught(by: Node) -> void:
 	_place()
 	_walk()
 	Game.fade(0,0.57)
-	hud.tell("NIBS   /   I cut the line. Open RADIO during a voice to freeze the suits." if by is Host else "Dodge the red loads, or lower your neck all the way before passing underneath.",5)
+	if by is Host:
+		_suit_loop(["far17"])
+	hud.tell("Open RADIO during a voice to freeze the suits." if by is Host else "Dodge the red loads, or lower your neck all the way before passing underneath.",5)
 
 func _finish() -> void:
 	if mode!="walk" or stage<LAST or over:

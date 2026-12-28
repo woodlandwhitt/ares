@@ -11,6 +11,7 @@ var crew: Array[CrewBody] = []
 var _t := 0.0
 var _leaving := false
 var _music: Node
+var _wind: Node
 var recap: Recap                          # previously, on ARES
 var _binder := ""
 var _page := ""                           # a page of its own, with nobody standing behind the words
@@ -68,7 +69,7 @@ func _ready() -> void:
 		menu.visible = true)
 	Game.sew_up()
 	_music = Sfx.loop("music_title", self, -8.0, "Music")
-	Sfx.loop("wind", self, -26.0, "World")
+	_wind = Sfx.loop("wind", self, -26.0, "World")
 	Game.fade(1.0, 0.0)
 	Game.fade(0.0, 1.6)
 
@@ -203,11 +204,17 @@ func _intercept() -> void:
 	face.visible = false
 	var film := preload("res://scripts/world/intercept.gd").new()
 	film.preview = true
+	for track in [_music,_wind]:
+		if is_instance_valid(track):
+			track.stream_paused = true
 	add_child(film)
 	look.visible = false
 	for actor in crew:
 		actor.visible = false
 	await film.finished
+	for track in [_music,_wind]:
+		if is_instance_valid(track):
+			track.stream_paused = false
 	cam.current = true
 	film.queue_free()
 	await get_tree().process_frame

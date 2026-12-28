@@ -265,3 +265,17 @@ The big dish has turned to face the bunks. Kepler and Nibs agree on a question t
 - Warmer facial lighting, clearer glass, layered cloth and fur detail, worn metal edges and new gravel shading. Medium and High trace local reflections on paired helmets and the monitors in Mission Control. Low skips the extra work.
 
 Finish Chapter 13 to open Chapter 14. Existing completed saves count. On a keyboard, F ducks, R opens the radio, WASD steers and E uses a panel.
+
+## Build 23
+
+**The voices on the wire**
+
+- Hear 71 new lines in Chapters 10–14, performed with the original synthetic cast. The recordings are in the APK. Subtitles are optional.
+- Answer the roof knocks and listen to Gary work out what’s above the cab. Call Buttons on Main Street and listen behind you.
+- Hear Reg question his four witnesses, recover Delacroix’s night recording and meet the other Buttons. Watch his mouth when he asks about the tea.
+- Kepler and Nibs remember how you left the dream. All three routes back from the dish have their own spoken replies. The maintenance phones carry two messages from the first crew.
+- Play Mission Control in Archive or reach it in Chapter 14. Watch the time the director puts on the form.
+- Open Pause → Radio log to play any of your last 40 lines again. The game stays paused and the suits can’t hear the replay.
+- Cutting a conversation clears pending replies. Skipping the Archive screening stops the sound and leaves your campaign history alone.
+
+Existing saves carry over. Replay a chapter from Chapters to hear a scene you’ve already passed.

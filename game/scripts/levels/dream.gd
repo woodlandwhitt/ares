@@ -16,7 +16,7 @@ const FIRST := {
 const ENDS := {
 	"stay":"Nibs takes the next watch. Buttons wakes with a blanket on his shoulders. Two cups beside him. His is still warm.",
 	"call":"Buttons calls the roll. Six different voices answer. Someone at the back asks for the name of the fellow with the kettle.",
-	"ask":"‘Who stays awake for you?’ Nothing answers for a whole minute. Then, from very far away, a chair scrapes closer."
+	"ask":"Nothing answers for a whole minute. Then, from very far away, a chair scrapes closer."
 }
 var set_: SetPiece
 var book: Dictionary
@@ -102,7 +102,7 @@ func _intro() -> void:
 	hud.tell(FIRST[run.old],6.3)
 	await wait(6.35)
 	if stage==INTERVIEW and mode=="walk":
-		hud.tell("NIBS   /   Buttons? It's been five minutes. I can't wake him up.",5)
+		Voice.speak("tea01")
 		_guide()
 
 func _spawn() -> void:
@@ -173,7 +173,8 @@ func _step(n: int) -> void:
 func _entry(text: String, secs := 6.0) -> void:
 	if text not in run.evidence:
 		run.evidence.append(text)
-	hud.tell(text,secs)
+	if secs>0:
+		hud.tell(text,secs)
 	_save()
 
 func _read(i: int) -> void:
@@ -210,22 +211,21 @@ func _press() -> void:
 	if mode!="walk" or stage!=INTERVIEW:
 		return
 	set_.react()
-	Voice.speak("ba81",null,"Suit")
-	var start := "You slept through the launch announcement." if run.dozed else "You kept those eyes open for the cameras."
-	_question("press","LEAF   /   "+start+" When you're pretending to sleep, who are you listening for?")
+	silence()
+	Voice.speak("tea02" if run.dozed else "tea03")
+	_question("press","Who are you listening for?")
 
 func _admit(reply: String) -> void:
 	run.opening = reply
 	_resume()
 	_step(AISLE)
 	set_.react()
-	if reply=="nibs":
-		_entry("BUTTONS   /   Nibs. When he gets to the bottom of his list he starts again. I give him something to listen to between numbers.",7)
-	else:
-		_entry("BUTTONS   /   Me. If I'm asleep I can't be the one who missed a call. You can print that. Leave my name off it.",7)
-	Voice.speak("n119",null,"Suit")
+	silence()
+	var id := "tea04" if reply=="nibs" else "tea05"
+	_entry(transcript(id),0)
+	chat([id])
 	_guide()
-	await wait(6.7)
+	await settled()
 	if stage==AISLE and phase==0 and mode=="walk":
 		hint()
 
@@ -283,6 +283,7 @@ func _sample(i: int) -> void:
 	if mode!="walk" or not stations[i].on:
 		return
 	mode = "listen"
+	silence()
 	player.free = false
 	hud.point_t = 0
 	line = i
@@ -314,9 +315,10 @@ func _trust() -> void:
 	run.line = true
 	_restore()
 	Sfx.ui("power_up",-5)
-	Voice.speak("a66",null,"Suit")
-	var memory := "I got lost. I thought I was talking to myself out there." if run.lost else "I never got to 87. You always brought the tea at 86."
-	_entry("NIBS   /   "+memory+" You were counting with me. Blink to DISH.",7)
+	var memory := "tea06" if run.lost else "tea07"
+	_entry(transcript(memory),0)
+	chat([memory])
+	hud.tell("Blink to DISH.",6)
 	_guide()
 
 func path(a: Vector3,b: Vector3) -> PackedVector3Array:
@@ -348,11 +350,12 @@ func _guards(dt: float) -> void:
 				echo = 8
 				_restore()
 				Sfx.ui("shutter",-3)
-				_entry("The lock weighs its visitor. ‘Passenger present. Pulse absent.’ Blink back to PRESS and go through.",6.7)
+				Voice.speak("tea16",null,"Ship")
+				_entry("The lock weighs its visitor. Blink back to PRESS and go through.",6.7)
 				_guide()
 				return
 	echo -= dt
-	if echo<=0 and not Radio.busy():
+	if echo<=0 and quiet() and not Radio.busy():
 		_caller = -1
 		Radio.say("a10",player,{"copy":true,"tape":false})
 		echo = 5.3 if stage==HOME and run.answer=="call" else 10.0
@@ -382,7 +385,8 @@ func caught(_by: Node) -> void:
 	_checkpoint()
 	_resume()
 	Game.fade(0,0.8)
-	hud.tell("NIBS   /   Still here. Cut your mic, then send my voice to a speaker away from you.",5.6)
+	chat(["tea08"])
+	hud.tell("Use RADIO to lure a suit away. CUT MIC freezes it.",5.6)
 	_guide()
 
 func _meet() -> void:
@@ -398,19 +402,24 @@ func _meet() -> void:
 		_entry("Another Buttons is standing in the light. He has the same little tear in his glove. He turns his palm up before you do.",6)
 		Voice.speak("m34",null,"Suit")
 		await wait(6.0)
-		_entry("THE OTHER BUTTONS   /   I know how you take your tea. I know the names of all your fears. Why do you pretend you're asleep?",6.6)
-		await wait(6.6)
-		var confession := "If I tell him I'm awake, he'll apologise for keeping me up. Then he won't tell me about number 87." if run.opening=="nibs" else "I listened to every second of that call. I was scared that the second I fell asleep I'd miss somebody asking for help."
-		_entry("BUTTONS   /   "+confession,7.3)
-		await wait(7.3)
+		_entry(transcript("tea09"),0)
+		await _twin("tea09")
+		var confession := "tea10" if run.opening=="nibs" else "tea11"
+		_entry(transcript(confession),0)
+		await Voice.speak(confession)
+		await wait(0.55)
 		Sfx.at("knock",other.position,-2)
-		set_.twin.play("Idle_Talking")
-		hud.tell("THE OTHER BUTTONS   /   Then who stays up for you? I don't know that one.",5)
-		await wait(4.9)
-		set_.twin.play("Idle")
+		await _twin("tea12")
 		run.heard = true
 		_save()
 	_question("answer","His mouth has stopped moving. The question is still coming out of the kettle." if run.found.size()==3 else "The kettle is asking. Three OFF AIR desks hold a question of your own. You can go back for them.")
+
+func _twin(id: String) -> void:
+	set_.twin.play("Idle_Talking")
+	set_.twin.say(id)
+	await Voice.speak(id,set_.twin.global_position+Vector3.UP*1.5)
+	set_.twin.play("Idle")
+	await wait(0.45)
 
 func radio_choices() -> Array:
 	match mode:
@@ -450,7 +459,10 @@ func _answer(reply: String) -> void:
 	echo = 3.7
 	set_.react()
 	Sfx.ui("power_down",-6)
-	_entry({"stay":"NIBS   /   You've done enough. Let me count this time. Follow the door signs back to the clock.",
+	var id: String = {"stay":"tea13","call":"tea14","ask":"tea15"}[reply]
+	_entry(transcript(id),0)
+	chat([id])
+	_entry({"stay":"Follow the door signs back to the clock.",
 		"call":"Six voices answer together. So do the suits. Follow the signs, blink and cut your mic on the way back.",
 		"ask":"For once, it has to think. Every door opens at once. Keep your eyes open all the way to the clock."}[reply],7)
 	_guide()
@@ -475,13 +487,13 @@ func _advance() -> void:
 	if stage==AISLE and z < -10.2:
 		_step(ECHO)
 		Sfx.at("kettle",stations[int(run.friend)].position,-7)
-		Voice.speak("a68",null,"Suit")
+		chat(["a68"])
 		_entry("Two receivers ring. Nibs lost his way once. Buttons remembers the one thing the copy misses. Listen for the click after the words." if run.lost else "Two receivers ring at once. Both say Nibs. His switch clicks when he lets go. Listen to either line.",7)
 	elif stage==ECHO and run.line and z< -24.2:
 		_step(SWITCH)
 		echo = 10.0
 		_entry("A plate marked WAKE needs a suit's weight. Use RADIO to send Nibs’s voice to the lit side. CUT MIC freezes them.",7.2)
-		Voice.speak("ba67",null,"Suit")
+		chat(["ba67"])
 	elif stage==SWITCH and run.weight and z< -45.3:
 		silence()
 		_step(TWIN)
