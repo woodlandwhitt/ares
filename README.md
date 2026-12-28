@@ -20,6 +20,8 @@ As Nibs, use DECOY to send the suits after a roadside speaker. Bring a replaceme
 
 **Chapter 12, Pretty Bird.** Finish the diner shift to follow Reg below Main Street. Tap LISTEN to repeat the rising whistle. The visor shows the direction and pitch even with sound off. Cross on blue and tap FOLD when the fan lights go red. Find the patient card, then stand still at the right speakers. CUT MIC stops the suits. Reg can step away from the nest to finish interviewing the witnesses.
 
+**The night desk.** When the return grille opens in Chapter 12, one speaker lights up amber. Use it and let the suits come closer. Tap CUT MIC after the second knock. Recover Delacroix’s tape in Chapter 8 to change what you hear on the line. A missed call can be tried again.
+
 **Chapters.** The two prologues come first. Read the numbered chapters from left to right. Deck C is the bonus in the bottom right, available from the start. Tape totals and signal markers appear beside their chapters.
 
 **On a second trip.** The route, task order and knock pattern can change. Look for the CH 8 dial in Chapters 1, 2, 3, 4 and aboard the ship in 8. Turn until it locks, then hold still. Each signal stays found across saves. All five unlock a third reply at camp.

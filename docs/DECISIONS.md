@@ -171,3 +171,8 @@ One line for each judgment call, newest last.
 - **A voice and a transmission.** The bird and the imitation are local sounds. Only an actual radio transmission wakes a suit. LISTEN repeats the real call, with a relative bearing and its rising pitch on the visor. The marked side pipe carries Reg’s voice when he opens the return.
 - **Seven patients.** Reg may have missed the bird in Chapter 7. Both histories lead to the ward, with different lines at the nest. The road knock buys a quiet interval and the diner link can put Reg straight on the air. Capture this history at the start of a trip.
 - **Replay.** Save the duct, three distinct listening positions, witness statements and decision in the chapter’s own run. Resume from the nearest safe room. A new trip changes the first two destinations and keeps the previous replies, patches and best time.
+
+## The night desk
+
+- **The good spoon.** The band in the cargo hold, Delacroix’s helmet and a call from the fourth outlet connect Chapters 7, 8 and 12. The long recording is available on that line only if it was found aboard the ship. The night log never grants credit for a missed Chapter 8 tape.
+- **The ladder.** When a crowd pushes the automated player back towards the ladder, steer back along the bend to the lookout. Keep the 20 metre test for separation from the suits. Reg can ask for the same direction during the call.

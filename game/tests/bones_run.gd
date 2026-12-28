@@ -70,6 +70,11 @@ func lurk(f: Callable, secs: float, what: String) -> void:
 			if a.length() < 4.5:
 				d += a.normalized() * (4.5 - a.length())
 				d += Vector3(-a.z, 0, a.x).normalized() * 0.8 * signf(L.tube._mid(p.z) - p.x + 0.01) * signf(a.z + 0.01) * -1.0
+		# A cluster can push the test player all the way back to the ladder.
+		# Reg should resume the walk to his lookout as soon as there's room.
+		if p.z < 45.0:
+			var lookout: Vector3 = L.tube.at(minf(p.z + 4.0, 49.0), -0.5)
+			d += (lookout - p).slide(Vector3.UP).normalized() * 1.3
 		if d.length() > 0.2:
 			L.player.yaw = atan2(-d.x, -d.z)
 			Controls.bot_move = Vector2(0, 1)

@@ -30,6 +30,7 @@ var _batches := {}
 var _shapes := [BoxMesh.new(), CylinderMesh.new(), SphereMesh.new()]
 var _pulse := 0.0
 var _source := -1
+var _desk := -1
 var _gust := 0.0
 var _time := 0.0
 
@@ -340,9 +341,13 @@ func _vent() -> void:
 	batch(memory)
 	light(p+Vector3(0,2.94,0.76),AMBER,2.5,8)
 
+func desk(i: int,on: bool) -> void:
+	_desk = i+3 if on else -1
+	horns[i+3].material_override = coat(AMBER if on else IVORY)
+
 func pulse(index: int) -> void:
 	if _source>=0:
-		horns[_source].material_override = coat(IVORY)
+		horns[_source].material_override = coat(AMBER if _source==_desk else IVORY)
 	_source = index
 	_pulse = 2.9
 	horns[index].material_override = coat(ICE)
@@ -364,5 +369,5 @@ func _process(dt: float) -> void:
 	if _pulse>0:
 		_pulse -= dt
 		if _pulse<=0:
-			horns[_source].material_override = coat(IVORY)
+			horns[_source].material_override = coat(AMBER if _source==_desk else IVORY)
 	memory.rotation.y = 0.4*sin(_time*1.6)+(_pulse*0.4 if _pulse>0 else 0.0)

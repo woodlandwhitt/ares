@@ -41,6 +41,9 @@ var stones: Array[Thing] = []
 var cage: Thing
 var nest: Thing
 var exit_pad: Thing
+var fourth: Thing
+var switch_time := -1.0
+var knocks := 0
 var hosts: Array[Host] = []
 var snags := [Vector3(0,-46,1.6),Vector3(-10.6,-46,1.2),Vector3(10.6,-46,1.2)]
 var folded := false
@@ -108,6 +111,9 @@ func _ready() -> void:
 	cage = Thing.put(self,Gallery.CAGE,"Read the patient card",_inspect,3.2)
 	nest = Thing.put(self,Gallery.NEST,"Look inside the nest",_meet,3.2)
 	exit_pad = Thing.put(self,Gallery.HOME,"Return to the diner",_finish,3.0)
+	# Only three outlets sing. The last one shares a circuit with the night desk.
+	var unused := 6 - int(run.route[0]) - int(run.route[1]) - int(run.route[2])
+	fourth = Thing.put(self,Gallery.PIPES[unused],"Call the night desk",_dial,2.85)
 	_spawn()
 	_restore()
 	_checkpoint()
@@ -188,6 +194,7 @@ func _restore() -> void:
 		stones[i].on = not _found(i) and stage<RETURN
 	cage.on = stage==WARD
 	nest.on = stage==NEST
+	_desk_light()
 	exit_pad.on = stage==RETURN
 	if stage>=NEST:
 		gallery.open_gate(3,true)
@@ -226,7 +233,7 @@ func _record(line: String, seconds := 6.0) -> void:
 	Game.save()
 
 func _interview(i: int) -> void:
-	if mode!="walk" or not stones[i].on:
+	if mode!="walk" or not stones[i].on or switch_time>=0:
 		return
 	run.found.append(i)
 	stones[i].on = false
@@ -387,12 +394,69 @@ func _warning(p: Vector3) -> void:
 
 func _reveal() -> void:
 	await wait(4.8)
-	if stage==NEST and mode=="walk":
+	if stage==NEST and mode=="walk" and switch_time<0 and fourth.on:
 		Sfx.at("bird_call",Gallery.NEST,-2,1,17)
-		hud.tell("The return grille has opened. The same whistle comes from behind it.",5.5)
+		hud.tell("RETURN is open. One speaker never sang. Its amber lamp is calling the night desk.",6.4)
+
+func _desk_light() -> void:
+	fourth.on = stage==NEST and not run.get("night",false) and switch_time<0
+	gallery.desk(Gallery.PIPES.find(fourth.position),fourth.on)
+
+func _dial() -> void:
+	if not fourth.on or mode!="walk":
+		return
+	silence()
+	switch_time = 0
+	knocks = 0
+	_desk_light()
+	hud.point_t = 0
+	hud.tell("CUT MIC after two knocks to unlock the log. The suits can hear this too.",5)
+	# Only replay a full archive tape the player already found in the ship.
+	var clip := "tp1" if "tp1" in Game.progress.heard else "q76"
+	Radio.say(clip,fourth.position,{"world":true,"loud":true,"bus":"Ship","tape":false})
+	_refresh = 0
+
+func _night_shift(dt: float) -> void:
+	switch_time += dt
+	if not Radio.busy() or switch_time>=3.5:
+		_hang_up(false)
+		return
+	if knocks<2 and switch_time>=0.9+knocks*1.0:
+		knocks += 1
+		Sfx.at("knock",fourth.position,0,0.86)
+		Controls.buzz(80,0.55)
+		gallery.pulse(3+Gallery.PIPES.find(fourth.position))
+		hud.tell("First knock. CUT MIC on the next." if knocks==1 else "Second knock! CUT MIC now.",2)
+		_refresh = 0
+
+func _hang_up(cut: bool) -> void:
+	silence()
+	switch_time = -1
+	echo = 8
+	Sfx.ui("cutoff",-6)
+	if cut and knocks==2:
+		run.night = true
+		echo = 17.0
+		Sfx.at("spoons",fourth.position,-3)
+		_record("DELACROIX   /   03.58. I tap twice with the good spoon. She answers. I told the others she was scared of the dark.",8)
+		_record_after()
+		Patches.give("night_desk")
+	else:
+		hud.tell("The log stayed locked. Try again. Cut the mic just after the second knock.",5)
+	_desk_light()
+	_refresh = 0
+
+func _record_after() -> void:
+	var reply := "REG   /   She was watching over you, wasn’t she? I did the same for Gary. Told him I was checking his pulse."
+	run.evidence.append(reply)
+	Game.save()
+	await wait(7.9)
+	if stage==NEST and mode=="walk" and hud.note.begins_with("DELACROIX"):
+		Sfx.at("bird_call",Gallery.CAGE,-3,1,17)
+		hud.tell(reply,7.5)
 
 func _meet() -> void:
-	if stage!=NEST or mode!="walk":
+	if stage!=NEST or mode!="walk" or switch_time>=0:
 		return
 	mode = "story"
 	silence()
@@ -518,6 +582,9 @@ func _transmit() -> void:
 func _warden(dt: float) -> void:
 	if not stage in [LISTEN,NEST,RETURN]:
 		return
+	if switch_time>=0:
+		_night_shift(dt)
+		return
 	if stage==RETURN and player.position.z > -32.5 and not _home_stretch:
 		_home_stretch = true
 		if Radio.busy():
@@ -572,6 +639,8 @@ func caught(_by: Node) -> void:
 	if mode!="walk" or over or Game.has_meta("safe"):
 		return
 	mode = "rescued"
+	switch_time = -1
+	_desk_light()
 	run.rescues = int(run.rescues)+1
 	Game.save()
 	player.free = false
@@ -590,7 +659,9 @@ func caught(_by: Node) -> void:
 func ability() -> void:
 	if over or mode!="walk":
 		return
-	if Radio.busy():
+	if switch_time>=0:
+		_hang_up(true)
+	elif Radio.busy():
 		silence()
 		Sfx.ui("cutoff",-6)
 		echo = 7.5
@@ -609,10 +680,12 @@ func ability() -> void:
 			if t.on and player.position.distance_to(t.position)<nearest:
 				nearest = player.position.distance_to(t.position)
 				witness = t
-		hud.point_at = witness if witness else goal()
+		hud.point_at = witness if witness else (fourth if fourth.on else goal())
 		hud.point_t = 6
 		if witness:
 			hud.tell("Reg requests a statement. Follow the arrow to the next witness.",4)
+		elif fourth.on:
+			hud.tell("Optional call. The amber speaker leads to Delacroix’s night log. Or take the open grille to the nest.",6)
 	else:
 		help_out()
 
@@ -666,6 +739,10 @@ func _display() -> void:
 		hud.list.append(["FAN","Braced" if folded else ("Fold wings" if blasting else "Cross now"),false,blasting])
 	if stage in [WARD,NEST]:
 		btn = "WITNESS" if run.found.size()<4 else "GUIDE"
+	if stage==NEST and fourth.on and run.found.size()==4:
+		btn = "NIGHT LOG"
+	if switch_time>=0:
+		hud.list.append(["KNOCKS","%d / 2"%knocks,knocks==2])
 	if stage==LISTEN:
 		hud.list.append(["TRAIL","%d / 3"%int(run.tracks),false])
 	if stage in [LISTEN,NEST,RETURN]:

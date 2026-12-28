@@ -223,3 +223,15 @@ A whistle slips through the diner vent. Reg goes looking for the seventh patient
 - Reg remembers Chapter 7, the rover passenger and your last diner shift. Find four new patches. Deck C keeps its place at the bottom right of the chapter screen.
 
 Finish Chapter 11 to start. Completed diner saves from Build 18 unlock the chapter immediately.
+
+## Build 20
+
+**The night desk**
+
+Chapter 12, *Pretty Bird*, now has an optional call for Reg. When the return grille opens, look for a speaker glowing amber. The suits can hear it, too.
+
+- Listen for two knocks. The visor counts them and your phone vibrates. Cut the mic after the second to recover Delacroix’s night log, Reg’s reply and a new patch. You can retry a missed call.
+- A leg band in Chapter 7 ties the cargo hold to the ward. Finding Delacroix’s recording in Chapter 8 changes what plays on the line.
+- In Chapter 7, ask for a hint during the radio call to find a spot beyond the ring. The automated player now walks back there after dodging a crowd.
+
+Includes Build 19. Finish the diner in Chapter 11 to unlock *Pretty Bird*. If you already finished Chapter 12, choose Replay to try the new call.

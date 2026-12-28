@@ -2,6 +2,7 @@ class_name Patches
 extends RefCounted
 ## Things worth sewing on. Every one's given by Ares, mostly for something that went wrong. [name, what for, color, is it a secret]
 const ALL := {
+	"night_desk": ["The Good Spoon", "Read the night log in the quarantine ward.", "dba449", true],
 	"pretty": ["Case Closed", "Follow the bird back to the diner.", "d58a36", false],
 	"witness": ["Solid Evidence", "Interview all four rocks on one trip.", "549492", false],
 	"by_ear": ["Perfect Pitch", "Choose the right duct first and get out without a rescue.", "77a6c4", false],

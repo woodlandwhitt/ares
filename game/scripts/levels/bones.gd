@@ -456,8 +456,12 @@ func _pick_up() -> void:
 
 func _bird() -> void:
 	Game.progress.done.bird = true
+	Game.save()
 	await settled()
 	chat(["q23", "q24"])
+	await settled()
+	if stage == 2 and not over:
+		hud.tell("A tiny leg band. WARD 07. Someone has engraved a spoon on the inside.", 6)
 
 ## Somebody's talking, down there. It was there the whole time.
 func _under() -> void:
@@ -1476,6 +1480,7 @@ func goal() -> Variant:
 					if best == null or things[k].global_position.distance_to(player.global_position) < best.global_position.distance_to(player.global_position):
 						best = things[k]
 			return best
+		4: return tube.at(49.0 if told==0 else 60.0,-0.5 if told==0 else 0.4) + Vector3.UP
 		5: return things.ladder
 		7:
 			for g: Dictionary in trams.gates:
@@ -1497,6 +1502,6 @@ func hint() -> void:
 	match stage:
 		2: hud.tell("Tap WINGS, then look where you want to go. Look down to go faster." if not flight.on else "There's nothing you have to do.", 5.0)
 		3: hud.tell("Listen to four of the helmets. Then use LAST ROUNDS." if heard.size() < 4 else "Use LAST ROUNDS by the ring.", 5.0)
-		4: hud.tell("They walk to whoever's talking. Say it somewhere with a way out.", 5.0)
+		4: hud.tell("Let the suits pass you on their way to the ladder. Answer from the far side of the ring." if told==0 else "Move away from where you spoke. Give yourself room before you answer again.", 6.5)
 		5: hud.tell("The ladder's at the top of the slope, where you came in.", 4.0)
 		7: hud.tell("Take hold of a suit and it'll carry you. The levers choose where they go." if trams.riding == null else "Let go when you're near enough.", 5.0)
