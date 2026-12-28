@@ -165,3 +165,9 @@ One line for each judgment call, newest last.
 - **The road runs on a clock.** The town grid supplies the camp recycler. Four miles per hour puts miles 320, 680 and 1,000 on days 4, 8 and 11. The playable stretches are the approaches, each in metres. Gary drives and Nibs services the rover. Time between depots passes offscreen.
 - **Contact.** The radio rule still applies. The roadside posts contain fragments of a recording. With twelve signals Gary can answer using the pipes’ knock code. This leaves the first breaker combination visible. After the final breaker Nibs can risk a call or send a silent pulse.
 - **Physical placement.** Place scans by the bottom of the measured mesh in the support’s coordinate system. The headless inspection scene keeps placement transforms for batched props because the dummy renderer can return identity transforms. The normal game keeps no extra copies.
+
+## Build 19
+
+- **A voice and a transmission.** The bird and the imitation are local sounds. Only an actual radio transmission wakes a suit. LISTEN repeats the real call, with a relative bearing and its rising pitch on the visor. The marked side pipe carries Reg’s voice when he opens the return.
+- **Seven patients.** Reg may have missed the bird in Chapter 7. Both histories lead to the ward, with different lines at the nest. The road knock buys a quiet interval and the diner link can put Reg straight on the air. Capture this history at the start of a trip.
+- **Replay.** Save the duct, three distinct listening positions, witness statements and decision in the chapter’s own run. Resume from the nearest safe room. A new trip changes the first two destinations and keeps the previous replies, patches and best time.

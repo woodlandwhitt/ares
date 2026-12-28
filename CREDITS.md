@@ -42,3 +42,5 @@ NASA and USGS don't endorse this game.
 ## Made for this game
 
 The seven crew, their suits and hands, the spokesperson, the press, the press room, the cabin and its binder, the crew quarters, what the dust remembers, the first crew's suits, the camp, its shelter and the box, the capsule, the *Providence* inside and out, the terrain, the script, every sound effect and all of the music. The tools that make them are in `tools/`.
+
+The two nonverbal whistles in *Pretty Bird* share an original bird call made for ARES with OpenAI Sound. The imitation reverses and filters that call.

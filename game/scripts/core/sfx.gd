@@ -7,7 +7,7 @@ var _cache := {}
 var wordless := false                          # just things bumping about: it doesn't mean anything
 
 ## What a sound would be if you had to write it down. Only the ones that tell you something.
-const WORDS := {"host_step": "heavy footsteps", "listen": "something starts listening", "knock": "knock", "creak": "metal creaks", "door": "a door moves", "hatch": "a hatch moves", "shutter": "a shutter moves",
+const WORDS := {"bird_call": "two chirps, then a rising whistle", "bird_copy": "a falling whistle", "host_step": "heavy footsteps", "listen": "something starts listening", "knock": "knock", "creak": "metal creaks", "door": "a door moves", "hatch": "a hatch moves", "shutter": "a shutter moves",
 	"slam": "something slams shut", "breaker": "a breaker trips", "power_down": "the power goes down", "power_up": "the power comes up", "shred": "something being shredded", "fan_jam": "the fan jams",
 	"choke": "a vent chokes", "burst": "a vent bursts", "palm": "a hand on the glass", "grille": "a grille drops", "printer": "a printer", "air_in": "air rushing in", "air_out": "air rushing out",
 	"rumble": "a deep rumble", "roar_far": "a roar, from a long way off", "rattle": "windows rattling", "dog": "a dog barking", "mew": "a very small roar", "crash": "a crash", "ignition": "engines", "static": "static", "caught": "they've got you", "murmur": "a crowd, murmuring", "sandwalk": "sand shifting", "storm": "the storm",

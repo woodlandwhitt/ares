@@ -15,6 +15,7 @@ const BOOK := {
 	"morning": ["09", "Good Morning, Probably", "Seven bunks. Eight sets of tracks.", "CHAPTER NINE"],
 	"road": ["10", "Are We There Yet", "Twelve days of air. Four miles an hour.", "CHAPTER TEN"],
 	"street": ["11", "Main Street, Mars", "Power the recycler. Save a seat.", "CHAPTER ELEVEN"],
+	"bird": ["12", "Pretty Bird", "Follow a whistle through the dark.", "CHAPTER TWELVE"],
 	"deck": ["EX", "Deck C", "The radio and what it brings.", "BONUS CHAPTER"]
 }
 
@@ -69,7 +70,8 @@ func layout(safe: Rect2, entries: Array, scale_: float) -> void:
 	title_size = int(minf(30*scale_,height*0.40))
 	note_size = int(minf(19*scale_,height*0.26))
 	for i in entries.size()-1:
-		var r := Rect2(left+(i%2)*(col+24),top+floorf(i*0.5)*pitch,col,height)
+		var side := 1 if i==entries.size()-2 else i%2
+		var r := Rect2(left+side*(col+24),top+floorf(i*0.5)*pitch,col,height)
 		slots.append(r)
 		var width := col-gap-17
 		title_size = Fit.size(bold,entries[i][0],title_size,width)
@@ -81,9 +83,14 @@ func navigate(i: int, dx: int, dy: int) -> int:
 	var last := BOOK.size()
 	if i == last:
 		return (1 if dy > 0 else last-1) if dy != 0 else last
+	var single := last%2==1
+	if single and i==last-1:
+		return (last if dy>0 else i-1) if dy!=0 else i
 	if dx != 0:
 		return i ^ 1
 	var dest := i + 2*dy
+	if single and dest==last:
+		return last-1
 	return last if dest < 0 or dest >= last else dest
 
 func paint(view: Control, entries: Array, focus: int) -> void:

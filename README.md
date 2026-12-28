@@ -6,7 +6,7 @@ A cinematic first-person sci-fi adventure for Android, from Ian Whittington's an
 
 **The rule:** while anyone is on the radio, the empty suits walk toward the nearest voice. When the air is quiet, they don't move at all.
 
-**Playable here.** The backyard, the press conference, Chapters 1 to 8, all four endings, Deck C, and the first three chapters of Walkabout.
+**Playable here.** The backyard, the press conference, Chapters 1 to 8, all four endings, Deck C, and the first four chapters of Walkabout.
 
 **Inside Zebra’s binder.** Chapters 1–8 each offer two ways to respond to a private moment with the crew. Choose an action or close the binder. Some choices change the equipment you take along. Read recorded decisions, observations and road tapes in the pause menu under Crew journal.
 
@@ -17,6 +17,8 @@ A cinematic first-person sci-fi adventure for Android, from Ian Whittington's an
 As Nibs, use DECOY to send the suits after a roadside speaker. Bring a replacement battery back to the rover, fill a coolant flask at 40–65% pressure at the next stop and call the freight lift at the last. The title screen can resume the trip at a stop.
 
 **Chapter 11, Main Street, Mars.** Follow the red breakers underground to get the recycler running again. The passenger decision travels with you. Choose how to contact camp. Tap CUT MIC when you hear your voice. While the line is quiet, use CHECKS to find the blue booths. Three claim checks open another reply at the diner.
+
+**Chapter 12, Pretty Bird.** Finish the diner shift to follow Reg below Main Street. Tap LISTEN to repeat the rising whistle. The visor shows the direction and pitch even with sound off. Cross on blue and tap FOLD when the fan lights go red. Find the patient card, then stand still at the right speakers. CUT MIC stops the suits. Reg can step away from the nest to finish interviewing the witnesses.
 
 **Chapters.** The two prologues come first. Read the numbered chapters from left to right. Deck C is the bonus in the bottom right, available from the start. Tape totals and signal markers appear beside their chapters.
 
@@ -44,6 +46,7 @@ As Nibs, use DECOY to send the suits after a roadside speaker. Bring a replaceme
     godot --headless --fixed-fps 60 --path game res://tests/ending_run.tscn       # a robot plays all four endings
     godot --headless --fixed-fps 60 --path game res://tests/basin_run.tscn        # a robot wanders about the Basin
     godot --headless --fixed-fps 60 --path game res://tests/morning_run.tscn       # Chapter 9, a rescue, save and replay
+    godot --headless --fixed-fps 60 --path game res://tests/bird_run.tscn          # Chapter 12, the call, the ward, saves and all three replies
     godot --headless --fixed-fps 60 --path game res://tests/signal_run.tscn        # five optional signals
     godot --headless --fixed-fps 60 --path game res://tests/dev_run.tscn          # presses everything in the developer menu
     godot --headless --fixed-fps 60 --path game res://tests/leak_run.tscn         # tries to fall out of every chapter

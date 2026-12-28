@@ -210,3 +210,16 @@ Finish either Chapter 10 route and select **Start Chapter 11**. A completed driv
 - The Basin lamp follows the lid of its crate and shows the correct day or night action. Fixed misplaced equipment, tape players, light fittings, camp furniture and diner props. The title screen prioritizes an active Walkabout trip.
 
 Existing saves work. Replay a chapter to see the new choices.
+
+## Build 19
+
+**Chapter 12 · Pretty Bird**
+
+A whistle slips through the diner vent. Reg goes looking for the seventh patient of the Providence.
+
+- Follow the rising call past an imitation. Direction and pitch appear on the visor, so you can play with sound off.
+- Brace against the fans and explore a dark quarantine ward. When your own voice comes over the radio, cut the mic before the suits reach you.
+- Interview four unlikely witnesses. The crew journal keeps their testimony. The route changes on replay, and three decisions at the nest lead to different ways home.
+- Reg remembers Chapter 7, the rover passenger and your last diner shift. Find four new patches. Deck C keeps its place at the bottom right of the chapter screen.
+
+Finish Chapter 11 to start. Completed diner saves from Build 18 unlock the chapter immediately.

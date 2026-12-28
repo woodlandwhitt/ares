@@ -84,11 +84,20 @@ func _items() -> void:
 	var active := String(p.get("walkabout_current", ""))
 	if not p.get(active, {}).has("run"):
 		active = ""
-		for key in ["street", "road", "walk"]:
+		for key in ["bird", "street", "road", "walk"]:
 			if p.get(key, {}).has("run"):
 				active = key
 				break
-	if _street_open() and active in ["", "street"]:
+	if _bird_open() and active in ["","bird"]:
+		var case_: Dictionary = p.get("bird",{})
+		var action := "Continue" if case_.has("run") else ("Replay" if case_.has("answer") else "Start")
+		var detail := "Pretty Bird"
+		if case_.has("run"):
+			detail = preload("res://scripts/levels/bird.gd").STEPS[int(case_.run.step)]
+		elif case_.has("answer"):
+			detail = "%d / 3 replies   •   Best %ds" % [case_.replies.size(),int(case_.best)]
+		_add(action+" Chapter 12", detail, func(): _go("bird"))
+	elif _street_open() and active in ["", "street"]:
 		var town: Dictionary = p.get("street",{})
 		var action := "Continue" if town.has("run") else ("Replay" if town.has("answer") else "Start")
 		var detail := "Main Street, Mars"
@@ -142,6 +151,9 @@ func _items() -> void:
 func _road_open() -> bool:
 	return (Game.progress.get("walk",{}) as Dictionary).has("best") or Patches.have("morning") or Game.progress.has("road")
 
+func _bird_open() -> bool:
+	return (Game.progress.get("street",{}) as Dictionary).has("answer") or Game.progress.has("bird")
+
 func _street_open() -> bool:
 	return (Game.progress.get("road",{}) as Dictionary).has("answer") or Game.progress.has("street")
 
@@ -188,7 +200,7 @@ func _chapters() -> void:
 	_do = []
 	var tapes := Game.tapes()
 	var scraps: Array = Game.progress.get("scraps",[])
-	var gates := {"morning": not (Game.progress.get("ends",[]) as Array).is_empty(), "road": _road_open(), "street": _street_open()}
+	var gates := {"morning": not (Game.progress.get("ends",[]) as Array).is_empty(), "road": _road_open(), "street": _street_open(), "bird": _bird_open()}
 	for key: String in Menu.Chapters.BOOK:
 		var entry: Array = Menu.Chapters.BOOK[key]
 		var locked: bool = not gates.get(key,true) and not Game.settings.dev
