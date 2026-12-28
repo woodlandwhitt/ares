@@ -183,3 +183,10 @@ One line for each judgment call, newest last.
 - **A blink.** The floor, tables and stage stay in place. Scenery and door collisions change together behind closed eyelids. Step clear of a threshold before switching. Press and cabin clues have a visual equivalent.
 - **The radio rule.** The memory on a handset is private. The overhead loudspeakers and an open suit mic can move a suit. A real suit must get onto the pressure plate before the last door can open.
 - **Room to replay.** Keep the slot layout, live line, questions and answer with the current trip. Save a safe return point after each crossing. A fresh run changes the first doorway and the real line. The three replies, fewest blinks and journal survive completion.
+
+## Build 22
+
+- **The cutaway belongs to the audience.** Mission Control receives a delayed return. The crew still hears the recorded answer. Screening the cutaway in Archive leaves the campaign and its heard-line history alone.
+- **The wire.** The incoming voice has no name on the receiver or in the radio log. The Repeater answers in a voice it already knows. Watch the glove when the radio cuts out.
+- **Replay.** A fresh trip reverses the side of the first lock and varies the drift and hoists. A resumed trip retains its bearing, splices and answer. Only play time counts toward a best trip.
+- **Android rendering.** Keep the mobile renderer and dynamic resolution. Trace a reflected ray from the glass against local spheres or planes in the paired shots and control room. The lowest graphics preset omits that branch. No RTX or NVIDIA runtime dependency.

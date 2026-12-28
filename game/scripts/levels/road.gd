@@ -59,6 +59,11 @@ var storm: Node
 var _rescue := false
 var _decision := false
 var _turn := 0.0
+var reply_timer := -1.0
+const CALLS := [
+	"NIBS    /    Two taps. That was the roof.     GARY    /    I know. I was hoping it was the floor.",
+	"GARY    /    It waited till you came back.     NIBS    /    I’m trying very hard to find that sweet.",
+	"NIBS    /    I think it’s asking if we’re still here.     GARY    /    Then I’m glad we answered."]
 
 func _ready() -> void:
 	chapter = "road"
@@ -70,6 +75,7 @@ func _ready() -> void:
 			"hits":0,"tags":0,"rescues":0,"leg_tags":0}
 		Game.save()
 	run = logbook.run
+	run.get_or_add("knocks",[])
 	var walk: Dictionary = Game.progress.get("walk", {})
 	var replies: Array = walk.get("replies", [])
 	run.get_or_add("reply", walk.get("answer", replies.back() if not replies.is_empty() else ""))
@@ -114,6 +120,8 @@ func _intro() -> void:
 			hud.tell(RECEPTION.get(run.reply, "Gary, floor it.     /     I am. This is four."),5)
 
 func _leg() -> void:
+	reply_timer = -1.0
+	hud.touch.buttons.radio[3] = false
 	if not run.parked:
 		run.leg_tags = 0
 		# Discard unbanked signals if a drive was interrupted before parking.
@@ -320,11 +328,14 @@ func _physics_process(dt: float) -> void:
 		rover.position.x = clampf(rover.position.x+side_speed*dt,-17,17)
 	_pose(dt)
 	if d > 121 and once("pass%d"%leg):
-		chat([["ba68"],["u23"],["n3"]][leg])
+		chat([["ba68","u22"],["e46","e48"],["e55","e56","e57"]][leg])
 	if d > 153 and once("gone%d"%leg):
 		rider.hide()
 		Sfx.ui("knock",-6,0.72)
 		Controls.buzz(62,0.55)
+		if str(leg) not in run.knocks:
+			reply_timer = 0.0
+			_update = 0
 	if next_mark < 5 and metres >= -beacons[next_mark].position.z:
 		if absf(rover.position.x-beacons[next_mark].position.x) <= 2.16:
 			run.leg_tags = int(run.leg_tags)+1
@@ -347,6 +358,8 @@ func _physics_process(dt: float) -> void:
 		_park()
 
 func _park() -> void:
+	reply_timer = -1
+	hud.touch.buttons.radio[3] = false
 	stage = 1
 	boost = 0
 	cruise = false
@@ -496,6 +509,7 @@ func _finish(answer: String) -> void:
 	logbook.answer = answer
 	logbook.evidence = run.get("evidence", [])
 	logbook.reports = run.get("reports", [])
+	logbook.answered = run.knocks.size()==3
 	var replies: Array = logbook.get_or_add("replies",[])
 	if not answer in replies:
 		replies.append(answer)
@@ -585,11 +599,43 @@ func ability() -> void:
 	else:
 		silence()
 		cooldown = 4.5 if run.notes.get("wreck")=="wire" else 6.0
+		if str(leg) in run.knocks:
+			cooldown -= 1.5
 		echo = 7.0
 		Radio.say("n82",source,{"loud":true,"world":true,"tape":false})
 		hud.tell("The roadside speaker is playing your voice. Follow the orange arrow.",3.5)
 
+# A knock from the roof, then a second. Answer on the horn without losing
+# the road. This is a local sound, not a microphone or a radio transmission.
+func _roof(dt: float) -> void:
+	if reply_timer<0:
+		return
+	reply_timer += dt
+	if reply_timer>=0.74 and reply_timer-dt<0.74:
+		Sfx.ui("knock",-3,0.8)
+		Controls.buzz(46,0.62)
+		_update = 0
+	if reply_timer>5.0:
+		reply_timer = -1.0
+		Sfx.ui("suit_move",-6)
+		_update = 0
+	elif reply_timer>=0.74 and Controls.tapped("radio"):
+		reply_timer = -1.0
+		Sfx.ui("horn",-5)
+		Controls.buzz(65,0.4)
+		run.knocks.append(str(leg))
+		run.get_or_add("reports",[]).append(CALLS[leg])
+		hud.tell(CALLS[leg],5.5)
+		_update = 0
+		if run.knocks.size()==3:
+			Patches.give("road_call")
+		Game.save()
+	hud.touch.buttons.radio[3] = reply_timer>=0.74
+	hud.touch.buttons.radio[0] = "HORN"
+
 func _process(dt: float) -> void:
+	if stage==0 and not over and not _decision:
+		_roof(dt)
 	super(dt)
 	if _decision and leg==2 and not over and hud.choices.is_empty():
 		hud.choose(radio_choices().map(func(x):return x[0]))
@@ -615,6 +661,8 @@ func _process(dt: float) -> void:
 
 func _display() -> void:
 	var button := "FLOOR IT" if stage == 0 else "DECOY"
+	if stage==1 and str(leg) in run.knocks and cooldown<=0:
+		button = "DECOY+"
 	if stage == 1 and leg == 2 and prize.on:
 		prize.label = "Use DECOY to clear the lift" if _guarded() else "Call the freight lift"
 	hud.touch.buttons.ability[0] = "%ds"%ceili(cooldown) if cooldown > 0 else button
@@ -622,6 +670,10 @@ func _display() -> void:
 		hud.touch.buttons.jump[0] = "COAST" if cruise else "CRUISE"
 		var left := ceili((leg+1)*LEG-metres)
 		hud.list = [["DAY %d"%DAY[leg],"Mile %d"%MILE[leg],false],["APPROACH","%d m"%left,false],["SIGNAL","%d / 15"%_score(),false]]
+		if reply_timer>=0:
+			var cue := "Wait…" if reply_timer<0.74 else ("Tap HORN" if Controls.on_phone() else "R   /   Horn")
+			hud.list.append(["KNOCK" if reply_timer<0.74 else "KNOCK  ×2",cue,false,true])
+			return
 		hud.list.append(["TIME LAPSE","Teal posts" if speed>0.5 else ("Tap CRUISE" if Controls.on_phone() else "SPACE to cruise"),false])
 	else:
 		hud.point_at = goal()

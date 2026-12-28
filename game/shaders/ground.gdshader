@@ -35,12 +35,20 @@ void fragment() {
 	col *= mix(1.0, mix(0.62, 1.38, a.b), 0.7 + 0.3 * near);
 	vec3 gc = mix(dark, red, smoothstep(0.3, 0.75, g.b)) * mix(0.6, 1.5, g.b);
 	col = mix(col, gc, grit * 0.72);
-	float rough = mix(0.96, 0.86, grit);
+	// Sunlit gravel has polished facets. Fine dust fills the hollows and
+	// softens their normals. Use the packed grain height at the current mip.
+	float facets = smoothstep(0.38,0.78,g.b)*grit*near*min(fine,1.0);
+	float rough = mix(0.96,0.84,grit)-facets*0.18;
+	col *= mix(vec3(1.0),vec3(1.12,1.14,1.16),facets);
+	col *= 1.0 - 0.14*grit*near*(1.0-smoothstep(0.26,0.47,g.b));
+	n *= 0.91+0.23*facets;
 	vec3 N = normalize(wn + vec3(n.x, 0.0, -n.y) * 0.9);
+	vec2 level_grad = vec2(dFdx(wp.y),dFdy(wp.y));
 	if (vc.r > 0.02) {
 		// rock in its layers, seen from the side it faces
 		vec2 uv = abs(wn.x) > abs(wn.z) ? vec2(wp.z, -wp.y) : vec2(wp.x, -wp.y);
-		vec2 rx = dFdx(uv), ry = dFdy(uv);
+		vec2 rx = abs(wn.x) > abs(wn.z) ? vec2(px.y,-level_grad.x) : vec2(px.x,-level_grad.x);
+		vec2 ry = abs(wn.x) > abs(wn.z) ? vec2(py.y,-level_grad.y) : vec2(py.x,-level_grad.y);
 		vec4 r = textureGrad(strata, uv * 0.085, rx * 0.085, ry * 0.085), r2 = vec4(0.5);
 		if (fine > 0.5 && dist < 160.0) r2 = textureGrad(strata, uv * 0.31 + 0.3, rx * 0.31, ry * 0.31);
 		float band = textureLod(macro, vec2(wp.y * 0.021 + m2.b * 0.02, 0.2), 1.0).b;

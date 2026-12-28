@@ -40,6 +40,9 @@ func _ready() -> void:
 		for frame in 3000:
 			if L.stage == 1:
 				break
+			if L.reply_timer>0.85:
+				Controls.press("radio")
+				Controls.release("radio")
 			if L.next_mark < 5:
 				var offset: float = L.beacons[L.next_mark].position.x - L.rover.position.x
 				Controls.bot_move = Vector2(clampf(offset*0.6,-1,1),0)
@@ -51,6 +54,7 @@ func _ready() -> void:
 		if L.stage != 1:
 			get_tree().quit(1)
 			return
+		check(L.run.knocks.size()==leg+1 and not L.hud.touch.buttons.radio[3],"one horn reply and no leftover button")
 		check(L.run.leg_tags == 5,"steered through all gates")
 		check(Props.center(L.machine).distance_to(L.prize.global_position)<0.01,"marker on visible equipment")
 		var fit: AABB = L.machine.transform * Props.box(L.machine)
@@ -95,6 +99,7 @@ func _ready() -> void:
 			await load_trip()
 			check(L.stage==1 and L.hatch.on and L.leg==leg,"resume with part")
 		await board()
+	check(Patches.have("road_call"),"all three horn replies")
 	var before := JSON.stringify(Game.progress)
 	check(L.hud.choices.size()==3 and L.rider.visible and L.player.seated,"all signals unlock a third reply")
 	L.hud._pick(1)

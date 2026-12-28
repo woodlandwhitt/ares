@@ -37,6 +37,9 @@ func _ready() -> void:
 	if not book.has("run"):
 		_new_shift()
 	run = book.run
+	run.get_or_add("pages",[])
+	run.get_or_add("evidence",[])
+	run.get_or_add("horn",Game.progress.get("road",{}).get("answered",false))
 	run.get_or_add("passenger", Game.progress.get("road",{}).get("answer","lock"))
 	run.get_or_add("link", "silent" if int(run.step)==3 else "")
 	Game.save()
@@ -101,6 +104,9 @@ func _intro() -> void:
 	var greeting: String = {"ride":"The cab is empty. Wet footprints lead to the diner.",
 		"lock":"We locked it out. The lift log says three passengers.",
 		"knock":"The suit left you the first switch code."}.get(run.passenger,"We're below the surface.")
+	if run.horn:
+		greeting = "A horn answers Gary from the post office. He unplugs ours. It answers again."
+		Sfx.at("horn",Vector3(9.4,1.8,0),-6,0.82)
 	hud.tell(greeting+" Find three red breakers to restart camp air.",7)
 	if run.passenger=="ride":
 		Sfx.at("knock",player.position+Vector3(0,1,2),-3)
@@ -170,6 +176,7 @@ func _collect(i: int) -> void:
 		return
 	run.checks.append(i)
 	checks[i].on = false
+	run.evidence.append(TICKETS[i])
 	Game.save()
 	Sfx.ui("paper",-4)
 	hud.tell(TICKETS[i]+("   Bring all three to the diner." if run.checks.size()==3 else ""),6)
@@ -224,7 +231,35 @@ func _prompt() -> void:
 		hud.tell("Switch %d of %d" % [entered+1,run.codes[stage].size()]+clue,60)
 	hud.choose(radio_choices().map(func(c): return c[0]))
 
+# Each breaker charges one PA announcement. The nearest voice rule still
+# applies, so routing a call across the tunnel can cut off your own exit.
+func _page(i: int) -> void:
+	if mode!="walk" or str(i) in run.pages:
+		return
+	var side := -int(run.sides[i])
+	var at := Vector3(side*11.38,2.28,Town.Z[i])
+	silence()
+	run.pages.append(str(i))
+	echo = 9.0
+	Sfx.at("click_on",at,-4)
+	Radio.say("n81",at,{"world":true,"loud":true,"tape":false})
+	var store: String = Town.STORES[i][int(side>0)]
+	var line: String = "PA   /   "+store+"   •   "+["The postmistress asks me for a stamp. Her mouth is painted on.",
+		"The projector starts. It’s a film of me approaching this switch. I’m still outside in the film.",
+		"The bowling shoes are in pairs. Seven wet left feet. Seven dry right feet."][i]
+	run.evidence.append(line)
+	hud.tell(line,6)
+	_refresh = 0
+	Game.save()
+
 func radio_choices() -> Array:
+	if mode=="walk" and not over:
+		var routes := []
+		for j in stage:
+			var i := int(run.order[j])
+			if str(i) not in run.pages:
+				routes.append(["Divert to "+Town.STREETS[i],_page.bind(i)])
+		return routes
 	if mode=="link":
 		return [["Call camp. Risk the suits.",_connect_grid.bind("call")],["Send a silent pulse.",_connect_grid.bind("silent")]]
 	if mode=="enter":
@@ -330,6 +365,7 @@ func _finish(answer: String) -> void:
 	hud.list = []
 	hud.note_t = 0
 	book.answer = answer
+	book.evidence = run.evidence.duplicate()
 	book.link = run.link
 	book.best = minf(float(run.time),float(book.get("best",INF)))
 	book.last = run.order[0]
@@ -426,6 +462,8 @@ func _process(dt: float) -> void:
 	run.time = float(run.time)+dt
 	if mode in ["enter","link","dinner"] and hud.choices.is_empty():
 		_prompt()
+	hud.touch.buttons.radio[0] = "PA"
+	hud.touch.buttons.radio[3] = mode=="walk" and stage>run.pages.size()
 	hud.touch.buttons.jump[3] = mode=="walk"
 	hud.touch.buttons.ability[3] = mode=="walk" and (Radio.busy() or run.checks.size()<3)
 	if mode!="walk":
@@ -439,8 +477,23 @@ func _process(dt: float) -> void:
 	if _refresh > 0:
 		return
 	_refresh = 0.12
+	# When you turn your back the lit windows turn to watch you.
+	for j in stage:
+		var i := int(run.order[j])
+		for side in 2:
+			var window := town._figures[i*2+side]
+			var watcher := window.get_child(1) as Node3D
+			var at := watcher.global_position+Vector3.UP
+			if player.cam.is_position_in_frustum(at) or player.position.distance_to(at)>19:
+				continue
+			var local := window.to_local(player.global_position)
+			watcher.rotation.y = clampf(atan2(local.x,maxf(local.z,0.1)),-0.98,0.98)
+			if absf(watcher.rotation.y)>0.67 and once("window%d"%i):
+				Sfx.at("palm",at,-5,0.74)
 	hud.point_at = waypoint()
 	hud.point_t = 1.0
 	var target: String = "Claim check" if _side_trip else (Town.STREETS[_next()] if stage<3 else "Diner bell")
 	hud.list = [["POWER","%d / 3"%stage,false],["FIND",target,false],["CHECKS","%d / 3"%run.checks.size(),false],
 		["VOICE","CUT MIC" if Radio.busy() else "In %ds"%ceili(maxf(echo,0)),false,Radio.busy()]]
+	if stage>run.pages.size():
+		hud.list.append(["PA" if Controls.on_phone() else "PA  [R]","Divert ×%d"%(stage-run.pages.size()),false])

@@ -44,6 +44,7 @@ var speed := 1.0
 var smooth := true                        # false while something else is steering every frame
 var mouth := 0.0
 var glass: MeshInstance3D
+var reflector: CrewBody
 var bare := false                         # helmet off
 var shiver := 0.0                         # Nibs, mostly
 var neck := 0.0                           # Kepler, indoors: how far forward the neck folds
@@ -482,6 +483,27 @@ func say(id: String) -> void:
 	mood = String(Voice.lines.get(id, {}).get("mood", "")) if Voice.lines.has(id) else ""
 	_mood_t = 1.6
 
+## Give the caption-only shots a jaw, vowels and pauses between phrases.
+## Recorded dialogue always uses the authored timing in mouths.json.
+func mime(words: String, seconds: float, feeling: String) -> void:
+	var shapes := ""
+	for ch in words.to_upper():
+		if ch in [" ",",",".","!","?","…"]:
+			shapes += "-" if ch==" " else "--"
+		elif ch in ["B","P","M"]:
+			shapes += "M"
+		elif LIPS.has(ch):
+			shapes += ch
+		else:
+			shapes += "K"
+	var unit := maxf(1.0,(seconds-0.45)*100.0/maxi(1,shapes.length()))
+	_track = " "
+	for i in shapes.length():
+		_track += shapes[i]+String.chr(35+roundi(unit*(i+1))-roundi(unit*i))
+	_track_t = 0
+	mood = feeling
+	_mood_t = 0.34
+
 ## Something moved this body. Was it a step, or did the story pick it up and put it down somewhere else?
 func _travel(d: float) -> void:
 	var p := position
@@ -545,6 +567,14 @@ func _process(dt: float) -> void:
 		return
 	var d := _acc
 	_acc = 0.0
+	if glass and far<10.0 and is_instance_valid(reflector) and reflector.glass:
+		var other := reflector.glass
+		var sphere := Vector4.ZERO
+		if other.is_visible_in_tree():
+			var center := other.global_position
+			var radius := (other.mesh as SphereMesh).radius*other.global_basis.x.length()
+			sphere = Vector4(center.x,center.y,center.z,radius)
+		(glass.material_override as ShaderMaterial).set_shader_parameter("companion",sphere)
 	if _fluff:
 		var every := _fluff.multimesh.instance_count
 		var some := every if far < 1.7 else ceili(every * (0.5 if far < 4.0 else 0.3))

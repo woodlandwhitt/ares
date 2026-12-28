@@ -35,7 +35,11 @@ void surface_(vec2 uv, vec3 paint, float w, vec3 n0, vec3 t0, vec3 b0, mat4 inv_
 	pc *= mix(1.0, 0.80 + 0.40 * m2.b, age);                       // some of it faded more than the rest
 	c = mix(pc, bare, chip);
 	rough = clamp(mix(mix(0.46, 0.66, w), 0.55, chip) + (p.a - 0.5) * 0.35 + (m.r - 0.5) * 0.4 - gloss, 0.13, 1.0);
-	metal = chip * 0.5;
+	// Scraped paint exposes a thin lip of bare metal against older rust.
+	float wear = 4.0*chip*(1.0-chip)*min(fine,1.0);
+	c += vec3(0.11,0.085,0.055)*wear;
+	metal = min(0.9,chip*0.50+wear*0.48);
+	rough = max(0.17,rough-wear*0.22);
 	rough = clamp(rough + (q.a - 0.5) * 0.28 * near, 0.13, 1.0);
 	vec2 n = (mix(p.rg, r.rg, chip) * 2.0 - 1.0) * bump + (q.rg * 2.0 - 1.0) * bump * 0.45 * near;
 	N = normalize(t0 * n.x + b0 * n.y + n0);

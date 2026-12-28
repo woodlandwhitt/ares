@@ -6,7 +6,7 @@ A cinematic first-person sci-fi adventure for Android, from Ian Whittington's an
 
 **The rule:** while anyone is on the radio, the empty suits walk toward the nearest voice. When the air is quiet, they don't move at all.
 
-**Playable here.** The backyard, the press conference, Chapters 1 to 8, all four endings, Deck C, and the first five chapters of Walkabout.
+**Playable here.** The backyard, the press conference, Chapters 1 to 8, all four endings, Deck C, and the first six chapters of Walkabout.
 
 **Inside Zebra’s binder.** Chapters 1–8 each offer two ways to respond to a private moment with the crew. Choose an action or close the binder. Some choices change the equipment you take along. Read recorded decisions, observations and road tapes in the pause menu under Crew journal.
 
@@ -23,6 +23,10 @@ As Nibs, use DECOY to send the suits after a roadside speaker. Bring a replaceme
 **The night desk.** When the return grille opens in Chapter 12, one speaker lights up amber. Use it and let the suits come closer. Tap CUT MIC after the second knock. Recover Delacroix’s tape in Chapter 8 to change what you hear on the line. A missed call can be tried again.
 
 **Chapter 13, Five More Minutes.** After Reg gets home, return to the microphones as Buttons. The audience is twenty-four eucalyptus leaves. BLINK changes the room. Check the sign over the door, listen for the switch on the real line and send a voice to the WAKE plate with RADIO. Tap CUT MIC to stop the suits. Three OFF AIR desks reveal another question you can ask.
+
+**Chapter 14, It’s Only Us.** Complete Chapter 13 and follow Kepler out onto the service bridge. Tap NECK to duck, steer the dish with the movement stick and use RADIO to cut a signal or draw suits onto a side rail. Try the two gold panels before committing to a reply. Archive includes a separate screening of Mission Control.
+
+**Back on the road.** Answer the second knock with HORN to shorten the decoy cooldown at your next stop. On Main Street each powered shop gives Nibs a PA announcement. Use it to move the suits out of your way.
 
 **Chapters.** The two prologues come first. Read the numbered chapters from left to right. Deck C is the bonus in the bottom right, available from the start. Tape totals and signal markers appear beside their chapters.
 
@@ -51,6 +55,7 @@ As Nibs, use DECOY to send the suits after a roadside speaker. Bring a replaceme
     godot --headless --fixed-fps 60 --path game res://tests/basin_run.tscn        # a robot wanders about the Basin
     godot --headless --fixed-fps 60 --path game res://tests/morning_run.tscn       # Chapter 9, a rescue, save and replay
     godot --headless --fixed-fps 60 --path game res://tests/dream_run.tscn         # Chapter 13, blink doors, radio, escape and replies
+    godot --headless --fixed-fps 60 --path game res://tests/dish_run.tscn          # Chapter 14, signals, checkpoints and three replies
     godot --headless --fixed-fps 60 --path game res://tests/bird_run.tscn          # Chapter 12, the call, the ward, saves and all three replies
     godot --headless --fixed-fps 60 --path game res://tests/signal_run.tscn        # five optional signals
     godot --headless --fixed-fps 60 --path game res://tests/dev_run.tscn          # presses everything in the developer menu

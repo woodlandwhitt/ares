@@ -1,5 +1,5 @@
 extends Node3D
-## The title: Mars going blue behind the letters, seven of them standing about in front of it, and one of them walking.
+## Three silhouettes at blue hour. Keep their eyelines on the clear side of the title.
 
 var look: MarsLook
 var cam: Camera3D
@@ -12,7 +12,7 @@ var _t := 0.0
 var _leaving := false
 var _music: Node
 var recap: Recap                          # previously, on ARES
-var _intro := 0.0
+var _binder := ""
 var _page := ""                           # a page of its own, with nobody standing behind the words
 
 func _ready() -> void:
@@ -27,15 +27,27 @@ func _ready() -> void:
 	add_child(cam)
 	cam.current = true
 	var base := look.on_ground(-13.0, -146.0)
-	var spots := [["ares", 0.3, -4.3, 0.45, "Idle"], ["nibs", -0.95, -3.6, 0.2, "Idle_Talking"], ["zebra", 1.55, -4.9, 0.2, "Idle_Lantern"], ["buttons", 2.35, -3.9, 0.7, "Idle"], ["reg", 3.3, -5.1, 0.35, "Idle_FoldArms"], ["kepler", 4.2, -6.3, 0.35, "Idle"], ["gary", 5.9, -4.6, 0.9, "Walk"]]
+	var spots := [["ares",0.0,-3.75,-0.44],["nibs",-0.63,-3.18,0.45],["kepler",1.86,-6.1,-0.88]]
 	for s: Array in spots:
-		var b := CrewBody.make(s[0])
-		add_child(b)
-		b.position = look.on_ground(base.x + s[1], base.z + s[2])
-		b.rotation.y = PI + s[3]
-		b.play(s[4], 0.22 if s[0] == "gary" else (1.4 if s[0] == "nibs" else 0.8))
-		crew.append(b)
-	cam.position = base + Vector3(0.4, 1.25, 1.4)
+		var actor := CrewBody.make(s[0])
+		add_child(actor)
+		actor.position = look.on_ground(base.x+s[1],base.z+s[2])
+		actor.rotation.y = PI+s[3]
+		actor.play("Idle",0.79)
+		crew.append(actor)
+	crew[0].reflector = crew[1]
+	crew[1].reflector = crew[0]
+	crew[2].reflector = crew[0]
+	crew[0].gaze = cam
+	crew[1].gaze = crew[0].position+Vector3.UP*1.65
+	crew[2].gaze = base + Vector3(-5,3,3)
+	var key := OmniLight3D.new()
+	key.light_color = Color("ffbd86")
+	key.light_energy = 3.7
+	key.omni_range = 5.6
+	key.position = base+Vector3(-1.68,1.9,-2.0)
+	add_child(key)
+	_frame()
 	ui = CanvasLayer.new()
 	add_child(ui)
 	face = Control.new()
@@ -67,6 +79,8 @@ var _kit: Kit
 var _do: Array = []
 
 func _items() -> void:
+	menu.home = Menu.Home.new()
+	_binder = Game.log_line("ended" if not (Game.progress.get("ends",[]) as Array).is_empty() else str(Game.progress.chapter))
 	menu.chapters = null
 	menu.rects = []
 	var p := Game.progress
@@ -84,11 +98,20 @@ func _items() -> void:
 	var active := String(p.get("walkabout_current", ""))
 	if not p.get(active, {}).has("run"):
 		active = ""
-		for key in ["dream", "bird", "street", "road", "walk"]:
+		for key in ["dish", "dream", "bird", "street", "road", "walk"]:
 			if p.get(key, {}).has("run"):
 				active = key
 				break
-	if _dream_open() and active in ["","dream"]:
+	if _dish_open() and active in ["","dish"]:
+		var scan: Dictionary = p.get("dish",{})
+		var action := "Continue" if scan.has("run") else ("Replay" if scan.has("answer") else "Start")
+		var detail := "It's Only Us"
+		if scan.has("run"):
+			detail = preload("res://scripts/levels/dish.gd").STEPS[int(scan.run.step)]
+		elif scan.has("answer"):
+			detail = "%d / 3 replies   •   Best %ds" % [scan.replies.size(),int(scan.best)]
+		_add(action+" Chapter 14",detail,func(): _go("dish"))
+	elif _dream_open() and active in ["","dream"]:
 		var nap: Dictionary = p.get("dream",{})
 		var action := "Continue" if nap.has("run") else ("Replay" if nap.has("answer") else "Start")
 		var detail := "Five More Minutes"
@@ -135,27 +158,67 @@ func _items() -> void:
 	elif p.chapter in CHAPTERS and (int(p.checkpoint) > 0 or p.chapter != "backyard"):
 		_add("Continue", CHAPTERS[p.chapter], func(): _go(p.chapter, int(p.checkpoint), Game.away()))
 	var back: Dictionary = p.get("back", {})
-	if back.get("chapter", "") in CHAPTERS:
-		_add("Go on replaying", CHAPTERS[back.chapter], func(): _go(back.chapter, int(back.checkpoint)))
 	if menu.items.is_empty():
-		_add("Play the pilot", "From the very beginning", func(): _go("backyard"))
-	if Recap.any(p):
-		_add("The story so far", "Previously, on ARES", _previously)
+		if back.get("chapter","") in CHAPTERS:
+			_add("Go on replaying", CHAPTERS[back.chapter], func(): _go(back.chapter,int(back.checkpoint)))
+		else:
+			_add("Play the pilot", "From the very beginning", func(): _go("backyard"))
+	_add("Chapters","",_chapters)
 	var far := Game.ORDER.find(String(p.chapter))
-	if far >= Game.ORDER.find("wreck") or not (p.get("basin", {}) as Dictionary).is_empty() or bool(Game.settings.dev):
-		var got: int = (Kit.save().bag as Array).size()
-		_add("The Basin", "%d of 32 things found" % got if got > 0 else "Go outside. There's a jetpack", func(): _go("basin"))
-	_add("Chapters", "", _chapters)
-	if far > 0:
-		_add("Patches", "%d of %d" % [Patches.count(), Patches.ALL.size()], _patches)
-	if not ends.is_empty():
-		_add("Endings", "%d of 4" % ends.size(), _endings)
-	_add("Settings", "", func():
+	if far >= Game.ORDER.find("wreck") or not (p.get("basin",{}) as Dictionary).is_empty() or bool(Game.settings.dev):
+		_add("The Basin","",func(): _go("basin"))
+	_add("Archive","",_archive)
+	_add("Settings","",func():
 		menu.visible = false
 		set_.visible = true)
-	if menu.items.size() > 6:                          # room for a thumb on every one of them
-		menu.at.y = 0.435
-		menu.foot = 50.0
+
+func _archive() -> void:
+	_listing = true
+	_page = "ARCHIVE"
+	menu.home = null
+	menu.items = []
+	menu.rects = []
+	menu.focus = 0
+	menu.at = Vector2(0.07,0.245)
+	menu.size_ = 30
+	menu.wide = minf(face.size.x*0.5,600)
+	menu.line = 74
+	_do = []
+	var p := Game.progress
+	var back: Dictionary = p.get("back",{})
+	if back.get("chapter","") in CHAPTERS:
+		_add("Go on replaying", CHAPTERS[back.chapter], func(): _go(back.chapter, int(back.checkpoint)))
+	if Recap.any(p):
+		_add("The story so far","",_previously)
+	_add("Patches","%d of %d" % [Patches.count(), Patches.ALL.size()], _patches)
+	var ends: Array = p.get("ends",[])
+	if not ends.is_empty():
+		_add("Endings","%d of 4" % ends.size(), _endings)
+	_add("Mission Control","Intercept 14",_intercept)
+	_add("Back","",_items)
+
+func _intercept() -> void:
+	_leaving = true
+	menu.visible = false
+	face.visible = false
+	var film := preload("res://scripts/world/intercept.gd").new()
+	film.preview = true
+	add_child(film)
+	look.visible = false
+	for actor in crew:
+		actor.visible = false
+	await film.finished
+	cam.current = true
+	film.queue_free()
+	await get_tree().process_frame
+	look.visible = true
+	for actor in crew:
+		actor.visible = true
+	menu.visible = true
+	_leaving = false
+
+func _dish_open() -> bool:
+	return (Game.progress.get("dream",{}) as Dictionary).has("answer") or Game.progress.has("dish")
 
 func _road_open() -> bool:
 	return (Game.progress.get("walk",{}) as Dictionary).has("best") or Patches.have("morning") or Game.progress.has("road")
@@ -170,6 +233,7 @@ func _street_open() -> bool:
 	return (Game.progress.get("road",{}) as Dictionary).has("answer") or Game.progress.has("street")
 
 func _patrol() -> void:
+	menu.home = null
 	menu.chapters = null
 	menu.rects = []
 	_listing = true
@@ -177,6 +241,7 @@ func _patrol() -> void:
 	menu.cols = 2
 	menu.at = Vector2(0.07, 0.22)
 	menu.foot = 44.0
+	menu.wide = 620
 	menu.line = 100.0
 	menu.size_ = 34
 	menu.items = []
@@ -204,6 +269,7 @@ func _patches() -> void:
 		_items())
 
 func _chapters() -> void:
+	menu.home = null
 	_listing = true
 	_page = "CHAPTERS"
 	menu.items = []
@@ -212,7 +278,7 @@ func _chapters() -> void:
 	_do = []
 	var tapes := Game.tapes()
 	var scraps: Array = Game.progress.get("scraps",[])
-	var gates := {"morning": not (Game.progress.get("ends",[]) as Array).is_empty(), "road": _road_open(), "street": _street_open(), "bird": _bird_open(), "dream": _dream_open()}
+	var gates := {"morning": not (Game.progress.get("ends",[]) as Array).is_empty(), "road": _road_open(), "street": _street_open(), "bird": _bird_open(), "dream": _dream_open(), "dish": _dish_open()}
 	for key: String in Menu.Chapters.BOOK:
 		var entry: Array = Menu.Chapters.BOOK[key]
 		var locked: bool = not gates.get(key,true) and not Game.settings.dev
@@ -239,6 +305,10 @@ func _select_chapter(key: String, locked: bool) -> void:
 
 ## The ones you've had, and a word about the ones you haven't.
 func _endings() -> void:
+	_page = "ENDINGS"
+	menu.rects = []
+	menu.wide = 700
+	menu.home = null
 	_listing = true
 	menu.line = 58.0
 	menu.size_ = 27
@@ -299,6 +369,8 @@ func _chosen(i: int) -> void:
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_GO_BACK_REQUEST and not Game.dev.open:
+		if _leaving and not recap:
+			return
 		if recap and is_instance_valid(recap):
 			recap.finish()
 		elif _kit and is_instance_valid(_kit):
@@ -311,47 +383,40 @@ func _notification(what: int) -> void:
 		else:
 			get_tree().quit()
 
+func _frame() -> void:
+	var screen := get_viewport().get_visible_rect().size
+	var distance := maxf(4.18,6.14*screen.y/screen.x)
+	var shift := distance*0.162*screen.x/screen.y
+	var sway := float(Game.settings.sway)
+	cam.position = crew[0].position + Vector3(-shift+0.065*sin(_t*0.16)*sway,1.29+0.025*sin(_t*0.21)*sway,distance)
+	cam.rotation.x = -0.025
+
 func _process(dt: float) -> void:
 	_t += dt
-	_intro = minf(1.0, _intro + dt / 2.4)
-	var b := look.on_ground(-13.0, -146.0) + Vector3(0.4 + sin(_t * 0.05) * 0.35, 1.25 + sin(_t * 0.037) * 0.08, 1.4)
-	cam.position = b
-	cam.look_at(look.on_ground(-13.0, -146.0) + Vector3(0.55, 1.42, -6.0))
-	face.visible = not set_.visible and recap == null and _kit == null
-	face.queue_redraw()
+	_frame()
+	face.visible = menu.visible and _page!=""
+	if face.visible:
+		face.queue_redraw()
+	if not _leaving and not Game.dev.open and Input.is_action_just_pressed("pause"):
+		if set_.visible:
+			set_.visible = false
+			menu.visible = true
+		elif _listing and not _kit:
+			_items()
 
 func _letters() -> void:
 	var s := face.size
 	var f := Game.font("title")
-	var a := smoothstep(0.1, 0.8, _intro)
-	if _page != "":
-		face.draw_rect(Rect2(Vector2.ZERO, s), Color(0.02, 0.014, 0.014, 0.80))
-		if menu.chapters:
-			return
-		face.draw_string(f, Vector2(s.x * 0.069, s.y * 0.135), _page, HORIZONTAL_ALIGNMENT_LEFT, -1, int(s.y * 0.075), Game.CREAM)
-		face.draw_rect(Rect2(s.x * 0.070, s.y * 0.165, s.x * 0.86, 4), Game.ORANGE)
+	face.draw_rect(Rect2(Vector2.ZERO,s),Color(0.02,0.014,0.014,0.87))
+	if menu.chapters:
 		return
-	# a dark side for the words to sit on
-	var g := PackedColorArray([Color(0.02, 0.014, 0.014, 0.80), Color(0.02, 0.014, 0.014, 0.0), Color(0.02, 0.014, 0.014, 0.0), Color(0.02, 0.014, 0.014, 0.80)])
-	face.draw_polygon(PackedVector2Array([Vector2.ZERO, Vector2(s.x * 0.62, 0), Vector2(s.x * 0.62, s.y), Vector2(0, s.y)]), g)
-	var fs := int(s.y * 0.235)
-	face.draw_string(f, Vector2(s.x * 0.066, s.y * 0.315), "ARES", HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(Game.CREAM, a))
-	var w := f.get_string_size("ARES", HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
-	face.draw_rect(Rect2(s.x * 0.070, s.y * 0.345, w * 0.985, 5), Color(Game.ORANGE, a))
-	face.draw_string(Game.font("bold"), Vector2(s.x * 0.070, s.y * 0.418), "HOUR SEVEN", HORIZONTAL_ALIGNMENT_LEFT, -1, int(s.y * 0.062), Color(Game.ORANGE, a))
-	if _listing:
-		return
-	var said := Game.log_line("ended" if not (Game.progress.get("ends", []) as Array).is_empty() and Game.progress.done.has("ending") else String(Game.progress.chapter))
-	if said != "":
-		var tx := Game.font("text")
-		var fs2 := int(20 * clampf(float(Game.settings.text_size), 1.0, 1.4))
-		var ls := Fit.lines(tx, said, fs2, s.x * 0.32)
-		var y := s.y * 0.135          # up in the sky, where there's nobody standing
-		var b := a * smoothstep(0.6, 1.0, _intro)
-		face.draw_string_outline(Game.font("mono"), Vector2(s.x * 0.645, y - 6.0 - fs2), "FROM ZEBRA'S BINDER", HORIZONTAL_ALIGNMENT_LEFT, -1, 15, 4, Color(0, 0, 0, 0.6 * b))
-		face.draw_string(Game.font("mono"), Vector2(s.x * 0.645, y - 6.0 - fs2), "FROM ZEBRA'S BINDER", HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Color(Color("ffb27a"), b))
-		for i in ls.size():
-			face.draw_string_outline(tx, Vector2(s.x * 0.645, y + i * fs2 * 1.35), ls[i], HORIZONTAL_ALIGNMENT_LEFT, -1, fs2, 5, Color(0, 0, 0, 0.5 * b))
-			face.draw_string(tx, Vector2(s.x * 0.645, y + i * fs2 * 1.35), ls[i], HORIZONTAL_ALIGNMENT_LEFT, -1, fs2, Color(Game.CREAM, 0.95 * b))
-	face.draw_string(Game.font("text"), Vector2(s.x * 0.070, s.y * 0.95), "Created by Ian Whittington     WhitCo Productions", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(Game.CREAM, 0.55 * a))
-	face.draw_string(Game.font("mono"), Vector2(s.x * 0.90, s.y * 0.95), "build %d" % int(Game.read_json("res://data/build.json").build), HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Color(Game.CREAM, 0.4 * a))
+	face.draw_string(f,Vector2(s.x*0.069,s.y*0.135),_page,HORIZONTAL_ALIGNMENT_LEFT,-1,int(s.y*0.075),Game.CREAM)
+	face.draw_rect(Rect2(s.x*0.070,s.y*0.165,s.x*0.86,4),Game.ORANGE)
+	if _page=="ARCHIVE":
+		var note := _binder if _binder!="" else "Seven names. Seven emergency contacts. Gary has put down the number of the bus depot."
+		var pos := Vector2(s.x*0.59,s.y*0.31)
+		face.draw_string(Game.font("mono"),pos,"FROM ZEBRA'S BINDER",HORIZONTAL_ALIGNMENT_LEFT,-1,18,Menu.Home.GOLD)
+		var fs := int(22*minf(1.4,Game.settings.text_size))
+		for line in Fit.lines(Game.font("text"),note,fs,s.x*0.32):
+			pos.y += fs*1.45
+			face.draw_string(Game.font("text"),pos,line,HORIZONTAL_ALIGNMENT_LEFT,-1,fs,Game.CREAM)

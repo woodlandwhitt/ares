@@ -14,7 +14,7 @@ const PAGES := {
 const NOTES := {"warning_arc": ["", "An arc points toward the closest moving suit within 14 metres."],
 	"dialogue_focus": ["", "Reduce music and background effects while someone speaks."],
 	"difficulty": ["Slow suits, and no running out of air. All of the story.", "The way it's meant to be: hard, and fair.", "In the event of mission failure."],
-	"quality": ["Smoothest, and easiest on the battery.", "A good balance for most phones.", "Everything on. For strong phones."],
+	"quality": ["Lower battery use. Glass tracing off.", "2× MSAA. Ray-traced glass highlights.", "4× MSAA. Ray-traced glass and finer textures."],
 	"outlines": ["Things you can use are found by looking.", "A bright box goes round anything you can use, and says what it is."],
 	"latch": ["Hold a button down to keep going.", "Tap once to start, and again to stop."],
 	"dev": ["Turn it on to jump to any chapter, fly, stop time, see what the phone's doing, and a great deal else.", "Everything in the game, on switches. A copy of your save is kept before you touch anything."],

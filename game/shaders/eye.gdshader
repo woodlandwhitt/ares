@@ -23,10 +23,11 @@ void fragment() {
 	float px = fwidth(r) * 1.2 + 0.012;
 	vec3 white = mix(vec3(0.90, 0.875, 0.83), vec3(0.74, 0.50, 0.42), smoothstep(0.55, 1.0, abs(n.x)) * 0.55 + smoothstep(0.75, 1.0, length(n.xy)) * 0.3);
 	// fibres, running in to the middle
+	float detail = 1.0-smoothstep(0.032,0.11,px);
 	float f = 0.5 + 0.5 * sin(a * 41.0 + sin(a * 13.0) * 2.4 + r * 3.0);
 	float f2 = 0.5 + 0.5 * sin(a * 23.0 - sin(a * 7.0) * 3.0 - r * 5.0);
 	float lit = mix(0.62, 1.35, smoothstep(0.75, -0.75, p.y / size));                  // light through the top lands at the bottom
-	vec3 col = iris * mix(0.62, 1.45, f * 0.55 + f2 * 0.45) * lit;
+	vec3 col = iris * mix(0.62, 1.45, mix(0.5, f * 0.55 + f2 * 0.45, detail)) * lit;
 	col = mix(iris * vec3(1.5, 1.25, 0.9) * lit, col, smoothstep(pupil + 0.02, pupil + 0.30, r));   // a brighter ruff round the pupil
 	col = mix(col, ring, smoothstep(0.72, 0.98, r) * 0.92);
 	vec2 q = p / size / vec2(wide, 1.0);
@@ -43,6 +44,7 @@ void fragment() {
 	float glint = smoothstep(0.945, 0.965, dot(h, normalize(vec3(-0.50, 0.62, 0.62)))) + 0.35 * smoothstep(0.975, 0.99, dot(h, normalize(vec3(0.55, -0.42, 0.72))));
 	glint *= smoothstep(1.35, 1.0, r) * front;
 	ALBEDO = mix(c, vec3(1.0), clamp(glint, 0.0, 1.0));
-	EMISSION = vec3(0.16, 0.155, 0.15) * glint;
+	float pool = front * smoothstep(0.0,0.60,-n.y) * (1.0-smoothstep(0.7,1.0,r));
+	EMISSION = vec3(0.24, 0.23, 0.215) * glint + iris * pool * 0.11;
 	ROUGHNESS = 0.10; SPECULAR = 0.55;
 }

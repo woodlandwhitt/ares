@@ -239,7 +239,11 @@ func set_dusk(v: float) -> void:
 	sun.light_energy = lerpf(3.1, 1.25, smoothstep(0.4, 1.0, dusk))
 	env.ambient_light_energy = lerpf(1.0, 1.5, dusk)
 	env.fog_light_color = Color(0.70, 0.44, 0.27).lerp(Color(0.20, 0.125, 0.10), smoothstep(0.35, 1.0, dusk))
-	env.fog_sun_scatter = lerpf(0.10, 0.13, dusk)
+	env.fog_sun_scatter = lerpf(0.11, 0.17, dusk)
+	# Low sun, cooler skylight in shadow. Preserve separation from the dust.
+	env.ambient_light_sky_contribution = lerpf(0.94,0.71,dusk)
+	env.ambient_light_color = Color("ffe6cb").lerp(Color("859bc7"),dusk)
+	env.tonemap_exposure = lerpf(1.12,1.25,dusk)
 	env.fog_density = lerpf(0.0011, 0.0019, dusk)
 	for pm in _pm:
 		_sunlit(pm)

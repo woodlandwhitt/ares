@@ -7,9 +7,28 @@ func _ready() -> void:
 	L = load("res://scenes/title.tscn").instantiate()
 	add_child(L)
 	await tick(0.1)
-	L._chapters()
 	var menu: Menu = L.menu
-	check(menu.items.size()==17 and menu.items[15][0]=="Deck C" and menu.items[15][4]==false,"bonus stays after the numbered chapters")
+	check(menu.home!=null and menu.items.size()==4 and menu.items[0][0]=="Play the pilot","first boot highlights the pilot")
+	for bounds in [Rect2(14,6,1252,708),Rect2(72,18,1120,674),Rect2(88,10,1410,688),Rect2(16,12,1248,936)]:
+		for count in [4,5]:
+			menu.home.layout(bounds,count)
+			var prev := Rect2()
+			for r in menu.home.slots:
+				check(bounds.encloses(r) and r.size.y>=56 and not r.intersects(prev),"home control fits safe area")
+				prev = r
+	menu._go(2)
+	check(L._page=="ARCHIVE" and menu.home==null,"extras live off the title")
+	menu._go(menu.items.size()-2)
+	await tick(0.56)
+	check(L._leaving and not menu.visible and not L.cam.current,"screen an intercept without a save")
+	var show := L.get_child(L.get_child_count()-1)
+	show.finish()
+	await tick(0.12)
+	check(menu.visible and L.cam.current and Game.progress.said.is_empty(),"screening returns without affecting campaign")
+	menu._go(menu.items.size()-1)
+	check(menu.home!=null and menu.rects.is_empty(),"return clears old hitboxes")
+	L._chapters()
+	check(menu.items.size()==18 and menu.items[16][0]=="Deck C" and menu.items[16][4]==false,"bonus stays after the numbered chapters")
 	check(menu.items[10][4] and menu.items[11][4] and menu.items[12][4] and menu.items[13][4] and menu.items[14][4],"unlock hints on a new save")
 	menu._go(12)
 	check(not L._leaving,"no early launch")
@@ -34,11 +53,11 @@ func _ready() -> void:
 	Game.progress.walk.erase("run")
 	Game.progress.road.erase("run")
 	L._chapters()
-	check("2/3" in menu.items[15][3] and "2/5" in menu.items[9][3] and "SIGNAL" in menu.items[9][3],"tapes and signals follow their own chapter")
+	check("2/3" in menu.items[16][3] and "2/5" in menu.items[9][3] and "SIGNAL" in menu.items[9][3],"tapes and signals follow their own chapter")
 	check(not menu.items[12][4] and menu.items[12][2]=="11","street unlocked after the rover")
 	menu.chapters.layout(normal,menu.items,1.0)
 	check(menu.items[13][4] and menu.items[13][2]=="12","Pretty Bird waits for the diner")
-	check(menu.chapters.slots[15].position.x==menu.chapters.slots[13].position.x,"Deck C stays bottom right")
+	check(menu.chapters.slots[16].position.x==menu.chapters.slots[15].position.x,"Deck C stays bottom right")
 	Game.progress.street = {"answer":"wait","best":220,"replies":["wait"]}
 	L._items()
 	check(menu.items[0][0]=="Start Chapter 12","old diner saves unlock Pretty Bird")
@@ -58,6 +77,16 @@ func _ready() -> void:
 	L._chapters()
 	menu.chapters.layout(normal,menu.items,1.0)
 	check(not menu.items[14][4],"dream unlocked on grid")
+	check(menu.items[15][4],"dish needs the last question")
+	Game.progress.dream = {"answer":"stay","best":6,"replies":["stay"]}
+	L._items()
+	check(menu.items[0][0]=="Start Chapter 14","existing dream saves unlock the far side")
+	Game.progress.dish = {"run":{"step":3}}
+	L._items()
+	check(menu.items[0][0]=="Continue Chapter 14","resume at the dish")
+	L._chapters()
+	menu.chapters.layout(normal,menu.items,1.0)
+	check(not menu.items[15][4] and menu.items[15][2]=="14","dish opens before bonus chapter")
 	check(first == menu.chapters.slots,"the grid never moves with progress")
 	for safe: Rect2 in [normal,Rect2(72,18,1120,674),Rect2(88,10,1410,688),Rect2(16,12,1248,936)]:
 		for zoom: float in [1.0,1.5,2.0]:
@@ -77,10 +106,10 @@ func _ready() -> void:
 				ok = ok and Fit.wide(Game.font("text"),item[1],grid.note_size)+Fit.wide(Game.font("mono"),item[3],grid.tag_size)+10 <= room
 				ok = ok and Menu.Chapters.card(Menu.Chapters.BOOK.keys()[i])[1]==item[0].to_upper()
 			check(ok,"safe %s / %.1fx, title %d, note %d" % [safe.size,zoom,grid.title_size,grid.note_size])
-	check(menu.chapters.navigate(12,1,0)==13 and menu.chapters.navigate(13,0,1)==15 and menu.chapters.navigate(14,1,0)==15 and menu.chapters.navigate(15,0,1)==16,"directional navigation reaches Deck C and Back")
+	check(menu.chapters.navigate(12,1,0)==13 and menu.chapters.navigate(13,0,1)==15 and menu.chapters.navigate(14,1,0)==15 and menu.chapters.navigate(15,0,1)==16 and menu.chapters.navigate(16,0,1)==17,"directional navigation reaches Deck C and Back")
 	menu._go(10)
 	check(menu.chapters == null and L._page=="WHO'S ON WATCH?","chapter 9 opens the watch menu")
 	L._chapters()
-	menu._go(16)
+	menu._go(17)
 	check(menu.chapters == null and not L._listing,"back resets the layout")
 	get_tree().quit(1 if bad else 0)

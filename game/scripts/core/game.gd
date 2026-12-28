@@ -139,6 +139,8 @@ func apply() -> void:
 	vp.screen_space_aa = Viewport.SCREEN_SPACE_AA_FXAA if q == 0 else Viewport.SCREEN_SPACE_AA_DISABLED
 	_cap = [0.75, 0.88, 1.0][q]
 	vp.scaling_3d_scale = _cap
+	# Preserve line work on plates and cloth at the mobile resolution caps.
+	vp.texture_mipmap_bias = [0.0,-0.12,-0.21][q]
 	vp.mesh_lod_threshold = [5.0, 2.5, 1.0][q]
 	vp.positional_shadow_atlas_size = [1024, 2048, 4096][q]
 	RenderingServer.global_shader_parameter_set("fine", float(q))
@@ -234,6 +236,8 @@ func log_line(to: String) -> String:
 			var current := String(progress.get("walkabout_current",""))
 			var logbook: Dictionary = progress.get(current,{})
 			if not logbook.has("run"):
+				if current=="dish" and logbook.has("answer"):
+					return {"dark":"We turned out the light. The knocking went on.","open":"Kepler gave the stars names. Something outside knows them all.","wire":"A line for two. I drew it in the margin. It stops at Nibs."}.get(logbook.answer,"")
 				if current=="dream" and logbook.has("answer"):
 					return {"stay":"Nibs took the next watch. Buttons slept right through the kettle.","call":"I woke the ship. Six people answered me in six different ways.","ask":"It asked a question and waited for an answer. Kepler wants a bigger dish."}.get(logbook.answer,"")
 				if current=="bird" and logbook.has("answer"):

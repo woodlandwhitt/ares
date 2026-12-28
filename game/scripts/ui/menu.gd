@@ -4,6 +4,8 @@ extends Control
 
 signal chosen(i: int)
 const Chapters := preload("res://scripts/ui/chapters.gd")
+const Home := preload("res://scripts/ui/home.gd")
+var home: Home
 var chapters: Chapters
 var items: Array = []                    # [text, note] or {setting}
 var focus := 0
@@ -61,6 +63,10 @@ func _gui_input(e: InputEvent) -> void:
 				return
 
 func _draw() -> void:
+	if home:
+		home.paint(self,items,focus,float(Game.settings.text_size))
+		rects = home.slots
+		return
 	if chapters:
 		chapters.layout(Fit.safe(self), items, float(Game.settings.text_size))
 		rects = chapters.slots

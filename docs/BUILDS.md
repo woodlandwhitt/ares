@@ -249,3 +249,19 @@ Buttons asked for five more minutes. Nibs can't wake him. Somewhere inside the k
 - The story remembers the first press conference, Nibs and Reg’s investigation. The Crew journal keeps the evidence.
 
 Finish Chapter 12 to unlock the dream. Existing completed saves carry over. Deck C stays in the lower right.
+
+## Build 22
+
+**Chapter 14 · It’s Only Us**
+
+The big dish has turned to face the bunks. Kepler and Nibs agree on a question the copy shouldn’t know how to answer.
+
+- Dodge the hoists or tap NECK to duck. Turn the 64-metre antenna, lock onto a drifting signal and listen for a voice the Repeater hasn’t heard.
+- Cross the bridge twice. Your reply changes the route home. Splice both gold panels to open a private line. Earn four chapter patches, save your best time and listen for three different answers.
+- Four skippable scenes include a private look inside Mission Control. Watch that scene anytime from Archive. Existing recordings return alongside new captioned exchanges.
+- The title gives Play or Continue the lead. Chapters, the Basin when unlocked, Archive and Settings are one tap away. Deck C stays in the lower right of Chapters.
+- Answer the two roof knocks with the horn in Chapter 10. Each answer speeds up that stop’s decoy recharge. Answer all three for a patch and a change in Chapter 11.
+- Use the PA in Chapter 11 to draw the suits to a powered shop. Each shop gets one call. Check the windows on your way back.
+- Warmer facial lighting, clearer glass, layered cloth and fur detail, worn metal edges and new gravel shading. Medium and High trace local reflections on paired helmets and the monitors in Mission Control. Low skips the extra work.
+
+Finish Chapter 13 to open Chapter 14. Existing completed saves count. On a keyboard, F ducks, R opens the radio, WASD steers and E uses a panel.

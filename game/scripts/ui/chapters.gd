@@ -17,6 +17,7 @@ const BOOK := {
 	"street": ["11", "Main Street, Mars", "Power the recycler. Save a seat.", "CHAPTER ELEVEN"],
 	"bird": ["12", "Pretty Bird", "Follow a whistle through the dark.", "CHAPTER TWELVE"],
 	"dream": ["13", "Five More Minutes", "Blink to change the room.", "CHAPTER THIRTEEN"],
+	"dish": ["14", "It's Only Us", "Turn the dish. Keep the line private.", "CHAPTER FOURTEEN"],
 	"deck": ["EX", "Deck C", "The radio and what it brings.", "BONUS CHAPTER"]
 }
 
@@ -58,18 +59,18 @@ func layout(safe: Rect2, entries: Array, scale_: float) -> void:
 	last_scale = scale_
 	slots.clear()
 	left = safe.position.x + safe.size.x * 0.045
-	top = safe.position.y + safe.size.y * 0.155
+	top = safe.position.y + safe.size.y * 0.141
 	var w := safe.size.x * 0.91
 	var col := (w-24.0)*0.5
 	var pitch := (safe.end.y-12-top)/ceilf((entries.size()-1)*0.5)
-	var height := pitch-6
+	var height := pitch-3
 	gap = clampf(col*0.12,56,80)
 	var bold := Game.font("bold")
 	var text := Game.font("text")
 	var mono := Game.font("mono")
 	tag_size = int(minf(16*scale_,height*0.215))
-	title_size = int(minf(30*scale_,height*0.40))
-	note_size = int(minf(19*scale_,height*0.26))
+	title_size = int(minf(30*scale_,height*0.41))
+	note_size = int(minf(19*scale_,height*0.27))
 	for i in entries.size()-1:
 		var side := 1 if i==entries.size()-2 else i%2
 		var r := Rect2(left+side*(col+24),top+floorf(i*0.5)*pitch,col,height)

@@ -34,9 +34,9 @@ func piece(at: Vector3, dims: Vector3, color: Color, shape := 0, rot := Vector3.
 		_batches[key] = poses
 	_batches[key].append(Transform3D(Basis.from_euler(rot)*Basis.from_scale(dims),at))
 
-func batch(parent: Node3D) -> void:
+func batch(parent: Node3D, reach := 65.0) -> void:
 	for k: Array in _batches:
-		Props.many(parent, _shapes[k[1]], coat(k[0]), _batches[k], 65, false)
+		Props.many(parent, _shapes[k[1]], coat(k[0]), _batches[k], reach, false)
 	_batches.clear()
 
 func dynamic(parent: Node3D, pos: Vector3, dims: Vector3, col: Color, shape := 0) -> MeshInstance3D:

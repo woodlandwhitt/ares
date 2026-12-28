@@ -5,7 +5,7 @@ extends CanvasLayer
 
 const TABS := ["Go", "Me", "World", "Story", "Things", "Sound", "Show", "Picture", "Saves", "Log"]
 const Chapters := preload("res://scripts/ui/chapters.gd")
-const POINTS := {"backyard":0,"opening":1,"launch":4,"mars":3,"wreck":5,"arrival":4,"climb":6,"hush":5,"bones":5,"actual":6,"aboard":1,"morning":0,"road":0,"street":0,"bird":0,"dream":0,"deck":3}
+const POINTS := {"backyard":0,"opening":1,"launch":4,"mars":3,"wreck":5,"arrival":4,"climb":6,"hush":5,"bones":5,"actual":6,"aboard":1,"morning":0,"road":0,"street":0,"bird":0,"dream":0,"dish":0,"deck":3}
 const CREW := ["ares", "zebra", "nibs", "kepler", "reg", "buttons", "gary", "cub"]
 const FLAGS := {"lost_kepler": "Kepler was lost in the storm", "lost_nibs": "Nibs was lost in the quiet", "lost_reg": "Reg was lost in the roof", "told_door": "Reg told them about the door", "told_odds": "Zebra told Ares the number",
 	"bird": "Reg found the bird", "answered": "Somebody answered", "said_night": "Gary said good night", "asked_who": "Asked who", "asked_many": "Asked how many", "asked_why": "Asked why"}

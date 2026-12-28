@@ -2,6 +2,11 @@ class_name Patches
 extends RefCounted
 ## Things worth sewing on. Every one's given by Ares, mostly for something that went wrong. [name, what for, color, is it a secret]
 const ALL := {
+	"road_call": ["Still Here", "Answer the knocks on all three drives.", "c6a55a", true],
+	"far_side": ["It's Only Us", "Bring the signal back to Nibs.", "5ca79e", false],
+	"home_line": ["Party Line", "Splice the two private patches before replying.", "c99a61", true],
+	"clearance": ["Headroom", "Cross both ways without a rescue.", "ba6663", false],
+	"switchboard": ["All Circuits Busy", "Try all three answers at the dish.", "6488bb", true],
 	"alarm": ["Good Listener", "Wake Buttons after the press conference.", "518477", false],
 	"off_air": ["Off the Record", "Find all three private questions in one dream.", "e0c072", true],
 	"forty_winks": ["Light Sleeper", "Get home without a rescue or choosing the copy.", "bd767f", false],

@@ -79,8 +79,14 @@ func _ready() -> void:
 			return
 		await tap("ability")
 		if j==0:
+			await tap("radio")
+			check(L.hud.choices.size()==1,"one powered loudspeaker")
+			await tap("pick1")
+			check(L.run.pages.size()==1 and Radio.busy() and (Radio.live[0].at is Vector3),"route a call to a shop")
+			await tap("ability")
 			await L.caught(L.hosts[0])
 			await load_town()
+			check(L.run.pages.size()==1 and L.radio_choices().is_empty(),"no free replay after a checkpoint")
 			check(L.run.rescues==1 and L.stage==1 and not L.checks[first].on and L.town._lit[first].visible,"rescue and reload preserve the lit grid and ticket")
 	check(L.town.meter.text.ends_with("ONLINE") and L.run.link=="call","the camp has air")
 	for item in L.town.counter_items:
