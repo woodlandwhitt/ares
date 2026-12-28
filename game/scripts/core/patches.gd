@@ -2,6 +2,10 @@ class_name Patches
 extends RefCounted
 ## Things worth sewing on. Every one's given by Ares, mostly for something that went wrong. [name, what for, color, is it a secret]
 const ALL := {
+	"alarm": ["Good Listener", "Wake Buttons after the press conference.", "518477", false],
+	"off_air": ["Off the Record", "Find all three private questions in one dream.", "e0c072", true],
+	"forty_winks": ["Light Sleeper", "Get home without a rescue or choosing the copy.", "bd767f", false],
+	"sleep_talk": ["Both Sides", "Hear every answer at the last microphone.", "728ccc", true],
 	"night_desk": ["The Good Spoon", "Read the night log in the quarantine ward.", "dba449", true],
 	"pretty": ["Case Closed", "Follow the bird back to the diner.", "d58a36", false],
 	"witness": ["Solid Evidence", "Interview all four rocks on one trip.", "549492", false],

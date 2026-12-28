@@ -16,6 +16,7 @@ const BOOK := {
 	"road": ["10", "Are We There Yet", "Twelve days of air. Four miles an hour.", "CHAPTER TEN"],
 	"street": ["11", "Main Street, Mars", "Power the recycler. Save a seat.", "CHAPTER ELEVEN"],
 	"bird": ["12", "Pretty Bird", "Follow a whistle through the dark.", "CHAPTER TWELVE"],
+	"dream": ["13", "Five More Minutes", "Blink to change the room.", "CHAPTER THIRTEEN"],
 	"deck": ["EX", "Deck C", "The radio and what it brings.", "BONUS CHAPTER"]
 }
 

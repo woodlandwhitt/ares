@@ -235,3 +235,17 @@ Chapter 12, *Pretty Bird*, now has an optional call for Reg. When the return gri
 - In Chapter 7, ask for a hint during the radio call to find a spot beyond the ring. The automated player now walks back there after dodging a crowd.
 
 Includes Build 19. Finish the diner in Chapter 11 to unlock *Pretty Bird*. If you already finished Chapter 12, choose Replay to try the new call.
+
+## Build 21
+
+**Chapter 13 · Five More Minutes**
+
+Buttons asked for five more minutes. Nibs can't wake him. Somewhere inside the kettle, the press conference has started again.
+
+- Blink between the press room, the cabin and a listening station. Doors change while your eyes are shut.
+- Two versions of Nibs want you to let them in. Listen for a mechanical click or read the clue on the visor.
+- Send a voice through the loudspeakers and draw an empty suit onto the WAKE plate. Think twice before putting your own voice on the air.
+- Discover three private questions. Your answer changes the route home. Return for three different replies, four patches and a new arrangement of doors.
+- The story remembers the first press conference, Nibs and Reg’s investigation. The Crew journal keeps the evidence.
+
+Finish Chapter 12 to unlock the dream. Existing completed saves carry over. Deck C stays in the lower right.

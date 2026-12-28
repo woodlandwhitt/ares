@@ -234,6 +234,8 @@ func log_line(to: String) -> String:
 			var current := String(progress.get("walkabout_current",""))
 			var logbook: Dictionary = progress.get(current,{})
 			if not logbook.has("run"):
+				if current=="dream" and logbook.has("answer"):
+					return {"stay":"Nibs took the next watch. Buttons slept right through the kettle.","call":"I woke the ship. Six people answered me in six different ways.","ask":"It asked a question and waited for an answer. Kepler wants a bigger dish."}.get(logbook.answer,"")
 				if current=="bird" and logbook.has("answer"):
 					return {"send":"Reg sent us a whistle. The spoons answered.","keep":"The tape came home blank. I've filed it under Private.","free":"A bird sang in the air pipes. For once nobody interrupted."}.get(logbook.answer,"")
 				if current=="street" and logbook.has("answer"):

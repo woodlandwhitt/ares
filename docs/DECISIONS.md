@@ -176,3 +176,10 @@ One line for each judgment call, newest last.
 
 - **The good spoon.** The band in the cargo hold, Delacroix’s helmet and a call from the fourth outlet connect Chapters 7, 8 and 12. The long recording is available on that line only if it was found aboard the ship. The night log never grants credit for a missed Chapter 8 tape.
 - **The ladder.** When a crowd pushes the automated player back towards the ladder, steer back along the bend to the lookout. Keep the 20 metre test for separation from the suits. Reg can ask for the same direction during the call.
+
+## Build 21
+
+- **Five More Minutes.** Buttons has heard a lot of calls without admitting how long he stays awake. The dream asks who listens for him. The three sets are memories and conjectures. The crew still needs Kepler to visit the real dish.
+- **A blink.** The floor, tables and stage stay in place. Scenery and door collisions change together behind closed eyelids. Step clear of a threshold before switching. Press and cabin clues have a visual equivalent.
+- **The radio rule.** The memory on a handset is private. The overhead loudspeakers and an open suit mic can move a suit. A real suit must get onto the pressure plate before the last door can open.
+- **Room to replay.** Keep the slot layout, live line, questions and answer with the current trip. Save a safe return point after each crossing. A fresh run changes the first doorway and the real line. The three replies, fewest blinks and journal survive completion.
