@@ -38,7 +38,7 @@ func _ready() -> void:
 	menu._go(menu.items.size()-1)
 	check(menu.home!=null and menu.rects.is_empty(),"return clears old hitboxes")
 	L._chapters()
-	check(menu.items.size()==19 and menu.items[17][0]=="Deck C" and menu.items[17][4]==false,"bonus stays after the numbered chapters")
+	check(menu.items.size()==20 and menu.items[18][0]=="Deck C" and menu.items[18][4]==false,"bonus stays after the numbered chapters")
 	check(menu.items[10][4] and menu.items[11][4] and menu.items[12][4] and menu.items[13][4] and menu.items[14][4],"unlock hints on a new save")
 	menu._go(12)
 	check(not L._leaving,"no early launch")
@@ -63,11 +63,11 @@ func _ready() -> void:
 	Game.progress.walk.erase("run")
 	Game.progress.road.erase("run")
 	L._chapters()
-	check("2/3" in menu.items[17][3] and "2/5" in menu.items[9][3] and "SIGNAL" in menu.items[9][3],"tapes and signals follow their own chapter")
+	check("2/3" in menu.items[18][3] and "2/5" in menu.items[9][3] and "SIGNAL" in menu.items[9][3],"tapes and signals follow their own chapter")
 	check(not menu.items[12][4] and menu.items[12][2]=="11","street unlocked after the rover")
 	menu.chapters.layout(normal,menu.items,1.0)
 	check(menu.items[13][4] and menu.items[13][2]=="12","Pretty Bird waits for the diner")
-	check(menu.chapters.slots[17].position.x==menu.chapters.slots[15].position.x,"Deck C stays bottom right")
+	check(menu.chapters.slots[18].position.x==menu.chapters.slots[15].position.x,"Deck C stays bottom right")
 	Game.progress.street = {"answer":"wait","best":220,"replies":["wait"]}
 	L._items()
 	check(menu.items[0][0]=="Start Chapter 12","old diner saves unlock Pretty Bird")
@@ -106,7 +106,18 @@ func _ready() -> void:
 	check(menu.items[0][0]=="Continue Chapter 15","resume the luggage belt")
 	L._chapters()
 	menu.chapters.layout(normal,menu.items,1.0)
-	check(menu.items[16][0]=="The Lodger" and not menu.items[16][4],"new chapter to the left of Deck C")
+	check(menu.items[16][0]=="The Lodger" and not menu.items[16][4],"hotel stays on the grid")
+	check(menu.items[17][4] and menu.items[17][2]=="16","settle the hotel bill before the exchange")
+	Game.progress.lodger = {"answer":"key","best":140,"replies":["key"]}
+	L._items()
+	check(menu.items[0][0]=="Start Chapter 16","completed hotel saves unlock the new chapter")
+	Game.progress.wake = {"run":{"step":3}}
+	Game.progress.walkabout_current = "wake"
+	L._items()
+	check(menu.items[0][0]=="Continue Chapter 16","resume the escort")
+	L._chapters()
+	menu.chapters.layout(normal,menu.items,1.0)
+	check(menu.items[17][0]=="Wake-Up Call" and not menu.items[17][4],"Chapter 16 unlocked")
 	check(first == menu.chapters.slots,"the grid never moves with progress")
 	for safe: Rect2 in [normal,Rect2(72,18,1120,674),Rect2(88,10,1410,688),Rect2(16,12,1248,936)]:
 		for zoom: float in [1.0,1.5,2.0]:
@@ -126,10 +137,10 @@ func _ready() -> void:
 				ok = ok and Fit.wide(Game.font("text"),item[1],grid.note_size)+Fit.wide(Game.font("mono"),item[3],grid.tag_size)+10 <= room
 				ok = ok and Menu.Chapters.card(Menu.Chapters.BOOK.keys()[i])[1]==item[0].to_upper()
 			check(ok,"safe %s / %.1fx, title %d, note %d" % [safe.size,zoom,grid.title_size,grid.note_size])
-	check(menu.chapters.navigate(12,1,0)==13 and menu.chapters.navigate(13,0,1)==15 and menu.chapters.navigate(14,1,0)==15 and menu.chapters.navigate(14,0,1)==16 and menu.chapters.navigate(15,0,1)==17 and menu.chapters.navigate(17,0,1)==18,"directional navigation reaches Deck C and Back")
+	check(menu.chapters.navigate(12,1,0)==13 and menu.chapters.navigate(13,0,1)==15 and menu.chapters.navigate(14,1,0)==15 and menu.chapters.navigate(14,0,1)==16 and menu.chapters.navigate(15,0,1)==17 and menu.chapters.navigate(17,0,1)==18 and menu.chapters.navigate(18,0,1)==19,"directional navigation reaches Deck C and Back")
 	menu._go(10)
 	check(menu.chapters == null and L._page=="WHO'S ON WATCH?","chapter 9 opens the watch menu")
 	L._chapters()
-	menu._go(18)
+	menu._go(19)
 	check(menu.chapters == null and not L._listing,"back resets the layout")
 	get_tree().quit(1 if bad else 0)

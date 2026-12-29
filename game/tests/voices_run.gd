@@ -16,7 +16,7 @@ func _ready() -> void:
 		elif not Voice.lines[id].has("cut_from") and mouths.get(id,"")=="":
 			missing.append(id+" (mouth)")
 	check(missing.is_empty(),"script has recordings and mouth tracks. Missing "+str(missing))
-	var batches := {"cab":13,"perch":10,"tea":16,"far":25,"desk":7,"inn":52,"mc":26,"hot":25,"rig":16}
+	var batches := {"cab":13,"perch":10,"tea":16,"far":25,"desk":7,"inn":52,"mc":26,"hot":25,"rig":16,"bell":56}
 	for key: String in batches:
 		for i in int(batches[key]):
 			var id := key+"%02d"%(i+1)
@@ -45,6 +45,23 @@ func _ready() -> void:
 	stage.chat(["far17"])
 	await tick(maxf(Voice.length("far06"),Voice.length("far17"))+0.7)
 	check("far17" in Game.progress.said and "far07" not in Game.progress.said and stage.quiet(),"discard a queued reply after a cut")
+	stage.silence()
+	# Live speech is centred in Buttons's helmet, but the radio position
+	# follows his body. A thrown voice must stay put on the wall instead.
+	var sender := Node3D.new()
+	stage.add_child(sender)
+	for id: String in ["bell31","bell32","bell33"]:
+		Radio.say(id,sender,{"mine":true,"bus":"Suit","tape":false})
+		sender.position.z += 2.
+		var mic = Voice._saying.get(id)
+		var tx := Radio.nearest(sender.global_position)
+		check(mic is AudioStreamPlayer and mic.playing and mic.bus=="Suit" and tx!=null and tx.where()==sender.global_position,"live mic follows Buttons "+id)
+		stage.silence()
+	var horn := Vector3(-2.79,3.32,-26.5)
+	Radio.say("bell35",horn,{"loud":true,"world":true,"tape":false})
+	var speaker = Voice._saying.get("bell35")
+	var bait := Radio.nearest(sender.global_position)
+	check(speaker is AudioStreamPlayer3D and speaker.playing and speaker.bus=="Ship" and speaker.global_position==horn and bait!=null and bait.where()==horn,"crew and suits hear the same wall horn")
 	stage.silence()
 	stage.queue_free()
 	await get_tree().process_frame

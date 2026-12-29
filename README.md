@@ -6,7 +6,7 @@ A cinematic first-person sci-fi adventure for Android, from Ian Whittington's an
 
 **The rule:** while anyone is on the radio, the empty suits walk toward the nearest voice. When the air is quiet, they don't move at all.
 
-**Playable here.** The backyard, the press conference, Chapters 1 to 8, all four endings, Deck C, and the first seven chapters of Walkabout.
+**Playable here.** The backyard, the press conference, Chapters 1 to 8, all four endings, Deck C, and the first eight chapters of Walkabout.
 
 **On air.** In P2, hold EYES (E on a keyboard) to stay awake. Try an early blink or let the red light catch you sleeping. Each answer gets a different reaction from the crew.
 
@@ -39,6 +39,10 @@ As Nibs, use DECOY to send the suits after a roadside speaker. Bring a replaceme
 **Chapter 15, The Lodger.** Finish Chapter 14 to open the Meridian. As Zebra, use PAGE to lead an empty suit onto the lit boot plates. CUT MIC stops it before the steam hits. Check the gold radios on your way to Room 08. Three doors answer a knock. Only one takes as long as Gary does.
 
 Race Gary back to the blue stripe at reception. Use DECOY to draw the suits aside, cut the mic when a borrowed voice speaks and cross the steam on the blue side. Finding both staff tapes gives you another way to settle the bill. Replays change the door, plates and timing.
+
+**Chapter 16, Wake-Up Call.** Finish The Lodger to unlock the telephone exchange. As Buttons, jump the red sweep, duck into one of six booths or hit SNOOZE (F). Find the clock and answer Nibs by playing his knocks backwards. Use REPEAT (F) to see and hear them again.
+
+Use TALK (R) to guide him home along the far side of the glass. Stay within nine metres. CUT MIC (R) stops Nibs and the empty suits. Wait for CLEAR before sending him over a live wire. THROW (F) sends your voice to a wall speaker and draws the suits away. Listen to both amber booths for a third way to answer the guest book. You can go back for a missed recording before you decide.
 
 **Quick hands.** Hit two correct breakers within five seconds in Chapter 1 to blow leaves out of the vent. Hit GRAB when a panel falls in Chapter 3. Three consecutive teal gates in Chapter 10 recharge FLOOR IT and give Nibs a spare decoy at the next stop.
 
@@ -75,6 +79,7 @@ Race Gary back to the blue stripe at reception. Use DECOY to draw the suits asid
     godot --headless --fixed-fps 60 --path game res://tests/dream_run.tscn         # Chapter 13, blink doors, radio, escape and replies
     godot --headless --fixed-fps 60 --path game res://tests/night_run.tscn         # subtitle sizes, choices, campaign handoff and the hidden exchange
     godot --headless --fixed-fps 60 --path game res://tests/lodger_run.tscn        # Chapter 15, room calls, chase, save and three replies
+    godot --headless --fixed-fps 60 --path game res://tests/wake_run.tscn          # Chapter 16, knocks, escort, reloads and all replies
     godot --headless --fixed-fps 60 --path game res://tests/voices_run.tscn        # recorded lines, lip sync, subtitles off and cancelling queued replies
     godot --headless --fixed-fps 60 --path game res://tests/dish_run.tscn          # Chapter 14, signals, checkpoints and three replies
     godot --headless --fixed-fps 60 --path game res://tests/bird_run.tscn          # Chapter 12, the call, the ward, saves and all three replies

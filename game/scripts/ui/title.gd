@@ -99,11 +99,20 @@ func _items() -> void:
 	var active := String(p.get("walkabout_current", ""))
 	if not p.get(active, {}).has("run"):
 		active = ""
-		for key in ["lodger", "dish", "dream", "bird", "street", "road", "walk"]:
+		for key in ["wake", "lodger", "dish", "dream", "bird", "street", "road", "walk"]:
 			if p.get(key, {}).has("run"):
 				active = key
 				break
-	if _lodger_open() and active in ["","lodger"]:
+	if _wake_open() and active in ["","wake"]:
+		var line: Dictionary = p.get("wake",{})
+		var action := "Continue" if line.has("run") else ("Replay" if line.has("answer") else "Start")
+		var detail := "Wake-Up Call"
+		if line.has("run"):
+			detail = preload("res://scripts/levels/wake.gd").STEPS[int(line.run.step)]
+		elif line.has("answer"):
+			detail = "%d / 3 replies   •   Best %ds" % [line.get("replies",[]).size(),int(line.get("best",0))]
+		_add(action+" Chapter 16",detail,func(): _go("wake"))
+	elif _lodger_open() and active in ["","lodger"]:
 		var stay: Dictionary = p.get("lodger",{})
 		var action := "Continue" if stay.has("run") else ("Replay" if stay.has("answer") else "Start")
 		var detail := "The Lodger"
@@ -253,6 +262,9 @@ func _intercept(episode := -1) -> void:
 	menu.visible = true
 	_leaving = false
 
+func _wake_open() -> bool:
+	return (Game.progress.get("lodger",{}) as Dictionary).has("answer") or Game.progress.has("wake")
+
 func _lodger_open() -> bool:
 	return (Game.progress.get("dish",{}) as Dictionary).has("answer") or Game.progress.has("lodger")
 
@@ -317,7 +329,7 @@ func _chapters() -> void:
 	_do = []
 	var tapes := Game.tapes()
 	var scraps: Array = Game.progress.get("scraps",[])
-	var gates := {"morning": not (Game.progress.get("ends",[]) as Array).is_empty(), "road": _road_open(), "street": _street_open(), "bird": _bird_open(), "dream": _dream_open(), "dish": _dish_open(), "lodger": _lodger_open()}
+	var gates := {"morning": not (Game.progress.get("ends",[]) as Array).is_empty(), "road": _road_open(), "street": _street_open(), "bird": _bird_open(), "dream": _dream_open(), "dish": _dish_open(), "lodger": _lodger_open(), "wake": _wake_open()}
 	for key: String in Menu.Chapters.BOOK:
 		var entry: Array = Menu.Chapters.BOOK[key]
 		var locked: bool = not gates.get(key,true) and not Game.settings.dev

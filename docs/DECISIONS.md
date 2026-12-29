@@ -215,3 +215,9 @@ One line for each judgment call, newest last.
 - **Seat fit.** Measure the bent suit at the shin, pelvis and pack. Use the cushion lip and deck height for leg placement. Keep the lap still as the actor talks. The chair’s collision shape also covers the backrest, so a downward foot ray can give the wrong height.
 - **Four points.** Each chair owns its straps. The chest moves the webbing while the shoulder and lap anchors stay put. Keep the seated suit visible in first person and save the head for the other cameras. Release the straps before the crew float away.
 - **Seven passengers.** Stage the three films in the live cabins. Return the camera, gestures and controls on a skip. Read the existing press answer on ascent. Gary’s branch only comes up with the full crew aboard, when the missing seventh seat is still funny.
+
+## Build 27
+
+- **Two callers.** The opening reads Zebra’s decision at the Meridian. Buttons and Nibs have a private way to rule out an echo. At the glass the player sees the same sequence they hear. REPEAT is free. After two mistakes the exchange prints the reverse sequence.
+- **Talk him home.** Nibs and the suits share one active radio transmission. Cutting the mic stops everyone. Throwing a line from a real wall horn lets him keep running. The midpoint freezes the suits where the last transmission left them. Save booth numbers, taps, staff recordings, faults, elapsed play time and the current leg. Allow the player to return to any missed booth after the rescue.
+- **Good mornings.** Okafor made seven recordings. Pruitt knew what a recorded greeting could miss. The return address on Earth is the director’s house. Keep the identity of the person who answered unresolved. The crew cannot hear the Earth cutaway. Save one of erase, keep or send for Return to Sender.

@@ -317,3 +317,16 @@ Open P2 in chapter select to replay the interview. Existing saves and unlocks ca
 - Three new skippable cutscenes bring 16 voiced lines, lip sync and subtitles. Nibs asks about the red button before launch. Buttons needs Gary to pull over on the way up. And with seven crew and six seats, someone has to explain the seating plan.
 
 Start Chapter 1 for the safety demonstration. Try another answer in P2 to change the conversation during ascent. Bring everyone to Chapter 8 for Gary’s flight-school story. Existing saves carry over.
+
+## Build 27
+
+**Chapter 16 — Wake-Up Call**
+
+The guest book is ringing again. Nibs is on the other side of the glass. He can see two of you.
+
+- Play as Buttons in the Meridian’s telephone exchange. Dodge the red sweep, take cover in the phone booths and answer Nibs with a secret knock.
+- Get him back to the lift. He follows your voice. So do three empty suits. Cut the mic to stop everyone or throw your voice to a wall speaker.
+- Hear 56 new voiced lines across the chapter, including a breakfast argument and a call to Mission Control that only plays if you find both staff recordings and send them to Earth.
+- Discover three replies and four new patches. Replays change the knocks, recording locations and wire timing. The game remembers your best time and which replies you’ve tried.
+
+Finish Chapter 15, The Lodger, to unlock Wake-Up Call. If you already settled the bill, you can start Chapter 16 from the title screen.

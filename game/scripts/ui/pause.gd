@@ -140,7 +140,7 @@ func _log(journal := false) -> void:
 	var ids := level.hud.history
 	var entries := PackedStringArray()
 	if journal:
-		for slot in ["lodger","dish","dream","bird","street","road","walk"]:
+		for slot in ["wake","lodger","dish","dream","bird","street","road","walk"]:
 			var section: Dictionary = Game.progress.get(slot,{})
 			var trip: Dictionary = section.get("run",section)
 			for item in trip.get("evidence",[]) + trip.get("observations",[]) + trip.get("reports",[]):

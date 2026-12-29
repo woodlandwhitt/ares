@@ -1241,6 +1241,63 @@ inn49|zebra|suit|quiet|What took you so long to get the ice?
 inn50|gary|suit|slow|I held the door. People kept coming through.
 inn51|gary|suit|quiet|I thought you might leave me here.
 inn52|zebra|suit|quiet|I did the head count three times. It kept coming up wrong.
+# 16. Wake-Up Call. The telephone exchange under the Meridian.
+bell01|ship|room|chime|Good morning. This is your requested wake-up call.
+bell02|buttons|suit|sleepy|I'd like to report a crime.
+bell03|zebra|suit|flat|Buttons. That's my guest book.
+bell04|buttons|suit|patient|Well, could you turn it to silent?
+bell05|zebra|suit|hushed|I gave the key back. It rang all the way down here.
+bell06|zebra|suit|tired|I sat up all night. It waited till I blinked.
+bell07|zebra|suit|flat|I billed the director. He transferred me to a basement.
+bell08|nibs|suit|panic|Buttons! Don't answer it! I'm in the wall!
+bell09|buttons|suit|awake|Which wall, mate?
+bell10|nibs|suit|afraid|The one with my mum's phone number on it.
+bell11|zebra|suit|sharp|I'll hold the lift. Get him out of there.
+bell12|buttons|suit|quiet|All right, little man. Keep the light on.
+bell13|zebra|suit|sharp|The red light sweeps the floor. Get in a booth!
+bell14|buttons|suit|flat|Lovely. A phone box. Can I ring the police?
+bell15|ship|room|chime|Your call is important to us.
+bell16|buttons|suit|tired|I walked into that one.
+bell17|okafor|tape|quiet|I made her seven good mornings. One for each day I was away.
+bell18|pruitt|tape|tired|Her little girl lost a tooth. The tape kept asking about school.
+bell19|nibs|suit|whisper|I can see you. There's two of you.
+bell20|buttons|suit|quiet|Tap the glass. I'll do it backwards.
+bell21|nibs|suit|awake|The other one did it the right way round.
+bell22|buttons|suit|calm|First time I've ever been accused of that.
+bell23|nibs|suit|panic|That's what I did! You're supposed to do it backwards!
+bell24|nibs|suit|afraid|Mum rang. She said she'd been leaving me messages.
+bell25|buttons|suit|hushed|Did she wait for you to answer?
+bell26|nibs|suit|quiet|She asked if I'd eaten. Three times. Exactly the same.
+bell27|buttons|suit|patient|That's a fair question. Have you?
+bell28|nibs|suit|quiet|No.
+bell29|buttons|suit|brave|Right. Breakfast. Come on.
+bell30|nibs|suit|plea|Keep talking. When you stop I can hear her.
+bell31|buttons|room|bright|Today's special is a boiled egg.
+bell32|buttons|room|flat|We had a chicken. She's in management now.
+bell33|buttons|room|brave|Keep going, mate. I'm right beside you.
+bell34|zebra|suit|sharp|Throw your voice to the far speaker. They'll follow it!
+bell35|buttons|pa|bright|Attention, all passengers. There's a human in the lost and found.
+bell36|nibs|suit|panic|Wait! The line's live! Stop talking!
+bell37|nibs|suit|hushed|There's a hand on my side of the glass.
+bell38|buttons|suit|calm|Five fingers? Mine's got three.
+bell39|nibs|suit|afraid|It's counting down.
+bell40|nibs|suit|quiet|When you're asleep, I put my hand on your back.
+bell41|buttons|suit|quiet|I know.
+bell42|nibs|suit|afraid|I just want to feel you breathing.
+bell43|buttons|suit|quiet|I know. Sometimes I snore a bit louder for you.
+bell44|ship|room|chime|Seven messages ready for delivery. Please confirm.
+bell45|buttons|suit|brave|Erase them. She's allowed to miss him.
+bell46|nibs|suit|quiet|Can I keep mine? Just for me?
+bell47|buttons|suit|patient|Of course you can.
+bell48|buttons|suit|awake|Put the originals through. Let them hear both sides.
+bell49|nibs|suit|quiet|Mum, it's me. I haven't eaten yet.
+bell50|buttons|suit|flat|I'm making him an egg.
+bell51|nibs|suit|awake|We haven't got any eggs.
+bell52|buttons|suit|calm|I'm improvising. Don't tell your mother.
+bell53|control|room|afraid|Sir, a family just answered the recording.
+bell54|spokes|room|smooth|How much did we charge for the return call?
+bell55|control|room|hushed|It's your house, sir.
+bell56|ship|room|chime|You have one unheard message.
 # Night shift, the return path. Seen by the audience between chapters.
 mc01|control|room|awake|We lost the picture. Are we declaring an emergency?
 mc02|spokes|room|calm|We're declaring a short break.
@@ -1277,6 +1334,8 @@ WHOSE.update({"perch05": "DELACROIX", "perch07": "DELACROIX", "tea02": "LEAF", "
 	"desk01": "NIGHT DESK", "desk02": "NIGHT DESK", "desk03": "DIRECTOR", "desk04": "NIGHT DESK",
 	"desk05": "DIRECTOR", "desk06": "NIGHT DESK", "desk07": "DIRECTOR"})
 WHOSE.update({"inn18":"OKAFOR", "inn19":"PRUITT", "inn38":"NIGHT DESK", "inn29":"FRONT DESK", "inn43":"FRONT DESK"})
+WHOSE.update({"bell01":"FRONT DESK", "bell15":"EXCHANGE", "bell17":"OKAFOR", "bell18":"PRUITT",
+	"bell44":"EXCHANGE", "bell53":"NIGHT DESK", "bell54":"DIRECTOR", "bell55":"NIGHT DESK", "bell56":"EXCHANGE"})
 for k in range(1, 26):
 	WHOSE["mc%02d" % k] = "DIRECTOR" if k in (2, 6, 7, 9, 12, 14, 18, 20, 24) else "NIGHT DESK"
 out = {}

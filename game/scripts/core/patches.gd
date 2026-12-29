@@ -2,6 +2,10 @@ class_name Patches
 extends RefCounted
 ## Things worth sewing on. Every one's given by Ares, mostly for something that went wrong. [name, what for, color, is it a secret]
 const ALL := {
+	"wake": ["Room for Two", "Get Nibs out of the exchange.", "347b76", false],
+	"collect": ["Collect Call", "Send both unedited recordings.", "b76d43", true],
+	"softly": ["Light on Your Feet", "Miss every sweep and live wire. No wrong taps or rescues.", "694780", true],
+	"operator": ["Switchboard Operator", "Make all three delivery decisions.", "39668b", true],
 	"originals": ["Chain of Custody", "Keep all four original recordings at Mission Control.", "715d94", true],
 	"lodger": ["The Lodger", "Bring Gary to the desk.", "cb824b", false],
 	"bellhop": ["Room Service", "Find Gary on your first try and return without a rescue.", "508d98", true],

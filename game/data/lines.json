@@ -9655,6 +9655,454 @@
   "text": "I did the head count three times. It kept coming up wrong.",
   "click": false
  },
+ "bell01": {
+  "who": "ship",
+  "name": "FRONT DESK",
+  "ch": "room",
+  "mood": "chime",
+  "text": "Good morning. This is your requested wake-up call.",
+  "click": false
+ },
+ "bell02": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "sleepy",
+  "text": "I'd like to report a crime.",
+  "click": false
+ },
+ "bell03": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "suit",
+  "mood": "flat",
+  "text": "Buttons. That's my guest book.",
+  "click": false
+ },
+ "bell04": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "patient",
+  "text": "Well, could you turn it to silent?",
+  "click": false
+ },
+ "bell05": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "suit",
+  "mood": "hushed",
+  "text": "I gave the key back. It rang all the way down here.",
+  "click": false
+ },
+ "bell06": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "suit",
+  "mood": "tired",
+  "text": "I sat up all night. It waited till I blinked.",
+  "click": false
+ },
+ "bell07": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "suit",
+  "mood": "flat",
+  "text": "I billed the director. He transferred me to a basement.",
+  "click": false
+ },
+ "bell08": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "panic",
+  "text": "Buttons! Don't answer it! I'm in the wall!",
+  "click": false
+ },
+ "bell09": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "awake",
+  "text": "Which wall, mate?",
+  "click": false
+ },
+ "bell10": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "afraid",
+  "text": "The one with my mum's phone number on it.",
+  "click": false
+ },
+ "bell11": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "suit",
+  "mood": "sharp",
+  "text": "I'll hold the lift. Get him out of there.",
+  "click": false
+ },
+ "bell12": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "quiet",
+  "text": "All right, little man. Keep the light on.",
+  "click": false
+ },
+ "bell13": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "suit",
+  "mood": "sharp",
+  "text": "The red light sweeps the floor. Get in a booth!",
+  "click": false
+ },
+ "bell14": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "flat",
+  "text": "Lovely. A phone box. Can I ring the police?",
+  "click": false
+ },
+ "bell15": {
+  "who": "ship",
+  "name": "EXCHANGE",
+  "ch": "room",
+  "mood": "chime",
+  "text": "Your call is important to us.",
+  "click": false
+ },
+ "bell16": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "tired",
+  "text": "I walked into that one.",
+  "click": false
+ },
+ "bell17": {
+  "who": "okafor",
+  "name": "OKAFOR",
+  "ch": "tape",
+  "mood": "quiet",
+  "text": "I made her seven good mornings. One for each day I was away.",
+  "click": false
+ },
+ "bell18": {
+  "who": "pruitt",
+  "name": "PRUITT",
+  "ch": "tape",
+  "mood": "tired",
+  "text": "Her little girl lost a tooth. The tape kept asking about school.",
+  "click": false
+ },
+ "bell19": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "whisper",
+  "text": "I can see you. There's two of you.",
+  "click": false
+ },
+ "bell20": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "quiet",
+  "text": "Tap the glass. I'll do it backwards.",
+  "click": false
+ },
+ "bell21": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "awake",
+  "text": "The other one did it the right way round.",
+  "click": false
+ },
+ "bell22": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "calm",
+  "text": "First time I've ever been accused of that.",
+  "click": false
+ },
+ "bell23": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "panic",
+  "text": "That's what I did! You're supposed to do it backwards!",
+  "click": false
+ },
+ "bell24": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "afraid",
+  "text": "Mum rang. She said she'd been leaving me messages.",
+  "click": false
+ },
+ "bell25": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "hushed",
+  "text": "Did she wait for you to answer?",
+  "click": false
+ },
+ "bell26": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "quiet",
+  "text": "She asked if I'd eaten. Three times. Exactly the same.",
+  "click": false
+ },
+ "bell27": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "patient",
+  "text": "That's a fair question. Have you?",
+  "click": false
+ },
+ "bell28": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "quiet",
+  "text": "No.",
+  "click": false
+ },
+ "bell29": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "brave",
+  "text": "Right. Breakfast. Come on.",
+  "click": false
+ },
+ "bell30": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "plea",
+  "text": "Keep talking. When you stop I can hear her.",
+  "click": false
+ },
+ "bell31": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "room",
+  "mood": "bright",
+  "text": "Today's special is a boiled egg.",
+  "click": false
+ },
+ "bell32": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "room",
+  "mood": "flat",
+  "text": "We had a chicken. She's in management now.",
+  "click": false
+ },
+ "bell33": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "room",
+  "mood": "brave",
+  "text": "Keep going, mate. I'm right beside you.",
+  "click": false
+ },
+ "bell34": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "suit",
+  "mood": "sharp",
+  "text": "Throw your voice to the far speaker. They'll follow it!",
+  "click": false
+ },
+ "bell35": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "pa",
+  "mood": "bright",
+  "text": "Attention, all passengers. There's a human in the lost and found.",
+  "click": true
+ },
+ "bell36": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "panic",
+  "text": "Wait! The line's live! Stop talking!",
+  "click": false
+ },
+ "bell37": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "hushed",
+  "text": "There's a hand on my side of the glass.",
+  "click": false
+ },
+ "bell38": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "calm",
+  "text": "Five fingers? Mine's got three.",
+  "click": false
+ },
+ "bell39": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "afraid",
+  "text": "It's counting down.",
+  "click": false
+ },
+ "bell40": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "quiet",
+  "text": "When you're asleep, I put my hand on your back.",
+  "click": false
+ },
+ "bell41": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "quiet",
+  "text": "I know.",
+  "click": false
+ },
+ "bell42": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "afraid",
+  "text": "I just want to feel you breathing.",
+  "click": false
+ },
+ "bell43": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "quiet",
+  "text": "I know. Sometimes I snore a bit louder for you.",
+  "click": false
+ },
+ "bell44": {
+  "who": "ship",
+  "name": "EXCHANGE",
+  "ch": "room",
+  "mood": "chime",
+  "text": "Seven messages ready for delivery. Please confirm.",
+  "click": false
+ },
+ "bell45": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "brave",
+  "text": "Erase them. She's allowed to miss him.",
+  "click": false
+ },
+ "bell46": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "quiet",
+  "text": "Can I keep mine? Just for me?",
+  "click": false
+ },
+ "bell47": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "patient",
+  "text": "Of course you can.",
+  "click": false
+ },
+ "bell48": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "awake",
+  "text": "Put the originals through. Let them hear both sides.",
+  "click": false
+ },
+ "bell49": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "quiet",
+  "text": "Mum, it's me. I haven't eaten yet.",
+  "click": false
+ },
+ "bell50": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "flat",
+  "text": "I'm making him an egg.",
+  "click": false
+ },
+ "bell51": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "awake",
+  "text": "We haven't got any eggs.",
+  "click": false
+ },
+ "bell52": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "calm",
+  "text": "I'm improvising. Don't tell your mother.",
+  "click": false
+ },
+ "bell53": {
+  "who": "control",
+  "name": "NIGHT DESK",
+  "ch": "room",
+  "mood": "afraid",
+  "text": "Sir, a family just answered the recording.",
+  "click": false
+ },
+ "bell54": {
+  "who": "spokes",
+  "name": "DIRECTOR",
+  "ch": "room",
+  "mood": "smooth",
+  "text": "How much did we charge for the return call?",
+  "click": false
+ },
+ "bell55": {
+  "who": "control",
+  "name": "NIGHT DESK",
+  "ch": "room",
+  "mood": "hushed",
+  "text": "It's your house, sir.",
+  "click": false
+ },
+ "bell56": {
+  "who": "ship",
+  "name": "EXCHANGE",
+  "ch": "room",
+  "mood": "chime",
+  "text": "You have one unheard message.",
+  "click": false
+ },
  "mc01": {
   "who": "control",
   "name": "NIGHT DESK",

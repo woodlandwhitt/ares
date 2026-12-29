@@ -19,6 +19,7 @@ const BOOK := {
 	"dream": ["13", "Five More Minutes", "Blink to change the room.", "CHAPTER THIRTEEN"],
 	"dish": ["14", "It's Only Us", "Turn the dish. Keep the line private.", "CHAPTER FOURTEEN"],
 	"lodger": ["15", "The Lodger", "One guest. Three doors. Race Gary.", "CHAPTER FIFTEEN"],
+	"wake": ["16", "Wake-Up Call", "Two sides of the glass. One voice.", "CHAPTER SIXTEEN"],
 	"deck": ["EX", "Deck C", "The radio and what it brings.", "BONUS CHAPTER"]
 }
 
@@ -70,8 +71,8 @@ func layout(safe: Rect2, entries: Array, scale_: float) -> void:
 	var text := Game.font("text")
 	var mono := Game.font("mono")
 	tag_size = int(minf(16*scale_,height*0.215))
-	title_size = int(minf(30*scale_,height*0.41))
-	note_size = int(minf(19*scale_,height*0.27))
+	title_size = int(minf(30*scale_,height*0.46))
+	note_size = int(minf(19*scale_,height*0.29))
 	for i in entries.size()-1:
 		var side := 1 if i==entries.size()-2 else i%2
 		var r := Rect2(left+side*(col+24),top+floorf(i*0.5)*pitch,col,height)
