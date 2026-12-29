@@ -27,10 +27,16 @@ void fragment() {
 		}
 	}
 	float edge = smoothstep(0.06,0.65,fr)*(1.-d);
-	EMISSION = vec3(0.31,0.58,0.67)*edge*0.24 + vec3(0.86,0.69,0.50)*bounce;
+	// Two fine bands along the upper edge of the laminated visor.
+	// Fade them before they can obscure a face, even seen from below.
+	float rim = smoothstep(0.03,0.22,fr)*(1.0-smoothstep(0.42,0.74,fr));
+	float line = abs(ray.y-0.52);
+	float bevel = (1.0-smoothstep(0.018,0.087,line)) + 0.42*(1.0-smoothstep(0.005,0.033,abs(line-0.126)));
+	float glint = rim*bevel*(1.0-d)*smoothstep(0.0,0.22,NORMAL.y);
+	EMISSION = vec3(0.67,0.84,1.0)*glint*0.48 + vec3(0.31,0.58,0.67)*edge*0.24 + vec3(0.86,0.69,0.50)*bounce;
 	ALBEDO = mix(tint, vec3(0.62, 0.36, 0.2), d);
 	ROUGHNESS = mix(0.03, 0.8, d);
 	METALLIC = 0.0;
 	SPECULAR = 0.7;
-	ALPHA = clamp(0.027 + fr * 0.49 + d * 0.29 + bounce * 0.46, 0.0, 1.0);
+	ALPHA = clamp(0.027 + fr * 0.49 + d * 0.29 + bounce * 0.46 + glint * 0.18, 0.0, 1.0);
 }

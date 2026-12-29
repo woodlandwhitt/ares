@@ -130,7 +130,7 @@ func _paw() -> void:
 	paw.owner = null
 	paw.get_parent().remove_child(paw)
 	s.free()
-	paw.material_override = CrewBody.skin("res://models/hands/hand_cub_", "fur", 6.0, 0.9, 0.5)
+	paw.material_override = CrewBody.skin("res://models/hands/hand_cub_", "fur", 3.2, 1.0, 0.55)
 	(paw.material_override as ShaderMaterial).set_shader_parameter("fuzz", 0.22)
 	paw.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	player.cam.add_child(paw)

@@ -94,6 +94,8 @@ func _bronzes() -> void:
 		await get_tree().process_frame
 	for c in them:
 		c.set_process(false)
+		if c._fluff:
+			c._fluff.hide()   # no stray fur on a bronze casting
 		for q: MeshInstance3D in c.find_children("*", "MeshInstance3D", true, false):
 			q.material_override = m
 			if q.name.begins_with("eye") or q == c.patch:

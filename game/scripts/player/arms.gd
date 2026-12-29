@@ -21,7 +21,10 @@ var _light: OmniLight3D
 var _y := {}
 
 static func _mat(n: String, flip := false) -> ShaderMaterial:
-	return CrewBody.skin("res://models/hands/hand_%s_" % n, "pad" if n == "foam" else "weave", 4.0, 0.0 if n == "radio" else 0.7, 0.5, flip)
+	var m := CrewBody.skin("res://models/hands/hand_%s_" % n, "pad" if n == "foam" else "weave", 2.8, 0.0 if n == "radio" else 0.95, 0.5, flip)
+	if n != "radio" and n != "foam":
+		m.set_shader_parameter("textile", CrewBody.GRIP)
+	return m
 
 func _part(n: String) -> MeshInstance3D:
 	var s := (load("res://models/hand_%s.glb" % n) as PackedScene).instantiate()

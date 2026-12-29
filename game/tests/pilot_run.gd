@@ -58,8 +58,8 @@ func _opening() -> void:
 		if L.spent: L.bot = false
 		return not L.hud.choices.is_empty(), 25.0, "you're asked something")
 	L.hud._pick(1)
-	await until(func(): return L.stage == 3, 40.0, "next question")
-	check("o09" in Radio.log_, "you asked if it was the bathroom")
+	await until(func(): return L.stage == 3, 65.0, "next question")
+	check("o09" in Radio.log_ and "hot14" in Radio.log_ and Game.progress.done.get("press_reply")=="o09", "Gary turns around for the bathroom answer")
 	check(Radio.log_[-1] == "o13" and "o12" in Radio.log_, "it ends on 'Next question.'")
 	print("     awake on camera %d, asleep on camera %d" % [L.awake_on_air, L.caught_out])
 

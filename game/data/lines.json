@@ -191,6 +191,206 @@
   "text": "Ha! They could use you down at the ballpark.",
   "click": false
  },
+ "hot01": {
+  "who": "spokes",
+  "name": "SPOKESPERSON",
+  "ch": "room",
+  "mood": "control",
+  "text": "Once that light goes red, nobody use the word expendable.",
+  "click": false
+ },
+ "hot02": {
+  "who": "reporter",
+  "name": "REPORTER",
+  "ch": "room",
+  "mood": "flat",
+  "text": "It's been red for a minute.",
+  "click": false
+ },
+ "hot03": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "room",
+  "mood": "quiet",
+  "text": "I landed her twice in training.",
+  "click": false
+ },
+ "hot04": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "room",
+  "mood": "sleepy",
+  "text": "Out of how many?",
+  "click": false
+ },
+ "hot05": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "room",
+  "mood": "calm",
+  "text": "They were very specific. I'm to say twice.",
+  "click": false
+ },
+ "hot06": {
+  "who": "spokes",
+  "name": "SPOKESPERSON",
+  "ch": "room",
+  "mood": "smooth",
+  "text": "He's just resting his eyes. He hears every word.",
+  "click": false
+ },
+ "hot07": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "room",
+  "mood": "sleepy",
+  "text": "Don't sell the good kidney, Reg.",
+  "click": false
+ },
+ "hot08": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "room",
+  "mood": "quiet",
+  "text": "I said I'd ask first.",
+  "click": false
+ },
+ "hot09": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "room",
+  "mood": "sleepy",
+  "text": "Mum, you've got to move the car.",
+  "click": false
+ },
+ "hot10": {
+  "who": "spokes",
+  "name": "SPOKESPERSON",
+  "ch": "room",
+  "mood": "smooth",
+  "text": "A lovely tribute to his mother.",
+  "click": false
+ },
+ "hot11": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "room",
+  "mood": "awake",
+  "text": "They're towing it, Mum. I can see them.",
+  "click": false
+ },
+ "hot12": {
+  "who": "spokes",
+  "name": "SPOKESPERSON",
+  "ch": "room",
+  "mood": "control",
+  "text": "Thirty million people are watching you.",
+  "click": false
+ },
+ "hot13": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "room",
+  "mood": "patient",
+  "text": "Well, could you ask them to turn around?",
+  "click": false
+ },
+ "hot14": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "room",
+  "mood": "slow",
+  "text": "I already did.",
+  "click": false
+ },
+ "hot15": {
+  "who": "spokes",
+  "name": "SPOKESPERSON",
+  "ch": "room",
+  "mood": "smooth",
+  "text": "We're live in every time zone.",
+  "click": false
+ },
+ "hot16": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "room",
+  "mood": "tired",
+  "text": "Lovely. Find one where I'm awake.",
+  "click": false
+ },
+ "hot17": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "room",
+  "mood": "quiet",
+  "text": "Do we get to ask one?",
+  "click": false
+ },
+ "hot18": {
+  "who": "spokes",
+  "name": "SPOKESPERSON",
+  "ch": "room",
+  "mood": "smooth",
+  "text": "Of course you do.",
+  "click": false
+ },
+ "hot19": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "room",
+  "mood": "quiet",
+  "text": "When do we get to come home?",
+  "click": false
+ },
+ "hot20": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "room",
+  "mood": "whisper",
+  "text": "Buttons. How long have we been live?",
+  "click": false
+ },
+ "hot21": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "room",
+  "mood": "sleepy",
+  "text": "Since he said expendable.",
+  "click": false
+ },
+ "hot22": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "room",
+  "mood": "quiet",
+  "text": "Good. Leave it on.",
+  "click": false
+ },
+ "hot23": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "room",
+  "mood": "whisper",
+  "text": "When did we volunteer?",
+  "click": false
+ },
+ "hot24": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "room",
+  "mood": "quiet",
+  "text": "He asked who wanted a window seat.",
+  "click": false
+ },
+ "hot25": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "room",
+  "mood": "panic",
+  "text": "I put both hands up. Am I going twice?",
+  "click": false
+ },
  "o01": {
   "who": "spokes",
   "name": "SPOKESPERSON",

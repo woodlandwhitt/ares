@@ -203,3 +203,9 @@ One line for each judgment call, newest last.
 - **The remaining circuit.** Mission Control keeps the original or uses its circuit to help the crew. Save the decision when the operator throws the switch. Skipping before the choice preserves the earlier state. The Archive runs the same scene with writes disabled.
 - **A slow reply.** Gary has always taken his time. At the hotel this gives Zebra a way to tell him apart from a borrowed voice. Light and sound carry the same clue. His private conversation depends on the train and his answer at the desk depends on the race.
 - **The white line.** Reception is a place to wait for a friend. A suit stays on the corridor side of the stripe even if the radio comes back on. The luggage belt always gets Gary home.
+
+## Build 25
+
+- **A live microphone.** Keep Buttons’s reply and the room’s reaction together. Play asides between lines. Pause eye fatigue during TV inserts and return to the same state. A deliberate blink, getting caught asleep and the answer itself each change the scene. Leave Nibs the last question.
+- **Two cameras.** Assign every visual on the broadcast double to the TV layer, including the fur shells attached to the skull. Both studio feeds see that layer. The seated camera sees only the room.
+- **Flight markings.** Bake three thread masks into the suit UVs with tools/art/tailor.gd. The atlas follows the existing rig with or without the helmet. Keep the patches on all quality settings and reserve close weave for the higher ones.

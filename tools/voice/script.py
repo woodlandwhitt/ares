@@ -29,6 +29,32 @@ kid22|ian|room|glad|Big voice, buddy! Big voice!
 kid23|shelby|room|flat|The whole street heard that one.
 kid24|ian|room|bright|Ha! They could use you down at the ballpark.
 # --- Cold open: Next Question ---------------------------------------------------------------------
+# Next Question. Cameras are rolling before the briefing begins.
+hot01|spokes|room|control|Once that light goes red, nobody use the word expendable.
+hot02|reporter|room|flat|It's been red for a minute.
+hot03|gary|room|quiet|I landed her twice in training.
+hot04|buttons|room|sleepy|Out of how many?
+hot05|gary|room|calm|They were very specific. I'm to say twice.
+hot06|spokes|room|smooth|He's just resting his eyes. He hears every word.
+hot07|buttons|room|sleepy|Don't sell the good kidney, Reg.
+hot08|reg|room|quiet|I said I'd ask first.
+hot09|buttons|room|sleepy|Mum, you've got to move the car.
+hot10|spokes|room|smooth|A lovely tribute to his mother.
+hot11|buttons|room|awake|They're towing it, Mum. I can see them.
+hot12|spokes|room|control|Thirty million people are watching you.
+hot13|buttons|room|patient|Well, could you ask them to turn around?
+hot14|gary|room|slow|I already did.
+hot15|spokes|room|smooth|We're live in every time zone.
+hot16|buttons|room|tired|Lovely. Find one where I'm awake.
+hot17|nibs|room|quiet|Do we get to ask one?
+hot18|spokes|room|smooth|Of course you do.
+hot19|nibs|room|quiet|When do we get to come home?
+hot20|zebra|room|whisper|Buttons. How long have we been live?
+hot21|buttons|room|sleepy|Since he said expendable.
+hot22|zebra|room|quiet|Good. Leave it on.
+hot23|nibs|room|whisper|When did we volunteer?
+hot24|kepler|room|quiet|He asked who wanted a window seat.
+hot25|nibs|room|panic|I put both hands up. Am I going twice?
 o01|spokes|tv|smooth|Good morning. In a time of division, this great nation needed a symbol of unity.
 o02|spokes|room|smooth|So we asked ourselves, what says hope more than seven remarkable animals, volunteering to represent Earth, in space?
 o03|spokes|room|smooth|The First Frontier Initiative is a goodwill mission for all mankind. And animalkind. Our lawyers asked me to say animalkind.

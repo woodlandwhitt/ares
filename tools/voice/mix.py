@@ -76,6 +76,9 @@ def write(i, a, l, w):
 	x = np.frombuffer(p.stdout, np.float32).copy(); e = np.sqrt(np.convolve(x ** 2, np.ones(1600) / 1600, "same")); on = e > max(.004, .12 * e.max())          # the short ones come out all over the place: everybody at the same distance
 	g = 0.0 if not on.any() else -16.8 + 20 * np.log10(d) - 20 * np.log10(np.sqrt((x[on] ** 2).mean()) + 1e-9)
 	if abs(g) > 1.0: x *= 10 ** (np.clip(g, -4, 7) / 20); m = .84; big = np.abs(x) > m; x[big] = np.sign(x[big]) * (m + (1 - m) * .8 * np.tanh((np.abs(x[big]) - m) / (1 - m)))
+	# Leave headroom for peaks introduced by Vorbis on short, loud replies.
+	peak = np.max(np.abs(x), initial=0.0)
+	if peak > 0.88: x *= 0.88 / peak
 	p = subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "f32le", "-ar", str(OUT), "-ac", "1", "-i", "pipe:0", "-c:a", "libvorbis", "-q:a", "5", GAME + "/voice/%s.ogg" % i], input=x.astype(np.float32).tobytes()); assert p.returncode == 0, i
 def trim(a, before=.05, after=.16, squeeze=.75):
 	"""Off with the silence at both ends, and no hole in the middle longer than a breath."""

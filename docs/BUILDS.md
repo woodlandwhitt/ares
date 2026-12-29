@@ -295,3 +295,15 @@ Gary went for ice. Now three doors have his room number and all three can answer
 - Earn four new patches. Revisit the hotel for a different room, reversed boot plates and a new steam cycle.
 
 Finish Chapter 14 to unlock The Lodger. Existing saves count. On a keyboard use R to page, F to cut the mic or knock, E to interact and Space to dodge or grab.
+
+## Build 25
+
+**Next Question**
+
+Somebody left the microphone on. The press conference has already gone wrong by the time Buttons wakes up.
+
+- Replay P2 for 25 new voiced lines. Blink during the welcome, try staying awake for the red light, or sleep through the whole thing. Each answer has its own follow-up. Stick around for Nibs’s question.
+- Buttons’s ears and fur stay clear of your view when you look around. The TV cameras can still catch him napping.
+- Look for individual mission patches, sleeve markings and reinforced knees across the crew. Close shots bring out the fur and cloth. The reporters have a new wardrobe and the gloves have textured grips.
+
+Open P2 in chapter select to replay the interview. Existing saves and unlocks carry over.

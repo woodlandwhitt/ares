@@ -114,13 +114,33 @@ static func skin(p: String, grain: String, tile: float, much: float, ao: float, 
 	m.set_shader_parameter("occluded", ao)
 	return m
 
+# The bind-pose atlas stores thread coverage, so a helmetless double and a
+# fully suited actor share one material, even during a camera cut.
+const DYES := {
+	"ares": Color("d85a2d"), "buttons": Color("347591"), "zebra": Color("167770"),
+	"kepler": Color("d99428"), "nibs": Color("bd7418"), "gary": Color("788e3e"),
+	"reg": Color("a43e30"), "human": Color("763c31")}
+const FLIGHT := 1
+const CLOTH := 2
+const GRIP := 3
+
 static func mat(n: String) -> Material:
 	if not _mats.has(n):
-		var fur := n.ends_with("_head") and not n.trim_suffix("_head") in PEOPLE
-		_mats[n] = skin("res://models/crew/%s_" % n, "fur" if fur else "weave", 5.0 if fur else 11.0, (0.55 if n == "reg_head" else 1.0) if fur else 0.8, 0.45)
-		(_mats[n] as ShaderMaterial).set_shader_parameter("fuzz", 0.22 if fur else 0.05)
-		if n.ends_with("_head") and not fur:                 # skin's smooth, and a little of the light goes through it
-			(_mats[n] as ShaderMaterial).set_shader_parameter("much", 0.0)
+		var face := n.ends_with("_head")
+		var id := n.trim_suffix("_head" if face else "_suit")
+		var fur := face and not id in PEOPLE
+		var grain := "fur" if fur else ("cloth" if face else "weave")
+		var relief := (0.62 if id == "reg" else 1.05) if fur else (0.16 if face else 0.98)
+		var coat := skin("res://models/crew/%s_" % n, grain, 2.8 if fur else 4.6, relief, 0.55)
+		coat.set_shader_parameter("fuzz", 0.29 if fur else (0.025 if face else 0.07))
+		if not face:
+			if DYES.has(id):
+				coat.set_shader_parameter("textile", FLIGHT)
+				coat.set_shader_parameter("livery", load("res://textures/flight_"+id+".png"))
+				coat.set_shader_parameter("dye", DYES[id])
+			elif id in PEOPLE:
+				coat.set_shader_parameter("textile", CLOTH)
+		_mats[n] = coat
 	return _mats[n]
 
 static func make(id: String, bare_ := false) -> CrewBody:
