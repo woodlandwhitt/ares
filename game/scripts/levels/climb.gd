@@ -804,6 +804,15 @@ func _storming(dt: float) -> void:
 	var at := look.homeward[fork + 1]
 	var next := look.homeward[fork + 2]
 	var bad := look.wrong[fork][1]
+	if Game.dispatched(1):
+		# A clear pocket over each fork, not over the whole climb.
+		_storm_to = lerpf(0.27,1.0,smoothstep(8.0,20.0,p.distance_to(at)))
+		if p.distance_to(at)<14:
+			hud.point_at = look.on_ground(next.x,next.y)+Vector3.UP
+			hud.point_t = 1.2
+			if once("forecast%d"%fork):
+				Sfx.ui("ping",-9)
+				hud.tell("Weather relay. A break in the dust marks the right path.",3.2)
 	if p.distance_to(next) < 11.0:
 		fork += 1
 		_call = 0.5

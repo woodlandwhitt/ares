@@ -2,6 +2,10 @@ class_name Patches
 extends RefCounted
 ## Things worth sewing on. Every one's given by Ares, mostly for something that went wrong. [name, what for, color, is it a secret]
 const ALL := {
+	"originals": ["Chain of Custody", "Keep all four original recordings at Mission Control.", "715d94", true],
+	"lodger": ["The Lodger", "Bring Gary to the desk.", "cb824b", false],
+	"bellhop": ["Room Service", "Find Gary on your first try and return without a rescue.", "508d98", true],
+	"vacancy": ["No Vacancy", "Settle the bill three ways.", "854753", true],
 	"road_call": ["Still Here", "Answer the knocks on all three drives.", "c6a55a", true],
 	"far_side": ["It's Only Us", "Bring the signal back to Nibs.", "5ca79e", false],
 	"home_line": ["Party Line", "Splice the two private patches before replying.", "c99a61", true],

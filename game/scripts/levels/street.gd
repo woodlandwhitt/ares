@@ -68,6 +68,13 @@ func _ready() -> void:
 		panels.append(Thing.put(self,town.keys[i],"Read the breaker",_inspect.bind(i),2.8))
 		checks.append(Thing.put(self,town.slips[i],"Take claim check",_collect.bind(i),2.8))
 		checks[i].on = not _found(i)
+		if Game.dispatched(3) and checks[i].on:
+			var beacon := OmniLight3D.new()
+			beacon.light_color = Game.TEAL
+			beacon.light_energy = 3.1
+			beacon.omni_range = 6.0
+			checks[i].add_child(beacon)
+			beacon.position.y = 1.3
 	bell = Thing.put(self,Town.BELL,"Ring for service",_serve,2.9)
 	_sync()
 	_spawn()
@@ -176,6 +183,9 @@ func _collect(i: int) -> void:
 		return
 	run.checks.append(i)
 	checks[i].on = false
+	for lamp in checks[i].get_children():
+		if lamp is OmniLight3D:
+			lamp.visible = false
 	run.evidence.append(TICKETS[i])
 	Game.save()
 	Sfx.ui("paper",-4)
@@ -503,5 +513,19 @@ func _process(dt: float) -> void:
 	var target: String = "Claim check" if _side_trip else (Town.STREETS[_next()] if stage<3 else "Diner bell")
 	hud.list = [["POWER","%d / 3"%stage,false],["FIND",target,false],["CHECKS","%d / 3"%run.checks.size(),false],
 		["VOICE","CUT MIC" if Radio.busy() else "In %ds"%ceili(maxf(echo,0)),false,Radio.busy()]]
+	if Game.dispatched(3) and run.checks.size()<3:
+		var closest := INF
+		var name_ := ""
+		for i in checks.size():
+			if not checks[i].on:
+				continue
+			var distance := player.position.distance_to(checks[i].position)
+			if distance<closest:
+				closest = distance
+				name_ = Town.STREETS[i]
+		if name_!="":
+			hud.list.append(["MAP",name_+"   %d m"%ceili(closest),false])
+			if mode=="walk" and not _side_trip and once("mapped"):
+				hud.tell("A map came down the wire. CHECKS routes you to the blue booths.",5.3)
 	if stage>run.pages.size():
 		hud.list.append(["PA" if Controls.on_phone() else "PA  [R]","Divert ×%d"%(stage-run.pages.size()),false])

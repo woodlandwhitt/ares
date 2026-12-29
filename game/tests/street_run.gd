@@ -105,7 +105,9 @@ func _ready() -> void:
 		check(L.book.replies.size()==i+1 and not L.book.has("run"),"reply recorded")
 	check(Patches.have("regular") and Patches.have("counter") and not Patches.have("fuse"),"regular customer with one blown fuse")
 	Game.progress.road.answer = "knock"
+	Game.progress.night_desk = {"3":"send"}
 	await load_town()
+	check(L.checks[0].get_children().any(func(n):return n is OmniLight3D and n.visible),"night desk sends a light to the first booth")
 	check(L.run.passenger=="knock","the road answer follows Nibs")
 	L.mode = "enter"
 	L._prompt()

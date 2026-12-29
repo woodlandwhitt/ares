@@ -1110,15 +1110,48 @@ func _give_way(k: String) -> void:
 	Sfx.ui("creak", -4.0, 1.7)
 	Controls.buzz(250, 1.0)
 	player.shake = 0.6
-	# he isn't getting across on speed, and it doesn't matter what's underneath
+	# One hand on the rim. The panel stays gone even if Nibs gets back up.
 	player.free = false
 	player.velocity = Vector3.ZERO
 	player.set_physics_process(false)
 	var from := player.global_position
 	var c: Vector3 = ship.weak[k].at
-	var t := create_tween()
-	t.tween_method(func(v: float): player.global_position = Vector3(lerpf(from.x, c.x, minf(1.0, v * 2.0)), from.y - 1.25 * v * v, lerpf(from.z, c.z, minf(1.0, v * 2.0))), 0.0, 1.0, 0.55)
-	await t.finished
+	var ledge := c+(Vector3.LEFT if k.begins_with("a") else Vector3.FORWARD)
+	var window := float([1.65,1.15,0.83][int(Game.settings.difficulty)])
+	var elapsed := 0.0
+	var caught_edge := false
+	hud.touch.buttons.jump[0] = "GRAB"
+	hud.note = "Tap GRAB to catch the rim" if Controls.on_phone() else "SPACE   /   Grab the rim"
+	hud.note_t = window
+	while elapsed<window and not over:
+		await get_tree().process_frame
+		if get_tree().paused:
+			continue
+		elapsed += get_process_delta_time()
+		var t := minf(1,elapsed/window)
+		hud.ring = 1.0-t
+		player.global_position = from.lerp(c,minf(1.0,t*4.0))-Vector3.UP*(0.77*t*t)
+		if Controls.tapped("jump"):
+			caught_edge = true
+			break
+	hud.ring = -1
+	hud.note_t = 0
+	hud.touch.buttons.jump[0] = "JUMP"
+	if caught_edge:
+		_show_hand = 1
+		Sfx.ui("strain",-5,1.5)
+		Controls.buzz(65,0.65)
+		var haul := create_tween()
+		haul.tween_property(player,"global_position",c+Vector3.UP*0.05,0.27).set_trans(Tween.TRANS_SINE)
+		haul.tween_property(player,"global_position",ledge+Vector3.UP*0.03,0.34).set_trans(Tween.TRANS_SINE)
+		await haul.finished
+		_show_hand = 0
+		_dropping = false
+		player.set_physics_process(true)
+		player.free = true
+		Controls.release("jump")
+		Sfx.ui("land_duct",-6,1.35)
+		return
 	_dropping = false
 	_fell()
 

@@ -702,6 +702,12 @@ func _shut_up() -> void:
 	arms.talking = 0.0
 
 func _crowd(dt: float) -> void:
+	if Game.dispatched(2):
+		for h in hosts:
+			h.pace = minf(h.pace,0.36)
+		if once("amplifier"):
+			Sfx.ui("breaker",-8)
+			hud.tell("The amplifiers died. The suits can barely hear you.",4)
 	_ladder(dt)
 	var was := line
 	line = _talking(dt, SPEECH, line)

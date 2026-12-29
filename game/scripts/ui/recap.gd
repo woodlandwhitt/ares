@@ -63,6 +63,7 @@ var _k := 0.0                          # how far into this picture
 var _t := 0.0
 var _i := -1
 var _card := 1.0
+const Subtitle := preload("res://scripts/ui/subtitle.gd")
 var _sub := {}
 var _music: Node
 var _ending := false
@@ -80,7 +81,7 @@ func _ready() -> void:
 	_play()
 
 func _said(l: Dictionary, _id: String, _at: Variant) -> void:
-	_sub = {"name": l.name, "text": l.text, "color": Game.WHO.get(l.who, Game.CREAM)}
+	_sub = {"start":_t, "length":maxf(0.1,Voice.length(_id)), "name": l.name, "text": l.text, "color": Game.WHO.get(l.who, Game.CREAM)}
 
 func _touch(e: InputEvent) -> void:
 	if ((e is InputEventScreenTouch or e is InputEventMouseButton) and e.pressed) and _t > 0.5:
@@ -169,22 +170,8 @@ func _paint() -> void:
 		face.draw_string(mono, Vector2(s.x * 0.5 - Fit.wide(mono, top, 22) * 0.5, s.y * 0.40), top, HORIZONTAL_ALIGNMENT_LEFT, -1, 22, Color(Game.ORANGE, a))
 		face.draw_string(title, Vector2(s.x * 0.5 - Fit.wide(title, big, fs) * 0.5, s.y * 0.42 + fs * 0.92), big, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(Game.CREAM, a))
 		Fit.mark(big, Rect2(s.x * 0.5 - Fit.wide(title, big, fs) * 0.5, s.y * 0.42, Fit.wide(title, big, fs), fs), safe)
-	if not _sub.is_empty() and bool(Game.settings.subtitles):
-		var ts := float(Game.settings.text_size)
-		var fs := int(24 * ts)
-		var f := Game.font("text")
-		var b := Game.font("bold")
-		var ls := Fit.lines(f, _sub.text, fs, s.x * 0.66)
-		var y := s.y - h - 30.0 - (ls.size() - 1) * fs * 1.24
-		var ns := int(16 * ts)
-		face.draw_string_outline(b, Vector2(s.x * 0.5 - Fit.wide(b, _sub.name, ns) * 0.5, y - fs * 1.22), _sub.name, HORIZONTAL_ALIGNMENT_LEFT, -1, ns, 6, Color(0, 0, 0, 0.75))
-		face.draw_string(b, Vector2(s.x * 0.5 - Fit.wide(b, _sub.name, ns) * 0.5, y - fs * 1.22), _sub.name, HORIZONTAL_ALIGNMENT_LEFT, -1, ns, _sub.color)
-		for i in ls.size():
-			var w := Fit.wide(f, ls[i], fs)
-			var p := Vector2(s.x * 0.5 - w * 0.5, y + i * fs * 1.24)
-			Fit.mark(ls[i], Rect2(p - Vector2(0, fs * 0.76), Vector2(w, fs)), safe)
-			face.draw_string_outline(f, p, ls[i], HORIZONTAL_ALIGNMENT_LEFT, -1, fs, 7, Color(0, 0, 0, 0.75))
-			face.draw_string(f, p, ls[i], HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(1, 0.98, 0.94))
+	if not _sub.is_empty() and Game.settings.subtitles:
+		Subtitle.paint(face,safe,_sub,Subtitle.wrap(_sub,safe,safe.size.x),Subtitle.baseline(safe),(_t-_sub.start)/_sub.length)
 	if _t > 0.8:
 		var sk := "TAP TO SKIP" if Controls.on_phone() else "SPACE TO SKIP"
 		face.draw_string(mono, Vector2(safe.end.x - Fit.wide(mono, sk, 14) - 14.0, maxf(24.0, h * 0.62)), sk, HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color(Game.CREAM, 0.6))

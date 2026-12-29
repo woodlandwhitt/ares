@@ -323,7 +323,10 @@ func _outside() -> void:
 			var signal_: bool = Game.progress.get("field_notes", {}).get("launch", "") == "lamp"
 			if signal_:
 				cylinders[i].light.omni_range *= 1.6
-			create_tween().tween_property(cylinders[i].light, "light_energy", 2.1 if signal_ else 1.1, 1.5)
+			if Game.dispatched(0):
+				cylinders[i].light.light_color = Game.GREEN
+				cylinders[i].light.omni_range *= 1.4
+			create_tween().tween_property(cylinders[i].light, "light_energy", (2.1 if signal_ else 1.1)+(2.0 if Game.dispatched(0) else 0.0), 1.5)
 
 func _skip_to(cp: int) -> void:
 	Game.fade(1.0, 0.0)
@@ -540,6 +543,16 @@ func _process(dt: float) -> void:
 		dusk = move_toward(dusk, want, dt * 0.05)
 		if Engine.get_process_frames() % 3 == 0:
 			look.set_dusk(dusk)
+	if stage == 1 and Game.dispatched(0) and not tuning and player.free and hud.point_t<0.45:
+		var best := INF
+		for c in cylinders:
+			if c.thing.on:
+				var distance := player.position.distance_to(c.thing.global_position)
+				if distance<best:
+					best = distance
+					hud.point_at = c.thing
+		if best<INF:
+			hud.point_t = 1.1
 	if stage == 0:
 		return
 	# Ares's visor has a word for everything

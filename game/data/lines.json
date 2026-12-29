@@ -8911,6 +8911,630 @@
   "text": "Passenger present. Pulse absent.",
   "click": false
  },
+ "inn01": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "suit",
+  "mood": "flat",
+  "text": "I said nobody open that door.",
+  "click": false
+ },
+ "inn02": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "panic",
+  "text": "I didn't! It went round the back!",
+  "click": false
+ },
+ "inn03": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "suit",
+  "mood": "sharp",
+  "text": "Gary? Where are you?",
+  "click": false
+ },
+ "inn04": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "suit",
+  "mood": "calm",
+  "text": "Room eight. I came for the ice.",
+  "click": false
+ },
+ "inn05": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "suit",
+  "mood": "flat",
+  "text": "You're on Mars. Look outside.",
+  "click": false
+ },
+ "inn06": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "suit",
+  "mood": "quiet",
+  "text": "I did. Somebody was looking in.",
+  "click": false
+ },
+ "inn07": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "awake",
+  "text": "The hotel locks up when it gets dark. The big brass pads need a human boot.",
+  "click": false
+ },
+ "inn08": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "suit",
+  "mood": "quiet",
+  "text": "Well. We have two of those.",
+  "click": false
+ },
+ "inn09": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "suit",
+  "mood": "hushed",
+  "text": "Kepler left the light off. How did it find this place?",
+  "click": false
+ },
+ "inn10": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "suit",
+  "mood": "awake",
+  "text": "Kepler told it about the stars. Look where it's pointing.",
+  "click": false
+ },
+ "inn11": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "suit",
+  "mood": "hushed",
+  "text": "It couldn't hear the private wire. It's following the cable.",
+  "click": false
+ },
+ "inn12": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "pa",
+  "mood": "control",
+  "text": "Would our guests kindly follow the sound of my voice? Mind the step.",
+  "click": true
+ },
+ "inn13": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "pa",
+  "mood": "flat",
+  "text": "Breakfast is served until ten. After that, breakfast is served cold.",
+  "click": true
+ },
+ "inn14": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "pa",
+  "mood": "patient",
+  "text": "This way, please. Just a little further. You're nearly there.",
+  "click": true
+ },
+ "inn15": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "sharp",
+  "text": "Cut the speaker! Wait for the steam to clear!",
+  "click": false
+ },
+ "inn16": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "suit",
+  "mood": "quiet",
+  "text": "It waited for me once. At the train.",
+  "click": false
+ },
+ "inn17": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "suit",
+  "mood": "calm",
+  "text": "Fine. It's a gentleman. With somebody else's feet.",
+  "click": false
+ },
+ "inn18": {
+  "who": "okafor",
+  "name": "OKAFOR",
+  "ch": "tape",
+  "mood": "tired",
+  "text": "I checked out at noon. At four ten the desk rang to ask if I'd slept well.",
+  "click": false
+ },
+ "inn19": {
+  "who": "pruitt",
+  "name": "PRUITT",
+  "ch": "tape",
+  "mood": "quiet",
+  "text": "Took the bells out of every room. Last night the book rang.",
+  "click": false
+ },
+ "inn20": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "suit",
+  "mood": "afraid",
+  "text": "There are three doors with my number.",
+  "click": false
+ },
+ "inn21": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "suit",
+  "mood": "patient",
+  "text": "Tap the pipes, Gary. I'll watch the little lights.",
+  "click": false
+ },
+ "inn22": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "suit",
+  "mood": "quiet",
+  "text": "Give me time to finish.",
+  "click": false
+ },
+ "inn23": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "suit",
+  "mood": "hushed",
+  "text": "That one answered before you did.",
+  "click": false
+ },
+ "inn24": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "suit",
+  "mood": "quiet",
+  "text": "Your sandwiches. Who cut them into triangles?",
+  "click": false
+ },
+ "inn25": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "suit",
+  "mood": "slow",
+  "text": "I don't know. I left it half.",
+  "click": false
+ },
+ "inn26": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "suit",
+  "mood": "awake",
+  "text": "The guest book. There's a charge for every night since they died.",
+  "click": false
+ },
+ "inn27": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "suit",
+  "mood": "quiet",
+  "text": "Who's been paying?",
+  "click": false
+ },
+ "inn28": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "suit",
+  "mood": "afraid",
+  "text": "Six voices. A night.",
+  "click": false
+ },
+ "inn29": {
+  "who": "ship",
+  "name": "FRONT DESK",
+  "ch": "room",
+  "mood": "chime",
+  "text": "Late checkout. Please arrange a replacement guest.",
+  "click": false
+ },
+ "inn30": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "suit",
+  "mood": "sharp",
+  "text": "Get on the luggage belt. I'll race you!",
+  "click": false
+ },
+ "inn31": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "suit",
+  "mood": "brave",
+  "text": "You're on.",
+  "click": false
+ },
+ "inn32": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "panic",
+  "text": "They're coming out of the walls! Cut the speaker!",
+  "click": false
+ },
+ "inn33": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "suit",
+  "mood": "sharp",
+  "text": "That's the fire alarm!",
+  "click": false
+ },
+ "inn34": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "suit",
+  "mood": "tired",
+  "text": "We can shut the place down. Or check somebody in.",
+  "click": false
+ },
+ "inn35": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "suit",
+  "mood": "quiet",
+  "text": "No more guests. Here's your key back.",
+  "click": false
+ },
+ "inn36": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "suit",
+  "mood": "brave",
+  "text": "Put me down for one night. I'll sit up with you.",
+  "click": false
+ },
+ "inn37": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "suit",
+  "mood": "flat",
+  "text": "Send the bill to Mission Control. I have their number.",
+  "click": false
+ },
+ "inn38": {
+  "who": "control",
+  "name": "NIGHT DESK",
+  "ch": "room",
+  "mood": "awake",
+  "text": "Frontier night desk. How did you get this line?",
+  "click": false
+ },
+ "inn39": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "suit",
+  "mood": "calm",
+  "text": "I won.",
+  "click": false
+ },
+ "inn40": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "suit",
+  "mood": "tired",
+  "text": "You were on a conveyor belt.",
+  "click": false
+ },
+ "inn41": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "suit",
+  "mood": "quiet",
+  "text": "You waited for me.",
+  "click": false
+ },
+ "inn42": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "suit",
+  "mood": "quiet",
+  "text": "I know how long you take. I budget for it.",
+  "click": false
+ },
+ "inn43": {
+  "who": "ship",
+  "name": "FRONT DESK",
+  "ch": "room",
+  "mood": "chime",
+  "text": "Good morning. Did you sleep well?",
+  "click": false
+ },
+ "inn44": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "suit",
+  "mood": "quiet",
+  "text": "It's coming from your book.",
+  "click": false
+ },
+ "inn45": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "suit",
+  "mood": "calm",
+  "text": "I let you win.",
+  "click": false
+ },
+ "inn46": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "suit",
+  "mood": "tired",
+  "text": "You were leaning forward the whole way.",
+  "click": false
+ },
+ "inn47": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "suit",
+  "mood": "quiet",
+  "text": "Two taps on the rail. What came back?",
+  "click": false
+ },
+ "inn48": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "suit",
+  "mood": "quiet",
+  "text": "One long one. Somebody who talks at my speed.",
+  "click": false
+ },
+ "inn49": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "suit",
+  "mood": "quiet",
+  "text": "What took you so long to get the ice?",
+  "click": false
+ },
+ "inn50": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "suit",
+  "mood": "slow",
+  "text": "I held the door. People kept coming through.",
+  "click": false
+ },
+ "inn51": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "suit",
+  "mood": "quiet",
+  "text": "I thought you might leave me here.",
+  "click": false
+ },
+ "inn52": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "suit",
+  "mood": "quiet",
+  "text": "I did the head count three times. It kept coming up wrong.",
+  "click": false
+ },
+ "mc01": {
+  "who": "control",
+  "name": "NIGHT DESK",
+  "ch": "room",
+  "mood": "awake",
+  "text": "We lost the picture. Are we declaring an emergency?",
+  "click": false
+ },
+ "mc02": {
+  "who": "spokes",
+  "name": "DIRECTOR",
+  "ch": "room",
+  "mood": "calm",
+  "text": "We're declaring a short break.",
+  "click": false
+ },
+ "mc03": {
+  "who": "control",
+  "name": "NIGHT DESK",
+  "ch": "room",
+  "mood": "hushed",
+  "text": "Seven live signals. One good circuit. I can keep the tape or send a flare.",
+  "click": false
+ },
+ "mc04": {
+  "who": "control",
+  "name": "NIGHT DESK",
+  "ch": "room",
+  "mood": "quiet",
+  "text": "Keeping the original. The last frame has a hand on the outside.",
+  "click": false
+ },
+ "mc05": {
+  "who": "control",
+  "name": "NIGHT DESK",
+  "ch": "room",
+  "mood": "sharp",
+  "text": "Look up, little guys. I've lit the bottles for you.",
+  "click": false
+ },
+ "mc06": {
+  "who": "spokes",
+  "name": "DIRECTOR",
+  "ch": "room",
+  "mood": "smooth",
+  "text": "And we're back. Didn't they do well?",
+  "click": false
+ },
+ "mc07": {
+  "who": "spokes",
+  "name": "DIRECTOR",
+  "ch": "room",
+  "mood": "control",
+  "text": "Who's been reading the casualty report?",
+  "click": false
+ },
+ "mc08": {
+  "who": "control",
+  "name": "NIGHT DESK",
+  "ch": "room",
+  "mood": "flat",
+  "text": "The casualties, sir.",
+  "click": false
+ },
+ "mc09": {
+  "who": "spokes",
+  "name": "DIRECTOR",
+  "ch": "room",
+  "mood": "smooth",
+  "text": "Clear that channel. The weather office needs it.",
+  "click": false
+ },
+ "mc10": {
+  "who": "control",
+  "name": "NIGHT DESK",
+  "ch": "room",
+  "mood": "quiet",
+  "text": "I made a copy. The ink was dry before they took off.",
+  "click": false
+ },
+ "mc11": {
+  "who": "control",
+  "name": "NIGHT DESK",
+  "ch": "room",
+  "mood": "awake",
+  "text": "I'm giving the giraffe a break in the storm.",
+  "click": false
+ },
+ "mc12": {
+  "who": "spokes",
+  "name": "DIRECTOR",
+  "ch": "room",
+  "mood": "smooth",
+  "text": "I do hope nobody's getting attached.",
+  "click": false
+ },
+ "mc13": {
+  "who": "control",
+  "name": "NIGHT DESK",
+  "ch": "room",
+  "mood": "afraid",
+  "text": "There's a voice coming up the lift. It sounds like you.",
+  "click": false
+ },
+ "mc14": {
+  "who": "spokes",
+  "name": "DIRECTOR",
+  "ch": "room",
+  "mood": "flat",
+  "text": "Does it have an appointment?",
+  "click": false
+ },
+ "mc15": {
+  "who": "control",
+  "name": "NIGHT DESK",
+  "ch": "room",
+  "mood": "hushed",
+  "text": "It knows what you're about to say.",
+  "click": false
+ },
+ "mc16": {
+  "who": "control",
+  "name": "NIGHT DESK",
+  "ch": "room",
+  "mood": "afraid",
+  "text": "I've got both of you on tape.",
+  "click": false
+ },
+ "mc17": {
+  "who": "control",
+  "name": "NIGHT DESK",
+  "ch": "room",
+  "mood": "sharp",
+  "text": "I'm cutting power to the hall speakers.",
+  "click": false
+ },
+ "mc18": {
+  "who": "spokes",
+  "name": "DIRECTOR",
+  "ch": "room",
+  "mood": "flat",
+  "text": "Does it have an appointment?",
+  "click": false
+ },
+ "mc19": {
+  "who": "control",
+  "name": "NIGHT DESK",
+  "ch": "room",
+  "mood": "tired",
+  "text": "The driver has been out there eleven days.",
+  "click": false
+ },
+ "mc20": {
+  "who": "spokes",
+  "name": "DIRECTOR",
+  "ch": "room",
+  "mood": "smooth",
+  "text": "Send him a little something from home.",
+  "click": false
+ },
+ "mc21": {
+  "who": "control",
+  "name": "NIGHT DESK",
+  "ch": "room",
+  "mood": "awake",
+  "text": "That's his own voice. You recorded it while he was asleep.",
+  "click": false
+ },
+ "mc22": {
+  "who": "control",
+  "name": "NIGHT DESK",
+  "ch": "room",
+  "mood": "quiet",
+  "text": "I'm putting this one away with the others.",
+  "click": false
+ },
+ "mc23": {
+  "who": "control",
+  "name": "NIGHT DESK",
+  "ch": "room",
+  "mood": "brave",
+  "text": "I'm sending them the street map instead.",
+  "click": false
+ },
+ "mc24": {
+  "who": "spokes",
+  "name": "DIRECTOR",
+  "ch": "room",
+  "mood": "quiet",
+  "text": "I'd like to hear what you say in your sleep.",
+  "click": false
+ },
+ "mc25": {
+  "who": "control",
+  "name": "NIGHT DESK",
+  "ch": "room",
+  "mood": "hushed",
+  "text": "I've got four originals. Is anybody listening?",
+  "click": false
+ },
+ "mc26": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "room",
+  "mood": "quiet",
+  "text": "Take your time. I'm here.",
+  "click": false
+ },
  "x1": {
   "who": "ares_copy",
   "name": "ARES",

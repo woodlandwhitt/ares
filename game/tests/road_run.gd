@@ -56,6 +56,7 @@ func _ready() -> void:
 			return
 		check(L.run.knocks.size()==leg+1 and not L.hud.touch.buttons.radio[3],"one horn reply and no leftover button")
 		check(L.run.leg_tags == 5,"steered through all gates")
+		check(L.run.get("spare",false),"three consecutive gates bank a decoy")
 		check(Props.center(L.machine).distance_to(L.prize.global_position)<0.01,"marker on visible equipment")
 		var fit: AABB = L.machine.transform * Props.box(L.machine)
 		check(absf(fit.position.y)<0.002, "equipment flush with support")
@@ -66,6 +67,7 @@ func _ready() -> void:
 			L._take()
 			check(not L.run.loaded,"radio guarded before decoy")
 		await tap("ability")
+		check(not L.run.spare and L.cooldown<0.7,"spare spent first")
 		await tick(3.6)
 		if leg == 0:
 			L.pause_now()

@@ -279,3 +279,19 @@ Finish Chapter 13 to open Chapter 14. Existing completed saves count. On a keybo
 - Cutting a conversation clears pending replies. Skipping the Archive screening stops the sound and leaves your campaign history alone.
 
 Existing saves carry over. Replay a chapter from Chapters to hear a scene you’ve already passed.
+
+## Build 24
+
+**The Lodger**
+
+Gary went for ice. Now three doors have his room number and all three can answer in his voice.
+
+- Play Chapter 15 as Zebra. Borrow a pair of human boots, listen at the doors and race a luggage belt through the Meridian. Two staff tapes open a third way to settle the bill. Gary remembers the train and who won the race.
+- Take the night shift at Mission Control after Chapters 1, 4, 7 and 10. Use the circuit to help the crew or file the evidence. Save all four originals to hear what comes through. Preview the films in Archive.
+- Hear 78 new lines from the original synthetic cast. All recordings ship in the game.
+- Read the same speaker labels and two-line subtitles in gameplay, recaps, films and Archive. Text size carries across scenes. Sound captions remain independent.
+- When EVADE appears, steer and tap JUMP to slip past a suit. Without steering, you spring away. The dodge recharges in five seconds.
+- Hit two correct breakers in quick succession to reverse the vent. Catch a collapsing duct by the rim. Drive through three consecutive teal gates to bank a spare decoy.
+- Earn four new patches. Revisit the hotel for a different room, reversed boot plates and a new steam cycle.
+
+Finish Chapter 14 to unlock The Lodger. Existing saves count. On a keyboard use R to page, F to cut the mic or knock, E to interact and Space to dodge or grab.

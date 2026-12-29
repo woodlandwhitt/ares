@@ -4,6 +4,7 @@ extends CanvasLayer
 ## Ares's visor rounds everything up to good news.
 
 signal picked(i: int)
+const Subtitle := preload("res://scripts/ui/subtitle.gd")
 
 var bearing := Vector2.ZERO
 var history: Array[String] = []
@@ -100,7 +101,12 @@ func _sub(l: Dictionary, id: String, at: Variant) -> void:
 	history.push_front(id)
 	if history.size() > 40:
 		history.pop_back()
-	subs.append({"name": l.name, "color": Game.WHO.get(l.who, Game.CREAM), "text": l.text, "left": Voice.length(id) + 0.7, "at": at, "click": l.click, "suit": l.ch == "suit", "id": id, "again": Voice.again.get(id, false)})
+	# A short pause between lines by one actor should not produce two labels.
+	for old in subs:
+		if old.name==l.name or old.left<=0.7:
+			old.left = 0.0
+	var secs := Voice.length(id)
+	subs.append({"duration":secs, "name": l.name, "color": Game.WHO.get(l.who, Game.CREAM), "text": l.text, "left": secs + 0.7, "at": at, "click": l.click, "suit": l.ch == "suit", "id": id, "again": Voice.again.get(id, false)})
 	if subs.size() > 3:
 		subs.pop_front()
 
@@ -270,18 +276,35 @@ func _paint() -> void:
 	_safe = Fit.safe(draw_)
 	_at = Vector2.ZERO
 	_tags.clear()
-	if not subs.is_empty() and bool(Game.settings.subtitles) and not reading():            # how high the newest of them's going to come
-		var tz := float(Game.settings.text_size)
-		_low = minf(_low, s.y * 0.86 - Fit.lines(text, subs[-1].text, int(22 * tz), minf(s.x * 0.54, 860.0)).size() * int(22 * tz) * 1.24 - 26.0 * tz)
-	if not subs.is_empty():
-		_tags.append(Rect2(s.x * 0.2, _low - 8.0, s.x * 0.6, s.y))
+	var bottom := _safe.end.y-4 if reading() else Subtitle.baseline(_safe)
+	var column := _safe.size.x*0.64
+	if playing and Controls.on_phone():
+		for key: String in touch.buttons:
+			var b: Array = touch.buttons[key]
+			if b[3] and touch._center(key).y>s.y*0.54:
+				var edge := absf(touch._center(key).x-_safe.get_center().x)-float(b[2])*float(Game.settings.button_size)-14
+				column = minf(column,maxf(340,edge*2))
+	_low = bottom
+	var showing: Array = []
+	if Game.settings.subtitles:
+		for i in range(subs.size()-1,-1,-1):
+			var l: Dictionary = subs[i]
+			if l.left<=0:
+				continue
+			var layout := Subtitle.wrap(l,_safe,column)
+			if showing.size()>0 and (_low-layout.size.y<s.y*0.52 or not choices.is_empty() or reading()):
+				break
+			showing.append([l,layout,_low])
+			_low -= layout.size.y+6
+	if not showing.is_empty():
+		_tags.append(Rect2(_safe.get_center().x-column*0.5,_low,column,bottom-_low))
 	if note_t > 0.0 and note != "":
 		_tags.append(Rect2(s.x * 0.26, s.y * 0.17 - 24.0, s.x * 0.48, Fit.lines(text, note, 22, s.x * 0.46).size() * 28.0 + 8.0))
 	if display > 0.01 and playing and helmet and not claims.is_empty():
 		_tags.append(Rect2(0, 0, s.x * 0.17 + 40.0, _side + 8.0))
 	for r in choice_rects:
 		_tags.append(r)
-	if not choices.is_empty() and not choice_rects.is_empty() and not subs.is_empty() and choice_rects[-1].end.y > _low - 6.0 and choice_rects[0].position.y > 66.0:
+	if not choices.is_empty() and not choice_rects.is_empty() and not showing.is_empty() and choice_rects[-1].end.y > _low - 6.0 and choice_rects[0].position.y > 66.0:
 		_layout()                                        # somebody's started talking: out of their way
 	_side = 0.0
 	# what the visor claims
@@ -333,6 +356,10 @@ func _paint() -> void:
 			_text(bold, c + Vector2(0, 40), prompt, Fit.size(bold, prompt, 20, s.x * 0.5), Game.CREAM, true, 6)
 		else:
 			draw_.draw_circle(c, 2.0, Color(Game.CREAM, 0.55), true, -1.0, true)
+		if player and player.can_evade():
+			var ready := player.slip_recovery<=0
+			var label := ("JUMP   /   EVADE" if Controls.on_phone() else "SPACE   /   EVADE") if ready else "EVADE   %ds"%ceili(player.slip_recovery)
+			_text(mono,c-Vector2(0,46),label,roundi(17*minf(float(Game.settings.text_size),1.5)),Game.ORANGE if ready else Game.CREAM,true,6)
 	if playing and not bearing.is_zero_approx() and choices.is_empty() and not reading():
 		var a := bearing.angle()
 		var c := Game.ORANGE.lerp(Game.RED,bearing.length())
@@ -370,14 +397,8 @@ func _paint() -> void:
 		_text(tf, Vector2(s.x * 0.5, s.y * 0.40 + fs * 1.15), card.big, fs, Color(Game.CREAM, a), true)
 	# what's being said
 	_skip_id = ""
-	if bool(Game.settings.subtitles):
-		var ts := float(Game.settings.text_size)
-		var y := s.y * (0.985 if reading() else 0.86)
-		for i in range(subs.size() - 1, -1, -1):
-			if i < subs.size() - 1 and y < s.y * 0.58:
-				break                                    # the newest matters most, and the middle of the view's for looking through
-			y = _line(subs[i], y, ts, s, bold, text, mono)
-		_low = y if not subs.is_empty() else s.y * 0.92
+	for item: Array in showing:
+		_line(item[0],item[1],item[2])
 	if not caps.is_empty():
 		_captions(s, text)
 	if point_t > 0.0 and playing and not reading():
@@ -395,49 +416,24 @@ func _paint() -> void:
 	if bool(Game.settings.show_fps):
 		_text(mono, Vector2(10, s.y - 10), "%d fps  %d draws  %dk tris" % [Engine.get_frames_per_second(), int(RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME)), int(RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME) / 1000.0)], 14, Game.GREEN)
 
-func _line(l: Dictionary, y: float, ts: float, s: Vector2, bold: Font, text: Font, mono: Font) -> float:
-	var fs := int(22 * ts)
-	var a := clampf(l.left / 0.35, 0, 1)
-	var lines := Fit.lines(text, l.text, fs, minf(s.x * 0.54, 860.0))
-	var h := lines.size() * fs * 1.24
-	var top := y - h
-	if reading():
-		# over paper, words need something dark behind them
-		var pw := 0.0
-		for q in lines:
-			pw = maxf(pw, text.get_string_size(q, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x)
-		draw_.draw_rect(Rect2(s.x * 0.5 - pw * 0.5 - 18, top - 22 * ts, pw + 36, h + 28 * ts), Color(Game.INK, 0.86 * a))
-	for i in lines.size():
-		_text(text, Vector2(s.x * 0.5, top + (i + 0.8) * fs * 1.24), lines[i], fs, Color(1, 0.98, 0.94, a), true, 7)
-	var nm: String = l.name
-	var ns := int(15 * ts)
-	var nx := s.x * 0.5
-	_text(bold, Vector2(nx, top - 2), nm, ns, Color(l.color, a), true, 6)
-	var nw := bold.get_string_size(nm, HORIZONTAL_ALIGNMENT_LEFT, -1, ns).x * 0.5
-	# which way it came from
-	if l.at != null and player and is_instance_valid(player):
-		var p: Vector3 = l.at if l.at is Vector3 else (l.at.global_position if is_instance_valid(l.at) else Vector3.ZERO)
-		var d := player.to_local(p)
-		var ang := atan2(d.x, -d.z)
-		var c := Vector2(nx - nw - 16, maxf(top - 2 - ns * 0.35, 12.0))
-		var u := Vector2(sin(ang), -cos(ang))
-		draw_.draw_colored_polygon(PackedVector2Array([c + u * 8, c + u.rotated(2.5) * 6, c + u.rotated(-2.5) * 6]), Color(l.color, a))
-	if l.click and l.left < 0.75:
-		_text(mono, Vector2(nx + nw + 8, top - 2), "[click]", int(13 * ts), Color(Game.CREAM, 0.85 * a), false, 5)
-	if l.get("again", false) and l.left > 1.1 and playing and not reading() and l == subs[-1]:
-		var sk := "TAP TO SKIP" if Controls.on_phone() else ""
-		var zs := int(12 * ts)
-		var zx := nx + nw + 18.0
-		_text(mono, Vector2(zx, top - 2), sk, zs, Color(Game.ORANGE, 0.9 * a), false, 5)
+func _line(l: Dictionary, layout: Dictionary, y: float) -> void:
+	var dir := Vector2.ZERO
+	if player and is_instance_valid(player) and (l.at is Vector3 or is_instance_valid(l.at)):
+		var d := player.to_local(l.at if l.at is Vector3 else l.at.global_position)
+		dir = Vector2(d.x,d.z).normalized()
+	var can_skip: bool = l.get("again",false) and l.left>1.1 and playing and not reading() and l==subs[-1]
+	var hint := "[click]" if l.click and l.left<0.75 else ("TAP TO SKIP" if can_skip and Controls.on_phone() else "")
+	var progress := 1.0-(float(l.left)-0.7)/maxf(0.1,float(l.get("duration",2.4)))
+	var box := Subtitle.paint(draw_,_safe,l,layout,y,progress,clampf(l.left/0.35,0,1),dir,hint)
+	if can_skip:
 		_skip_id = l.id
-		_skip_at = Rect2(zx, top - ns, Fit.wide(mono, sk, zs), ns * 1.3).merge(Rect2(s.x * 0.5 - 120, top, 240, h))
-	return top - ns * 1.7
+		_skip_at = box
 
 ## Sounds, in square brackets, above whatever's being said, each with an arrow to where it came from.
 func _captions(s: Vector2, f: Font) -> void:
 	var ts := float(Game.settings.text_size)
 	var fs := int(18 * ts)
-	var y := maxf((_low if not subs.is_empty() and _low < s.y else s.y * 0.86) - 6.0 * ts, s.y * 0.44)       # nobody's words are up if subtitles are off
+	var y := _low - 10.0 * ts       # nobody's words are up if subtitles are off
 	for i in range(caps.size() - 1, -1, -1):
 		var c: Dictionary = caps[i]
 		var a := clampf(c.left / 0.4, 0.0, 1.0)

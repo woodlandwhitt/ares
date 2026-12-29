@@ -236,6 +236,8 @@ func log_line(to: String) -> String:
 			var current := String(progress.get("walkabout_current",""))
 			var logbook: Dictionary = progress.get(current,{})
 			if not logbook.has("run"):
+				if current=="lodger" and logbook.has("answer"):
+					return logbook.evidence[-1] if not logbook.get("evidence",[]).is_empty() else ""
 				if current=="dish" and logbook.has("answer"):
 					return {"dark":"We turned out the light. The knocking went on.","open":"Kepler gave the stars names. Something outside knows them all.","wire":"A line for two. I drew it in the margin. It stops at Nibs."}.get(logbook.answer,"")
 				if current=="dream" and logbook.has("answer"):
@@ -369,9 +371,52 @@ func field_note(id: String) -> void:
 	sheet.open(id)
 	await sheet.closed
 
+func dispatched(episode: int) -> bool:
+	return progress.get("night_desk",{}).get(str(episode),"")=="send"
+
+func four_originals() -> bool:
+	for i in 4:
+		if progress.get("night_desk",{}).get(str(i),"")!="file":
+			return false
+	return true
+
+## The chapter is already saved. Only the switch the operator throws can
+## change the next one. These shots never broadcast into a live level.
+func night_shift(episode: int) -> void:
+	var level := get_tree().current_scene as Level
+	if not level:
+		return
+	var old_mode := level.process_mode
+	var mouse := Input.mouse_mode
+	await fade(1,0.24)
+	level.silence()
+	Controls.release_all()
+	level.process_mode = Node.PROCESS_MODE_DISABLED
+	level.hud.visible = false
+	level.visible = false
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	var film = load("res://scripts/world/night_shift.gd").new()
+	film.episode = episode
+	film.live = true
+	add_child(film)
+	fade(0,0.17)
+	await film.finished
+	fade(1,0)
+	film.queue_free()
+	await get_tree().process_frame
+	Controls.release_all()
+	Input.mouse_mode = mouse
+	if is_instance_valid(level):
+		level.visible = true
+		level.process_mode = old_mode
+		level.hud.visible = true
+
 ## On to the next chapter, without letting go of the player's hand.
 func on_to(chapter: String, line := "", word := "") -> void:
 	place(chapter, 0)
+	var relays := {"mars":0,"climb":1,"actual":2}
+	if not testing and relays.has(chapter):
+		await night_shift(relays[chapter])
 	if not testing and chapter in FieldNotes.BEFORE:
 		await field_note(FieldNotes.BEFORE[chapter])
 	passage.cross(chapter, line, word)

@@ -53,6 +53,7 @@ var echo := 0.0
 var clock := 0.0
 var pressure := 0.0
 var next_mark := 0
+var _streak := 0
 var _update := 0.0
 var engine: Node
 var storm: Node
@@ -137,6 +138,9 @@ func _leg() -> void:
 	_turn = 0
 	metres = leg*LEG
 	next_mark = 0
+	_streak = 0
+	if not run.parked:
+		run.spare = false
 	player.turn_into("gary")
 	player.seated = true
 	player.velocity = Vector3.ZERO
@@ -336,7 +340,15 @@ func _physics_process(dt: float) -> void:
 			reply_timer = 0.0
 			_update = 0
 	if next_mark < 5 and metres >= -beacons[next_mark].position.z:
-		if absf(rover.position.x-beacons[next_mark].position.x) <= 2.16:
+		var hit := absf(rover.position.x-beacons[next_mark].position.x) <= 2.16
+		_streak = _streak+1 if hit else 0
+		if hit:
+			if _streak==3:
+				run.spare = true
+				cooldown = 0
+				Sfx.ui("switch",-4,1.16)
+				Controls.buzz(48,0.55)
+				hud.tell("Three clean gates. Boost ready. Spare decoy charged for the next stop.",4)
 			run.leg_tags = int(run.leg_tags)+1
 			Sfx.ui("ping",-7,1+0.1*int(run.leg_tags))
 			boost = maxf(boost,1.3)
@@ -565,6 +577,7 @@ func _finish(answer: String) -> void:
 	Voice.speak("cab13")
 	await wait(6)
 	if not Game.testing:
+		await Game.night_shift(3)
 		Game.go("res://scenes/title.tscn")
 
 func caught(_by: Node) -> void:
@@ -604,6 +617,10 @@ func ability() -> void:
 		cooldown = 4.5 if run.notes.get("wreck")=="wire" else 6.0
 		if str(leg) in run.knocks:
 			cooldown -= 1.5
+		if run.get("spare",false):
+			run.spare = false
+			cooldown = 0.65
+			Game.save()
 		echo = 7.0
 		Radio.say("n82",source,{"loud":true,"world":true,"tape":false})
 		hud.tell("The roadside speaker is playing your voice. Follow the orange arrow.",3.5)
@@ -678,11 +695,18 @@ func _display() -> void:
 			var cue := "Wait…" if reply_timer<0.74 else ("Tap HORN" if Controls.on_phone() else "R   /   Horn")
 			hud.list.append(["KNOCK" if reply_timer<0.74 else "KNOCK  ×2",cue,false,true])
 			return
-		hud.list.append(["TIME LAPSE","Teal posts" if speed>0.5 else ("Tap CRUISE" if Controls.on_phone() else "SPACE to cruise"),false])
+		if run.get("spare",false):
+			hud.list.append(["DECOY","Spare charged",true])
+		elif speed>0.5:
+			hud.list.append(["TEAL STREAK","%d / 3"%_streak,false])
+		else:
+			hud.list.append(["TIME LAPSE","Tap CRUISE" if Controls.on_phone() else "SPACE to cruise",false])
 	else:
 		hud.point_at = goal()
 		hud.point_t = 1.0
 		hud.list = [["NIBS",JOBS[leg],false],["RETURN" if hatch.on else "FIND","Rover" if hatch.on else ["Spare cell","Compressor","Lift radio"][leg],false]]
+		if run.get("spare",false):
+			hud.list.append(["DECOYS","2 ready",false])
 		if leg == 1 and prize.on:
 			hud.list.append(["VALVE","%d%%   /   40–65"%roundi(pressure*100),false,pressure<0.4 or pressure>0.65])
 		hud.list.append(["VOICE","LIVE" if Radio.busy() else "In %ds"%ceili(maxf(echo,0)),false,Radio.busy()])

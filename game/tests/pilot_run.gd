@@ -114,6 +114,7 @@ func _launch() -> void:
 	await get_tree().create_timer(1.6).timeout
 	for n: int in L.binder.order:
 		await throw(n)
+	check(L._purged,"quick breaker pair reverses the vent")
 	check(L.stage == 4 and L.thrown == L.binder.order.size() - 1, "the last one won't hold while the vent's blocked")
 	await sweep()
 	await fly(Vector3(-1.35, 1.3, 1.5), 0.35, 12.0, "back to the breakers")

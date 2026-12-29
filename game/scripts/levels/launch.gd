@@ -21,6 +21,8 @@ var bot := {}                             # what a test is doing with its hands
 var looked := 0.0                         # seconds spent at the window
 var _hand_y := -0.5
 var _press := 0.0
+var _pair := 0.0
+var _purged := false
 var _was := Vector2.ZERO
 var _sweep := 0.0
 var _swept := Vector2.ZERO
@@ -420,6 +422,8 @@ func _tasks() -> void:
 	var c := cabin.leaves.clog()
 	var left := int(ceil(air * _air_secs()))
 	hud.list = [["AIR", "PLENTY, SOMEHOW" if _air_secs() > 9000.0 else "%d:%02d" % [left / 60, left % 60], false, air < 0.3], ["VENT", "%d%% BLOCKED" % int(round(c * 100.0)) if c > 0.2 else "CLEAR ENOUGH", c <= 0.2], ["BREAKERS", ("%d OF %d" % [thrown, binder.order.size()]) if not _seen.has("order") else "   ".join(PackedStringArray(range(binder.order.size()).map(func(i): return "-" if i < thrown else str(binder.order[i])))), thrown >= binder.order.size()]]
+	if _pair>0.0 and not _purged:
+		hud.list.append(["PURGE","Next breaker  %.1fs"%_pair,false])
 
 func _air_secs() -> float:
 	return [99999.0, 235.0, 150.0][int(Game.settings.difficulty)]
@@ -441,11 +445,26 @@ func _throw(i: int) -> void:
 			hud.tell("It tripped. Nothing's getting through the vent.", 3.5)
 			return
 		thrown += 1
+		if not _purged and thrown<binder.order.size():
+			if _pair>0.0:
+				_purged = true
+				# The temporary reverse flow blows the leaves into the cabin.
+				var fan: Leaves = cabin.leaves
+				var freed := fan.brush(fan.vent+Vector3.DOWN*1.1,Vector3.UP,Vector3.DOWN,1.0,0.18)
+				var extra := mini(12,floori((1.0-air)*_air_secs())) if _air_secs()<9000 else 0
+				air = minf(1.0,air+float(extra)/_air_secs())
+				Sfx.at("thermal",fan.vent,-4,1.48)
+				Controls.buzz(75,0.55)
+				var benefit := "   +%ds air"%extra if extra>0 and _air_secs()<9000 else ""
+				hud.tell(("Reverse flow. %d leaves blown clear."%freed if freed>0 else "Reverse flow. Vent holding.")+benefit,3.6)
+			else:
+				_pair = 5.0
 		if thrown >= binder.order.size():
 			_fixed()
 		return
 	# not that one
 	wrong += 1
+	_pair = 0.0
 	thrown = 0
 	var tease: Array = [["coffee", "e32"], ["coffee", "e33"], ["horn", "e34"]][(wrong - 1) % 3]
 	Sfx.ui(tease[0], 0.0, 1.0, "Ship")
@@ -696,6 +715,7 @@ func _watching(dt: float) -> void:
 		looked += dt
 
 func _mending(dt: float) -> void:
+	_pair = maxf(0.0,_pair-dt)
 	air = maxf(0.0, air - dt / _air_secs() * (1.0 if _seen.get("work", false) else 0.0))
 	player.strain = maxf(player.strain, smoothstep(0.4, 0.0, air) * 0.8)
 	if _seen.get("work", false):

@@ -57,6 +57,13 @@ var _aim_speed := 0.0
 var _loose := Vector2.ZERO
 var _phase := 0.0
 var _fall := 0.0
+# A walking suit offers a very brief dodge. The host refreshes this only
+# while it's listening. Idle mannequins can't be used for a speed boost.
+var slip_time := 0.0
+var slip_recovery := 0.0
+var _threat := Vector3.ZERO
+var _distance := INF
+var _warning_frame := -20
 var _coyote := 0.0
 var _climb: Tween
 var _climbing := false
@@ -289,7 +296,33 @@ func _drift(dt: float) -> void:
 			Controls.buzz(12, 0.3)
 		velocity = v.bounce(n) * 0.35
 
+func warn_grab(delta_: Vector3, distance: float) -> void:
+	var frame := Engine.get_physics_frames()
+	if frame!=_warning_frame or distance<_distance:
+		_warning_frame = frame
+		_distance = distance
+		_threat = Vector3(delta_.x,0,delta_.z).normalized()
+
+func can_evade() -> bool:
+	return free and not (afloat or _climbing or seated or slide or pilot or cheat.fly) and (is_on_floor() or _coyote>0) and Engine.get_physics_frames()-_warning_frame<=1
+
+func _evade(wish: Vector3) -> void:
+	# No input backs off. Jumping directly at a chest slips past its shoulder.
+	var steer := wish.normalized() if wish.length_squared()>0.04 else _threat
+	if steer.dot(_threat)<-0.35:
+		var side := _threat.cross(Vector3.UP)
+		steer = -side if steer.dot(side)<0 else side
+	var speed := clampf(float(who.run)*1.48,4.2,6.4)
+	velocity.x = steer.x*speed
+	velocity.z = steer.z*speed
+	slip_time = 0.87
+	slip_recovery = 5.0
+	Controls.buzz(42,0.72)
+	Sfx.ui("suit_move",-4.0,0.72)
+
 func _physics_process(dt: float) -> void:
+	slip_time = maxf(0,slip_time-dt)
+	slip_recovery = maxf(0,slip_recovery-dt)
 	if cheat.fly:
 		_ghost(dt)
 		return
@@ -344,10 +377,13 @@ func _physics_process(dt: float) -> void:
 	if free and Controls.tapped("jump"):
 		_hop = 0.14
 	if free and _hop > 0.0 and _coyote > 0.0:
+		if slip_recovery<=0 and can_evade():
+			_evade(want)
 		velocity.y = float(who.jump) * float(cheat.jump)
 		_coyote = 0.0
 		_hop = 0.0
-		Sfx.ui("suit_move", -16.0, randf_range(0.9, 1.1))
+		if slip_time<=0:
+			Sfx.ui("suit_move", -16.0, randf_range(0.9, 1.1))
 	if free and m.y > 0.35 and (not is_on_floor() or Controls.held("jump")):
 		_try_climb()
 	if not _climbing:

@@ -6,7 +6,13 @@ A cinematic first-person sci-fi adventure for Android, from Ian Whittington's an
 
 **The rule:** while anyone is on the radio, the empty suits walk toward the nearest voice. When the air is quiet, they don't move at all.
 
-**Playable here.** The backyard, the press conference, Chapters 1 to 8, all four endings, Deck C, and the first six chapters of Walkabout.
+**Playable here.** The backyard, the press conference, Chapters 1 to 8, all four endings, Deck C, and the first seven chapters of Walkabout.
+
+**Reading the room.** Subtitles keep the same speaker label, lettering and background in the visor, flashbacks and films. Long lines turn a page as the recording plays. Sound captions have a separate switch.
+
+**A close call.** When a walking suit gets close and EVADE appears, steer and tap JUMP to dodge. Stand still and tap JUMP to spring away from it. Give your boots five seconds to recover. Ordinary jumps still work.
+
+**Night shift at Mission Control.** After Chapters 1, 4, 7 and 10, choose what to do with the last working circuit. You can light the oxygen bottles, clear the storm at the forks, cut the hall amplifiers and mark the claim booths. Keep all four original tapes instead to hear a private exchange. Archive → Night shift lets you preview the choices without writing to your save.
 
 **Inside Zebra’s binder.** Chapters 1–8 each offer two ways to respond to a private moment with the crew. Choose an action or close the binder. Some choices change the equipment you take along. Read recorded decisions, observations and road tapes in the pause menu under Crew journal.
 
@@ -25,6 +31,12 @@ As Nibs, use DECOY to send the suits after a roadside speaker. Bring a replaceme
 **Chapter 13, Five More Minutes.** After Reg gets home, return to the microphones as Buttons. The audience is twenty-four eucalyptus leaves. BLINK changes the room. Check the sign over the door, listen for the switch on the real line and send a voice to the WAKE plate with RADIO. Tap CUT MIC to stop the suits. Three OFF AIR desks reveal another question you can ask.
 
 **Chapter 14, It’s Only Us.** Complete Chapter 13 and follow Kepler out onto the service bridge. Tap NECK to duck, steer the dish with the movement stick and use RADIO to cut a signal or draw suits onto a side rail. Try the two gold panels before committing to a reply. Archive includes a separate screening of Mission Control.
+
+**Chapter 15, The Lodger.** Finish Chapter 14 to open the Meridian. As Zebra, use PAGE to lead an empty suit onto the lit boot plates. CUT MIC stops it before the steam hits. Check the gold radios on your way to Room 08. Three doors answer a knock. Only one takes as long as Gary does.
+
+Race Gary back to the blue stripe at reception. Use DECOY to draw the suits aside, cut the mic when a borrowed voice speaks and cross the steam on the blue side. Finding both staff tapes gives you another way to settle the bill. Replays change the door, plates and timing.
+
+**Quick hands.** Hit two correct breakers within five seconds in Chapter 1 to blow leaves out of the vent. Hit GRAB when a panel falls in Chapter 3. Three consecutive teal gates in Chapter 10 recharge FLOOR IT and give Nibs a spare decoy at the next stop.
 
 **Back on the road.** Answer the second knock with HORN to shorten the decoy cooldown at your next stop. On Main Street each powered shop gives Nibs a PA announcement. Use it to move the suits out of your way.
 
@@ -57,6 +69,8 @@ As Nibs, use DECOY to send the suits after a roadside speaker. Bring a replaceme
     godot --headless --fixed-fps 60 --path game res://tests/basin_run.tscn        # a robot wanders about the Basin
     godot --headless --fixed-fps 60 --path game res://tests/morning_run.tscn       # Chapter 9, a rescue, save and replay
     godot --headless --fixed-fps 60 --path game res://tests/dream_run.tscn         # Chapter 13, blink doors, radio, escape and replies
+    godot --headless --fixed-fps 60 --path game res://tests/night_run.tscn         # subtitle sizes, choices, campaign handoff and the hidden exchange
+    godot --headless --fixed-fps 60 --path game res://tests/lodger_run.tscn        # Chapter 15, room calls, chase, save and three replies
     godot --headless --fixed-fps 60 --path game res://tests/voices_run.tscn        # recorded lines, lip sync, subtitles off and cancelling queued replies
     godot --headless --fixed-fps 60 --path game res://tests/dish_run.tscn          # Chapter 14, signals, checkpoints and three replies
     godot --headless --fixed-fps 60 --path game res://tests/bird_run.tscn          # Chapter 12, the call, the ward, saves and all three replies

@@ -18,6 +18,7 @@ const BOOK := {
 	"bird": ["12", "Pretty Bird", "Follow a whistle through the dark.", "CHAPTER TWELVE"],
 	"dream": ["13", "Five More Minutes", "Blink to change the room.", "CHAPTER THIRTEEN"],
 	"dish": ["14", "It's Only Us", "Turn the dish. Keep the line private.", "CHAPTER FOURTEEN"],
+	"lodger": ["15", "The Lodger", "One guest. Three doors. Race Gary.", "CHAPTER FIFTEEN"],
 	"deck": ["EX", "Deck C", "The radio and what it brings.", "BONUS CHAPTER"]
 }
 

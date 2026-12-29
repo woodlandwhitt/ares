@@ -1146,6 +1146,86 @@ desk07|spokes|room|smooth|They were last time, too.
 cab13|nibs|suit|brave|My turn to drive.
 perch10|reg|suit|quiet|They've had enough of being played back.
 tea16|ship|room|chime|Passenger present. Pulse absent.
+# 15. The Lodger. An old staff hotel off the service lock. Only the house speakers go on air.
+inn01|zebra|suit|flat|I said nobody open that door.
+inn02|nibs|suit|panic|I didn't! It went round the back!
+inn03|zebra|suit|sharp|Gary? Where are you?
+inn04|gary|suit|calm|Room eight. I came for the ice.
+inn05|zebra|suit|flat|You're on Mars. Look outside.
+inn06|gary|suit|quiet|I did. Somebody was looking in.
+inn07|nibs|suit|awake|The hotel locks up when it gets dark. The big brass pads need a human boot.
+inn08|zebra|suit|quiet|Well. We have two of those.
+inn09|zebra|suit|hushed|Kepler left the light off. How did it find this place?
+inn10|zebra|suit|awake|Kepler told it about the stars. Look where it's pointing.
+inn11|zebra|suit|hushed|It couldn't hear the private wire. It's following the cable.
+inn12|zebra|pa|control|Would our guests kindly follow the sound of my voice? Mind the step.
+inn13|zebra|pa|flat|Breakfast is served until ten. After that, breakfast is served cold.
+inn14|zebra|pa|patient|This way, please. Just a little further. You're nearly there.
+inn15|nibs|suit|sharp|Cut the speaker! Wait for the steam to clear!
+inn16|gary|suit|quiet|It waited for me once. At the train.
+inn17|zebra|suit|calm|Fine. It's a gentleman. With somebody else's feet.
+inn18|okafor|tape|tired|I checked out at noon. At four ten the desk rang to ask if I'd slept well.
+inn19|pruitt|tape|quiet|Took the bells out of every room. Last night the book rang.
+inn20|gary|suit|afraid|There are three doors with my number.
+inn21|zebra|suit|patient|Tap the pipes, Gary. I'll watch the little lights.
+inn22|gary|suit|quiet|Give me time to finish.
+inn23|zebra|suit|hushed|That one answered before you did.
+inn24|zebra|suit|quiet|Your sandwiches. Who cut them into triangles?
+inn25|gary|suit|slow|I don't know. I left it half.
+inn26|zebra|suit|awake|The guest book. There's a charge for every night since they died.
+inn27|gary|suit|quiet|Who's been paying?
+inn28|zebra|suit|afraid|Six voices. A night.
+inn29|ship|room|chime|Late checkout. Please arrange a replacement guest.
+inn30|zebra|suit|sharp|Get on the luggage belt. I'll race you!
+inn31|gary|suit|brave|You're on.
+inn32|nibs|suit|panic|They're coming out of the walls! Cut the speaker!
+inn33|zebra|suit|sharp|That's the fire alarm!
+inn34|zebra|suit|tired|We can shut the place down. Or check somebody in.
+inn35|zebra|suit|quiet|No more guests. Here's your key back.
+inn36|zebra|suit|brave|Put me down for one night. I'll sit up with you.
+inn37|zebra|suit|flat|Send the bill to Mission Control. I have their number.
+inn38|control|room|awake|Frontier night desk. How did you get this line?
+inn39|gary|suit|calm|I won.
+inn40|zebra|suit|tired|You were on a conveyor belt.
+inn41|gary|suit|quiet|You waited for me.
+inn42|zebra|suit|quiet|I know how long you take. I budget for it.
+inn43|ship|room|chime|Good morning. Did you sleep well?
+inn44|gary|suit|quiet|It's coming from your book.
+inn45|gary|suit|calm|I let you win.
+inn46|zebra|suit|tired|You were leaning forward the whole way.
+inn47|zebra|suit|quiet|Two taps on the rail. What came back?
+inn48|gary|suit|quiet|One long one. Somebody who talks at my speed.
+inn49|zebra|suit|quiet|What took you so long to get the ice?
+inn50|gary|suit|slow|I held the door. People kept coming through.
+inn51|gary|suit|quiet|I thought you might leave me here.
+inn52|zebra|suit|quiet|I did the head count three times. It kept coming up wrong.
+# Night shift, the return path. Seen by the audience between chapters.
+mc01|control|room|awake|We lost the picture. Are we declaring an emergency?
+mc02|spokes|room|calm|We're declaring a short break.
+mc03|control|room|hushed|Seven live signals. One good circuit. I can keep the tape or send a flare.
+mc04|control|room|quiet|Keeping the original. The last frame has a hand on the outside.
+mc05|control|room|sharp|Look up, little guys. I've lit the bottles for you.
+mc06|spokes|room|smooth|And we're back. Didn't they do well?
+mc07|spokes|room|control|Who's been reading the casualty report?
+mc08|control|room|flat|The casualties, sir.
+mc09|spokes|room|smooth|Clear that channel. The weather office needs it.
+mc10|control|room|quiet|I made a copy. The ink was dry before they took off.
+mc11|control|room|awake|I'm giving the giraffe a break in the storm.
+mc12|spokes|room|smooth|I do hope nobody's getting attached.
+mc13|control|room|afraid|There's a voice coming up the lift. It sounds like you.
+mc14|spokes|room|flat|Does it have an appointment?
+mc15|control|room|hushed|It knows what you're about to say.
+mc16|control|room|afraid|I've got both of you on tape.
+mc17|control|room|sharp|I'm cutting power to the hall speakers.
+mc18|spokes|room|flat|Does it have an appointment?
+mc19|control|room|tired|The driver has been out there eleven days.
+mc20|spokes|room|smooth|Send him a little something from home.
+mc21|control|room|awake|That's his own voice. You recorded it while he was asleep.
+mc22|control|room|quiet|I'm putting this one away with the others.
+mc23|control|room|brave|I'm sending them the street map instead.
+mc24|spokes|room|quiet|I'd like to hear what you say in your sleep.
+mc25|control|room|hushed|I've got four originals. Is anybody listening?
+mc26|gary|room|quiet|Take your time. I'm here.
 """
 NAMES = {"ares": "ARES", "zebra": "ZEBRA", "nibs": "NIBS", "kepler": "KEPLER", "reg": "REG", "buttons": "BUTTONS", "gary": "GARY",
 	"human": "VOICE", "ship": "SHIP", "zebra_copy": "ZEBRA", "crewman": "RECORDING", "okafor": "RECORDING", "marsh": "RECORDING", "pruitt": "RECORDING", "delacroix": "RECORDING", "spokes": "SPOKESPERSON", "reporter": "REPORTER", "control": "MISSION CONTROL", "ian": "IAN", "shelby": "SHELBY", "ballgame": "RADIO"}
@@ -1154,6 +1234,9 @@ WHOSE.update({"perch05": "DELACROIX", "perch07": "DELACROIX", "tea02": "LEAF", "
 	"tea09": "THE OTHER BUTTONS", "tea12": "THE OTHER BUTTONS", "far24": "PRUITT", "far25": "OKAFOR",
 	"desk01": "NIGHT DESK", "desk02": "NIGHT DESK", "desk03": "DIRECTOR", "desk04": "NIGHT DESK",
 	"desk05": "DIRECTOR", "desk06": "NIGHT DESK", "desk07": "DIRECTOR"})
+WHOSE.update({"inn18":"OKAFOR", "inn19":"PRUITT", "inn38":"NIGHT DESK", "inn29":"FRONT DESK", "inn43":"FRONT DESK"})
+for k in range(1, 26):
+	WHOSE["mc%02d" % k] = "DIRECTOR" if k in (2, 6, 7, 9, 12, 14, 18, 20, 24) else "NIGHT DESK"
 out = {}
 for l in S.strip().splitlines():
 	if not l.strip() or l.startswith("#"): continue

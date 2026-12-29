@@ -120,7 +120,18 @@ func _galley() -> void:
 	await until(func(): return L._said.has("forkA"), 3.0, "three ways on")
 	var z := {"a0": -0.5, "a1": 1.5, "a2": 3.5}
 	if wrong_way:
-		var w: String = z.keys().filter(func(k): return k != L._safe[0])[0]
+		var wrong: Array = z.keys().filter(func(k): return k != L._safe[0])
+		var w: String = wrong[0]
+		await go(Vector3(12.5,3,z[wrong[1]]),0.25,8.0,"one panel too far")
+		L.player.face(-PI*0.5)
+		Controls.bot_move = Vector2(0,1)
+		await until(func(): return L._dropping,5,"rim within reach")
+		Controls.bot_move = Vector2.ZERO
+		Controls.press("jump")
+		await until(func(): return L.player.free and not L._dropping,2,"caught the rim")
+		Controls.release("jump")
+		check(L.ship.weak[wrong[1]].gone and L.player.global_position.y>=2.94,"back on the duct above the hole")
+		await go(Vector3(12.5,3,z[wrong[1]]),0.25,8,"away from the lip")
 		await go(Vector3(12.5, 3, z[w]), 0.25, 8.0, "to the wrong one")
 		await go(Vector3(15.5, 3, z[w]), 0.3, 6.0, "", false, false) if false else await _walk_off(z[w])
 		await until(func(): return L._said.has("reminded") and L.player.free and not L._falling, 14.0, "that was the real one")

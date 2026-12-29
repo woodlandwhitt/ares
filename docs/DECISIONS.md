@@ -196,3 +196,10 @@ One line for each judgment call, newest last.
 - **Continuity of the cast.** The original VoxCPM2 voice references stay with their roles. The launch reporter asks the questions as the leaf. The desk operator keeps the Mission Control voice. The spokesperson reads the director’s part. The other Buttons uses Buttons’s voice from across the room.
 - **Continuity of the signal.** A suit conversation and a patch listened to privately never start a transmission. A call into Main Street does. Cutting the mic cancels the pending answer. A cutscene uses the length of the recording plus a short gap. Its actor and mouth track come from the line ID even when subtitles are off.
 - **The form.** The director supplies the time of death on the first crew’s charts. The public announcement is unchanged. The night shift hears both sides.
+
+## Build 24
+
+- **One voice, one credit.** The visor, recaps and the film camera draw from the same subtitle renderer. A scene may withhold the identity of a speaker. Wrap and tint the final credit after that choice. The caption clock follows the length of the performance.
+- **The remaining circuit.** Mission Control keeps the original or uses its circuit to help the crew. Save the decision when the operator throws the switch. Skipping before the choice preserves the earlier state. The Archive runs the same scene with writes disabled.
+- **A slow reply.** Gary has always taken his time. At the hotel this gives Zebra a way to tell him apart from a borrowed voice. Light and sound carry the same clue. His private conversation depends on the train and his answer at the desk depends on the race.
+- **The white line.** Reception is a place to wait for a friend. A suit stays on the corridor side of the stripe even if the radio comes back on. The luggage belt always gets Gary home.

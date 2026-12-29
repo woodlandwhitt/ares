@@ -99,11 +99,20 @@ func _items() -> void:
 	var active := String(p.get("walkabout_current", ""))
 	if not p.get(active, {}).has("run"):
 		active = ""
-		for key in ["dish", "dream", "bird", "street", "road", "walk"]:
+		for key in ["lodger", "dish", "dream", "bird", "street", "road", "walk"]:
 			if p.get(key, {}).has("run"):
 				active = key
 				break
-	if _dish_open() and active in ["","dish"]:
+	if _lodger_open() and active in ["","lodger"]:
+		var stay: Dictionary = p.get("lodger",{})
+		var action := "Continue" if stay.has("run") else ("Replay" if stay.has("answer") else "Start")
+		var detail := "The Lodger"
+		if stay.has("run"):
+			detail = preload("res://scripts/levels/lodger.gd").STEPS[int(stay.run.step)]
+		elif stay.has("answer"):
+			detail = "%d / 3 replies   •   Best %ds" % [stay.replies.size(),int(stay.best)]
+		_add(action+" Chapter 15",detail,func(): _go("lodger"))
+	elif _dish_open() and active in ["","dish"]:
 		var scan: Dictionary = p.get("dish",{})
 		var action := "Continue" if scan.has("run") else ("Replay" if scan.has("answer") else "Start")
 		var detail := "It's Only Us"
@@ -195,14 +204,34 @@ func _archive() -> void:
 	var ends: Array = p.get("ends",[])
 	if not ends.is_empty():
 		_add("Endings","%d of 4" % ends.size(), _endings)
+	_add("Night shift","Four desk recordings",_night_shift)
 	_add("Mission Control","Intercept 14",_intercept)
 	_add("Back","",_items)
 
-func _intercept() -> void:
+func _night_shift() -> void:
+	_page = "NIGHT SHIFT"
+	menu.items = []
+	menu.rects = []
+	menu.focus = 0
+	menu.line = 82
+	_do = []
+	var files := preload("res://scripts/world/night_shift.gd").FILES
+	for i in files.size():
+		var took: String = Game.progress.get("night_desk",{}).get(str(i),"")
+		var label: String = {"send":"Sent help","file":"Filed","":"Preview"}[took]
+		_add(files[i],label,_intercept.bind(i))
+	_add("Back","Archive",_archive)
+
+func _intercept(episode := -1) -> void:
 	_leaving = true
 	menu.visible = false
 	face.visible = false
-	var film := preload("res://scripts/world/intercept.gd").new()
+	var film: Node
+	if episode<0:
+		film = preload("res://scripts/world/intercept.gd").new()
+	else:
+		film = preload("res://scripts/world/night_shift.gd").new()
+		film.episode = episode
 	film.preview = true
 	for track in [_music,_wind]:
 		if is_instance_valid(track):
@@ -223,6 +252,9 @@ func _intercept() -> void:
 		actor.visible = true
 	menu.visible = true
 	_leaving = false
+
+func _lodger_open() -> bool:
+	return (Game.progress.get("dish",{}) as Dictionary).has("answer") or Game.progress.has("lodger")
 
 func _dish_open() -> bool:
 	return (Game.progress.get("dream",{}) as Dictionary).has("answer") or Game.progress.has("dish")
@@ -285,7 +317,7 @@ func _chapters() -> void:
 	_do = []
 	var tapes := Game.tapes()
 	var scraps: Array = Game.progress.get("scraps",[])
-	var gates := {"morning": not (Game.progress.get("ends",[]) as Array).is_empty(), "road": _road_open(), "street": _street_open(), "bird": _bird_open(), "dream": _dream_open(), "dish": _dish_open()}
+	var gates := {"morning": not (Game.progress.get("ends",[]) as Array).is_empty(), "road": _road_open(), "street": _street_open(), "bird": _bird_open(), "dream": _dream_open(), "dish": _dish_open(), "lodger": _lodger_open()}
 	for key: String in Menu.Chapters.BOOK:
 		var entry: Array = Menu.Chapters.BOOK[key]
 		var locked: bool = not gates.get(key,true) and not Game.settings.dev

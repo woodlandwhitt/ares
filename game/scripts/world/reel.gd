@@ -2,6 +2,9 @@ extends "res://scripts/world/stage_set.gd"
 ## Each shot owns its duration. Skipping tears down the current take immediately,
 ## including the playing voice. No old timer can start a shot over the next scene.
 signal finished
+const Subtitle := preload("res://scripts/ui/subtitle.gd")
+var _row := {}
+var _length := 0.0
 var cam := Camera3D.new()
 var card := Control.new()
 var shots: Array = []
@@ -42,9 +45,11 @@ func _next() -> void:
 	caption = row[6] if Game.settings.subtitles else ""
 	cam.fov = row[3]
 	duration = row[4]
+	_length = duration
 	if line!="":
 		var l: Dictionary = Voice.lines[line]
-		duration = maxf(duration,Voice.length(line)+0.16)
+		_length = Voice.length(line)
+		duration = maxf(duration,_length+0.16)
 		if Game.settings.subtitles:
 			caption = l.name+"    /    "+l.text
 		if preview:
@@ -59,6 +64,13 @@ func _next() -> void:
 		else:
 			Voice.speak(line,null,channel)
 	cut()
+	# Read the final credit after the director has disguised an unknown voice.
+	var bits := caption.split("/",true,1)
+	var name_ := bits[0].strip_edges() if bits.size()==2 else ""
+	var color: Color = Game.CREAM
+	if line!="" and name_==Voice.lines[line].name:
+		color = Game.WHO.get(Voice.lines[line].who,Game.CREAM)
+	_row = {"name":name_,"text":bits[-1].strip_edges(),"color":color}
 	_dolly()
 	card.queue_redraw()
 
@@ -84,6 +96,8 @@ func _process(dt: float) -> void:
 		_next()
 	else:
 		_dolly()
+		if caption!="":
+			card.queue_redraw()
 
 func finish() -> void:
 	if done:
@@ -119,11 +133,7 @@ func _caption() -> void:
 	skip = Rect2(s.end.x-150,s.position.y,146,h*0.10)
 	card.draw_string(m,skip.position+Vector2(0,h*0.061),"SKIP  ›",HORIZONTAL_ALIGNMENT_CENTER,skip.size.x,19,Game.CREAM)
 	card.draw_string(m,s.position+Vector2(25,h*0.061),header,HORIZONTAL_ALIGNMENT_LEFT,-1,Fit.size(m,header,19,s.size.x-205),AMBER)
-	var f := Game.font("bold")
-	var n := int(minf(34,24*float(Game.settings.text_size)))
-	var lines := Fit.lines(f,caption,n,s.size.x*0.91)
-	var y := s.end.y-maxf(h*0.105,n*1.28*lines.size()+22)
+	var y := s.end.y-h*0.097
 	card.draw_rect(Rect2(0,y,card.size.x,card.size.y-y),bar)
-	for part in lines:
-		y += n*1.28
-		card.draw_string(f,Vector2(s.position.x,y),part,HORIZONTAL_ALIGNMENT_CENTER,s.size.x,n,Game.CREAM)
+	if caption!="":
+		Subtitle.paint(card,s,_row,Subtitle.wrap(_row,s,s.size.x),Subtitle.baseline(s),elapsed/maxf(0.1,_length))

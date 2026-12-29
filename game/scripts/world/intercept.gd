@@ -9,7 +9,7 @@ var leak: OmniLight3D
 # Time between the two heartbeats closes with the two traces on the scope.
 const PULSES := [0.02,0.84,1.66,2.48,3.30]
 
-func _ready() -> void:
+func booth() -> void:
 	position.y = 400
 	_shapes[1].height = 1.0
 	var env := Environment.new()
@@ -23,6 +23,9 @@ func _ready() -> void:
 	_room()
 	_deck()
 	batch(self)
+
+func _ready() -> void:
+	booth()
 	header = "EARTH    /    MISSION CONTROL     •     DELAYED RETURN"
 	shots = [
 		[Vector3(-1.3,2.2,8.5),Vector3(-0.5,1.8,7.9),Vector3(0,1.72,0),50,5.3,"j60",""],
