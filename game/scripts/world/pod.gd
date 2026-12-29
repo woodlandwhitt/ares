@@ -35,7 +35,7 @@ func _ready() -> void:
 
 func seat(who: String) -> Dictionary:
 	var s: Array = data.seats[PLACES[who]]
-	return {"at": Vector3(s[0], s[3], s[1]), "yaw": float(s[2])}
+	return {"at": Vector3(s[0], float(s[3])-.005, s[1]), "yaw": float(s[2]), "size_":float(s[4])}
 
 func _mat(c: String, rough := 0.55, metal := 0.2, glow := 0.0) -> StandardMaterial3D:
 	var m := StandardMaterial3D.new()

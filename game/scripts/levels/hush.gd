@@ -244,7 +244,9 @@ func _cast(nibs := true) -> void:
 		var b := CrewBody.make(k, true)
 		den.add_child(b)
 		var s := den.seat(k)
-		b.perch(s[0], s[1])
+		var size_: float = s[2]
+		var top: Vector3 = s[0]
+		b.fit_seat(top,s[1],.28*size_+.05,top.y,size_)
 		crew[k] = b
 		places[k] = b
 	if home:
@@ -254,7 +256,7 @@ func _cast(nibs := true) -> void:
 	_book = Node3D.new()
 	den.add_child(_book)
 	var z := den.seat("zebra")
-	_book.position = (z[0] as Vector3) + Basis(Vector3.UP, z[1]) * Vector3(0, 0.17, -0.34)
+	_book.position = (z[0] as Vector3) + Basis(Vector3.UP, z[1]) * Vector3(0, 0.17, -0.44)
 	_book.rotation = Vector3(0.45, float(z[1]), 0)
 	for s in [-1, 1]:
 		var half := Node3D.new()
@@ -273,7 +275,7 @@ func _nibs_body(bare: bool) -> CrewBody:
 		crew.nibs.queue_free()
 	var b := CrewBody.make("nibs", bare)
 	den.add_child(b)
-	b.perch(Vector3(-0.08, 0.288, 1.30), 0.07)
+	b.fit_seat(Vector3(-0.08,0.288,1.30),0.07,.18,.288,.58,"Sitting_Idle",false)
 	b.shiver = 0.004
 	crew.nibs = b
 	places.nibs = b

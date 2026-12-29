@@ -10,6 +10,8 @@ A cinematic first-person sci-fi adventure for Android, from Ian Whittington's an
 
 **On air.** In P2, hold EYES (E on a keyboard) to stay awake. Try an early blink or let the red light catch you sleeping. Each answer gets a different reaction from the crew.
 
+**Buckle up.** Look down in Chapter 1 to see your harness. Nibs has a question about the red button. What Buttons says on the way up depends on his answer in P2. Bring the whole crew to Chapter 8 to hear how Gary passed flight school.
+
 **Reading the room.** Subtitles keep the same speaker label, lettering and background in the visor, flashbacks and films. Long lines turn a page as the recording plays. Sound captions have a separate switch.
 
 **A close call.** When a walking suit gets close and EVADE appears, steer and tap JUMP to dodge. Stand still and tap JUMP to spring away from it. Give your boots five seconds to recover. Ordinary jumps still work.

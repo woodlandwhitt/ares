@@ -543,6 +543,134 @@
   "text": "Is it lunch?",
   "click": false
  },
+ "rig01": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "room",
+  "mood": "panic",
+  "text": "Reg, if I press the red button, does the seat come out?",
+  "click": false
+ },
+ "rig02": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "room",
+  "mood": "calm",
+  "text": "No. You do.",
+  "click": false
+ },
+ "rig03": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "room",
+  "mood": "patient",
+  "text": "Who put you in charge of the safety demonstration?",
+  "click": false
+ },
+ "rig04": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "room",
+  "mood": "calm",
+  "text": "Last fellow pushed the button.",
+  "click": false
+ },
+ "rig05": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "room",
+  "mood": "sleepy",
+  "text": "Gary, could you pull over?",
+  "click": false
+ },
+ "rig06": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "room",
+  "mood": "shout",
+  "text": "We're doing eight thousand miles an hour!",
+  "click": false
+ },
+ "rig07": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "room",
+  "mood": "sleepy",
+  "text": "I didn't mean right this second.",
+  "click": false
+ },
+ "rig08": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "room",
+  "mood": "shout",
+  "text": "I told you to go at the press conference!",
+  "click": false
+ },
+ "rig09": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "room",
+  "mood": "awake",
+  "text": "There were thirty million people watching, mate!",
+  "click": false
+ },
+ "rig10": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "room",
+  "mood": "shout",
+  "text": "You just had a nap!",
+  "click": false
+ },
+ "rig11": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "room",
+  "mood": "sleepy",
+  "text": "And now I'm up. That's how naps work.",
+  "click": false
+ },
+ "rig12": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "room",
+  "mood": "flat",
+  "text": "And what's keeping you in the ship?",
+  "click": false
+ },
+ "rig13": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "room",
+  "mood": "slow",
+  "text": "I'll hold on.",
+  "click": false
+ },
+ "rig14": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "room",
+  "mood": "quiet",
+  "text": "What if you let go?",
+  "click": false
+ },
+ "rig15": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "room",
+  "mood": "awake",
+  "text": "He's a sloth. They had to send his branch to flight school.",
+  "click": false
+ },
+ "rig16": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "room",
+  "mood": "slow",
+  "text": "Passed before I did.",
+  "click": false
+ },
  "e01": {
   "who": "kepler",
   "name": "KEPLER",

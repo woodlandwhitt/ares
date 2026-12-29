@@ -140,7 +140,7 @@ func _garden() -> void:
 	add_child(g)
 	Props.chest(self, Vector3(0.55, 0, 52.0), 0.0)
 	Props.chest(self, Vector3(-0.55, 0, 52.0), 0.1)
-	g.perch(Vector3(0.55, 0.475, 52.0), PI)
+	g.fit_seat(Vector3(0.55,.475,52.0),PI,.25,.475,1.0,"Sitting_Idle",false)
 	g.gaze = Vector3(0, 12.3, 62.0)
 	crew.gary = g
 	places.gary = g
@@ -528,7 +528,7 @@ func _take_a_seat(i: int) -> void:
 	if not is_instance_valid(b):
 		return
 	b.rotation.y = yaw
-	a.perch(b.to_local(to), 0.0)
+	a.fit_seat(b.to_local(to), 0.0, 0.21, 0.42, 0.95, "Sitting_Idle", false)
 	Sfx.at("suit_move", b.global_position, -2.0, 0.8)
 
 ## Nobody ever made this suit sit down. Zebra knows how.

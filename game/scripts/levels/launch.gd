@@ -3,6 +3,10 @@ extends Level
 
 const START := 532.0                       # what the clock says once the engines have cut: eight minutes and fifty-two seconds
 
+const Cutaway := preload("res://scripts/world/flight_reel.gd")
+const Belt := preload("res://scripts/world/flight_harness.gd")
+var belts := {}
+var seated_self: CrewBody
 var cabin: Cabin
 var binder: Binder
 var crew := {}
@@ -95,14 +99,28 @@ func _cast(bare: bool, without := "zebra") -> void:
 	for k in crew:
 		crew[k].queue_free()
 	crew.clear()
+	for belt in belts.values():
+		belt.queue_free()
+	belts.clear()
+	if is_instance_valid(seated_self):
+		seated_self.queue_free()
 	for k: String in cabin.data.seats:
-		if k == without:
-			continue
-		var b := CrewBody.make(k, bare)
+		var b := CrewBody.make(k, bare or k==without)
 		cabin.add_child(b)
+		var belt := Belt.new()
+		cabin.add_child(belt)
+		belt.mount(b,cabin.cushion(k),0.0,cabin.data.seats[k][2])
+		belts[k] = belt
+		if k=="gary":
+			# Elbows out. Bring the palms back to the two handles, clear of the column.
+			b.aims.l = [Vector3(-.58,-.78,-.24),Vector3(.45,.32,-.84),1.]
+			b.aims.r = [Vector3(.58,-.78,-.24),Vector3(-.45,.32,-.84),1.]
+		if k==without:
+			seated_self = b
+			belt.first_person(player.cam)
+			continue
 		crew[k] = b
 		places[k] = b
-		b.perch(cabin.cushion(k), 0.0, "Driving" if k == "gary" else "Sitting_Idle")
 	crew.kepler.neck = 0.88
 	crew.nibs.shiver = 0.006
 	if crew.has("gary"):
@@ -112,13 +130,15 @@ func _cast(bare: bool, without := "zebra") -> void:
 	places.ship = Vector3(0, 2.2, 0.4)
 
 func _strap(who: String) -> void:
-	var s := cabin.seat(who)
-	player.global_position = Vector3(s.x, 0.0, s.z)
-	player.duck = float(player.who.eye) - (s.y + {"zebra": 0.76, "gary": 0.62}[who])
+	var eye: Vector3 = belts[who].eye_position()
+	player.global_position = Vector3(eye.x,0,eye.z)
+	player.duck = float(player.who.eye)-eye.y
+	player.reset_physics_interpolation()
 	hud.touch.stick = false
 	player.seated = true
 	player.free = false
-	player.limit = Vector2(1.9, 1.1)
+	player.limit = Vector2(1.9, 1.38)
+	player.seat_lean = 0.0 if who=="gary" else .14
 	player.limit_at = 0.0
 	player.face(0.0, -0.05)
 
@@ -150,6 +170,8 @@ func _pad() -> void:
 	if not Game.testing:
 		await hud.chapter_title("launch", 3.4)
 	loop_("engine", "rumble", -26.0, "Ship")
+	await get_tree().process_frame
+	await Cutaway.new().play_in(self,"check",crew,belts)
 	hud.playing = true
 	binder.open_at(Binder.FORTY)
 	binder.held = false                      # the launch has hold of it
@@ -222,6 +244,8 @@ func _climb() -> void:
 	crew.gary.gaze = Vector3(0, 1.5, -5)
 	await say("e15")
 	create_tween().tween_property(self, "rumble", 0.7, 6.0)
+	await wait(.8)
+	await Cutaway.new().play_in(self,"climb",crew,belts)
 	while cabin.space.height < 0.995:
 		await get_tree().process_frame
 	_cutoff()
@@ -271,6 +295,9 @@ func _adrift() -> void:
 		await get_tree().process_frame
 		t += get_process_delta_time()
 	hud.action = ""
+	belts.zebra.release()
+	Sfx.ui("latch",-6)
+	await wait(.36)
 	_loose()
 	stage = 3
 	create_tween().tween_property(cabin.space.earth, "position", Vector3(-460, -30, 24), 75.0)
@@ -301,10 +328,12 @@ func _adrift() -> void:
 	_closet()
 
 func _loose() -> void:
+	belts.zebra.release(true)
+	var y := float(player.who.eye)-player.duck
 	Sfx.ui("clunk", -6.0)
 	Controls.buzz(20, 0.5)
 	player.duck = 0.0
-	player.global_position.y = cabin.seat("zebra").y + 0.76 - float(player.who.eye)
+	player.global_position.y = y - float(player.who.eye)
 	player.seated = false
 	player.free = true
 	player.limit = Vector2.ZERO
@@ -342,6 +371,8 @@ func _spill(again: bool) -> void:
 	var L := cabin.leaves
 	L.back = [9999.0, 17.0, 9.0][int(Game.settings.difficulty)]
 	if again:
+		for k in ["nibs","ares","buttons"]:
+			belts[k].release(true)
 		_loose()
 		player.global_position = Vector3(-0.8, player.global_position.y + 0.1, 0.4)
 		player.reset_physics_interpolation()
@@ -401,6 +432,7 @@ func _spill(again: bool) -> void:
 		await say("e31")
 
 func _float(k: String, at: Vector3, yaw: float) -> void:
+	belts[k].release()
 	crew[k].float_at(at, yaw)
 
 func _work() -> void:
@@ -620,7 +652,7 @@ func _gary() -> void:
 	hud.note_t = 2.4
 	arm = _hand("sloth")
 	add_child(arm)
-	arm.visible = false
+	_pilot_arm()
 	var s := cabin.space
 	s.mars.position = Vector3(6, -52, -150)
 	cabin.clock_runs = true
@@ -829,10 +861,16 @@ func _reaching(dt: float) -> void:
 	# the ship pulls the view about; so does the shouting
 	player.yaw += _noise.get_noise_2d(_t * 2.2, 40.0) * rumble * dt * 0.55
 	player.pitch += _noise.get_noise_2d(40.0, _t * 2.0) * rumble * dt * 0.40
-	var b := player.cam.global_basis
-	var shoulder := e + b * Vector3(0.20, -0.34, 0.10)
-	var rest := e + b * Vector3(0.20, -0.42, -0.28)
-	var palm := g + Vector3(0, 0.035, 0.175)
-	var at := rest.lerp(palm, smoothstep(0.0, 1.0, reach)) + Vector3(0, sin(_t * 1.3) * 0.006, 0) * (1.0 - reach)
-	arm.visible = true
-	arm.look_at_from_position(at, at + (at - shoulder), Vector3.UP)
+	_pilot_arm()
+
+func _pilot_arm() -> void:
+	# The glove starts on the right handle and curls over the red bar.
+	# Stay anchored to the yoke when the pilot turns his head.
+	var shoulder := Vector3(-.306,.853,-1.255)
+	var yoke := Vector3(-.40,.97,-1.66)
+	var t := smoothstep(0.,1.,reach)
+	var grip := yoke.lerp(cabin.grip(),t)+Vector3.UP*(.094*sin(t*PI))
+	var pose := Basis.looking_at(grip-shoulder,Vector3.UP)
+	# The sloth mesh pivots at the wrist. Keep the inside of the three
+	# claws on the moving bar through the entire pull.
+	arm.global_transform = Transform3D(pose,grip-pose*Vector3(0,-.039,-.177))

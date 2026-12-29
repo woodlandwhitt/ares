@@ -22,14 +22,10 @@ var _power := 1.0
 var _t := 0.0
 var _last := -1
 
-func seat(who: String) -> Vector3:
-	var s: Array = data.seats[who]
-	return Vector3(s[0], 0.62 * float(s[2]), float(s[1]) - 0.12)
-
-## The top of the cushion.
+## The seat datum at the cushion surface, in the cabin frame.
 func cushion(who: String) -> Vector3:
 	var s: Array = data.seats[who]
-	return Vector3(s[0], 0.40 * float(s[2]) + 0.126, float(s[1]) - 0.05 + 0.05 * float(s[2]))
+	return Vector3(s[0], 0.40 * float(s[2]) + 0.130, s[1])
 
 func _ready() -> void:
 	set_ = Baked.new()

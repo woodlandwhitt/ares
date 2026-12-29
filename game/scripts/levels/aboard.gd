@@ -1,6 +1,9 @@
 extends Level
 ## Chapter 8, the last of it. Six seats, and seven of them. A plate on the wall, a voice from home, and three switches.
 
+const Cutaway := preload("res://scripts/world/flight_reel.gd")
+const Belt := preload("res://scripts/world/flight_harness.gd")
+var belts := {}
 var pod: Pod
 var below: Below
 var space: Space
@@ -129,8 +132,7 @@ func _people() -> void:
 		var b := CrewBody.make(k, true)
 		b.treads = false
 		add_child(b)
-		var s := pod.seat(k)
-		b.perch(s.at, float(s.yaw) + (0.70 if k == "kepler" else 0.0))      # she's got to put it somewhere
+		_buckle(b)
 		b.gaze = player.cam
 		crew[k] = b
 		places[k] = b
@@ -147,20 +149,40 @@ func _people() -> void:
 	crew.buttons.droop = 0.0
 	if crew.has("kepler"):
 		crew.kepler.neck = 0.98
+		crew.kepler.neck_yaw = 0.70  # turn the long neck, keep her knees between the armrests
 	places.spokes = pod.panel + Vector3(-0.27, 0.1, 0.1)
 
+func _buckle(b: CrewBody) -> void:
+	var seat := pod.seat(b.who)
+	var belt := Belt.new()
+	add_child(belt)
+	belt.mount(b,seat.at,seat.yaw,seat.size_,true)
+	belts[b.who] = belt
+
 func _strap() -> void:
+	if belts.has("ares"):
+		belts.ares.queue_free()
+	var actor := CrewBody.make("ares",true)
+	add_child(actor)
+	_buckle(actor)
+	belts.ares.first_person(player.cam)
+	var eye: Vector3 = belts.ares.eye_position()
 	var s := pod.seat("ares")
-	player.global_position = Vector3(s.at.x, 0.0, s.at.z)
-	player.duck = float(player.who.eye) - (float(s.at.y) + 0.80)
+	player.global_position = Vector3(eye.x,0.0,eye.z)
+	player.duck = float(player.who.eye)-eye.y
+	player.reset_physics_interpolation()
 	hud.touch.stick = false
 	player.seated = true
 	player.free = false
-	player.limit = Vector2(1.75, 0.95)
+	player.limit = Vector2(1.75, 1.38)
+	player.seat_lean = .15
 	player.limit_at = s.yaw
 	player.face(s.yaw, -0.06)
 
 func _unstrap() -> void:
+	belts.ares.release()
+	Sfx.ui("latch",-6)
+	await wait(.36)
 	hud.touch.stick = true
 	player.limit = Vector2.ZERO
 	create_tween().tween_property(player, "duck", 0.0, 0.9).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
@@ -204,7 +226,8 @@ func _let_in() -> void:
 		await _tell("nibs", "a91", 0.6)
 		await _tell("gary", "a92", 0.4)
 		await _tell("zebra", "a93", 0.6)
-		await _tell("gary", "a94", 1.4)
+		await _tell("gary", "a94", .55)
+		await Cutaway.new().play_in(self,"branch",crew,belts)
 	else:
 		await _tell("zebra", "a95", 1.8)
 	# and then the thing on the wall

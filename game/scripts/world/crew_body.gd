@@ -97,6 +97,19 @@ var _lean := Vector3.UP                    # and under the whole of somebody kne
 var _slump := 0.0
 var _lifted := {"l": false, "r": false}
 var perched := false
+var _seat_rise := -1.0
+var _seated_hip := Vector3.ZERO
+var neck_yaw := 0.0
+# Distance from the pelvis to the back of the bent shin, the compressed
+# padding under the suit, and clearance behind the life support pack.
+# Measured in metres on the skinned sitting and driving poses.
+const FIT := {
+	"gary": Vector3(.126,.012,.195), "ares": Vector3(.287,.016,.142),
+	"zebra": Vector3(.298,.008,.102), "nibs": Vector3(.076,.004,0),
+	"kepler": Vector3(.456,.006,.125), "reg": Vector3(.204,.009,.112),
+	"buttons": Vector3(.088,.005,.109), "human": Vector3(.28,.009,.1),
+	"ian": Vector3(.28,.029,.0)}
+
 var patch: MeshInstance3D                 # where they shut out the light
 var _slope := Vector3.UP
 var _bones := {}
@@ -310,7 +323,7 @@ func play(a: String, sp := 1.0, blend := 0.35) -> void:
 		return
 	_base = a
 	_over = ""
-	perched = perched and a in LOOSE
+	perched = perched and a in ["Sitting_Idle","Sitting_Talking","Driving"]
 	_run(a, blend)
 
 func _run(a: String, blend: float) -> void:
@@ -449,17 +462,45 @@ func _shape(m: ShaderMaterial) -> void:
 
 ## Sit so that the hips are at a place, whatever size the body is.
 func sit(at: Vector3, yaw := 0.0, a := "Sitting_Idle") -> void:
+	_seat_rise = -1.0
+	perched = false
 	play(a, 0.7 + randf() * 0.3, 0.0)
 	anim.advance(0.01)
 	var h := skel.get_bone_global_pose(skel.find_bone("pelvis")).origin
 	rotation = Vector3(0, yaw, 0)
 	position = at - Basis(Vector3.UP, yaw + PI) * h
+	_seated_hip = h
+	# An actor who has just walked here must not glide through the backrest.
+	_was = position
+	_yaw = yaw
+	_ease = Vector3.ZERO
+	_ease_v = Vector3.ZERO
+	_slump = 0.0
+	_feet = {"l":0.0,"r":0.0}
+	_under_feet = Vector3.INF
+	_floor = NAN
+	_floor_at = Vector3.INF
+	_slope = Vector3.UP
+	skel.position = Vector3.ZERO
 	_home = transform
 
 ## Sit on something: `top` is the middle of the seat, right on its surface.
 func perch(top: Vector3, yaw := 0.0, a := "Sitting_Idle") -> void:
 	sit(top + Vector3.UP * 0.108 * float(BODY[who][0]) * float(BODY[who][1]), yaw, a)
 	perched = true
+
+## front is the distance from the seat datum to its front lip. The steel
+## frame projects another two centimetres beyond the upholstered cushion.
+func fit_seat(top: Vector3, yaw: float, front: float, rise: float, size_: float = 1.0, a := "Sitting_Idle", backed := true) -> void:
+	var fit: Vector3 = FIT.get(who, Vector3(.28,0,0))
+	var forward := maxf(0.0,front + .023*size_ + .006 - fit.x)
+	if backed:
+		forward = maxf(forward,fit.z)
+	var offset := Vector3(0,fit.y,-forward)
+	perch(top + Basis(Vector3.UP,yaw)*offset,yaw,a)
+	_seat_rise = rise + fit.y
+	_floor = global_position.y + _seated_hip.y - _seat_rise - .108*float(BODY[who][0])*float(BODY[who][1])
+	_seated_legs()
 
 ## Come loose. The body turns slowly about its own middle.
 func float_at(at: Vector3, yaw := 0.0) -> void:
@@ -621,6 +662,13 @@ func _process(dt: float) -> void:
 		if _blink < 0.0:
 			_blink = 0.32 if randf() < 0.16 else randf_range(1.6, 5.5) * (0.5 if who == "nibs" else (2.5 if who == "gary" else 1.0))
 	shut = lerpf(shut, 1.0, closing)
+	# Kepler has already bent down to fit inside the cabin. Aim from her
+	# seated eye level and counter the neck bend at the base of the skull.
+	if neck != 0.0:
+		var nb := skel.find_bone("neck_01")
+		var np := skel.get_bone_global_pose(nb)
+		np.basis = Basis(Vector3.UP,neck_yaw) * Basis(Vector3.RIGHT,neck) * np.basis
+		_set_bone(nb, np)
 	# where it's looking: the eyes get there first, and the head comes round after them
 	var want := Vector2(sin(_t * 0.4) * 0.12, sin(_t * 0.27) * 0.05)
 	if who == "nibs":
@@ -639,16 +687,11 @@ func _process(dt: float) -> void:
 		_dart = Vector2(randf_range(-0.10, 0.10), randf_range(-0.05, 0.05)) if randf() < 0.75 else Vector2(randf_range(-0.30, 0.30), randf_range(-0.12, 0.08))
 	var glance := Vector2(clampf(want.x - _turn.x * 0.75, -0.55, 0.55), clampf(want.y - _turn.y * 0.75, -0.35, 0.35)) + _dart * (0.45 if gaze != null else 1.0)
 	_look = _look.lerp(glance, 1.0 - exp(-d * (30.0 if who != "gary" else 5.0)))
-	if neck != 0.0:
-		var nb := skel.find_bone("neck_01")
-		var np := skel.get_bone_global_pose(nb)
-		np.basis = Basis(Vector3.RIGHT, neck) * np.basis
-		_set_bone(nb, np)
 	for k: String in aims:
 		_reach(k, aims[k])
 	var pose := skel.get_bone_global_pose(_head)
 	if neck != 0.0:
-		pose.basis = Basis(Vector3.RIGHT, -neck * 0.9) * pose.basis
+		pose.basis = Basis(Vector3.RIGHT, -neck * 0.9) * Basis(Vector3.UP, -neck_yaw) * pose.basis
 	pose.basis = Basis(Vector3.UP, _turn.x * 0.75) * Basis(Vector3.RIGHT, -_turn.y * 0.75) * pose.basis
 	_set_bone(_head, pose)
 	if shiver > 0.0:
@@ -735,6 +778,12 @@ func _stand_on(d: float, now: String, tiptoe: float, far: float) -> void:
 	var k: float = BODY[who][0]
 	var here := _root.global_position
 	var loose := now in LOOSE
+	if perched and _seat_rise>=0.0:
+		skel.position = Vector3.ZERO
+		skel.basis = Basis.IDENTITY
+		_seated_legs()
+		_shade_floor()
+		return
 	if absf(rotation.x) > 0.05 or absf(rotation.z) > 0.05:         # lying down
 		_floor = NAN
 		_plant(d, "", 0.0)
@@ -772,6 +821,37 @@ func _stand_on(d: float, now: String, tiptoe: float, far: float) -> void:
 	if far > (45.0 if who == "human" else 24.0):
 		return
 	_plant(d, "sit" if loose else ("stand" if now != "Fixing_Kneeling" else ""), tiptoe)
+
+## Work in the seat frame. A ray from the ankle can hit the seat itself,
+## a table, or a collision proxy for the entire chair. Only the deck counts.
+func _seated_legs() -> void:
+	var pelvis := skel.get_bone_global_pose(_bones.pelvis)
+	pelvis.origin = _seated_hip
+	_set_bone(_bones.pelvis,pelvis)
+	var scale_: float = BODY[who][0]
+	var ankle := _seated_hip.y - _seat_rise - .108*scale_*float(BODY[who][1]) + .116*scale_
+	_under_feet = Vector3.INF
+	for q: String in ["l","r"]:
+		var fb: int = _bones["foot_"+q]
+		var foot := skel.get_bone_global_pose(fb)
+		if foot.origin.y > ankle + .022:
+			# The feet hang. Swing the shin forward from the knee without
+			# pulling the thigh down through the seat.
+			var cb: int = _bones["calf_"+q]
+			var knee := skel.get_bone_global_pose(cb)
+			var sweep := .08 + .066*sin(_t*2.9 + (PI if q=="l" else 0.0))
+			knee.basis = Basis(Vector3.RIGHT,-sweep)*knee.basis
+			_set_bone(cb,knee)
+			continue
+		var target := foot.origin
+		target.y = ankle
+		_leg(q,target)
+		foot = skel.get_bone_global_pose(fb)
+		var up := foot.basis.orthonormalized() * (skel.get_bone_global_rest(fb).basis.orthonormalized().inverse() * Vector3.UP)
+		foot.basis = _swing(up,Vector3.UP) * foot.basis
+		_set_bone(fb,foot)
+		var ground := skel.global_transform * (foot.origin - Vector3.UP*.116*scale_)
+		_under_feet = ground if _under_feet==Vector3.INF else (_under_feet+ground)*.5
 
 ## Two boots, two bends, and a pair of hips that drop when the ground on one side does.
 func _plant(d: float, how: String, tiptoe: float) -> void:

@@ -137,7 +137,11 @@ func sit_down(b: CrewBody, x: float, z: float, yaw: float, a := "Sitting_Idle") 
 	if on == null:
 		on = set_down("stool", x, z, yaw, clampf(float(CrewBody.BODY[b.who][0]) * 0.92 + 0.06, 0.45, 1.05))
 		seats.append(on)
-	b.perch(Props.top(on), yaw, a)
+	var top := Props.top(on)
+	var extent := Props.box(on).size*on.global_basis.get_scale().abs()*.5
+	var relative := yaw-on.global_rotation.y
+	var edge := absf(cos(relative))*extent.z + absf(sin(relative))*extent.x
+	b.fit_seat(top,yaw,edge,maxf(.01,top.y-height(top.x,top.z)),1.,a,false)
 
 func _rocks() -> void:
 	for k: String in data.rocks:

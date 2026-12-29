@@ -75,6 +75,22 @@ o18|reg|room|whisper|He has a good skeleton, that man. You can tell by the hands
 o19|zebra|room|whisper|Did anybody else read page forty?
 o20|gary|room|slow|Is it lunch?
 # --- Chapter 1: Go for What Now ---------------------------------------------------------------------
+rig01|nibs|room|panic|Reg, if I press the red button, does the seat come out?
+rig02|reg|room|calm|No. You do.
+rig03|ares|room|patient|Who put you in charge of the safety demonstration?
+rig04|reg|room|calm|Last fellow pushed the button.
+rig05|buttons|room|sleepy|Gary, could you pull over?
+rig06|ares|room|shout|We're doing eight thousand miles an hour!
+rig07|buttons|room|sleepy|I didn't mean right this second.
+rig08|ares|room|shout|I told you to go at the press conference!
+rig09|buttons|room|awake|There were thirty million people watching, mate!
+rig10|ares|room|shout|You just had a nap!
+rig11|buttons|room|sleepy|And now I'm up. That's how naps work.
+rig12|zebra|room|flat|And what's keeping you in the ship?
+rig13|gary|room|slow|I'll hold on.
+rig14|kepler|room|quiet|What if you let go?
+rig15|buttons|room|awake|He's a sloth. They had to send his branch to flight school.
+rig16|gary|room|slow|Passed before I did.
 e01|kepler|room|dreamy|I want it on the record that I was told this capsule would be spacious.
 e02|zebra|room|flat|I want it on the record that page forty of our contract says, in the event of mission failure, all personnel are considered...
 e03|ares|room|patient|Zebra. Buddy. Nobody's reading page forty right now.

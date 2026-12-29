@@ -44,6 +44,7 @@ signal ran_dry(high: float)
 var fall_cap := 99.0                      # a parachute
 var roll := 0.0
 var seated := false
+var seat_lean := 0.0                       # how far the eyes come forward over the suit collar
 const NECK := Vector2(-1.75, 2.6)         # as low as it goes, and as high
 var long := false                         # Kepler: the eyes go up and down on their own
 var neck := 0.0
@@ -194,6 +195,8 @@ func _apply() -> void:
 	var o := get_global_transform_interpolated().origin if is_inside_tree() else Vector3.ZERO
 	if not is_nan(_soft):
 		o.y = _soft
+	if seated and seat_lean>0.0:
+		o += Basis(Vector3.UP,limit_at)*Vector3.FORWARD*seat_lean*smoothstep(.48,1.28,-pitch-_loose.y)
 	head.global_transform = Transform3D(Basis.from_euler(Vector3(clampf(pitch + _loose.y, -1.5, 1.5), yaw + _loose.x, 0)), o + Vector3.UP * (float(who.eye) - duck))
 
 ## Steps and stones lift the boots at once and the eyes gradually, the way knees do it.

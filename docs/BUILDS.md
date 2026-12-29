@@ -307,3 +307,13 @@ Somebody left the microphone on. The press conference has already gone wrong by 
 - Look for individual mission patches, sleeve markings and reinforced knees across the crew. Close shots bring out the fur and cloth. The reporters have a new wardrobe and the gloves have textured grips.
 
 Open P2 in chapter select to replay the interview. Existing saves and unlocks carry over.
+
+## Build 26
+
+**The Safety Demonstration**
+
+- The crew now sit at the front of their cushions with their knees clear of the frame. Taller characters plant their boots on the deck. Shorter ones swing their feet.
+- Both ships have four-point harnesses with stitched webbing, metal adjusters and a red release. Look down to see yours. Watch the straps retract when you unbuckle.
+- Three new skippable cutscenes bring 16 voiced lines, lip sync and subtitles. Nibs asks about the red button before launch. Buttons needs Gary to pull over on the way up. And with seven crew and six seats, someone has to explain the seating plan.
+
+Start Chapter 1 for the safety demonstration. Try another answer in P2 to change the conversation during ascent. Bring everyone to Chapter 8 for Gary’s flight-school story. Existing saves carry over.

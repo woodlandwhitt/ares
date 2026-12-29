@@ -91,7 +91,7 @@ func _people() -> void:
 	places.ballgame = TABLE + Vector3(0, 0.65, 0)
 	ian = CrewBody.make("ian", true)
 	add_child(ian)
-	ian.perch(CHAIR + Vector3(0, 0.455, -0.02), 0.10, "Sitting_Talking")
+	ian.fit_seat(CHAIR + Vector3(0, 0.45, -0.02), 0.12, 0.215, 0.45, 1.0, "Sitting_Talking", false)
 	ian.gaze = null
 	places.ian = ian
 	shelby = CrewBody.make("shelby", true)

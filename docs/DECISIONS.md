@@ -209,3 +209,9 @@ One line for each judgment call, newest last.
 - **A live microphone.** Keep Buttons’s reply and the room’s reaction together. Play asides between lines. Pause eye fatigue during TV inserts and return to the same state. A deliberate blink, getting caught asleep and the answer itself each change the scene. Leave Nibs the last question.
 - **Two cameras.** Assign every visual on the broadcast double to the TV layer, including the fur shells attached to the skull. Both studio feeds see that layer. The seated camera sees only the room.
 - **Flight markings.** Bake three thread masks into the suit UVs with tools/art/tailor.gd. The atlas follows the existing rig with or without the helmet. Keep the patches on all quality settings and reserve close weave for the higher ones.
+
+## Build 26
+
+- **Seat fit.** Measure the bent suit at the shin, pelvis and pack. Use the cushion lip and deck height for leg placement. Keep the lap still as the actor talks. The chair’s collision shape also covers the backrest, so a downward foot ray can give the wrong height.
+- **Four points.** Each chair owns its straps. The chest moves the webbing while the shoulder and lap anchors stay put. Keep the seated suit visible in first person and save the head for the other cameras. Release the straps before the crew float away.
+- **Seven passengers.** Stage the three films in the live cabins. Return the camera, gestures and controls on a skip. Read the existing press answer on ascent. Gary’s branch only comes up with the full crew aboard, when the missing seventh seat is still funny.
