@@ -24,6 +24,24 @@ func _ready() -> void:
 		if w.begins_with("d"):
 			city.set_dusk(float(w.substr(1)))
 			continue
+		if w.begins_with("h"):                      # a Warden, or his suit
+			var q := w.substr(1).split_floats(",")
+			var b := M23Double.make(city.dial, n)
+			add_child(b)
+			b.position = Vector3(q[0], q[1], q[2])
+			b.rotation.y = q[3]
+			b.glow = 1.0
+			b.walk(1.2)
+			b.anim.advance(0.5)
+			b._lift = q[4] if q.size() > 4 else 0.0
+			continue
+		if w.begins_with("a"):                      # Addie
+			var q := w.substr(1).split_floats(",")
+			var b := M23Addie.make(city.dial)
+			add_child(b)
+			b.position = Vector3(q[0], q[1], q[2])
+			b.rotation.y = q[3]
+			continue
 		if w.begins_with("w"):
 			var q := w.substr(1).split(",")
 			city.dial.set_process(false)

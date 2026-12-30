@@ -93,6 +93,22 @@ static func make(kind: String, seed := 0, size := 0.42) -> Node3D:
 			_part(n, button, tweed.darkened(0.3), Vector3(0, r * 0.42, r * 0.08))
 	return n
 
+## Ashfall's own hats (M23People.hat), on somebody's helmet: the same ones the townspeople wear, a size or two up.
+static func top(b: CrewBody, kind: String, dial: M23Dial = null, tilt := 0.1) -> Node3D:
+	var sk := b.skel
+	var i := sk.find_bone("Head")
+	var hat := M23People.hat(kind, M23Kit.ALL, null, 0.15)
+	if i < 0:
+		return hat
+	# the glass is a ball round the head's own bone, and the shell's a finger thicker
+	var info: Array = CrewBody.INFO.get(b.who, [0.2, 1.0])
+	var r := float(info[0]) * float(info[1]) * (1.12 if b.who == "human" else 1.05)
+	var rest := sk.get_bone_global_rest(i)
+	hat.scale = Vector3.ONE * r * (9.0 if kind == "cloche" else 8.7)
+	var want := Transform3D(Basis(Vector3.BACK, tilt) * Basis(Vector3.RIGHT, -0.06), rest.origin + Vector3(0, r * (0.2 if kind == "cloche" else 0.5), 0.0))
+	b.give(hat, "Head", rest.affine_inverse() * want * Transform3D(Basis.from_scale(hat.scale), Vector3.ZERO))
+	return hat
+
 ## Put one on somebody, on top of their helmet, a little to one side. The helmet's about INFO's radius round the head.
 static func wear(b: CrewBody, kind: String, seed := 0, tilt := 0.12) -> Node3D:
 	var sk := b.skel

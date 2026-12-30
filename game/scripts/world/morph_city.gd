@@ -97,6 +97,8 @@ func setup() -> void:
 	_ashes()
 	_sand()
 	_holiday()
+	_trees()
+	_people()
 	front.commit(self, "Fronts")
 	kit.commit(self, "City")
 	dial.jump(M23Dial.THEN)
@@ -1337,6 +1339,7 @@ func _traffic() -> void:
 	horse.position = Vector3(-15.0, 0.2, 8.2)
 	horse.rotation.y = 2.2
 	horse.graze()
+	dial.add_fade(horse, THEN)
 
 # ---- the Harbor Line's train at the platform: a 4-4-0, its tender and one coach ----------------------------------------
 func _train() -> void:
@@ -1565,6 +1568,86 @@ func _holiday() -> void:
 		flowers(q)
 	kit.on = M23Kit.ALL
 
+# ---- the trees, out in leaf; and everybody who lives here ---------------------------------------------------------------
+var folk: Array[Node3D] = []              # the ones standing about in 1923
+
+func _trees() -> void:
+	for i in TREES.size():
+		for far in 2:
+			var mi := MeshInstance3D.new()
+			mi.mesh = M23People.tree(i, far == 1)
+			mi.material_override = M23People.leaves()
+			add_child(mi)
+			mi.position = TREES[i]
+			mi.rotation.y = i * 2.4
+			mi.scale = Vector3.ONE * (0.62 + 0.05 * (i % 4))
+			if far:
+				mi.visibility_range_begin = 38.0
+				mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			else:
+				mi.visibility_range_end = 38.0
+			dial.add_only(mi, THEN)
+
+## In June 1923 they're stood where they were when the last programme finished. In Ashfall there's a hat where each of them
+## was. On Mars it's the first crew's suits, who've found the hats.
+func _people() -> void:
+	for i in PEOPLE.size():
+		var q: Array = PEOPLE[i]
+		var n := M23People.stander(q[2], THEN, dial)
+		add_child(n)
+		n.position = q[0]
+		n.rotation.y = q[1]
+		folk.append(n)
+		var c := StaticBody3D.new()
+		var cs := CollisionShape3D.new()
+		var cap := CapsuleShape3D.new()
+		cap.radius = 0.24
+		cap.height = 1.7
+		cs.shape = cap
+		cs.position.y = 0.85
+		c.add_child(cs)
+		add_child(c)
+		c.position = q[0]
+		dial.add_solid(c, THEN | MARS if i % 2 == 0 else THEN)
+		var kind: String = M23People.HATS[int(q[2]) % 10]
+		var hat := M23People.hat(kind, AFTER, dial, 1.0)
+		add_child(hat)
+		hat.position = Vector3(q[0]) + Vector3(0.1, 0.03, 0.05)
+		hat.rotation = Vector3(0.14 * sin(i), i * 1.9, 0.14 * cos(i))
+		if i % 2 == 0:
+			var b := CrewBody.make("human")
+			b.treads = false
+			add_child(b)
+			b.position = q[0]
+			b.rotation.y = float(q[1]) + PI
+			dial.add_fade(b, MARS)
+			_stand.call_deferred(b, kind, i)
+	# the operators, at their boards, and somebody on a bench
+	for z: float in [-25.6, -28.6]:
+		var n := M23People.stander(8, THEN, dial)
+		add_child(n)
+		n.position = Vector3(BOARD.x + 1.0, 0.09, z)
+		kit.cyl("oak", Vector3(BOARD.x + 1.16, 0, z), 0.19, 0.5, 10)
+		n.rotation.y = -PI * 0.5
+		folk.append(n)
+	var s := M23People.stander(9, THEN, dial)
+	add_child(s)
+	s.position = Vector3(-13.6, 0.12, 5.9)
+	s.rotation.y = 0.0
+
+func _stand(b: CrewBody, kind: String, i: int) -> void:
+	if not b.is_node_ready():
+		await b.ready
+	b.play("Idle" if i % 4 else "Idle_Talking", 1.0, 0.0)
+	b.anim.advance(0.4 * i)
+	b.anim.advance(0.0)
+	b.set_process(false)
+	var m := ShaderMaterial.new()
+	m.shader = load("res://shaders/void_glass.gdshader")
+	if b.glass:
+		b.glass.material_override = m
+	M23Hats.top(b, kind, dial, 0.1 if i % 3 else -0.12)
+
 func bunting(a: Vector3, b: Vector3) -> void:
 	var n := int(a.distance_to(b) / 0.62)
 	var d := (b - a)
@@ -1581,11 +1664,11 @@ func bunting(a: Vector3, b: Vector3) -> void:
 func flowers(p: Vector3) -> void:
 	kit.cyl("oak", p, 0.34, 0.46, 12)
 	kit.cyl("brass", p + Vector3(0, 0.34, 0), 0.35, 0.04, 12)
-	kit.ball("hedge", p + Vector3(0, 0.56, 0), 0.36)
-	for i in 16:
+	kit.ball("lawn", p + Vector3(0, 0.56, 0), 0.36)
+	for i in 26:
 		var a := i * 2.4
-		var e := 0.35 + 0.75 * fposmod(i * 0.618, 1.0)
-		kit.ball(["enam_red", "paper", "enam_buff", "gold"][int(absf(p.x) + absf(p.z) + (i % 2)) % 4], p + Vector3(cos(a) * cos(e), sin(e), sin(a) * cos(e)) * 0.36 + Vector3(0, 0.56, 0), 0.055)
+		var e := 0.12 + 1.2 * fposmod(i * 0.618, 1.0)
+		kit.ball(["enam_red", "paper", "enam_buff", "paper", "enam_red"][int(absf(p.x) + absf(p.z) + (i % 3)) % 5], p + Vector3(cos(a) * cos(e), sin(e), sin(a) * cos(e)) * 0.36 + Vector3(0, 0.56, 0), 0.055)
 
 func _process(dt: float) -> void:
 	_t += dt
