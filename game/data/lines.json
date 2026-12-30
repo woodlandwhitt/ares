@@ -11610,10 +11610,10 @@
  "arc05": {
   "who": "ares",
   "name": "ARES",
-  "ch": "suit",
-  "mood": "afraid",
+  "ch": "crew",
+  "mood": "shout",
   "text": "Get away from the windows!",
-  "click": false
+  "click": true
  },
  "arc06": {
   "who": "zebra",
@@ -12250,7 +12250,7 @@
  "arc85": {
   "who": "gary",
   "name": "GARY",
-  "ch": "suit",
+  "ch": "tape",
   "mood": "quiet",
   "text": "I can hear myself apologising.",
   "click": false

@@ -1504,7 +1504,7 @@ arc01|nibs|suit|quiet|Buttons? Play the last one.
 arc02|buttons|suit|awake|I erased the lot. Where's it keeping this one?
 arc03|buttons|suit|quiet|Your copy's in my pocket. What's ringing?
 arc04|buttons|suit|hushed|We sent everything to Earth. That was quick.
-arc05|ares|suit|afraid|Get away from the windows!
+arc05|ares|crew|shout|Get away from the windows!
 arc06|zebra|suit|flat|Commander, when did you record that?
 arc07|ares|suit|hushed|I didn't.
 arc08|kepler|suit|panic|Something just came down through the clouds!
@@ -1584,7 +1584,7 @@ arc81|buttons|suit|hushed|I hadn't worked out how to make that egg yet.
 arc82|zebra|suit|quiet|Somebody put page forty back in my book.
 arc83|ares|suit|afraid|Whoever it is, they're still here.
 arc84|reg|suit|sharp|Pull the flight recorder. Watch what moves when the tape plays.
-arc85|gary|suit|quiet|I can hear myself apologising.
+arc85|gary|tape|quiet|I can hear myself apologising.
 arc86|ares|suit|quiet|You can stop now, Gary.
 arc87|gary|suit|afraid|I did.
 arc88|okafor|tape|hushed|It gets the words right. It never waits for the answer.

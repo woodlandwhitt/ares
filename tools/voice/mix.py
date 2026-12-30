@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Picks the best take of every line, finds when each word is said, and writes the game's voices and its lip-sync.
 python mix.py MODEL_DIR TAKES_DIR TAKES.json GAME_DIR [--only id,...]     (TAKES.json is judge.py's)"""
-import json, os, re, subprocess, sys, glob, warnings
+import json, os, re, subprocess, sys, glob, warnings, shutil
 warnings.filterwarnings("ignore")
 import numpy as np, soundfile as sf, torch
 from scipy.signal import resample, resample_poly
@@ -139,7 +139,7 @@ def copies():
 if __name__ == "__main__":
 	mp = GAME + "/voice/mouths.json"; M = json.load(open(mp)) if ONLY and os.path.exists(mp) else {}; weak = []; pick = {}
 	for i, l in L.items():
-		if ONLY and i not in ONLY or i in COPIES: continue
+		if (ONLY and i not in ONLY) or i in COPIES or i == "arc05": continue
 		w = P.base(l["who"]); rng = np.random.default_rng(int.from_bytes(i.encode(), "big") % 2 ** 31)
 		if i == "e11":                                     # one number a second, as they do
 			a = np.zeros(int(SR * 10.4), np.float32); al = []
@@ -161,6 +161,12 @@ if __name__ == "__main__":
 		if i == "g87" and al: write("x4", cut_up(a, al, rng), {"mood": "cut"}, "copy")
 		lead = LEAD.get(i, 0.0); pre = ding() if w == "ship" else np.zeros(int(lead * SR), np.float32); lead = len(pre) / SR; a = np.concatenate([pre, a * (.9 if w == "ship" else 1)]); al = [(q, s + lead, e + lead, [(c, z + lead) for c, z in ls]) for q, s, e, ls in al]
 		write(i, a, l, "tape" if w == "human" and l["ch"] == "tape" else w); M[i] = mouth(al, len(a) / SR, l["mood"])
+	# The Meridian hears this exact shout nineteen minutes before Ares makes it.
+	# Keep separate history IDs. Voice applies the radio filter at playback.
+	if "arc51" in pick or "arc05" in ONLY:
+		assert L["arc05"]["text"] == L["arc51"]["text"]
+		shutil.copyfile(GAME + "/voice/arc51.ogg", GAME + "/voice/arc05.ogg")
+		M["arc05"] = M["arc51"]
 	copies()
 	json.dump({k: M[k] for k in L if k in M}, open(mp, "w"), indent=0, ensure_ascii=False)
 	json.dump(pick, open(os.path.join(TAKES, "picked.json"), "w"), indent=0)

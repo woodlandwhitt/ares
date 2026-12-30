@@ -18,7 +18,8 @@ var _from := Vector3.ZERO
 func _ready() -> void:
 	cam.near = .028
 	cam.far = 18000.
-	channel = "Suit"
+	# Let the script route the hotel warning and the recorder through their own speakers.
+	channel = ""
 	cast = cabin.crew
 	for k in cast:
 		focus[k] = cabin.belts[k].eye_position()

@@ -22,6 +22,20 @@ func _ready() -> void:
 			var id := key+"%02d"%(i+1)
 			var clip := Voice.stream(id) as AudioStreamOggVorbis
 			check(Voice.lines.has(id) and clip!=null and clip.get_length()>0.22 and not clip.loop and mouths.get(id,"")!="","audio and mouth track "+id)
+			if key=="arc" and clip:
+				var track: String = mouths.get(id,"")
+				var ticks := 0
+				for j in range(2,track.length(),2):
+					ticks += track.unicode_at(j)-35
+				check(ticks>0 and absf(ticks*.01-clip.get_length())<.08,"lip timing "+id)
+	# The same warning plays twice, once on the hotel radio and once in person.
+	check(mouths.get("arc05","")==mouths.get("arc51","") and Voice.length("arc05")==Voice.length("arc51"),"warning matches the jump")
+	for id: String in ["arc05","arc51","arc85"]:
+		Voice.speak(id)
+		var player := Voice._saying.get(id) as AudioStreamPlayer
+		var expected: String = {"arc05":"Radio","arc51":"Suit","arc85":"Ship"}[id]
+		check(player!=null and player.playing and player.bus==expected,"playback channel "+id)
+		Voice.shush(id)
 	# Archive uses its own player. Neither its audio nor its history should
 	# carry through into a campaign after a skip.
 	var reel := ControlRoom.new()
