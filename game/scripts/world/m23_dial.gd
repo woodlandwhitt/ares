@@ -30,6 +30,8 @@ var look: Node3D                          # the town (MorphCity): env, sun, sky,
 var player: Player
 var fades: Array = []                     # [Node3D, stations]: things too fancy for the shader, shown as the ring gets to them
 var meshes: Array = []                    # [MeshInstance3D, stations]: the shader shows these where they ought to be. Not drawn at all when they're nowhere
+const LIFT := 1.6                         # as much sand as'll come up under you, and no more
+var mounds: Array = []                    # the ones of those that are heaps
 var solids: Array = []                    # [StaticBody3D, stations]: the walls that are only there on some of them
 
 func _init() -> void:
@@ -67,6 +69,11 @@ func turn(to: int, from: Variant = null, force := false) -> bool:
 		return false
 	if not force and player and not clear(to, player.global_position):
 		return false
+	if player:                                 # what's blown in lifts you with it
+		var up := rise(to, player.global_position)
+		if up > 0.0 and up <= LIFT or force and up > 0.0:
+			player.global_position.y += up + 0.04
+			player.reset_physics_interpolation()
 	was = at
 	at = to
 	middle = from if from is Vector3 else (player.global_position + Vector3.UP * 0.6 if player else Vector3.ZERO)
@@ -95,26 +102,49 @@ func _settle() -> void:
 		if is_instance_valid(f[0]):
 			(f[0] as Node3D).visible = has(f[1], at)
 
+## How far over your head the sand comes there (or the rubble): a dune hasn't got an inside, so nobody can be left in one.
+func rise(to: int, p: Vector3) -> float:
+	if mounds.is_empty() or player == null:
+		return 0.0
+	var space := player.get_world_3d().direct_space_state
+	var not_these: Array[RID] = []
+	for i in 6:
+		var q := PhysicsRayQueryParameters3D.create(p + Vector3.UP * 9.0, p + Vector3.UP * 0.02, BIT, not_these)
+		var h := space.intersect_ray(q)
+		if h.is_empty():
+			return 0.0
+		for b: Array in mounds:
+			if b[0] == h.collider and has(b[1], to) and not has(b[1], at):
+				return (h.position as Vector3).y - p.y
+		not_these.append(h.rid)
+	return 0.0
+
 ## Is there room for you there? The walls on that station that aren't on this one, against somebody your size.
 func clear(to: int, p: Vector3) -> bool:
 	if player == null or solids.is_empty():
 		return true
+	var up := rise(to, p)
+	if up > LIFT:
+		return false
 	var q := PhysicsShapeQueryParameters3D.new()
 	var s := CapsuleShape3D.new()
 	s.radius = float(player.who.radius) * 0.8
 	s.height = float(player.who.eye) * 0.92
 	q.shape = s
-	q.transform = Transform3D(Basis(), p + Vector3.UP * (s.height * 0.5 + 0.18))
+	q.transform = Transform3D(Basis(), p + Vector3.UP * (s.height * 0.5 + 0.18 + up))
 	q.collision_mask = BIT
 	for hit in player.get_world_3d().direct_space_state.intersect_shape(q, 12):
 		for b: Array in solids:
-			if b[0] == hit.collider and has(b[1], to) and not has(b[1], at):
+			if b[0] == hit.collider and has(b[1], to) and not has(b[1], at) and not mounds.has(b):
 				return false
 	return true
 
 ## Something solid that's only there on some stations.
-func add_solid(b: CollisionObject3D, stations: int) -> void:
-	solids.append([b, stations])
+func add_solid(b: CollisionObject3D, stations: int, heap := false) -> void:
+	var e := [b, stations]
+	solids.append(e)
+	if heap:
+		mounds.append(e)
 	b.collision_layer = BIT | (1 if has(stations, at) else 0)
 
 ## A mesh the shader already shows and hides.

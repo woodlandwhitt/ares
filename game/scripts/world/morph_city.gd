@@ -99,6 +99,7 @@ func setup() -> void:
 	_holiday()
 	_trees()
 	_people()
+	_line()
 	front.commit(self, "Fronts")
 	kit.commit(self, "City")
 	dial.jump(M23Dial.THEN)
@@ -107,6 +108,10 @@ func set_dusk(v: float) -> void:
 	super(v)
 	if dial and dial.look:
 		dial.light(1.0 if not dial.busy() else smoothstep(0.0, 1.0, clampf(dial.ring / 95.0, 0.0, 1.0)))
+
+## Nor does anybody leave a track in it: it's paved, two stations out of three.
+func track_of(_at: Vector3, _yaw: float, _foot: int, _k: float, _v: float) -> void:
+	pass
 
 ## Nothing here's on a slope: the town's been laid down flat.
 func height(_x: float, _z: float) -> float:
@@ -124,7 +129,11 @@ func _hills(x: float, z: float) -> float:
 	var k := smoothstep(0.0, 120.0, away)
 	if x > 0.0:
 		k *= smoothstep(7.0, 60.0, absf(z - PLATFORM_Z + 3.0))
-	return k * (2.5 * sin(x * 0.031 + z * 0.017) + 1.6 * sin(z * 0.052 - x * 0.012) + 22.0 * smoothstep(120.0, 420.0, away))
+	var y := k * (2.5 * sin(x * 0.031 + z * 0.017) + 1.6 * sin(z * 0.052 - x * 0.012) + 22.0 * smoothstep(120.0, 420.0, away))
+	# the harbour, east of town: full in 1923, dry in Ashfall, and on Mars it's been dry a good deal longer than that
+	var bay := smoothstep(118.0, 172.0, x + 9.0 * sin(z * 0.05)) * smoothstep(34.0, 66.0, LINE_Z - z + 7.0 * sin(x * 0.045) + 4.0 * sin(x * 0.13))
+	y *= 1.0 - 0.85 * smoothstep(118.0, 172.0, x) * smoothstep(6.0, 16.0, LINE_Z - z)            # and nothing's in the way of it, from the train
+	return lerpf(y, -7.0 + 0.6 * sin(x * 0.07) * sin(z * 0.06), bay)
 
 func _ground() -> void:
 	var st := SurfaceTool.new()
@@ -160,6 +169,7 @@ func _ground() -> void:
 	for q: Array in [[Vector3(EDGE + 1.0, 10, -34), Vector3(2, 40, 180)], [Vector3(-EDGE - 1.0, 10, -34), Vector3(2, 40, 180)],
 			[Vector3(0, 10, SOUTH + 1.0), Vector3(80, 40, 2)], [Vector3(0, 10, NORTH - 1.0), Vector3(80, 40, 2)]]:
 		var w := StaticBody3D.new()
+		edges.append(w)
 		var wc := CollisionShape3D.new()
 		var ws := BoxShape3D.new()
 		ws.size = q[1]
@@ -167,6 +177,13 @@ func _ground() -> void:
 		w.add_child(wc)
 		add_child(w)
 		w.position = q[0]
+
+var edges: Array[StaticBody3D] = []
+
+## Except by train.
+func open_line() -> void:
+	for w in edges:
+		w.collision_layer = 0
 
 static var _sands := {}
 static func sand_material(which: String) -> ShaderMaterial:
@@ -214,7 +231,7 @@ func mound(at: Vector3, sx: float, sz: float, h: float, station: int, yaw := 0.0
 		cs.shape = mi.mesh.create_trimesh_shape()
 		body.add_child(cs)
 		add_child(body)
-		dial.add_solid(body, station)
+		dial.add_solid(body, station, true)
 	return mi
 
 ## What came down: a heap of it, with whole pieces sticking out.
@@ -421,7 +438,9 @@ func _station() -> void:
 		kit.box("iron", Vector3(0, 0.08, pz - 3.0 + side * 0.72), Vector3(60.0, 0.12, 0.08))
 	kit.wall("brick_dark", Vector3(0, 4.0, pz - 7.0), Vector3(56.0, 8.0, 1.0))
 	kit.wall("brick_dark", Vector3(-27.5, 4.0, (pz + z) * 0.5 - 3.0), Vector3(1.0, 8.0, 30.0))
-	kit.wall("brick_dark", Vector3(27.5, 4.0, (pz + z) * 0.5 - 3.0), Vector3(1.0, 8.0, 30.0))
+	kit.wall("brick_dark", Vector3(27.5, 4.0, -94.7), Vector3(1.0, 8.0, 23.4))
+	kit.box("brick_dark", Vector3(27.5, 6.6, -109.7), Vector3(1.0, 2.8, 6.6))             # where the line goes out
+	kit.box("limestone", Vector3(27.5, 5.15, -109.7), Vector3(1.2, 0.3, 6.6))
 	_sign("HARBOR LINE   ·   ALL STATIONS TO THE WHARF", Vector3(0, 5.6, pz + 5.9), Vector3(0, 0, 1), 0.5, Color(0.92, 0.86, 0.7))
 	_sign("MERIDIAN", Vector3(0, 4.2, pz - 6.45), Vector3(0, 0, 1), 1.0, Color(0.9, 0.85, 0.7))
 	for wx: float in [-16.0, 0.0, 16.0]:
@@ -755,7 +774,8 @@ func _plaza() -> void:
 	kit.box("enam_red", fc + Vector3(0, 2.45, -0.1), Vector3(2.4, 0.06, 1.4))
 	for i in 9:
 		kit.ball("enam_buff" if i % 3 else "enam_red", fc + Vector3(-0.8 + i * 0.2, 1.28, sin(i * 1.7) * 0.25), 0.09)
-	cards.append(fc + Vector3(0.6, 1.24, 0.3))
+	# a request card on each station: on the flower cart in 1923, by a barrel fire in Ashfall, on the newsstand's roof on Mars
+	cards = [fc + Vector3(0.6, 1.24, 0.3), Vector3(2.5, 0.16, -59.6), NEWSSTAND + Vector3(0.0, 2.46, 0.2)]
 
 func _bench(at: Vector3, yaw: float) -> void:
 	var b := Basis(Vector3.UP, yaw)
@@ -1018,29 +1038,62 @@ func _newsstand() -> void:
 	_sign("HERALD", p + Vector3(-0.82, 2.3, 0), Vector3(-1, 0, 0), 0.34, Color(0.95, 0.88, 0.62))
 	mound(p + Vector3(-0.4, 0, 0.3), 1.9, 2.4, 0.85, MARS, 0.0, 0.0, 1.5, false)
 
+var hoarding: Array = []
+var semaphore: Node3D
+
+func open_street(on: bool) -> void:
+	_shut(hoarding, not on)
+	semaphore.rotation.y = PI * 0.5 if on else 0.0
+
 # ---- the hoarding across the avenue: a street closed in 1923, open since, and full of rocks on Mars ----------------------
 func _gate() -> void:
 	var z := GATE_Z
 	var xa := -7.75
 	var xb := 7.0
-	kit.on = THEN
-	kit.solid(Vector3((xa + xb) * 0.5, 2.5, z), Vector3(xb - xa, 5.0, 0.3))
+	var signs: Array[Node3D] = []
+	var hk := _new_kit()
+	hk.on = THEN
+	hk.solid(Vector3((xa + xb) * 0.5, 2.5, z), Vector3(xb - xa, 5.0, 0.3))
 	var n := 46
 	for i in n:
 		var x := lerpf(xa, xb, (i + 0.5) / n)
-		kit.box("oak" if i % 5 else "timber", Vector3(x, 1.52 + 0.02 * sin(i * 3.7), z + 0.015 * sin(i * 5.1)), Vector3((xb - xa) / n - 0.012, 2.75 + 0.06 * sin(i * 2.9), 0.04))
+		hk.box("oak" if i % 5 else "timber", Vector3(x, 1.52 + 0.02 * sin(i * 3.7), z + 0.015 * sin(i * 5.1)), Vector3((xb - xa) / n - 0.012, 2.75 + 0.06 * sin(i * 2.9), 0.04))
 	for y: float in [0.6, 2.4]:
-		kit.box("timber", Vector3((xa + xb) * 0.5, y, z - 0.07), Vector3(xb - xa, 0.14, 0.09))
-	kit.box("enam_cream", Vector3((xa + xb) * 0.5, 2.98, z), Vector3(xb - xa, 0.1, 0.14))
-	kit.box("enam_navy", Vector3(-3.7, 1.95, z + 0.05), Vector3(4.6, 1.15, 0.03))
-	_sign("STREET CLOSED", Vector3(-3.7, 2.15, z + 0.075), Vector3(0, 0, 1), 0.62, Color(0.96, 0.9, 0.7), THEN)
-	_sign("THE MERIDIAN EXCHANGE CO. REGRETS", Vector3(-3.7, 1.68, z + 0.075), Vector3(0, 0, 1), 0.27, Color(0.96, 0.9, 0.7), THEN)
+		hk.box("timber", Vector3((xa + xb) * 0.5, y, z - 0.07), Vector3(xb - xa, 0.14, 0.09))
+	hk.box("enam_cream", Vector3((xa + xb) * 0.5, 2.98, z), Vector3(xb - xa, 0.1, 0.14))
+	hk.box("enam_navy", Vector3(-3.7, 1.95, z + 0.05), Vector3(4.6, 1.15, 0.03))
+	signs.append(_sign("STREET CLOSED", Vector3(-3.7, 2.15, z + 0.075), Vector3(0, 0, 1), 0.62, Color(0.96, 0.9, 0.7), THEN))
+	signs.append(_sign("THE MERIDIAN EXCHANGE CO. REGRETS", Vector3(-3.7, 1.68, z + 0.075), Vector3(0, 0, 1), 0.27, Color(0.96, 0.9, 0.7), THEN))
 	for q: Array in [[2.0, "enam_red", "FOUNDERS DAY\nJUNE 1923"], [3.9, "paper", "POST\nNO BILLS"], [5.5, "enam_buff", "WMRD\nTONIGHT\nAND ALWAYS"]]:
-		kit.box(q[1], Vector3(q[0], 1.7, z + 0.04), Vector3(1.15, 1.45, 0.02))
-		_sign(q[2], Vector3(q[0], 1.72, z + 0.055), Vector3(0, 0, 1), 0.23, Color(0.95, 0.88, 0.66) if q[1] != "paper" else Color(0.12, 0.1, 0.09), THEN)
+		hk.box(q[1], Vector3(q[0], 1.7, z + 0.04), Vector3(1.15, 1.45, 0.02))
+		signs.append(_sign(q[2], Vector3(q[0], 1.72, z + 0.055), Vector3(0, 0, 1), 0.23, Color(0.95, 0.88, 0.66) if q[1] != "paper" else Color(0.12, 0.1, 0.09), THEN))
 	for x: float in [-6.6, -0.6, 6.3]:
-		kit.ball("enam_red", Vector3(x, 3.17, z), 0.13)
-	kit.box("enam_cream", Vector3(0.0, 0.14, z + 1.9), Vector3(1.0, 0.28, 1.0))       # what the policeman stands on
+		hk.ball("enam_red", Vector3(x, 3.17, z), 0.13)
+	hoarding = [Node3D.new()]
+	add_child(hoarding[0])
+	hk.commit(hoarding[0], "Hoarding")
+	for l in signs:
+		l.reparent(hoarding[0])
+	# what the policeman stands on, and his STOP and GO, on a pole you turn by hand
+	kit.on = THEN
+	kit.wall("enam_cream", Vector3(0.0, 0.14, z + 1.9), Vector3(1.0, 0.28, 1.0))
+	kit.cyl("iron", Vector3(-0.95, 0, z + 1.9), 0.2, 0.08, 12)
+	semaphore = Node3D.new()
+	add_child(semaphore)
+	semaphore.position = Vector3(-0.95, 0, z + 1.9)
+	var pk := _new_kit()
+	pk.on = THEN
+	pk.rod("enam_cream", Vector3.ZERO, Vector3(0, 2.25, 0), 0.025)
+	for k in 4:
+		var a := k * PI * 0.5
+		var way := Vector3(sin(a), 0, cos(a))
+		pk.box("enam_red" if k % 2 == 0 else "enam_green", Vector3(0, 2.0, 0) + way * 0.15, Vector3(0.5, 0.32, 0.02), a)
+	pk.commit(semaphore, "Semaphore")
+	for k in 4:
+		var a := k * PI * 0.5
+		var way := Vector3(sin(a), 0, cos(a))
+		var l := _sign("STOP" if k % 2 == 0 else "GO", Vector3(0, 2.0, 0) + way * 0.165, way, 0.2, Color(0.96, 0.92, 0.8), THEN)
+		l.reparent(semaphore, false)
 	# what's left of it
 	kit.on = AFTER
 	for i in 9:
@@ -1380,17 +1433,65 @@ func _train() -> void:
 		for i in 2:
 			k.cyl("black", Vector3(-7.6 + i * 2.8, 0.48, s * 0.95), 0.46, 0.12, 12, Basis(Vector3.RIGHT, PI * 0.5))
 	_sign("HARBOR  LINE", Vector3(-6.2, 2.1, 1.27) + train.position, Vector3(0, 0, 1), 0.45, Color(0.95, 0.8, 0.45)).reparent(train)
-	# the coach
+	# the coach: an open saloon with real windows, seats facing, brass racks, lamps, and a platform at the back with a rail
 	var cx := -15.5
-	k.wall("enam_green", Vector3(cx, 2.0, 0), Vector3(12.0, 2.4, 2.8))
-	k.box("enam_green", Vector3(cx, 3.35, 0), Vector3(12.2, 0.3, 3.0))
-	k.box("enam_cream", Vector3(cx, 3.6, 0), Vector3(10.0, 0.3, 1.6))
-	k.box("black", Vector3(cx, 0.6, 0), Vector3(11.0, 0.6, 2.2))
+	k.wall("enam_green", Vector3(cx, 0.98, 0), Vector3(12.0, 0.2, 2.8))
+	k.box("oak", Vector3(cx, 1.1, 0), Vector3(11.6, 0.04, 2.6))
 	for s: float in [-1.0, 1.0]:
+		k.wall("enam_green", Vector3(cx, 1.42, s * 1.36), Vector3(12.0, 0.72, 0.08))
+		k.box("mahogany", Vector3(cx, 1.42, s * 1.31), Vector3(11.8, 0.7, 0.03))
+		k.box("gold", Vector3(cx, 1.74, s * 1.41), Vector3(11.9, 0.035, 0.02))
+		k.box("mahogany", Vector3(cx, 1.8, s * 1.33), Vector3(11.9, 0.05, 0.16))
+		k.box("enam_green", Vector3(cx, 3.05, s * 1.36), Vector3(12.0, 0.46, 0.08))
+		k.box("mahogany", Vector3(cx, 3.02, s * 1.31), Vector3(11.9, 0.4, 0.03))
+		k.solid(Vector3(cx, 2.4, s * 1.4), Vector3(12.0, 1.4, 0.1))
+		for i in 8:
+			k.box("enam_green", Vector3(cx - 5.9 + i * 1.686, 2.3, s * 1.36), Vector3(0.2, 1.1, 0.08))
+			k.box("mahogany", Vector3(cx - 5.9 + i * 1.686, 2.3, s * 1.31), Vector3(0.18, 1.1, 0.03))
+		k.rod("gold", Vector3(cx - 5.6, 2.92, s * 1.06), Vector3(cx + 5.6, 2.92, s * 1.06), 0.014)
+		for i in 12:
+			k.rod("gold", Vector3(cx - 5.5 + i, 2.92, s * 1.06), Vector3(cx - 5.5 + i, 2.96, s * 1.3), 0.008, 4)
 		for i in 2:
-			k.cyl("black", Vector3(cx - 4.0 + i * 8.0, 0.48, s * 0.95), 0.46, 0.12, 12, Basis(Vector3.RIGHT, PI * 0.5))
-		for i in 9:
-			tf.add(M23Facade.INWIN, Vector3(cx - 5.0 + i * 1.25, 2.4, s * 1.42), Vector3(0, 0, s), 0.85, 0.9, 0.2 + i * 0.07, M23Facade.CREAM)
+			for e: float in [-0.55, 0.55]:
+				k.cyl("black", Vector3(cx - 4.0 + i * 8.0 + e * 1.1, 0.42, s * 0.95), 0.42, 0.12, 14, Basis(Vector3.RIGHT, PI * 0.5))
+	for e: float in [-1.0, 1.0]:                # ends, with a doorway
+		for s: float in [-1.0, 1.0]:
+			k.wall("enam_green", Vector3(cx + e * 5.96, 2.15, s * 0.9), Vector3(0.08, 2.2, 0.98))
+		k.box("enam_green", Vector3(cx + e * 5.96, 3.12, 0), Vector3(0.08, 0.3, 0.9))
+	k.box("enam_cream", Vector3(cx, 3.32, 0), Vector3(12.3, 0.1, 3.0))
+	k.box("enam_cream", Vector3(cx, 3.5, 0), Vector3(11.0, 0.3, 1.5))
+	k.box("enam_green", Vector3(cx, 3.68, 0), Vector3(11.3, 0.08, 1.8))
+	k.box("black", Vector3(cx, 0.6, 0), Vector3(11.0, 0.5, 2.0))
+	for q: Array in [[cx - 4.4, 1.0], [cx - 2.6, -1.0], [cx - 1.0, 1.0], [cx + 0.8, -1.0], [cx + 2.4, 1.0], [cx + 4.2, -1.0]]:      # seats, in pairs, face to face
+		for s: float in [-1.0, 1.0]:
+			k.box("room_red", Vector3(q[0], 1.42, s * 0.82), Vector3(0.5, 0.16, 0.9))
+			k.box("room_red", Vector3(float(q[0]) - 0.25 * float(q[1]), 1.76, s * 0.82), Vector3(0.12, 0.62, 0.9))
+			k.box("mahogany", Vector3(q[0], 1.24, s * 0.82), Vector3(0.44, 0.24, 0.86))
+			k.box("mahogany", Vector3(float(q[0]) - 0.25 * float(q[1]), 2.09, s * 0.82), Vector3(0.15, 0.06, 0.94))
+	for i in 3:
+		k.rod("gold", Vector3(cx - 3.6 + i * 3.6, 3.27, 0), Vector3(cx - 3.6 + i * 3.6, 3.05, 0), 0.015)
+		k.ball("enam_cream", Vector3(cx - 3.6 + i * 3.6, 2.98, 0), 0.1)
+	var glow := OmniLight3D.new()
+	glow.light_color = Color(1.0, 0.8, 0.52)
+	glow.light_energy = 1.1
+	glow.omni_range = 6.5
+	train.add_child(glow)
+	glow.position = Vector3(cx, 2.9, 0)
+	# the platform at the back, where there's headroom
+	k.wall("oak", Vector3(cx - 7.2, 0.98, 0), Vector3(2.4, 0.2, 2.6))
+	for s: float in [-1.0, 1.0]:
+		k.rod("gold", Vector3(cx - 6.0, 1.95, s * 1.22), Vector3(cx - 8.3, 1.95, s * 1.22), 0.022)
+		for i in 7:
+			k.rod("iron", Vector3(cx - 6.1 - i * 0.36, 1.08, s * 1.22), Vector3(cx - 6.1 - i * 0.36, 1.95, s * 1.22), 0.012, 4)
+	k.rod("gold", Vector3(cx - 8.3, 1.95, -1.22), Vector3(cx - 8.3, 1.95, 1.22), 0.022)
+	for i in 8:
+		k.rod("iron", Vector3(cx - 8.3, 1.08, -1.2 + i * 0.34), Vector3(cx - 8.3, 1.95, -1.2 + i * 0.34), 0.012, 4)
+	for s: float in [-1.0, 1.0]:
+		k.solid(Vector3(cx - 7.2, 2.0, s * 1.24), Vector3(2.4, 2.0, 0.08))
+	k.solid(Vector3(cx - 8.34, 2.0, 0), Vector3(0.08, 2.0, 2.5))
+	k.wall("mahogany", Vector3(cx + 5.9, 2.0, 0), Vector3(0.06, 1.9, 0.94))
+	k.ball("gold", Vector3(cx + 5.84, 2.0, 0.34), 0.04)
+	k.cyl("enam_red", Vector3(cx - 8.36, 1.6, 0.8), 0.12, 0.1, 10, Basis(Vector3.BACK, PI * 0.5))
 	k.commit(train, "Engine")
 	tf.commit(train, "CoachFronts")
 	engine_steam = CPUParticles3D.new()
@@ -1669,6 +1770,111 @@ func flowers(p: Vector3) -> void:
 		var a := i * 2.4
 		var e := 0.12 + 1.2 * fposmod(i * 0.618, 1.0)
 		kit.ball(["enam_red", "paper", "enam_buff", "paper", "enam_red"][int(absf(p.x) + absf(p.z) + (i % 3)) % 5], p + Vector3(cos(a) * cos(e), sin(e), sin(a) * cos(e)) * 0.36 + Vector3(0, 0.56, 0), 0.055)
+
+# ---- the Harbor Line, out of town: what goes by the window ---------------------------------------------------------------
+const LINE_Z := PLATFORM_Z - 3.0
+
+func _line() -> void:
+	var r := RandomNumberGenerator.new()
+	r.seed = 12
+	# the rails, on their ballast, and poles beside them
+	for i in 22:
+		var x := 40.0 + i * 20.0
+		kit.box("rubble", Vector3(x, -0.04, LINE_Z), Vector3(20.0, 0.12, 3.6))
+		for s: float in [-0.72, 0.72]:
+			kit.box("iron", Vector3(x, 0.08, LINE_Z + s), Vector3(20.0, 0.12, 0.08))
+		kit.on = THEN | MARS if i % 3 else M23Kit.ALL
+		kit.rod("bark", Vector3(x, 0, LINE_Z - 5.0), Vector3(x, 6.4, LINE_Z - 5.0), 0.1)
+		kit.box("bark", Vector3(x, 5.9, LINE_Z - 5.0), Vector3(0.1, 0.1, 1.5))
+		kit.on = M23Kit.ALL
+	# June 1923: the harbour. Sea to the north, white sails on it, hedges and poplars, a farm
+	var sea := MeshInstance3D.new()
+	var pm := PlaneMesh.new()
+	pm.size = Vector2(1300, 1200)
+	sea.mesh = pm
+	var sm := ShaderMaterial.new()
+	sm.shader = load("res://shaders/m23_sea.gdshader")
+	sea.material_override = sm
+	sea.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(sea)
+	sea.position = Vector3(700, -1.7, LINE_Z - 618.0)
+	dial.add_only(sea, THEN)
+	kit.on = THEN
+	for i in 9:
+		var p := Vector3(186.0 + i * 36.0 + r.randf_range(-10, 10), -1.4, LINE_Z - r.randf_range(80.0, 220.0))
+		var yaw := r.randf_range(-0.7, 0.7)
+		var b := Basis(Vector3.UP, yaw)
+		kit.box("enam_navy", p, Vector3(7.0, 1.2, 1.8), yaw)
+		kit.rod("oak", p, p + Vector3(0, 11.0, 0), 0.09)
+		kit._put("paper", M23Kit._prim("prism"), Transform3D(b * Basis.from_scale(Vector3(5.4, 9.5, 0.08)), p + Vector3(0, 6.0, 0)))
+	for i in 26:
+		var p := Vector3(58.0 + i * 15.0, 0, LINE_Z - 15.0 - r.randf_range(0.0, 10.0))
+		if p.x < 190.0 or i % 4 == 0:
+			_poplar(p, r.randf_range(6.5, 11.0))
+		for j in 3:
+			kit.ball("hedge", p + Vector3(3.0 + j * 1.9, 0.35, 5.0 + r.randf_range(-0.3, 0.3)), r.randf_range(0.8, 1.15))
+	for q: Array in [[Vector3(128, 0, LINE_Z - 22.0), 0.2], [Vector3(236, 0, LINE_Z - 26.0), -0.3]]:
+		_cottage(q[0], q[1])
+	kit.on = M23Kit.ALL                       # the harbour light, on its rock: it's the one thing out here all three agree about
+	var hl := Vector3(306, -7.4, LINE_Z - 84.0)
+	for i in 4:
+		boulder(hl + Vector3(cos(i * 1.7) * 4.0, 1.5, sin(i * 1.7) * 4.0), i * 1.3, Vector3(7.0, 6.5, 6.0))
+	for i in 6:
+		kit.cyl("limestone" if i % 2 == 0 else "enam_red", hl + Vector3(0, 6.0 + i * 3.0, 0), 2.3 - i * 0.16, 3.02, 14)
+	kit.cyl("black", hl + Vector3(0, 24.0, 0), 2.1, 0.3, 14)
+	kit.cyl("gold", hl + Vector3(0, 24.3, 0), 1.1, 1.9, 10)
+	kit.cone("black", hl + Vector3(0, 26.2, 0), 1.6, 1.4, 12)
+	# Ashfall: the same cottages with their roofs in, dead poplars, pylons; and a window with a light in it
+	kit.on = AFTER
+	for i in 20:
+		_stump(Vector3(60.0 + i * 19.0, 0, LINE_Z - 13.0 - r.randf_range(0.0, 16.0)))
+	for x: float in [96.0, 176.0, 262.0, 340.0]:
+		var p := Vector3(x, 0, LINE_Z - 48.0)
+		for e: Vector3 in [Vector3(-2, 0, -2), Vector3(2, 0, -2), Vector3(-2, 0, 2), Vector3(2, 0, 2)]:
+			kit.rod("steel", p + e, p + Vector3(0.5, 24.0, 0.0), 0.14, 4)
+		kit.rod("steel", p + Vector3(-6, 19.0, 0), p + Vector3(7, 20.0, 0), 0.14, 4)
+	kit.on = M23Kit.ALL
+	for q: Vector3 in [Vector3(236, 1.9, LINE_Z - 22.6)]:
+		var l := OmniLight3D.new()
+		l.light_color = Color(1.0, 0.72, 0.36)
+		l.light_energy = 5.0
+		l.omni_range = 14.0
+		add_child(l)
+		l.position = q
+		dial.add_fade(l, AFTER)
+		kit.on = AFTER
+		kit.box("gold", q + Vector3(0, 0, -0.5), Vector3(1.0, 1.1, 0.1))
+		kit.on = M23Kit.ALL
+	# Mars: rocks and dunes; and right at the end, the thing he's really asleep in
+	for i in 24:
+		var p := Vector3(52.0 + i * 16.0, 0.3, LINE_Z - 9.0 - r.randf_range(0.0, 30.0))
+		boulder(p, r.randf() * 6.0, Vector3.ONE * r.randf_range(1.0, 4.6) * Vector3(1.2, 0.9, 1.0))
+	for i in 9:
+		mound(Vector3(66.0 + i * 40.0, 0, LINE_Z - 24.0 - r.randf_range(0.0, 20.0)), 13.0, 8.0, r.randf_range(2.0, 4.0), MARS, r.randf_range(-0.4, 0.4), 0.0, 1.5, false)
+
+## A Lombardy poplar: tall, narrow, and leaning a very little.
+func _poplar(p: Vector3, h: float) -> void:
+	kit.rod("bark", p, p + Vector3(0, h * 0.3, 0), 0.13, 5)
+	var lean := Basis(Vector3.BACK, sin(p.x) * 0.05)
+	for i in 4:
+		var u := i / 3.0
+		var w := (0.85 + 0.5 * sin(u * PI * 0.9 + 0.35)) * (1.0 - u * 0.45) * h * 0.105
+		kit._put("hedge", M23Kit._prim("sphere"), Transform3D(lean * Basis.from_scale(Vector3(w * 2.0, h * 0.42, w * 2.0)), p + lean * Vector3(sin(i * 2.4 + p.x) * 0.12, h * (0.3 + u * 0.52), cos(i * 1.9) * 0.12)))
+
+func _cottage(p: Vector3, yaw: float) -> void:
+	var b := Basis(Vector3.UP, yaw)
+	kit.on = M23Kit.ALL
+	kit.box("stucco", p + Vector3(0, 1.6, 0), Vector3(8.0, 3.2, 5.0), yaw)
+	for x: float in [-2.6, 2.6]:
+		front.add(M23Facade.SASH, p + b * Vector3(x, 1.7, 2.53), b.z, 1.0, 1.4, 0.4 + x * 0.05, M23Facade.GREEN, 3)
+	front.add(M23Facade.DOOR, p + b * Vector3(0, 1.25, 2.53), b.z, 1.1, 2.4, 0.3, M23Facade.OXBLOOD, 1)
+	kit.box("brick", p + b * Vector3(3.2, 4.6, 0), Vector3(0.9, 3.0, 0.9), yaw)
+	kit.on = THEN | MARS
+	kit.gable("brick_dark", p + Vector3(0, 3.2, 0), 5.8, 2.6, 8.6, yaw + PI * 0.5)
+	kit.on = AFTER
+	for i in 5:
+		kit.box_b("char", p + b * Vector3(-3.4 + i * 1.5, 4.0, 0.7), Vector3(0.16, 3.2, 0.16), b * Basis(Vector3.RIGHT, 0.75 if i % 2 else -0.7))
+	kit.on = M23Kit.ALL
 
 func _process(dt: float) -> void:
 	_t += dt

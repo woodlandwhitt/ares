@@ -77,6 +77,14 @@ static func make(kind: String, seed := 0, size := 0.42) -> Node3D:
 			_part(n, _cyl(r * 1.7, r * 1.7, 0.016), straw, Vector3.ZERO)
 			_part(n, _cyl(r * 0.95, r * 0.95, r * 0.6), straw, Vector3(0, r * 0.3, 0))
 			_part(n, _cyl(r * 0.96, r * 0.96, r * 0.22), band, Vector3(0, r * 0.14, 0))
+		"police":                          # Zebra's. It came with the box
+			var navy := Color(0.05, 0.07, 0.13)
+			_part(n, _cyl(r * 1.0, r * 0.98, r * 0.42), navy, Vector3(0, r * 0.12, 0), Vector3(1, 1, 1.1))
+			_part(n, _cyl(r * 1.42, r * 1.02, r * 0.3), navy, Vector3(0, r * 0.46, 0), Vector3(1, 1, 1.1), Vector3(-0.07, 0, 0))
+			_part(n, _cyl(r * 1.36, r * 1.42, r * 0.08), navy, Vector3(0, r * 0.64, 0), Vector3(1, 1, 1.1), Vector3(-0.07, 0, 0))
+			_part(n, _cyl(r * 1.02, r * 1.02, r * 0.16), Color(0.02, 0.02, 0.025), Vector3(0, r * 0.06, 0), Vector3(1, 1, 1.1))
+			_part(n, _cyl(r * 0.78, r * 0.86, r * 0.05), Color(0.02, 0.02, 0.025), Vector3(0, r * 0.0, -r * 0.92), Vector3(1.05, 1, 0.72), Vector3(-0.3, 0, 0))
+			_part(n, _cyl(r * 0.24, r * 0.24, r * 0.05, 6), Color(0.85, 0.66, 0.28), Vector3(0, r * 0.44, -r * 1.3), Vector3.ONE, Vector3(PI * 0.5 - 0.3, 0, 0))
 		"cap":
 			var s := SphereMesh.new()
 			s.radius = r * 1.15
