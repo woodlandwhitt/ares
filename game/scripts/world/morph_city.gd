@@ -671,7 +671,7 @@ func _switchboard() -> void:
 		kit.cyl("brass", Vector3(p.x - 0.25, 1.55, z), 0.05, 0.03, 8, Basis(Vector3.BACK, -PI * 0.5))
 		var l := Label3D.new()
 		l.font = font
-		l.text = "W"
+		l.text = "WAMRED"[i]
 		l.font_size = 64
 		l.pixel_size = 0.0028
 		l.modulate = Color(0.95, 0.86, 0.6)

@@ -10,7 +10,7 @@ enum { ARRIVE, GATE, NEWSSTAND, EXCHANGE, PLAZA, TOWER, RUN, TRAIN }
 const THEN := M23Dial.THEN
 const AFTER := M23Dial.AFTER
 const MARS := M23Dial.MARS
-const LETTERS := ["W", "A", "M", "R", "E", "D"]       # the six jacks on the board; WMRD's four are the call
+const LETTERS := ["W", "A", "M", "R", "E", "D"]       # the six jacks on the board, as morph_city letters them; WMRD's four are the call
 const CARDS := [
 	"Request card, in pencil. \"Dear WMRD. Please play something cheerful for a lion who is a long way from home. He gets scared at night, but he'll say he doesn't. A friend in section nine.\"",
 	"Request card, typed, burnt at one corner. \"For the gentleman at the station. Something slow, please. G.\"",
@@ -684,8 +684,6 @@ func _call_up() -> void:
 	if over:
 		return
 	player.watch(City.BOARD + Vector3(-0.5, 1.8, 0), 0.5)
-	for i in look.jacks.size():
-		look.jacks[i].text = LETTERS[i]
 	await _play_call()
 
 ## WMRD says its letters, a horn at a time, in this trip's order. The jacks light as they're said.

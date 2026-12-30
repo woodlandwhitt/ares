@@ -7,13 +7,14 @@ reached, this makes new lines out of the ones there already are:
   crew  A few takes of each line by Pocket TTS, prompted with that character's own recordings in the nearest mood; brought
         to their pitch and pace; then each moment of it swapped for the nearest moments of about two and a half minutes of
         their own recordings (kNN-VC). The best take has every word there and sounds the most like them.
+        "again" is for the lines that came out weak: it also starts from clear Kokoro readings.
   city  Meridian's own people, the way Ashfall: Meridian voices them. WMRD and Free Radio are Piper's LibriTTS speakers 288
         and 380 through Ashfall's filters, and where Ashfall already has the line it's Ashfall's recording. Addie and the
         operator are Kokoro, with the blends Ashfall uses.
   mix   The chosen takes, with the top of the voice put back (kNN-VC stops at 8 kHz), at the game's loudness, and lip-sync
         from a CTC recogniser's letter times.
 
-    crossover.py crew WHO TOOLS OUT [TAKES] [ids]
+    crossover.py crew WHO TOOLS OUT [TAKES] [ids [again]]
     crossover.py city TOOLS OUT ASHFALL/godot/voice [ids]
     crossover.py mix  TOOLS OUT [ids]
 TOOLS holds, each from its own GitHub release:
@@ -74,13 +75,31 @@ def knn():
 	c=torch.load(K+'WavLM-Large.pt',map_location='cpu',weights_only=False); m=WavLM(WavLMConfig(c['cfg'])); m.load_state_dict(c['model']); m.eval()
 	return KNeighborsVC(m,g,h,'cpu')
 
-def crew(WHO, OUT, TAKES=9, ONLY=[]):
+def crew(WHO, OUT, TAKES=9, ONLY=[], AGAIN=False):
 	import torch, sherpa_onnx as S
 	os.makedirs(OUT, exist_ok=True)
+	AT={'ares':140,'buttons':108,'gary':84,'kepler':198,'nibs':350,'zebra':181,'reg':116}[WHO]          # about how high they are: nobody goes an octave from it
+	def high(a,sr):
+		a=a-a.mean(); fr=int(sr*.05); hop=int(sr*.01); o=[]; pk=np.sqrt((a**2).mean()); lo,hi=int(sr/(AT*1.8)),int(sr/(AT*.58))
+		for i in range(0,len(a)-fr,hop):
+			x=a[i:i+fr]
+			if np.sqrt((x**2).mean())<pk*.6: continue
+			c=np.fft.irfft(np.abs(np.fft.rfft(x*np.hanning(fr),2*fr))**2)[:fr]; k=lo+np.argmax(c[lo:hi])
+			if c[k]>.35*c[0]: o.append(sr/k)
+		return float(np.median(o)) if o else 0.
 	NEAR={'flat':['flat','calm','sleepy','quiet','patient','tired'],'quiet':['quiet','hushed','sleepy','calm','patient'],'sleepy':['sleepy','tired','slow','quiet'],'calm':['calm','patient','sleepy','quiet'],'hushed':['hushed','whisper','quiet','sleepy'],
 	 'whisper':['whisper','hushed','quiet','sleepy'],'tired':['tired','sleepy','slow'],'dreamy':['dreamy','awe','sleepy','quiet'],'awe':['awe','dreamy','awake','sleepy'],'awake':['awake','bright','sharp'],'slow':['slow','calm'],'sharp':['sharp','awake','flat','bright'],
 	 'panic':['panic','afraid','scream'],'bright':['bright','glad'],'glad':['glad','bright','awake'],'shout':['shout','bright'],'patient':['patient','quiet','calm'],'plea':['plea','afraid']}
 	PACE={'gary':2.4,'nibs':4.6,'buttons':2.9,'kepler':3.0,'reg':3.3,'ares':3.7,'zebra':3.6}[WHO]
+	AT={'ares':140,'buttons':108,'gary':84,'kepler':198,'nibs':350,'zebra':181,'reg':116}[WHO]          # about how high they are: nobody goes an octave from it
+	def high(a,sr):
+		a=a-a.mean(); fr=int(sr*.05); hop=int(sr*.01); o=[]; pk=np.sqrt((a**2).mean()); lo,hi=int(sr/(AT*1.8)),int(sr/(AT*.58))
+		for i in range(0,len(a)-fr,hop):
+			x=a[i:i+fr]
+			if np.sqrt((x**2).mean())<pk*.6: continue
+			c=np.fft.irfft(np.abs(np.fft.rfft(x*np.hanning(fr),2*fr))**2)[:fr]; k=lo+np.argmax(c[lo:hi])
+			if c[k]>.35*c[0]: o.append(sr/k)
+		return float(np.median(o)) if o else 0.
 	class Rec: pass
 	own=[]
 	for i,l in L.items():
@@ -100,8 +119,9 @@ def crew(WHO, OUT, TAKES=9, ONLY=[]):
 	for m in moods:
 		fs=[]
 		for r in few(m):
-			a=rec(r.id,16000); fs.append(f0(a,16000)); E.append(emb(a,16000))
+			a=rec(r.id,16000); fs.append(high(a,16000)); E.append(emb(a,16000))
 		F0[m]=float(np.median([f for f in fs if f>0]))
+	if WHO=='nibs': F0={m:320. for m in F0}
 	C=np.mean(E,0); C/=np.linalg.norm(C)
 	# their own sounds: about two and a half minutes, mostly in the moods wanted
 	pick=[]; secs=0
@@ -115,6 +135,10 @@ def crew(WHO, OUT, TAKES=9, ONLY=[]):
 			a=rec(r.id,16000); feats.append(kc.get_features(torch.from_numpy(a)[None],vad_trigger_level=0))
 	POOL=torch.cat(feats).cpu()
 	print(WHO,'pool %.0fs'%secs,'moods',{m:round(f) for m,f in F0.items()},'own likeness %.2f'%np.mean([e@C for e in E]),'ready %.0fs'%(time.time()-t0),flush=True)
+	CLEAR={'nibs':['am_puck','af_sky','am_eric','bf_lily'],'zebra':['bf_emma','bf_isabella','af_kore','bf_alice'],'kepler':['af_nicole','bf_lily','af_sky','am_adam'],'gary':['am_onyx','am_fenrir','bm_george','am_adam'],'ares':['am_michael','am_fenrir','am_onyx','am_puck'],'buttons':['bm_lewis','bm_george','bm_daniel','am_adam'],'reg':['bm_george','bm_fable','bm_lewis','am_michael']}[WHO]
+	if AGAIN:
+		from kokoro_onnx import Kokoro
+		kk=Kokoro(TOOLS+'kokoro/kokoro-v1.0.onnx',TOOLS+'kokoro/voices-v1.0.bin')
 	tts=pocket(1)
 	SAY=[(r'\bReg\b','Redge'),(r'\bWMRD\b','W M R D'),(r'\bAres\b','Air-eez')]
 	def norm(t):
@@ -128,21 +152,26 @@ def crew(WHO, OUT, TAKES=9, ONLY=[]):
 	def trim(a,sr):
 		e=np.sqrt(np.convolve(a**2,np.ones(sr//50)/(sr//50),'same')); on=np.flatnonzero(e>max(.004,.04*e.max()))
 		return a[max(0,on[0]-sr//20):on[-1]+sr//8] if len(on) else a
-	res={}
+	res=json.load(open('%s/%s.json'%(OUT,WHO))) if os.path.exists('%s/%s.json'%(OUT,WHO)) and not ONLY else {}
 	for i,l in L.items():
-		if l['who']!=WHO or not i.startswith('xo') or (ONLY and i not in ONLY): continue
+		if l['who']!=WHO or not i.startswith('xo') or (ONLY and i not in ONLY) or i in res: continue
 		t1=time.time(); text=l['text']; said=text
 		for x,y in SAY: said=re.sub(x,y,said)
 		pr=[r for r in sorted(own,key=lambda r:(rank(l['mood'],r),rng.random())) if 2.6<r.secs<9.5 and '...' not in r.text][:max(TAKES,4)*2]; pr=pr[:TAKES+2]
 		best=None; tried=[]
-		for k in range(TAKES):
-			r=pr[k%len(pr)]; ref=rec(r.id,24000)
+		for k in range(20,20+TAKES+len(CLEAR)) if AGAIN else range(TAKES):
+			r=pr[(k+3)%len(pr)] if AGAIN else pr[k%len(pr)]; ref=rec(r.id,24000); clear=AGAIN and k<20+len(CLEAR)
 			g=S.GenerationConfig(); g.reference_audio=ref; g.reference_sample_rate=24000; g.reference_text=r.text; g.num_steps=5; g.speed=1.0; g.extra={'max_reference_audio_len':'10.0','seed':str(k*97+11),'temperature':'0.65'}
-			try: o=tts.generate(said,g)
+			try:
+				if clear:
+					v=CLEAR[k-20]; q,qs=kk.create(re.sub(r'\bRedge\b','Redge',said),voice=v,speed={'gary':.8,'buttons':.9,'nibs':1.15}.get(WHO,1.0),lang='en-gb' if v[0]=='b' else 'en-us')
+					class O: samples=q; sample_rate=qs
+					o=O
+				else: o=tts.generate(said,g)
 			except Exception as e: print('  !',i,e,flush=True); continue
 			a=trim(np.array(o.samples,np.float32),o.sample_rate); sr=o.sample_rate
 			if len(a)<sr*.25: continue
-			f=f0(a,sr); want=F0[l['mood']]; ratio=float(np.clip(want/f,.6,1.8)) if f>0 else 1.0
+			f=f0(a,sr); want=F0[l['mood']]; ratio=float(np.clip(want/f,.77,1.3)) if f>0 else 1.0
 			secs_=len(a)/sr; n=len(text.split()); pace=n/secs_; stretch=float(np.clip(PACE*(.8 if n<4 else 1)/pace,.85,1.18)) if pace>0 else 1.0
 			af=[]
 			if abs(np.log2(ratio))>.04: af.append('asetrate=%d,aresample=%d,atempo=%.4f'%(int(sr*ratio),sr,max(.5,1/ratio)))
@@ -150,14 +179,14 @@ def crew(WHO, OUT, TAKES=9, ONLY=[]):
 			src=ff(a,sr,','.join(af+['aresample=16000']),16000)
 			with torch.inference_mode():
 				q=kc.get_features(torch.from_numpy(src)[None],vad_trigger_level=0); out=kc.match(q,POOL,POOL,topk=4,tgt_loudness_db=None).cpu().numpy().astype(np.float32)
-			out=trim(out,16000); hd,_=recog(out); rt=right(text,hd); e=emb(out,16000); like=float(e@C); f2=f0(out,16000)
+			out=trim(out,16000); hd,_=recog(out); rt=right(text,hd); e=emb(out,16000); like=float(e@C); f2=high(out,16000)
 			sc=-7*(1-min(1,rt))+2.2*like-1.0*(max(0,abs(np.log2(f2/want))-.2) if f2>0 else .6)-.5*max(0,abs(np.log2(max(.4,n/(len(out)/16000))/PACE))-.5)
 			tried.append((round(sc,2),round(rt,2),round(like,2),round(f2),hd)); 
 			sf.write('%s/%s_%d.wav'%(OUT,i,k),out,16000)
 			if best is None or sc>best[0]: best=(sc,k,rt,like,f2,hd)
-			if k>=3 and best[2]>=.97 and best[3]>.5: break
+			if k>=(24 if AGAIN else 3) and best[2]>=.97 and best[3]>.5: break
 		if best: res[i]=dict(take=best[1],score=best[0],right=best[2],like=best[3],f0=best[4],heard=best[5],tried=tried)
-		json.dump(res,open('%s/%s%s.json'%(OUT,WHO,'_'+ONLY[0] if ONLY else ''),'w'),indent=1)
+		json.dump(res,open('%s/%s%s%s.json'%(OUT,WHO,'_'+ONLY[0] if ONLY else '','_again' if AGAIN else ''),'w'),indent=1)
 		b=res.get(i,{}); print(i,l['mood'],'%.0fs'%(time.time()-t1),'take',b.get('take'),'right %.2f like %.2f f0 %.0f/%.0f'%(b['right'],b['like'],b['f0'],F0[l['mood']]) if b else 'none','|',b.get('heard',''),flush=True)
 
 def city(OUT, A, ONLY=[]):
@@ -185,10 +214,10 @@ def city(OUT, A, ONLY=[]):
 			t=l['text']
 			for p,q in SAY: t=re.sub(p,q,t)
 			best=None
-			for k in range(5):
+			for k in range(14 if ONLY else 5):
 				if w in ('wmrd','dj'):
 					m=AF_MOODS['glad' if l['mood'] in ('glad',) else ('sad' if l['mood']=='quiet' else 'calm')]; buf=io.BytesIO()
-					with wave.open(buf,'wb') as f: pv.synthesize_wav(l['text'],f,syn_config=SynthesisConfig(speaker_id=288 if w=='wmrd' else 380,length_scale=(.92 if w=='wmrd' else .9)*m[0]*(.95 if l['mood']=='bright' else 1),noise_scale=m[1],noise_w_scale=.85))
+					with wave.open(buf,'wb') as f: pv.synthesize_wav(re.sub(r'\bOkafor\b','Oh Kahfor',l['text']),f,syn_config=SynthesisConfig(speaker_id=288 if w=='wmrd' else 380,length_scale=(.92 if w=='wmrd' else .9)*m[0]*(.95 if l['mood']=='bright' else 1)*(1+.03*(k%5)),noise_scale=m[1],noise_w_scale=.85 if k<5 else .5))
 					a,sr=sf.read(io.BytesIO(buf.getvalue()),dtype='float32'); af=[m[2]]
 				else:
 					st,sp=ST[w]; sp*={'sad':.9,'quiet':.92,'wonder':.98,'sleepy':.78}.get(l['mood'],1.0)*(1+.02*(k-1)); a,sr=kk.create(t,voice=st,speed=sp,lang='en-us'); a=np.asarray(a,np.float32); af=[{'sleepy':'volume=0.8'}.get(l['mood'],'')]
@@ -202,7 +231,9 @@ def city(OUT, A, ONLY=[]):
 def mix(TK, ONLY=[]):
 	CT=TK; OUT=32000
 	pick={}
-	for f in glob.glob(TK+'/*.json'): pick.update(json.load(open(f)))
+	for f in glob.glob(TK+'/*.json'):
+		for i,r in json.load(open(f)).items():
+			if i not in pick or r['score']>pick[i]['score']: pick[i]=r
 	MASTER="highpass=f=60,acompressor=threshold=-22dB:ratio=2:attack=8:release=160,loudnorm=I=-17:TP=-1.5:LRA=11"
 	CHAIN={"ares":"equalizer=f=130:t=q:w=0.9:g=2.5","gary":"equalizer=f=95:t=q:w=1:g=3","reg":"equalizer=f=160:t=q:w=1:g=1.5"}
 	LOUD={"shout":1.2,"hushed":.8,"whisper":.72,"quiet":.82,"awe":.85,"sleepy":.9,"tired":.88,"sharp":1.1,"sad":.86}
@@ -292,7 +323,7 @@ def mix(TK, ONLY=[]):
 
 if __name__ == "__main__":
 	ids = lambda n: sys.argv[n].split(",") if len(sys.argv) > n else []
-	if WHAT == "crew": crew(sys.argv[2], sys.argv[4], int(sys.argv[5]) if len(sys.argv) > 5 else 9, ids(6))
+	if WHAT == "crew": crew(sys.argv[2], sys.argv[4], int(sys.argv[5]) if len(sys.argv) > 5 else 9, ids(6), "again" in sys.argv[7:])
 	elif WHAT == "city": city(sys.argv[3], sys.argv[4] + "/", ids(5))
 	elif WHAT == "mix": mix(sys.argv[3], ids(4))
 	else: print(__doc__)
