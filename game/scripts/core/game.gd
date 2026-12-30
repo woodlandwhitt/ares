@@ -144,6 +144,7 @@ func apply() -> void:
 	vp.mesh_lod_threshold = [5.0, 2.5, 1.0][q]
 	vp.positional_shadow_atlas_size = [1024, 2048, 4096][q]
 	RenderingServer.global_shader_parameter_set("fine", float(q))
+	RenderingServer.global_shader_parameter_set("gfx_detail", float(q))          # Meridian's brick and stone: flat on Low
 	RenderingServer.directional_shadow_atlas_set_size([1024, 2560, 4096][q], true)
 	RenderingServer.directional_soft_shadow_filter_set_quality([RenderingServer.SHADOW_QUALITY_HARD, RenderingServer.SHADOW_QUALITY_SOFT_LOW, RenderingServer.SHADOW_QUALITY_SOFT_MEDIUM][q])
 	RenderingServer.positional_soft_shadow_filter_set_quality([RenderingServer.SHADOW_QUALITY_HARD, RenderingServer.SHADOW_QUALITY_SOFT_LOW, RenderingServer.SHADOW_QUALITY_SOFT_MEDIUM][q])

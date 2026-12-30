@@ -341,6 +341,7 @@ Buttons fell asleep on watch with the radio on. Meridian came in on three statio
 - **Three rules.** In 1923 the Wardens, grey men without faces, walk to whichever horn is talking. On Mars the first crew's suits walk to your headset, and CUT MIC stops them. In Ashfall nobody walks, but your counter clicks, and when it's had enough the dial slips.
 - **Eight stages.** Get past Zebra, who is a policeman. Sit by Reg's fire. Buy a paper from Nibs. Put a call through to Kepler. Take Ares off the air. Climb the clock tower, a flight on each station. Sit with Addie. Then run for the train while the clock strikes twelve and every stroke throws the dial.
 - **The Harbor Line.** Walk about the coach while Gary drives you out along the harbour, past all three.
+- **It gets late.** 1923 starts at noon. By the top of the clock the light's gone gold, the street lamps are lit for the run, and the train goes out under the stars.
 - 158 voiced lines with lip sync, all seven of the crew, three request cards, three ways to sign WMRD off and four new patches.
 
 Pick Off the Dial in chapter select. It's a bonus, outside the story, open from the start. Existing saves carry over.
