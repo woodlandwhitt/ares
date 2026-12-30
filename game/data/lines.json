@@ -10311,6 +10311,1270 @@
   "text": "Take your time. I'm here.",
   "click": false
  },
+ "xo01": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "flat",
+  "text": "Buttons, it's your watch. Wake me if anything talks.",
+  "click": true
+ },
+ "xo02": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "sleepy",
+  "text": "Nothing ever talks. Mostly.",
+  "click": false
+ },
+ "xo03": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "room",
+  "mood": "slow",
+  "text": "Four miles an hour. I'm making very good time.",
+  "click": false
+ },
+ "xo04": {
+  "who": "wmrd",
+  "name": "WMRD",
+  "ch": "pa",
+  "mood": "bright",
+  "text": "And that was the Maple Leaf Rag. You're listening to WMRD, the Voice of the Harbor, broadcasting from atop the Hotel Royale.",
+  "click": false
+ },
+ "xo05": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "awake",
+  "text": "That's not one of ours.",
+  "click": false
+ },
+ "xo06": {
+  "who": "wmrd",
+  "name": "WMRD",
+  "ch": "pa",
+  "mood": "smooth",
+  "text": "The clocks on the plaza say a quarter to twelve. They have said so for some time.",
+  "click": false
+ },
+ "xo07": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "room",
+  "mood": "slow",
+  "text": "Is it lunch?",
+  "click": false
+ },
+ "xo08": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "sleepy",
+  "text": "Five more minutes.",
+  "click": false
+ },
+ "xo09": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "dreamy",
+  "text": "Oh, no. I've fallen asleep on the radio again.",
+  "click": false
+ },
+ "xo10": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "awe",
+  "text": "Somebody built a whole town out of a song.",
+  "click": false
+ },
+ "xo11": {
+  "who": "wmrd",
+  "name": "WMRD",
+  "ch": "pa",
+  "mood": "bright",
+  "text": "Good afternoon, Meridian! It's Founders Day, nineteen twenty-three, and the weather is, ah, blue. The weather is blue.",
+  "click": false
+ },
+ "xo12": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "flat",
+  "text": "Everybody's wearing a hat. Nobody's walking.",
+  "click": false
+ },
+ "xo13": {
+  "who": "wmrd",
+  "name": "WMRD",
+  "ch": "pa",
+  "mood": "smooth",
+  "text": "Please hold still between programs, folks. Our listeners like to know where you are.",
+  "click": false
+ },
+ "xo100": {
+  "who": "wmrd",
+  "name": "WMRD",
+  "ch": "pa",
+  "mood": "smooth",
+  "text": "We now pause, briefly, for Mars.",
+  "click": false
+ },
+ "xo101": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "flat",
+  "text": "Same street. Wrong planet. Ours.",
+  "click": false
+ },
+ "xo40": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "sharp",
+  "text": "Buttons. You're talking in your sleep, and every suit on Mars just turned round.",
+  "click": true
+ },
+ "xo41": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "crew",
+  "mood": "calm",
+  "text": "His pulse is lovely. Let him finish the dream.",
+  "click": true
+ },
+ "xo103": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "quiet",
+  "text": "When we talk, they walk. Even in here.",
+  "click": false
+ },
+ "xo105": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "quiet",
+  "text": "And that's later. I don't like later.",
+  "click": false
+ },
+ "xo107": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "awake",
+  "text": "Three stations. One town. And I've got the dial.",
+  "click": false
+ },
+ "xo204": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "flat",
+  "text": "There's something standing there, on that one. I'd rather not be in it.",
+  "click": false
+ },
+ "xo110": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "room",
+  "mood": "sharp",
+  "text": "Halt. Street closed. It's been closed since nineteen twenty-three.",
+  "click": false
+ },
+ "xo111": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "room",
+  "mood": "flat",
+  "text": "Zebra? Why are you a policeman?",
+  "click": false
+ },
+ "xo112": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "room",
+  "mood": "flat",
+  "text": "Somebody had to be. Have you got a permit for that hat?",
+  "click": false
+ },
+ "xo113": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "room",
+  "mood": "flat",
+  "text": "I'm not wearing a hat.",
+  "click": false
+ },
+ "xo114": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "room",
+  "mood": "sharp",
+  "text": "Then that's two offences.",
+  "click": false
+ },
+ "xo115": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "quiet",
+  "text": "It's shut here. It might not be shut everywhere.",
+  "click": false
+ },
+ "xo116": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "room",
+  "mood": "flat",
+  "text": "No permit, no street. I didn't make the rules. I'm only very fond of them.",
+  "click": false
+ },
+ "xo120": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "room",
+  "mood": "calm",
+  "text": "Evening, Buttons. Mind the green. It's not the minty sort.",
+  "click": false
+ },
+ "xo121": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "room",
+  "mood": "hushed",
+  "text": "Reg, what happened to the town?",
+  "click": false
+ },
+ "xo122": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "room",
+  "mood": "calm",
+  "text": "Time. Mostly time. And one very bad afternoon.",
+  "click": false
+ },
+ "xo123": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "room",
+  "mood": "quiet",
+  "text": "Where did everybody go?",
+  "click": false
+ },
+ "xo124": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "room",
+  "mood": "quiet",
+  "text": "They left their hats.",
+  "click": false
+ },
+ "xo125": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "room",
+  "mood": "calm",
+  "text": "Nobody's talking on this station, so nobody walks. But your counter's clicking. I'd give it forty seconds. Then I'd be somewhere else.",
+  "click": false
+ },
+ "xo126": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "room",
+  "mood": "patient",
+  "text": "Drink this. It tastes of pennies. You'll last a bit longer.",
+  "click": false
+ },
+ "xo127": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "room",
+  "mood": "flat",
+  "text": "You're very calm about all this.",
+  "click": false
+ },
+ "xo128": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "room",
+  "mood": "calm",
+  "text": "I'm a vulture. This is my idea of a garden.",
+  "click": false
+ },
+ "xo14": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "room",
+  "mood": "panic",
+  "text": "Extra! Extra! Read all about it! Please don't come over here!",
+  "click": false
+ },
+ "xo15": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "room",
+  "mood": "whisper",
+  "text": "Nibs. It's me. You can stop selling papers.",
+  "click": false
+ },
+ "xo16": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "room",
+  "mood": "whisper",
+  "text": "I can't stop. I sold one to a man with no face. He read it anyway.",
+  "click": false
+ },
+ "xo17": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "room",
+  "mood": "panic",
+  "text": "Buttons, the headline's about us. Man walks on Mars. We're not men. Is it about the other ones?",
+  "click": false
+ },
+ "xo18": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "room",
+  "mood": "calm",
+  "text": "It's a dream. Mine, I think. Go to the station and wait for me.",
+  "click": false
+ },
+ "xo130": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "room",
+  "mood": "hushed",
+  "text": "The telephone lady keeps ringing for you. The door's bolted. There's a hole in it later.",
+  "click": false
+ },
+ "xo19": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "room",
+  "mood": "quiet",
+  "text": "Can I keep the hat?",
+  "click": false
+ },
+ "xo20": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "room",
+  "mood": "sleepy",
+  "text": "It's your hat. It's my dream. Go on.",
+  "click": false
+ },
+ "xo132": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "flat",
+  "text": "Dead. Nobody's paid the electric in seventy years.",
+  "click": false
+ },
+ "xo133": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "flat",
+  "text": "There's sand in the telephone.",
+  "click": false
+ },
+ "xo21": {
+  "who": "operator",
+  "name": "OPERATOR",
+  "ch": "pa",
+  "mood": "chime",
+  "text": "Number, please.",
+  "click": false
+ },
+ "xo22": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "flat",
+  "text": "I don't have a number. I'm a koala.",
+  "click": false
+ },
+ "xo23": {
+  "who": "operator",
+  "name": "OPERATOR",
+  "ch": "pa",
+  "mood": "chime",
+  "text": "I'm sorry. All circuits to Mars are busy. Please hold the line.",
+  "click": false
+ },
+ "xo24": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "room",
+  "mood": "dreamy",
+  "text": "Buttons? I'm up here. There are two moons, and one of them is going backwards.",
+  "click": false
+ },
+ "xo25": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "room",
+  "mood": "hushed",
+  "text": "Kepler, come down before somebody hears you.",
+  "click": false
+ },
+ "xo26": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "room",
+  "mood": "dreamy",
+  "text": "The lift wants a number. The lady says it's the station's letters, in the order the horns say them.",
+  "click": false
+ },
+ "xo27": {
+  "who": "operator",
+  "name": "OPERATOR",
+  "ch": "pa",
+  "mood": "chime",
+  "text": "Connecting you now. Thank you for using the Meridian Exchange.",
+  "click": false
+ },
+ "xo28": {
+  "who": "operator",
+  "name": "OPERATOR",
+  "ch": "pa",
+  "mood": "chime",
+  "text": "That isn't a number, dear. That's a noise. I'll put it through anyway.",
+  "click": false
+ },
+ "xo29": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "room",
+  "mood": "awe",
+  "text": "Oh, it's moving. It's lovely in here. It's all hats.",
+  "click": false
+ },
+ "xo131": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "room",
+  "mood": "dreamy",
+  "text": "I've unbolted the door. It's only shut in the past.",
+  "click": false
+ },
+ "xo30": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "room",
+  "mood": "quiet",
+  "text": "I'll wait at the station. Gary's there. He waved at me. It took a while.",
+  "click": false
+ },
+ "xo31": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "pa",
+  "mood": "shout",
+  "text": "Ladies and gentlemen! Boys and girls! Welcome to Meridian!",
+  "click": true
+ },
+ "xo32": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "pa",
+  "mood": "bright",
+  "text": "Give me a thumbs up! Come on, everybody! There it is!",
+  "click": true
+ },
+ "xo33": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "pa",
+  "mood": "bright",
+  "text": "What a crowd tonight. Very quiet. Very respectful. Very close.",
+  "click": true
+ },
+ "xo140": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "pa",
+  "mood": "bright",
+  "text": "And now, a few words from me! About me!",
+  "click": true
+ },
+ "xo34": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "flat",
+  "text": "He's on every horn in town. He's never been happier.",
+  "click": false
+ },
+ "xo141": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "flat",
+  "text": "Padlocked. Padlocks rust, if you give them long enough.",
+  "click": false
+ },
+ "xo142": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "flat",
+  "text": "That one wants the electric on.",
+  "click": false
+ },
+ "xo143": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "quiet",
+  "text": "That one's up on the roof. I'm a lot lighter on Mars.",
+  "click": false
+ },
+ "xo35": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "room",
+  "mood": "glad",
+  "text": "Buttons! You made it! Did you see the crowd?",
+  "click": false
+ },
+ "xo36": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "room",
+  "mood": "calm",
+  "text": "They're not a crowd. They haven't got any faces.",
+  "click": false
+ },
+ "xo37": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "room",
+  "mood": "quiet",
+  "text": "I know. I just didn't want them to be disappointed.",
+  "click": false
+ },
+ "xo38": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "room",
+  "mood": "patient",
+  "text": "Thumbs up. That's how we'll know you're all right.",
+  "click": false
+ },
+ "xo144": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "room",
+  "mood": "quiet",
+  "text": "There's a little girl up the clock. She won't come down for anybody. I did the whole show at her.",
+  "click": false
+ },
+ "xo145": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "room",
+  "mood": "patient",
+  "text": "You're good with quiet people. Go on up. I've opened the gate.",
+  "click": false
+ },
+ "xo39": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "room",
+  "mood": "bright",
+  "text": "To the station! Always leave them wanting more.",
+  "click": false
+ },
+ "xo150": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "flat",
+  "text": "It's got stairs, in nineteen twenty-three.",
+  "click": false
+ },
+ "xo151": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "flat",
+  "text": "And then it hasn't.",
+  "click": false
+ },
+ "xo152": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "hushed",
+  "text": "This bit's only standing up because nobody's told it.",
+  "click": false
+ },
+ "xo153": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "sleepy",
+  "text": "You don't land, in dreams. You just get another go.",
+  "click": false
+ },
+ "xo154": {
+  "who": "wmrd",
+  "name": "WMRD",
+  "ch": "pa",
+  "mood": "smooth",
+  "text": "To the gentleman climbing the clock. Meridian thanks you not to.",
+  "click": false
+ },
+ "xo160": {
+  "who": "addie",
+  "name": "ADDIE",
+  "ch": "room",
+  "mood": "sad",
+  "text": "Go away. Everybody always goes away, so you might as well start.",
+  "click": false
+ },
+ "xo161": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "room",
+  "mood": "tired",
+  "text": "I've just come up all those stairs. I'm going to sit down first.",
+  "click": false
+ },
+ "xo162": {
+  "who": "addie",
+  "name": "ADDIE",
+  "ch": "room",
+  "mood": "wonder",
+  "text": "You're a koala.",
+  "click": false
+ },
+ "xo163": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "room",
+  "mood": "flat",
+  "text": "You're a little girl in a yellow dress. It's that sort of night.",
+  "click": false
+ },
+ "xo164": {
+  "who": "addie",
+  "name": "ADDIE",
+  "ch": "room",
+  "mood": "quiet",
+  "text": "I stopped the clock. If it's never noon, then nobody has to go.",
+  "click": false
+ },
+ "xo165": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "room",
+  "mood": "quiet",
+  "text": "It's midnight where I am. We've been going for ages. We're all still in the same car.",
+  "click": false
+ },
+ "xo166": {
+  "who": "addie",
+  "name": "ADDIE",
+  "ch": "room",
+  "mood": "sad",
+  "text": "What if I go to sleep, and it's all gone when I wake up?",
+  "click": false
+ },
+ "xo167": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "room",
+  "mood": "calm",
+  "text": "I go to sleep all the time. I'm very good at it. It's always still there. Slightly worse, usually. But there.",
+  "click": false
+ },
+ "xo168": {
+  "who": "addie",
+  "name": "ADDIE",
+  "ch": "room",
+  "mood": "quiet",
+  "text": "Show me, then.",
+  "click": false
+ },
+ "xo169": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "room",
+  "mood": "sleepy",
+  "text": "Lean on something. Pick a sound. Let it be somebody else's watch.",
+  "click": false
+ },
+ "xo170": {
+  "who": "addie",
+  "name": "ADDIE",
+  "ch": "room",
+  "mood": "wonder",
+  "text": "The box plays a waltz. I'll wind it. You mustn't let it stop before I do.",
+  "click": false
+ },
+ "xo171": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "room",
+  "mood": "quiet",
+  "text": "I've got the watch.",
+  "click": false
+ },
+ "xo172": {
+  "who": "wmrd",
+  "name": "WMRD",
+  "ch": "pa",
+  "mood": "awe",
+  "text": "Ladies and gentlemen. The clock on the plaza says eleven forty-six.",
+  "click": false
+ },
+ "xo173": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "flat",
+  "text": "Oh. That's done it.",
+  "click": false
+ },
+ "xo175": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "sleepy",
+  "text": "You never land, in dreams.",
+  "click": false
+ },
+ "xo180": {
+  "who": "wmrd",
+  "name": "WMRD",
+  "ch": "pa",
+  "mood": "bright",
+  "text": "That's three! Folks, I've never seen four. I'm told it's a good one.",
+  "click": false
+ },
+ "xo181": {
+  "who": "wmrd",
+  "name": "WMRD",
+  "ch": "pa",
+  "mood": "bright",
+  "text": "There goes a koala, ladies and gentlemen, at a very steady pace.",
+  "click": false
+ },
+ "xo182": {
+  "who": "wmrd",
+  "name": "WMRD",
+  "ch": "pa",
+  "mood": "smooth",
+  "text": "Seven! Would the gentlemen in grey kindly let him through? No? No.",
+  "click": false
+ },
+ "xo183": {
+  "who": "wmrd",
+  "name": "WMRD",
+  "ch": "pa",
+  "mood": "bright",
+  "text": "Ten! Hold on to your hats. Hold on to somebody else's, if you've lost yours.",
+  "click": false
+ },
+ "xo184": {
+  "who": "wmrd",
+  "name": "WMRD",
+  "ch": "pa",
+  "mood": "awe",
+  "text": "Thirteen? I do believe the clock is enjoying itself.",
+  "click": false
+ },
+ "xo185": {
+  "who": "dj",
+  "name": "FREE RADIO",
+  "ch": "pa",
+  "mood": "smooth",
+  "text": "Somebody's running up Founders Avenue. Nobody's run up Founders Avenue in seventy years. Go on, friend.",
+  "click": false
+ },
+ "xo187": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "room",
+  "mood": "panic",
+  "text": "You're late! You're not late. I just like saying it.",
+  "click": false
+ },
+ "xo42": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "room",
+  "mood": "slow",
+  "text": "All aboard. Take your time. I'm going to.",
+  "click": false
+ },
+ "xo174": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "room",
+  "mood": "slow",
+  "text": "All aboard. Last train. I'm in no hurry, but the train is.",
+  "click": false
+ },
+ "xo43": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "room",
+  "mood": "sleepy",
+  "text": "Gary, you're driving a train.",
+  "click": false
+ },
+ "xo44": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "room",
+  "mood": "slow",
+  "text": "It only goes forwards. I like that in a vehicle.",
+  "click": false
+ },
+ "xo190": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "room",
+  "mood": "glad",
+  "text": "Look! It's all going past in the right order!",
+  "click": false
+ },
+ "xo191": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "room",
+  "mood": "awe",
+  "text": "That's a sea. I've only ever seen one on a chart.",
+  "click": false
+ },
+ "xo192": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "room",
+  "mood": "quiet",
+  "text": "There's a light on, over there. Somebody's still up.",
+  "click": false
+ },
+ "xo193": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "room",
+  "mood": "flat",
+  "text": "I've let the street open. Just this once. I've put it in the book.",
+  "click": false
+ },
+ "xo198": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "room",
+  "mood": "hushed",
+  "text": "I carried her down. She never woke up. I did a very small show.",
+  "click": false
+ },
+ "xo197": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "room",
+  "mood": "slow",
+  "text": "This is us. Mind the step. It's about a hundred years.",
+  "click": false
+ },
+ "xo45": {
+  "who": "wmrd",
+  "name": "WMRD",
+  "ch": "pa",
+  "mood": "smooth",
+  "text": "Ladies and gentlemen, WMRD signs off at midnight. We have never yet reached midnight.",
+  "click": false
+ },
+ "xo46": {
+  "who": "wmrd",
+  "name": "WMRD",
+  "ch": "pa",
+  "mood": "quiet",
+  "text": "Is there anybody out there who'd like to make a request?",
+  "click": false
+ },
+ "xo47": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "crew",
+  "mood": "sleepy",
+  "text": "WMRD, this is Buttons, on the Ares. Play us something to drive home to.",
+  "click": true
+ },
+ "xo48": {
+  "who": "wmrd",
+  "name": "WMRD",
+  "ch": "pa",
+  "mood": "glad",
+  "text": "A request! From a very long way off. This one's for the folks on the Ares.",
+  "click": false
+ },
+ "xo49": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "crew",
+  "mood": "quiet",
+  "text": "This is Buttons, for WMRD. It's midnight in Meridian. Goodnight, everybody.",
+  "click": true
+ },
+ "xo50": {
+  "who": "wmrd",
+  "name": "WMRD",
+  "ch": "pa",
+  "mood": "awe",
+  "text": "Midnight. Well, I'll be. Goodnight, Meridian.",
+  "click": false
+ },
+ "xo194": {
+  "who": "addie",
+  "name": "ADDIE",
+  "ch": "room",
+  "mood": "sleepy",
+  "text": "Goodnight, koala.",
+  "click": false
+ },
+ "xo51": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "crew",
+  "mood": "calm",
+  "text": "And now the weather. Tomorrow, dust. The day after, dust. Then, if we're lucky, a little more dust.",
+  "click": true
+ },
+ "xo52": {
+  "who": "wmrd",
+  "name": "WMRD",
+  "ch": "pa",
+  "mood": "glad",
+  "text": "Did you hear that, folks? There's a tomorrow!",
+  "click": false
+ },
+ "xo53": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "room",
+  "mood": "slow",
+  "text": "You were talking in your sleep.",
+  "click": false
+ },
+ "xo54": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "room",
+  "mood": "sleepy",
+  "text": "Was I any good?",
+  "click": false
+ },
+ "xo55": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "room",
+  "mood": "slow",
+  "text": "You got a request.",
+  "click": false
+ },
+ "xo56": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "room",
+  "mood": "slow",
+  "text": "You said goodnight to somebody. They said it back.",
+  "click": false
+ },
+ "xo57": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "room",
+  "mood": "slow",
+  "text": "You said there'd be dust tomorrow. I hope you're right.",
+  "click": false
+ },
+ "xo195": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "sleepy",
+  "text": "Buttons? Anything talk?",
+  "click": true
+ },
+ "xo196": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "crew",
+  "mood": "sleepy",
+  "text": "Only everybody.",
+  "click": true
+ },
+ "xo58": {
+  "who": "wmrd",
+  "name": "WMRD",
+  "ch": "pa",
+  "mood": "bright",
+  "text": "WMRD, the Voice of the Harbor. Stay tuned, and stay put.",
+  "click": false
+ },
+ "xo59": {
+  "who": "wmrd",
+  "name": "WMRD",
+  "ch": "pa",
+  "mood": "smooth",
+  "text": "Lost something? Lost somebody? Stand by your nearest loudspeaker, and we'll come and find you.",
+  "click": false
+ },
+ "xo60": {
+  "who": "wmrd",
+  "name": "WMRD",
+  "ch": "pa",
+  "mood": "bright",
+  "text": "A word for the gentleman in the space suit. Lovely suit. Wrong planet.",
+  "click": false
+ },
+ "xo61": {
+  "who": "wmrd",
+  "name": "WMRD",
+  "ch": "pa",
+  "mood": "smooth",
+  "text": "Telegram for Mister Okafor. Telegram for Mister Okafor. No? Telegrams so rarely are good news.",
+  "click": false
+ },
+ "xo62": {
+  "who": "wmrd",
+  "name": "WMRD",
+  "ch": "pa",
+  "mood": "bright",
+  "text": "Here's a little tune to stand still to.",
+  "click": false
+ },
+ "xo200": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "crew",
+  "mood": "sharp",
+  "text": "Who left the radio on?",
+  "click": true
+ },
+ "xo201": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "crew",
+  "mood": "slow",
+  "text": "Nobody touch anything. I'm indicating.",
+  "click": true
+ },
+ "xo202": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "crew",
+  "mood": "panic",
+  "text": "Is he breathing? He's breathing. I'm checking again.",
+  "click": true
+ },
+ "xo203": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "crew",
+  "mood": "quiet",
+  "text": "He's smiling. I like to think it's about me.",
+  "click": true
+ },
+ "xo63": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "crew",
+  "mood": "sleepy",
+  "text": "Hello? Anybody? I'm in a town. It's got hats.",
+  "click": true
+ },
+ "xo64": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "crew",
+  "mood": "sleepy",
+  "text": "This is Buttons. Over. Under. Whatever.",
+  "click": true
+ },
+ "xo65": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "crew",
+  "mood": "tired",
+  "text": "Is this thing on? Please say it isn't.",
+  "click": true
+ },
+ "xo66": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "flat",
+  "text": "There. Have a different station.",
+  "click": false
+ },
+ "xo70": {
+  "who": "wmrd",
+  "name": "WMRD",
+  "ch": "pa",
+  "mood": "bright",
+  "text": "Good afternoon, Meridian! This is WMRD, the Voice of the Harbor, broadcasting from atop the Hotel Royale.",
+  "click": false
+ },
+ "xo71": {
+  "who": "wmrd",
+  "name": "WMRD",
+  "ch": "pa",
+  "mood": "bright",
+  "text": "WMRD brings you the latest in syncopated music. Roll back the rugs, ladies and gentlemen.",
+  "click": false
+ },
+ "xo72": {
+  "who": "wmrd",
+  "name": "WMRD",
+  "ch": "pa",
+  "mood": "smooth",
+  "text": "The Harbor Line reminds patrons that the twelve-ten departs from Union Station, platform one. All aboard, as they say.",
+  "click": false
+ },
+ "xo73": {
+  "who": "wmrd",
+  "name": "WMRD",
+  "ch": "pa",
+  "mood": "smooth",
+  "text": "Weather for Meridian: fair and mild, with not a cloud in the sky. As yesterday. As tomorrow.",
+  "click": false
+ },
+ "xo74": {
+  "who": "wmrd",
+  "name": "WMRD",
+  "ch": "pa",
+  "mood": "smooth",
+  "text": "This hour of music comes to you by courtesy of Pell and Daughter, Market Street, toys and fine clockwork since eighteen ninety.",
+  "click": false
+ },
+ "xo75": {
+  "who": "wmrd",
+  "name": "WMRD",
+  "ch": "pa",
+  "mood": "smooth",
+  "text": "A reminder from the Department of Streets: pedestrians will kindly cross at the corners, and motorists will kindly let them.",
+  "click": false
+ },
+ "xo76": {
+  "who": "wmrd",
+  "name": "WMRD",
+  "ch": "pa",
+  "mood": "bright",
+  "text": "Tonight at the Orpheum, Mister Charles Chaplin in The Pilgrim. Matinee at two, if you can't wait.",
+  "click": false
+ },
+ "xo77": {
+  "who": "wmrd",
+  "name": "WMRD",
+  "ch": "pa",
+  "mood": "smooth",
+  "text": "Sal Marconi wishes it known that the best shave on Market Street is still thirty-five cents, and the conversation is free.",
+  "click": false
+ },
+ "xo78": {
+  "who": "wmrd",
+  "name": "WMRD",
+  "ch": "pa",
+  "mood": "smooth",
+  "text": "News of the city: the new Exchange building rises another floor. Our engineers tell us it will be the tallest in the state.",
+  "click": false
+ },
+ "xo79": {
+  "who": "wmrd",
+  "name": "WMRD",
+  "ch": "pa",
+  "mood": "quiet",
+  "text": "Is anyone listening? This is WMRD. The clocks on the plaza say a quarter to twelve. They have said so for some time.",
+  "click": false
+ },
+ "xo80": {
+  "who": "wmrd",
+  "name": "WMRD",
+  "ch": "pa",
+  "mood": "quiet",
+  "text": "And now, a waltz, for all the sweethearts in Meridian, and for anyone who has lost theirs.",
+  "click": false
+ },
+ "xo81": {
+  "who": "wmrd",
+  "name": "WMRD",
+  "ch": "pa",
+  "mood": "smooth",
+  "text": "WMRD signs off at midnight. We have never yet reached midnight. Here is another tune.",
+  "click": false
+ },
+ "xo90": {
+  "who": "dj",
+  "name": "FREE RADIO",
+  "ch": "pa",
+  "mood": "smooth",
+  "text": "This is Meridian Free Radio, broadcasting from somewhere with a roof. Mostly a roof.",
+  "click": false
+ },
+ "xo91": {
+  "who": "dj",
+  "name": "FREE RADIO",
+  "ch": "pa",
+  "mood": "smooth",
+  "text": "Weather for the valley: dust, then more dust, with a chance of something green after dark. Stay under cover.",
+  "click": false
+ },
+ "xo92": {
+  "who": "dj",
+  "name": "FREE RADIO",
+  "ch": "pa",
+  "mood": "smooth",
+  "text": "If you hear clicking and you aren't near a pool, that's your counter. Find Rad Flush. Find it soon.",
+  "click": false
+ },
+ "xo93": {
+  "who": "dj",
+  "name": "FREE RADIO",
+  "ch": "pa",
+  "mood": "smooth",
+  "text": "Reminder that the old reactor still hums. Do not go and listen to it. It is not singing to you.",
+  "click": false
+ },
+ "xo94": {
+  "who": "dj",
+  "name": "FREE RADIO",
+  "ch": "pa",
+  "mood": "smooth",
+  "text": "Night coming on. Lights off, doors barred, and if something knocks twice, don't answer.",
+  "click": false
+ },
+ "xo95": {
+  "who": "dj",
+  "name": "FREE RADIO",
+  "ch": "pa",
+  "mood": "smooth",
+  "text": "That was a song. This is me. Between us we've got a radio station.",
+  "click": false
+ },
+ "xo96": {
+  "who": "dj",
+  "name": "FREE RADIO",
+  "ch": "pa",
+  "mood": "smooth",
+  "text": "Here's one for everybody walking the valley tonight. Keep your canteen full and your boots dry.",
+  "click": false
+ },
  "x1": {
   "who": "ares_copy",
   "name": "ARES",

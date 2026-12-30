@@ -58,6 +58,11 @@ const ALL := {
 	"morning": ["Good Morning, Probably", "Counted the crew. Counted again.", "dc7936", false],
 	"untouched": ["Light Sleeper", "Got home without a bad reply or a rescue.", "356c77", false],
 	"answers": ["Return to Sender", "Gave the eighth caller three different answers.", "73433e", true],
+	# Off the Dial, the crossover
+	"dial": ["Off the Dial", "Caught the Harbor Line home from Meridian, 1923.", "c47a3a", false],
+	"number_please": ["Number, Please", "Put Kepler's call through without a wrong jack.", "8a6d4a", true],
+	"request_line": ["Request Line", "Found all three request cards.", "b8913f", true],
+	"midnight": ["Past Midnight", "Heard WMRD sign off all three ways.", "3f5f8f", true],
 	# out in the Basin
 	"flies": ["It Flies", "Went up.", "b5301f", false],
 	"falls": ["It Falls", "Ran out of push a long way up.", "2a2622", true],

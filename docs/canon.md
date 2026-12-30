@@ -63,3 +63,8 @@ The show comes first. If the game contradicts this page, the game is wrong.
 - There's a figure in Kepler's photographs that wasn't there when they were taken.
 - Something outside the cabin can do a drip, and has a go at a kettle.
 - The Basin, "a day nobody wrote down": the first crew left crates, signs, a ball field, a swimming pool and a door out there.
+
+## Outside canon
+
+- **Off the Dial**, a crossover with Ian's *Ashfall: Meridian*: Buttons dreams Meridian, in 1923 and in Ashfall, onto Mars. It's a bonus, like Deck C, and nothing in it is a fact of the show. Ian can veto any of it.
+

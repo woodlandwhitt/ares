@@ -20,6 +20,7 @@ const BOOK := {
 	"dish": ["14", "It's Only Us", "Turn the dish. Keep the line private.", "CHAPTER FOURTEEN"],
 	"lodger": ["15", "The Lodger", "One guest. Three doors. Race Gary.", "CHAPTER FIFTEEN"],
 	"wake": ["16", "Wake-Up Call", "Two sides of the glass. One voice.", "CHAPTER SIXTEEN"],
+	"meridian": ["XO", "Off the Dial", "1923, Ashfall, Mars. One dial.", "CROSSOVER"],
 	"deck": ["EX", "Deck C", "The radio and what it brings.", "BONUS CHAPTER"]
 }
 

@@ -39,6 +39,22 @@ NASA and USGS don't endorse this game.
 
 - **Dela Gothic One** by artakana. **Barlow** and **Barlow Condensed** by Jeremy Tribby. **Share Tech Mono** by Carrois Apostrophe. The first crew's handwriting is **Reenie Beanie** by James Grieshaber and **Covered By Your Grace** by Kimberly Geswein.
 
+## Off the Dial, the crossover with Ashfall: Meridian
+
+*Ashfall: Meridian* (github.com/woodlandwhitt/ashfall) is Ian Whittington's other game. Its Meridian, in 1923 and after,
+lends this crossover its look, its people and its sound.
+
+- **1923's stonework, glass, awnings and paint, and what's left of them:** Ashfall's own shaders and facade builder (`shaders/m23_*`, `scripts/world/m23_facade.gd`, `textures/m23_gnoise.png`, `textures/m23_gfbm.png`), made for that game, rebuilt here so one street can be 1923, Ashfall or Mars.
+- **The townspeople, the Wardens and Addie:** Ashfall's own people (`models/m23/town_*.scn`, `warden.scn`, `addie.scn`, `textures/m23_face*`, `m23_body*`, `m23_hair*`), made for that game on **Quaternius**' Universal Base Characters with his Universal Animation Library, both CC0 1.0. Their heads, tailoring and hats are Ashfall's own.
+- **The trees:** made in code for Ashfall (`models/m23/trees.scn`, `textures/m23_leaf.png`).
+- **The horse:** Quaternius' "Ultimate Animated Animals" horse, CC0 1.0, as packed for Ashfall (`models/m23/horse.glb`).
+- **WMRD's records:** "Maple Leaf Rag" (Scott Joplin, 1899), "Alexander's Ragtime Band" (Irving Berlin, 1911) and "Jeanie with the Light Brown Hair" (Stephen Foster, 1854), all public domain, played for Ashfall from the scores in the music21 corpus (BSD licence) with synthesized instruments and a gramophone's sound. "The Halcyon Waltz" was written for Ashfall.
+- **The city's sounds:** the steam whistle, the engine's chuff, a streetcar's bell, the gulls, the harbour and the bell that strikes twelve, made for Ashfall by its own code. The crowd, the wind and the counter are ARES's own.
+- **Sign lettering:** Playfair Display by Claus Eggers Sørensen, SIL Open Font Licence 1.1 (`fonts/LICENSE_m23_PlayfairDisplay_OFL.txt`).
+- **WMRD and Free Radio's voices:** Ashfall's own two announcers: **Piper** (MIT) with its LibriTTS voice (Zen et al., 2019, openslr.org/60, CC BY 4.0), speakers 288 and 380. Twelve of WMRD's lines and seven of Free Radio's are Ashfall's own recordings.
+- **Addie and the operator's voices:** **Kokoro** (82M, hexgrad, Apache Licence 2.0) through kokoro-onnx (thewh1teagle, MIT). Addie is the voice Ashfall gave her.
+- **The crew's voices:** their own, from this game. Each new line was read by **Pocket TTS** (Kyutai, CC BY 4.0, in the sherpa-onnx package) after that character's recordings (seventeen of them by **Kokoro** instead, where that came out clearer), then rebuilt out of those same recordings by **kNN-VC** (Baas, van Niekerk and Kamper, 2023, MIT) with **WavLM** (Microsoft, MIT). Checked and timed with NVIDIA's **Parakeet** (CC BY 4.0). `tools/voice/crossover.py` does it.
+
 ## Made for this game
 
 The seven crew, their suits and hands, the spokesperson, the press, the press room, the cabin and its binder, the crew quarters, what the dust remembers, the first crew's suits, the camp, its shelter and the box, the capsule, the *Providence* inside and out, the terrain, the script, every sound effect and all of the music. The tools that make them are in `tools/`.
