@@ -1069,7 +1069,7 @@ func _aboard() -> void:
 			b.rotation.y = PI
 			b.play("Idle")
 		else:
-			b.perch(places_[k][0], places_[k][1])
+			b.fit_seat(places_[k][0], places_[k][1], 0.25, 0.42)          # the cushion's front lip, and how far it is to the floor
 	addie.reparent(look.train)
 	addie.position = Vector3(cx + 3.9, 1.07, -0.82)
 	addie.rotation.y = PI * 0.5

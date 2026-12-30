@@ -761,8 +761,8 @@ func _plaza() -> void:
 		kit.box("lawn", lc + Vector3(0, 0.16, 0), Vector3(16.0, 0.08, 7.0))
 		kit.box("limestone", lc + Vector3(0, 0.1, -3.55 * q.y), Vector3(16.2, 0.2, 0.18))
 		for s: float in [-1.0, 1.0]:
-			kit.box("hedge", lc + Vector3(s * 7.9, 0.45, 0), Vector3(0.7, 0.9, 7.0))
-		kit.box("hedge", lc + Vector3(0, 0.45, 3.2 * q.y), Vector3(16.0, 0.9, 0.7))
+			kit.box("leafage", lc + Vector3(s * 7.9, 0.45, 0), Vector3(0.7, 0.9, 7.0))
+		kit.box("leafage", lc + Vector3(0, 0.45, 3.2 * q.y), Vector3(16.0, 0.9, 0.7))
 		# a bench at each lawn
 		_bench(lc + Vector3(0, 0, -3.2 * q.y), 0.0 if q.y > 0 else PI)
 	# a flower cart at the north-west lawn, nothing on it but a dried posy
