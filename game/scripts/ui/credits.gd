@@ -8,7 +8,8 @@ const ROLL := [["big", "ARES"], ["mid", "HOUR SEVEN"], ["gap", ""], ["small", "C
 	["small", "THE CREW OF THE ARES"], ["row", "Ares"], ["row", "Zebra"], ["row", "Kepler"], ["row", "Buttons"], ["row", "Reg"], ["row", "Nibs"], ["row", "Gary"], ["gap", ""],
 	["small", "THE CREW OF THE PROVIDENCE"], ["row", "Hale"], ["row", "Marsh"], ["row", "Pruitt"], ["row", "Delacroix"], ["row", "Okafor"], ["row", "Lindqvist"], ["gap", ""],
 	["small", "They were launched."], ["gap", ""], ["gap", ""],
-	["small", "VOICES"], ["text", "Every voice was made by a computer. No real person's was copied."], ["gap", ""], ["small", "THINGS AND ROCKS"], ["text", "Scans from Poly Haven, given away for nothing"], ["gap", ""],
+	["small", "VOICES"], ["text", "Every voice in the story was made by a computer. No real person's was copied."], ["gap", ""],
+	["small", "OFF THE DIAL"], ["text", "The town, its people and its radio, from Ashfall: Meridian"], ["text", "The two announcers are computers too, taught by LibriTTS's volunteer readers"], ["gap", ""], ["small", "THINGS AND ROCKS"], ["text", "Scans from Poly Haven, given away for nothing"], ["gap", ""],
 	["small", "MOVEMENT"], ["text", "Universal Animation Library, by Quaternius"], ["gap", ""], ["small", "MADE WITH"], ["text", "Godot Engine"], ["gap", ""], ["gap", ""], ["small", "No eucalyptus was wasted."]]
 
 var ending: Array = ["", ""]

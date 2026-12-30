@@ -53,7 +53,7 @@ lends this crossover its look, its people and its sound.
 - **Sign lettering:** Playfair Display by Claus Eggers Sørensen, SIL Open Font Licence 1.1 (`fonts/LICENSE_m23_PlayfairDisplay_OFL.txt`).
 - **WMRD and Free Radio's voices:** Ashfall's own two announcers: **Piper** (MIT) with its LibriTTS voice (Zen et al., 2019, openslr.org/60, CC BY 4.0), speakers 288 and 380. Twelve of WMRD's lines and seven of Free Radio's are Ashfall's own recordings.
 - **Addie and the operator's voices:** **Kokoro** (82M, hexgrad, Apache Licence 2.0) through kokoro-onnx (thewh1teagle, MIT). Addie is the voice Ashfall gave her.
-- **The crew's voices:** their own, from this game. Each new line was read by **Pocket TTS** (Kyutai, CC BY 4.0, in the sherpa-onnx package) after that character's recordings, then rebuilt out of those same recordings by **kNN-VC** (Baas, van Niekerk and Kamper, 2023, MIT) with **WavLM** (Microsoft, MIT). Checked and timed with NVIDIA's **Parakeet** (CC BY 4.0). `tools/voice/crossover.py` does it.
+- **The crew's voices:** their own, from this game. Each new line was read by **Pocket TTS** (Kyutai, CC BY 4.0, in the sherpa-onnx package) after that character's recordings (seventeen of them by **Kokoro** instead, where that came out clearer), then rebuilt out of those same recordings by **kNN-VC** (Baas, van Niekerk and Kamper, 2023, MIT) with **WavLM** (Microsoft, MIT). Checked and timed with NVIDIA's **Parakeet** (CC BY 4.0). `tools/voice/crossover.py` does it.
 
 ## Made for this game
 
