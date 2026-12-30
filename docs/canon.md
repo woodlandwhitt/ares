@@ -66,5 +66,5 @@ The show comes first. If the game contradicts this page, the game is wrong.
 
 ## Outside canon
 
-- **Off the Dial**, a crossover with Ian's *Ashfall: Meridian*: Buttons dreams WMRD's 1923 Meridian onto Mars. It's a bonus, like Deck C, and nothing in it is a fact of the show. Ian can veto any of it.
+- **Off the Dial**, a crossover with Ian's *Ashfall: Meridian*: Buttons dreams Meridian, in 1923 and in Ashfall, onto Mars. It's a bonus, like Deck C, and nothing in it is a fact of the show. Ian can veto any of it.
 

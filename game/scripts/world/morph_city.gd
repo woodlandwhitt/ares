@@ -17,6 +17,7 @@ const CROSS := [-36.0, 18.0]              # Exchange Street and Harbor Street
 const PLAZA := Rect2(-26.0, -8.0, 52.0, 22.0)
 const TOWER := Vector3(0, 0, 3.0)
 const TOP := 18.4                         # the clock tower's gallery
+const SEAT := Vector3(-0.1, TOP, -2.12)     # and where there's room for two on it
 const BANDSTAND := Vector3(13.5, 0, 7.0)
 const NEWSSTAND := Vector3(5.7, 0, -44.2)
 const GATE_Z := -10.6                     # the hoarding across the avenue
@@ -818,6 +819,14 @@ func _tower() -> void:
 	for i in 4:                                 # its ribs
 		kit.rod("char", p + Vector3(cos(i * 1.57 + 0.78) * 2.2, TOP + 3.3, sin(i * 1.57 + 0.78) * 2.2), p + Vector3(0.2, TOP + 7.0, 0.1), 0.06)
 	kit.on = M23Kit.ALL
+	# somewhere to sit, at the avenue side, and a music box: walnut, with a yellow bird
+	kit.wall("oak", p + SEAT + Vector3(0.3, 0.215, 0), Vector3(1.5, 0.43, 0.5))
+	kit.box("mahogany", p + SEAT + Vector3(0.82, 0.5, 0.02), Vector3(0.3, 0.14, 0.2), 0.2)
+	kit.box("gold", p + SEAT + Vector3(0.82, 0.575, 0.02), Vector3(0.31, 0.015, 0.21), 0.2)
+	kit.ball("enam_buff", p + SEAT + Vector3(0.8, 0.63, 0.02), 0.045)
+	kit.cone("enam_buff", p + SEAT + Vector3(0.8, 0.66, 0.05), 0.026, 0.05, 6)
+	kit.rod("brass", p + SEAT + Vector3(0.98, 0.5, 0.0), p + SEAT + Vector3(1.05, 0.5, 0.0), 0.01, 5)
+	kit.rod("brass", p + SEAT + Vector3(1.05, 0.5, 0.0), p + SEAT + Vector3(1.05, 0.56, 0.0), 0.01, 5)
 	kit.cyl("gold", p + Vector3(0, TOP + 1.75, 0), 0.62, 0.12, 16)
 	kit.cone("gold", p + Vector3(0, TOP + 1.8, 0), 0.6, 0.95, 16)
 	kit.cyl("gold", p + Vector3(0, TOP + 2.2, 0), 0.3, 0.35, 12)
@@ -1087,12 +1096,12 @@ func _gate() -> void:
 	for k in 4:
 		var a := k * PI * 0.5
 		var way := Vector3(sin(a), 0, cos(a))
-		pk.box("enam_red" if k % 2 == 0 else "enam_green", Vector3(0, 2.0, 0) + way * 0.15, Vector3(0.5, 0.32, 0.02), a)
+		pk.box("enam_red" if k % 2 == 0 else "enam_green", Vector3(0, 2.0, 0) + way * 0.25, Vector3(0.52, 0.32, 0.02), a)
 	pk.commit(semaphore, "Semaphore")
 	for k in 4:
 		var a := k * PI * 0.5
 		var way := Vector3(sin(a), 0, cos(a))
-		var l := _sign("STOP" if k % 2 == 0 else "GO", Vector3(0, 2.0, 0) + way * 0.165, way, 0.2, Color(0.96, 0.92, 0.8), THEN)
+		var l := _sign("STOP" if k % 2 == 0 else "GO", Vector3(0, 2.0, 0) + way * 0.265, way, 0.2, Color(0.96, 0.92, 0.8), THEN)
 		l.reparent(semaphore, false)
 	# what's left of it
 	kit.on = AFTER

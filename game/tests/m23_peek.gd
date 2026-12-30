@@ -1,6 +1,6 @@
 extends Node
 ## m23_peek OUT STAGE [WAIT] views... : Off the Dial in play, at a stage, from a camera you place ("x,y,z:x,y,z[:fov]"),
-## or through Buttons's own eyes ("eyes:x,y,z:yaw:pitch"). HUD=1 keeps the visor on.
+## "t0", "t1" and "t2" go to a station, "wait:3" waits, "do:l.x()" does. Or through Buttons's own eyes ("eyes:x,y,z:yaw:pitch"). HUD=1 keeps the visor on.
 func _ready() -> void:
 	var a := OS.get_cmdline_user_args()
 	Game.testing = false
@@ -8,7 +8,7 @@ func _ready() -> void:
 	Controls.touch_active = false
 	var stage := int(a[1])
 	Game.progress = {"chapter": "", "checkpoint": 0, "done": {}, "said": [], "heard": [], "back": {}, "bones": 0,
-		"meridian": {"run": {"stage": stage, "order": ["W", "M", "R", "D"], "cards": [], "cut": [] if stage < 3 else [0, 1, 2], "faults": 0, "rescues": 0, "time": 0.0, "opened": true}}}
+		"meridian": {"run": {"v": 2, "stage": stage, "order": ["W", "M", "R", "D"], "cards": [], "cut": [] if stage < 5 else [0, 1, 2], "faults": 0, "rescues": 0, "falls": 0, "time": 0.0, "opened": true, "met": [], "minty": false}}}
 	var l: Node = load("res://scenes/meridian.tscn").instantiate()
 	add_child(l)
 	var hud := OS.has_environment("HUD")
@@ -27,6 +27,13 @@ func _ready() -> void:
 			l.player.global_position = Vector3(f[0], f[1], f[2])
 			l.player.face(deg_to_rad(float(q[2])), deg_to_rad(float(q[3])))
 			l.player.cam.current = true
+		elif q[0].begins_with("t") and q[0].length() == 2:          # "t0", "t1", "t2": turn the dial, and let the ring go by
+			l.dial.jump(int(q[0][1]))
+			l._turning(l.dial.at, Vector3.ZERO)
+			continue
+		elif q[0] == "wait":
+			await get_tree().create_timer(float(q[1])).timeout
+			continue
 		elif q[0] == "do":
 			var e := Expression.new()
 			e.parse(q[1], ["l"])
@@ -39,7 +46,7 @@ func _ready() -> void:
 			cam.position = Vector3(f[0], f[1], f[2])
 			cam.look_at(Vector3(t[0], t[1], t[2]))
 			cam.fov = float(q[2]) if q.size() > 2 else 62.0
-		for i in 10:
+		for i in 5:
 			await get_tree().process_frame
 		await RenderingServer.frame_post_draw
 		get_viewport().get_texture().get_image().save_jpg(a[0] % n, 0.88)

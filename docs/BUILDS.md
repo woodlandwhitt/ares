@@ -331,16 +331,16 @@ The guest book is ringing again. Nibs is on the other side of the glass. He can 
 
 Finish Chapter 15, The Lodger, to unlock Wake-Up Call. If you already settled the bill, you can start Chapter 16 from the title screen.
 
-## Build 28
+## Off the Dial
 
-**Off the Dial — a crossover with Ashfall: Meridian**
+**A crossover with Ashfall: Meridian**
 
-Buttons fell asleep on watch with the radio on. WMRD, the Voice of the Harbor, came in from June 1923. Now Founders Avenue runs across Mars, and every citizen is an empty suit in a hat.
+Buttons fell asleep on watch with the radio on. Meridian came in on three stations at once: June 1923, Ashfall seventy years later, and Mars. It's one street, and the dial changes which one you're standing in.
 
-- Walk 1923 Meridian under a Martian sky: Union Station, the Meridian Exchange going up in steel, the Hotel Royale with WMRD on its roof, a streetcar, a Model T, a horse looking for grass in the dust, and a clock tower that has said a quarter to twelve for some time.
-- The rule hasn't changed. WMRD's announcer comes out of the horn nearest you, and the suits walk to it. TUNE sends the programme to another horn. CUT MIC stops your own voice.
-- Find Nibs selling papers, put a call through the Exchange's switchboard to bring Kepler down, get Ares off the bandstand, and catch the Harbor Line before midnight. Gary is driving the train. Of course he is.
-- Hear 66 new voiced lines with lip sync, three request cards, three ways to sign WMRD off and four new patches.
+- **Turn the dial.** TUNE sends a ring out across town and everything it passes changes: stone, sky, light, gravity, and who's there. What's shut on one station is open on another. A hoarding in 1923 is a gap in Ashfall. A roof you can't reach in 1923 is one dune and a jump away on Mars.
+- **Three rules.** In 1923 the Wardens, grey men without faces, walk to whichever horn is talking. On Mars the first crew's suits walk to your headset, and CUT MIC stops them. In Ashfall nobody walks, but your counter clicks, and when it's had enough the dial slips.
+- **Eight stages.** Get past Zebra, who is a policeman. Sit by Reg's fire. Buy a paper from Nibs. Put a call through to Kepler. Take Ares off the air. Climb the clock tower, a flight on each station. Sit with Addie. Then run for the train while the clock strikes twelve and every stroke throws the dial.
+- **The Harbor Line.** Walk about the coach while Gary drives you out along the harbour, past all three.
+- 158 voiced lines with lip sync, all seven of the crew, three request cards, three ways to sign WMRD off and four new patches.
 
 Pick Off the Dial in chapter select. It's a bonus, outside the story, open from the start. Existing saves carry over.
-

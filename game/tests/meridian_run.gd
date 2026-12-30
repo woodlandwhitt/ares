@@ -186,6 +186,13 @@ func _arrive_and_gate() -> void:
 	check(L._mine() and L.hosts.any(func(h): return h.walking), "Mars: his headset moves the suits")
 	await tap("ability")
 	check(not Radio.busy() and L.dial.at == MARS, "CUT MIC, and the dial stays put")
+	# round the dial as fast as a thumb goes
+	for s: int in [THEN, AFTER, MARS, THEN]:
+		await tick(1.0)
+		await tap("ability")
+		check(L.dial.at == s, "a second later, " + M23Dial.SHORT[s])
+	await until(func(): return not L.dial.busy(), 8.0)
+	check(L.dial.fades.all(func(f): return f[0].visible == M23Dial.has(f[1], THEN)), "and everything's where it should be")
 	# being caught puts you back
 	Game.set_meta("no_hosts", true)
 	L.caught(L.hosts[0])
@@ -341,7 +348,7 @@ func _climb() -> void:
 			break
 	await tick(0.4)
 	check(ok and L.landing == 3, "one flight on each, and the top")
-	check(await walk([Vector3(-1.9, 0, 4.9), Vector3(0.0, 0, 4.9)], 6.0, false, 0.4), "onto the gallery")
+	check(await walk([Vector3(-1.9, 0, 4.9), Vector3(-1.0, 0, 4.4), Vector3(0.4, 0, 2.4)], 6.0, false, 0.4), "onto the gallery")
 	check(L.player.position.y > 18.2, "still up there")
 	await use(L.seat)
 	check(await until(func(): return L.stage == 6 and L.mode == "walk", 160.0), "she's asleep, and the clock's started")

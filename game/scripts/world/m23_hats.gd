@@ -117,15 +117,16 @@ static func top(b: CrewBody, kind: String, dial: M23Dial = null, tilt := 0.1) ->
 	b.give(hat, "Head", rest.affine_inverse() * want * Transform3D(Basis.from_scale(hat.scale), Vector3.ZERO))
 	return hat
 
-## Put one on somebody, on top of their helmet, a little to one side. The helmet's about INFO's radius round the head.
+## Put one on somebody, down over the top of their helmet, a little to one side. The helmet's a ball, INFO's radius round the head.
 static func wear(b: CrewBody, kind: String, seed := 0, tilt := 0.12) -> Node3D:
 	var sk := b.skel
 	var i := sk.find_bone("Head")
-	var r: float = float(CrewBody.INFO.get(b.who, [0.2])[0]) * (1.18 if b.who == "human" else 1.08)
-	var hat := make(kind, seed, r * 1.9)
+	var info: Array = CrewBody.INFO.get(b.who, [0.2, 1.0])
+	var r := float(info[0]) * float(info[1]) * 1.05
+	var hat := make(kind, seed, r * (1.5 if kind == "police" else 1.72))
 	if i < 0:
 		return hat
 	var rest := sk.get_bone_global_rest(i)
-	var want := Transform3D(Basis(Vector3.BACK, tilt * (1.0 if seed % 2 else -1.0)), rest.origin + Vector3(0, r * 0.98 + (0.03 if b.who == "human" else 0.0), 0.0))
+	var want := Transform3D(Basis(Vector3.BACK, tilt * (1.0 if seed % 2 else -1.0)), rest.origin + Vector3(0, r * (0.66 if kind == "police" else 0.56), 0.0))
 	b.give(hat, "Head", rest.affine_inverse() * want)
 	return hat

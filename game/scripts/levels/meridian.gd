@@ -198,10 +198,10 @@ func _place() -> void:
 		_belongs("ares", M23Kit.THEN)
 	else:
 		_home(a)
-	# Addie, with her back to the parapet and the box beside her
+	# Addie, on a bench at the avenue side, and the box beside her
 	if stage <= TOWER:
-		addie.position = City.TOWER + Vector3(1.55, City.TOP, 1.55)
-		addie.rotation.y = 0.85
+		addie.position = City.TOWER + City.SEAT + Vector3(0.05, 0.0, 0.31)
+		addie.rotation.y = PI
 		addie.play("Sitting_Idle", 0.0)
 	else:
 		addie.visible = false
@@ -277,7 +277,7 @@ func _things() -> void:
 	stand = Thing.put(self, City.NEWSSTAND + Vector3(-1.1, 1.2, 0.0), "Buy a paper", _nibs, 2.8)
 	board = Thing.put(self, City.BOARD + Vector3(0.5, 1.2, 0.0), "Pick up the headset", _call_up, 2.6)
 	thumbs = Thing.put(self, City.BANDSTAND + Vector3(-4.6, 1.2, 0.0), "Give Ares a thumbs up", _thumbs, 3.0)
-	seat = Thing.put(self, City.TOWER + Vector3(1.4, City.TOP + 0.7, 1.4), "Sit down", _sit_down, 3.2)
+	seat = Thing.put(self, City.TOWER + City.SEAT + Vector3(0.5, 0.75, 0.2), "Sit down", _sit_down, 3.2)
 	cab = Thing.put(self, look.train.position + Vector3(-15.5 - 6.6, 1.7, 1.7), "Climb aboard", _board, 3.4)
 	for j in SWITCHES.size():
 		boxes.append(Thing.put(self, look.horn_boxes[SWITCHES[j]], "Pull the horn's switch", _switch.bind(j), 2.2))
@@ -361,7 +361,7 @@ func _sounds() -> void:
 	_waltz.max_distance = 26.0
 	_waltz.volume_db = -14.0
 	add_child(_waltz)
-	_waltz.position = City.TOWER + Vector3(1.2, City.TOP + 0.4, 1.8)
+	_waltz.position = City.TOWER + City.SEAT + Vector3(0.8, 0.5, 0.0)
 
 func _mix(secs := 0.9) -> void:
 	for k: int in _airs2:
@@ -409,7 +409,7 @@ func _turned(_to: int) -> void:
 
 ## Your hand on the dial. It won't turn if it'd put you inside something.
 func tune(to: int) -> void:
-	if not tuner or mode != "walk" or over or dial.busy() or to == dial.at:
+	if not tuner or mode != "walk" or over or dial.sweeping() or to == dial.at:
 		return
 	if not dial.clear(to, player.global_position):
 		Sfx.ui("feedback", -14.0, 1.4)
@@ -970,7 +970,8 @@ func _sit_down() -> void:
 
 func _strike() -> void:
 	Sfx.at("m23/noon", City.TOWER + Vector3(0, City.TOP + 1.5, 0), 4.0, 1.0, 40.0)
-	player.shake = maxf(player.shake, 0.35)
+	if not Game.settings.reduced_flash:
+		player.shake = maxf(player.shake, 0.35)
 	Controls.buzz(90, 0.7)
 
 func _running(dt: float) -> void:
@@ -1072,7 +1073,7 @@ func _aboard() -> void:
 		else:
 			b.perch(places_[k][0], places_[k][1])
 	addie.reparent(look.train)
-	addie.position = Vector3(cx + 4.3, 1.02, -0.8)
+	addie.position = Vector3(cx + 3.9, 1.07, -0.82)
 	addie.rotation.y = PI * 0.5
 	addie.play("Sitting_Idle", 0.0)
 	addie.visible = true

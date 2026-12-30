@@ -63,12 +63,20 @@ func _shader(a: int, b: int, r: float) -> void:
 func busy() -> bool:
 	return ring < INF
 
+## The ring's still going by things near enough to matter. After that it can be turned again, and what's a street away
+## catches up in one go.
+func sweeping() -> bool:
+	return ring < 42.0
+
 ## Turn to a station. False if there's something standing where you are, over there.
 func turn(to: int, from: Variant = null, force := false) -> bool:
-	if to == at or (busy() and not force):
+	if to == at or (sweeping() and not force):
 		return false
 	if not force and player and not clear(to, player.global_position):
 		return false
+	if busy():
+		was = at
+		_settle()
 	if player:                                 # what's blown in lifts you with it
 		var up := rise(to, player.global_position)
 		if up > 0.0 and up <= LIFT or force and up > 0.0:

@@ -225,10 +225,13 @@ One line for each judgment call, newest last.
 ## Off the Dial
 
 - **Outside the story.** A dream of Buttons's, on watch in the rover. It changes no fact of the show or the campaign and writes nothing the campaign reads. It has its own save section, `progress.meridian`.
-- **Two Meridians.** ARES already has the Meridian, the hotel and its exchange. The crossover keeps Ashfall's Meridian, the city, and lets the names rhyme. WMRD's announcer says what he says in Ashfall: the clocks say a quarter to twelve, and the station signs off at a midnight it has never reached.
-- **The radio rule in a town.** Only a transmission moves a suit, and WMRD is a transmission. Each programme comes from the horn nearest Buttons that is at least nine metres away. TUNE moves the next programme to the horn overhead. A suit hears thirty metres here, not forty-five.
-- **No ambush mid-conversation.** The suits hold still while somebody is telling Buttons something. The pressure is on the walk between.
-- **The switchboard.** Six jacks, four of them WMRD's letters, in an order each trip shuffles. A wrong jack puts the operator on the air at the board. HANG UP steps back; ? hears the letters again.
+- **Two Meridians.** ARES already has the Meridian, the hotel and its exchange. The crossover keeps Ashfall's Meridian, the city, and lets the names rhyme. WMRD's announcer says what he says in Ashfall: the clocks say a quarter to twelve, and the station signs off at a midnight it has never reached. Addie stopped the clocks there too.
+- **One street, three stations.** Every wall is built once, with a mask of the stations it's on. `M23Dial` holds the station, a ring that spreads from Buttons, the light, the weight and which walls are solid. The shaders do the rest, so nothing's loaded and nothing's swapped. A station you'd be inside a wall on won't tune. A dune lifts you.
+- **One rule each.** 1923: a horn is a transmission, and it isn't yours to cut. Mars: your headset is, and CUT MIC is on the same button TUNE was. Ashfall: nobody's talking, so nobody walks, and the counter is the clock. Forty seconds, sixty after Reg's drink, half as long again on Easy.
+- **Every lock is a station.** Nothing in the town takes a key. If a way's shut, it's open on another station, and one line says which.
+- **No ambush mid-conversation.** The town holds still while somebody is telling Buttons something. The pressure is on the walk between.
+- **The switchboard.** Six jacks, four of them WMRD's letters, in an order each trip shuffles. A wrong jack drops the call. HANG UP steps back; ? hears the letters again.
+- **Nobody lands, in a dream.** A fall from the clock tower goes dark and puts you back on the last landing. Jumping off the top on purpose is the way down.
+- **Twelve strikes.** The run can't be failed. Each stroke picks a station there's no wall on where you're standing. Being caught costs the run, not the night.
 - **Three sign-offs.** A request, a goodnight, or, with all three cards, the weather. Each is saved. The clocks reach midnight only in the sign-off.
-- **The crew's voices.** Off the Dial's crew lines are stand-ins until VoxCPM2 can be run again. WMRD and the operator are Ashfall's kind of voice on purpose.
-
+- **The crew's voices.** VoxCPM2 couldn't be fetched when these were made, so each line is that character's own recordings, rebuilt (see CREDITS). `perform.py`, `judge.py` and `mix.py` will still do them the usual way with `--only`.
