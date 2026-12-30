@@ -2,6 +2,7 @@ class_name Patches
 extends RefCounted
 ## Things worth sewing on. Every one's given by Ares, mostly for something that went wrong. [name, what for, color, is it a secret]
 const ALL := {
+	"blackboxes": ["Somebody Say It Back", "Find six drifting Providence recorders in Free Flight.", "8ac7ce", true],
 	"sender": ["Special Delivery", "Survive the ninth dimension.", "66bdcd", false],
 	"spares": ["Finders Keepers", "Recover both Providence logs at the crash site.", "c59254", true],
 	"coast": ["Night Watch", "Read the lights on the ocean world.", "477db4", false],

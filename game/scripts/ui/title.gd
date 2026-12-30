@@ -234,7 +234,7 @@ func _archive() -> void:
 		_add("Endings","%d of 4" % ends.size(), _endings)
 	if p.get("sender",{}).has("answer"):
 		menu.line = 60
-		_add("Free flight","Four sectors",func(): _go("free_orbit"))
+		_add("Free flight","%d / 6 recorders"%p.get("flight_log",[]).size(),func(): _go("free_orbit"))
 	_add("Night shift","Four desk recordings",_night_shift)
 	_add("Mission Control","Intercept 14",_intercept)
 	_add("Back","",_items)

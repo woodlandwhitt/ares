@@ -14,6 +14,8 @@ const NOTE := ["Find a bearing in the lights.","Bring back the recorder.","Fly t
 const PIPES := [10,12,6,8,4,5,5,1,1,3,11,10]
 const DIRECTIONS := [Vector2i.UP,Vector2i.RIGHT,Vector2i.DOWN,Vector2i.LEFT]
 var mode := ""
+var step := 0
+var side := 0
 var level
 var tick := .0
 var task := 0
@@ -192,6 +194,7 @@ func _draw() -> void:
 			_repair(c,safe.size)
 		"helm": _pilot(c,safe.size)
 		"chart": _chart(c,safe.size)
+		"record": _channels(c,safe.size)
 		"escape":
 			_text(c+Vector2(0,-safe.size.y*.24),"COLLAR   /   %.1f S"%bar,27,RED if bar<9. else AMBER,"mono")
 
@@ -299,3 +302,26 @@ func _chart(c: Vector2,s: Vector2) -> void:
 		_text(p+Vector2(w*.725,0),NOTE[i],20,DIM,"bold",w*.396)
 	_text(c+Vector2(0,s.y*.274),"OCEAN WORLD     /     DOUBLE     /     MARS",18,GREEN,"mono",w)
 	_text(c+Vector2(0,s.y*.36),"Tap NEXT to take the helm" if Controls.on_phone() else "Press E to take the helm",23,TEXT)
+
+# Both replies have the same waveform. Only one let you finish speaking.
+func _channels(c: Vector2,s: Vector2) -> void:
+	var w := minf(576.,s.x*.52)
+	var p := c-Vector2(w*.5,s.y*.286)
+	var row := s.y*.049
+	draw_rect(Rect2(p-Vector2(14,6),Vector2(w+28,row*3.22)),Color(INK,.96))
+	var labels := ["SEND","A","B"]
+	for i in 3:
+		var at := p+Vector2(100,(i+.5)*row)
+		var color := AMBER if i==0 else GREEN
+		_text(at-Vector2(57,0),labels[i],18,color,"mono")
+		var offset := .42 if i==side+1 else .02
+		for j in 116:
+			var f := float(j)/116.
+			var t := (f-offset)*3.2
+			var a := 1.
+			if t>0. and t<1. and f<=bar:
+				a = row*.41*sin(t*PI)*(.4+.6*absf(sin(t*43.)))
+			var spot := at+Vector2(f*(w-106.),0)
+			draw_line(spot-Vector2(0,a),spot+Vector2(0,a),color if f<=bar else DIM,2.)
+	if bar>=1.:
+		_text(c-Vector2(0,s.y*.348),"WHICH VOICE WAITED?    /    %d OF 2"%(step+1),21,TEXT,"mono",w)

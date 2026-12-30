@@ -4,6 +4,7 @@ extends Level
 const Field := preload("res://scripts/world/impact_field.gd")
 const Vessel := preload("res://scripts/world/return_cabin.gd")
 const Orbit := preload("res://scripts/world/return_orbit.gd")
+const Canister := preload("res://scripts/world/drift_recorder.gd")
 const Drive := preload("res://scripts/levels/orbit_drive.gd")
 const Console := preload("res://scripts/ui/return_panel.gd")
 const Film := preload("res://scripts/world/return_reel.gd")
@@ -65,6 +66,15 @@ var _sound: AudioStreamPlayer
 var _ending := false
 var _signal := false
 var _district := 0
+var _cans: Array[Canister] = []
+var _can: Canister
+var _captured: Array = []
+var _scan := 0.
+var _channel := 0
+var _held_for := .0
+var _received := 0
+var _late := 0
+var _mistakes := 0
 var _aboard := false
 
 func _new_trip() -> Dictionary:
@@ -113,6 +123,7 @@ func _ready() -> void:
 		field.build(run.seed)
 		field.impact(1.)
 		field.hide()
+	if practice: _salvage()
 	if not practice and leg==0: _field_set()
 	if leg==2: _mirror_set()
 	else:
@@ -495,6 +506,8 @@ func _recorder() -> void:
 	hud.choose(radio_choices().map(func(o):return o[0]))
 
 func radio_choices() -> Array:
+	if mode=="sample" and _held_for>=2.74:
+		return [["Keep channel A",_compare.bind(0)],["Keep channel B",_compare.bind(1)],["Listen again",_sample]]
 	if mode=="answer":
 		return [["Record Buttons snoring",_answer.bind("snore")],["Wait for Gary's knock",_answer.bind("knock")]]
 	return []
@@ -504,13 +517,57 @@ func _answer(which: String) -> void:
 	run.sound = which
 	run.evidence.append(transcript("arc88"))
 	run.evidence.append(transcript("arc90" if which=="snore" else "arc92"))
+	_received = 0
+	_mistakes = 0
+	_late = (run.seed+int(which=="knock"))%2
+	_sample()
+
+func _sample() -> void:
+	_hold("sample")
+	panel.mode = "record"
+	panel.step = _received
+	panel.side = _late
+	panel.bar = 0.
+	_channel = 0
+	_held_for = 0.
+	_return_sound()
+	hud.tell("Okafor said the copy never waits. Keep the channel that answers late.",2.65)
+
+func _compare(which: int) -> void:
+	if mode!="sample": return
+	if which!=_late:
+		_mistakes += 1
+		run.slips += 1
+		visitors[0].position.z = maxf(-1.42,visitors[0].position.z-2.1)
+		_sample()
+		Sfx.ui("creak",-5,.61)
+		hud.tell("That answer started with us. Listen for a gap.",2.55)
+		return
+	_received += 1
+	if _received==1:
+		_late = int((run.seed%7)>2)
+		_sample()
+		return
 	_hold("walk")
 	_checkpoint("escape")
 	_reset()
+	visitors[0].position.z -= minf(4.2,_mistakes*2.1)
 	_return_sound()
 	_resume()
 	_call = 3.51
 	chat(["arc93"])
+
+func _sample_tick(dt: float) -> void:
+	_held_for += dt
+	panel.bar = minf(1.,_held_for/2.7)
+	if _channel==0 and _held_for>.99:
+		_channel = 1
+		_return_sound()
+	if _channel==1 and _held_for>1.85:
+		_channel = 2
+		Sfx.ui("click_on",-9)
+	if _held_for>=2.74 and hud.choices.is_empty():
+		hud.choose(radio_choices().map(func(o):return o[0]))
 
 func _return_sound() -> void:
 	Sfx.ui("purr" if run.sound=="snore" else "knock",-4,.71)
@@ -625,6 +682,72 @@ func caught(_by: Node) -> void:
 	_resume()
 	Game.fade(0.,.36)
 	hud.tell("Back at the last safe point. Your progress is intact.",3.3)
+# Optional archive expedition. These recordings were made on the
+# Providence and are the same voices you can hear on the ship.
+func _salvage() -> void:
+	var records := ["six3","six4","six2","six1","six5","six6"]
+	var sector := [0,0,1,1,2,3]
+	var pos := [Vector3(730,230,-887),Vector3(-577,371,282),Vector3(-992,112,-1140),
+		Vector3(-1224,-173,-2020),Vector3(347,527,-985),Vector3(742,-219,-1386)]
+	_captured = Game.progress.get_or_add("flight_log",[])
+	var rng := RandomNumberGenerator.new()
+	rng.seed = run.seed
+	for i in records.size():
+		var can := Canister.new()
+		orbit.sector.add_child(can)
+		var offset := Vector3(rng.randf_range(-56.,56.),rng.randf_range(-40.,40.),rng.randf_range(-66.,66.))
+		can.build(sector[i],i,pos[i]+offset,records[i])
+		_cans.append(can)
+
+func _select_can() -> void:
+	_can = null
+	_scan = 0.
+	for can in _cans:
+		can.visible = can.system==_district and can.code not in _captured
+		if can.visible and not _can: _can = can
+
+func _listen_can(dt: float,use: bool) -> void:
+	var count := _captured.size()
+	var touch := Controls.on_phone()
+	panel.caption = ["MARS","OCEAN","NINE","FOLD"][_district]
+	panel.aux = "PROVIDENCE   /   %d OF 6"%count
+	panel.ok = panel.speed<5.
+	panel.note = "Stop anywhere to change sector"
+	if _can:
+		panel.caption = "PRV %02d"%(_can.serial+1)
+		if panel.range_m<91.:
+			panel.ok = panel.speed<7.
+			panel.fault = not panel.ok
+			panel.note = "Brake below 7 m/s"
+			if panel.ok:
+				panel.note = "Hold position to receive"
+				_scan += dt
+				panel.bar = clampf(_scan/2.4,0.,1.)
+				if _scan>2.4:
+					Sfx.ui("click_on",-7)
+					var code := _can.code
+					_captured.append(code)
+					_select_can()
+					_markers()
+					chat([code])
+					Game.save()
+					if _captured.size()==6: Patches.give("blackboxes")
+					hud.tell("Providence recording recovered   /   %d of 6"%_captured.size(),3.)
+			else: _scan = 0.
+			return
+		_scan = 0.
+		if panel.range_m<200.: panel.note = "Brake near the drifting recorder"
+	if panel.ok:
+		hud.action = "JUMP"
+		panel.note = "AIM for recorder   /   JUMP to change sector" if touch else "R tracks recorder   /   E jumps to next sector"
+		if not _can: panel.note = "Tap JUMP to change sector" if touch else "E to change sector"
+		if use:
+			_district = (_district+1)%4
+			_hold("helm")
+			_reset()
+			_resume()
+			Sfx.ui("power_up",-5)
+
 func _system() -> String:
 	match stage:
 		"nine","out": return "nine"
@@ -648,12 +771,15 @@ func _point() -> Vector3:
 		"run": return Orbit.PATH[run.index]
 		"fork": return EARTH if _side==0 else HOME
 		"mars": return Orbit.AIRFIELD
-		"free": return [Orbit.GATE,Orbit.LISTEN[0],Orbit.EXIT,HOME][_district]
+		"free":
+			if _can: return _can.position
+			return [Orbit.GATE,Orbit.LISTEN[0],Orbit.EXIT,HOME][_district]
 	return Orbit.GATE
 
 func _start_flight() -> void:
 	var sys := _system()
 	orbit.select(sys)
+	if practice: _select_can()
 	cabin.change(false,true)
 	cabin.set_power(3)
 	var p := Vector3.ZERO
@@ -764,7 +890,7 @@ func _markers() -> void:
 	orbit.gauge.hide()
 	orbit.twin.visible = stage=="dock"
 	orbit.twin.position = Orbit.COPY
-	if stage=="fall": return
+	if stage=="fall" or _can: return
 	if stage in ["nine","fork"]:
 		for i in (3 if stage=="nine" else 2):
 			var m := orbit.marks[i]
@@ -794,6 +920,9 @@ func _fly(dt: float) -> void:
 		drive.third = not drive.third
 		_view()
 	if Controls.tapped("jump"): drive.stop()
+	if practice:
+		for can in _cans:
+			if can.visible: can.move(dt)
 	var dest := _point()
 	var hits := drive.hits
 	drive.step(dt,Controls.move(),Controls.look(dt),dest)
@@ -882,22 +1011,9 @@ func _fly(dt: float) -> void:
 					_next_mark("run",run.index+1)
 					_limit = _wave()
 		"fork": _fork_tick(dt,use)
-		"free":
-			panel.caption = ["MARS","OCEAN","NINE","FOLD"][_district]
-			panel.aux = "FREE FLIGHT   /   %d OF 4"%(_district+1)
-			panel.ok = panel.speed<5.
-			panel.note = "Stop anywhere to change sector"
-			if panel.ok:
-				hud.action = "JUMP"
-				panel.note = "Tap JUMP for the next sector" if touch else "E to jump to the next sector"
-				if use:
-					_district = (_district+1)%4
-					_hold("helm")
-					_reset()
-					_resume()
-					Sfx.ui("power_up",-5)
+		"free": _listen_can(dt,use)
 	if mode!="helm": return
-	if can_rise and not touch and panel.range_m>168. and hud.note_t<=0.:
+	if can_rise and not practice and not touch and panel.range_m>168. and hud.note_t<=0.:
 		panel.note = "TAB to walk inside   /   F to cruise"
 	if hud.note_t>0.: panel.aux = ""
 	_refresh -= dt
@@ -1183,11 +1299,12 @@ func _process(dt: float) -> void:
 		_cut()
 	super(dt)
 	if over or get_tree().paused: return
-	if mode in ["walk","fix","helm"]:
+	if mode in ["walk","fix","helm","sample"]:
 		run.time += dt
 		_clock += dt
 	match mode:
 		"walk": _walk_tick(dt)
+		"sample": _sample_tick(dt)
 		"helm": _fly(dt)
 		"fix":
 			if panel.advance(dt): _repaired()

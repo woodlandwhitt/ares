@@ -193,6 +193,14 @@ func _return_trip() -> void:
 	await skip()
 	check(L.mode=="answer" and L.hud.choices.size()==2,"give the recorder a sound")
 	await tap("pick1")
+	await tick(3.)
+	check(L.mode=="sample" and L.panel.bar==1.,"compare the two recordings")
+	await tap("pick%d"%(2-L._late))
+	check(L._mistakes==1 and L._received==0,"instant copy moves the suit closer")
+	for j in 2:
+		await tick(3.)
+		await tap("pick%d"%(1+L._late))
+	check(L.stage=="escape","send two delayed answers")
 	await load_leg("double")
 	check(L.stage=="escape" and L.run.sound=="snore" and not L.cabin.recorder.visible,"escape checkpoint retains the chosen reply")
 	await tap("ability")
@@ -223,6 +231,8 @@ func _return_trip() -> void:
 	await load_leg("free_orbit")
 	await tap("use")
 	check(L.orbit.system=="tide" and Game.progress.walkabout_current=="homeward" and not Game.progress.sender.has("run"),"free flight leaves campaign progress alone")
+	await fly_to_recorder()
+	check(Game.progress.flight_log.size()==1 and L._can.serial==3,"recovered a drifting flight recorder")
 	var parked: Vector3 = L.drive.pos
 	L.drive.hull = 62
 	await tap("kit")
@@ -239,3 +249,12 @@ func _return_trip() -> void:
 	drive.rocks.append(Vector4(0,0,-18,3))
 	drive.step(.064,Vector2.ZERO,Vector2.ZERO,Vector3.FORWARD)
 	check(drive.hits==1 and drive.hull<100 and drive.velocity.z>0.,"no tunnelling through debris")
+
+func fly_to_recorder() -> void:
+	await tap("radio")
+	await tap("ability")
+	for i in 980:
+		if L.panel.range_m<116.: break
+		await get_tree().process_frame
+	await tap("jump")
+	await tick(3.48)
