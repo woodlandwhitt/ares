@@ -75,6 +75,10 @@ m23_wave={
 "type": "vec4",
 "value": Vector4(0, 0, 0, 100000)
 }
+m23_eve={
+"type": "float",
+"value": 0.0
+}
 gfx_detail={
 "type": "float",
 "value": 1.0

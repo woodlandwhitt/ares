@@ -11,21 +11,30 @@ uniform float few = 0.0;                       // 1 = leave the big stars to som
 uniform sampler2D macro : filter_linear_mipmap, repeat_enable;
 float hash(vec3 p) { p = fract(p * 0.3183 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
 float puffs(vec2 q) { return vfbm(q * 0.32 + drift) * 0.72 + vnz(q * 2.6 + drift * 3.0) * 0.28; }
+// June 1923 has an evening, too: gold along the bottom, the clouds lit from under, then dark, with the sun gone and a moon where it was.
 vec3 june(vec3 d, vec3 s, bool cube) {
 	float h = max(d.y, 0.0), c = max(dot(d, s), 0.0);
-	vec3 col = mix(vec3(0.70, 0.76, 0.78), vec3(0.10, 0.235, 0.52), 1.0 - exp(-h * 2.6));
-	col = mix(col, vec3(0.95, 0.88, 0.74), exp(-h * 9.0) * 0.55);
-	col += vec3(1.0, 0.86, 0.62) * (pow(c, 6.0) * 0.12 + pow(c, 60.0) * 0.4);
+	float ev = smoothstep(0.02, 0.45, dusk), nt = smoothstep(0.52, 1.0, dusk), way = 0.5 + 0.5 * dot(normalize(d.xz + 1e-4), normalize(s.xz + 1e-4));
+	vec3 low = mix(mix(vec3(0.70, 0.76, 0.78), mix(vec3(0.62, 0.42, 0.44), vec3(1.05, 0.56, 0.26), way), ev), mix(vec3(0.050, 0.055, 0.105), vec3(0.20, 0.135, 0.15), way), nt);
+	vec3 top = mix(mix(vec3(0.10, 0.235, 0.52), vec3(0.115, 0.16, 0.36), ev), vec3(0.012, 0.018, 0.052), nt);
+	vec3 col = mix(low, top, 1.0 - exp(-h * mix(2.6, 3.4, ev)));
+	col = mix(col, mix(vec3(0.95, 0.88, 0.74), vec3(1.15, 0.62, 0.30), ev), exp(-h * 9.0) * 0.55 * (1.0 - nt) * mix(1.0, way, ev));
+	col += mix(vec3(1.0, 0.86, 0.62), vec3(1.0, 0.52, 0.24), ev) * (pow(c, 6.0) * mix(0.12, 0.26, ev) + pow(c, 60.0) * 0.4) * (1.0 - nt) + vec3(0.30, 0.34, 0.42) * pow(c, 90.0) * nt * 0.35;
 	if (d.y > 0.015) {
 		vec2 q = d.xz / (d.y + 0.16) * 2.6;
 		float n = puffs(q), lit = puffs(q + s.xz * 0.28);
 		float k = smoothstep(0.50, 0.62, n) * smoothstep(0.015, 0.16, d.y);
-		vec3 cl = mix(vec3(0.60, 0.63, 0.69), vec3(1.12, 1.07, 0.98), clamp(0.62 + (n - lit) * 5.0, 0.0, 1.0));
-		cl = mix(cl, vec3(0.88, 0.86, 0.82), exp(-h * 5.0) * 0.6);
-		col = mix(col, cl, k * 0.94);
-		if (!cube) { col += vec3(8.0, 7.4, 6.2) * smoothstep(0.99975, 0.99990, c) * (1.0 - k); }
+		vec3 dim = mix(mix(vec3(0.60, 0.63, 0.69), vec3(0.36, 0.27, 0.36), ev), vec3(0.022, 0.026, 0.055), nt), lt = mix(mix(vec3(1.12, 1.07, 0.98), mix(vec3(0.86, 0.52, 0.46), vec3(1.30, 0.66, 0.34), way), ev), vec3(0.105, 0.105, 0.15), nt);
+		vec3 cl = mix(dim, lt, clamp(0.62 + (n - lit) * 5.0, 0.0, 1.0));
+		cl = mix(cl, mix(vec3(0.88, 0.86, 0.82), low, ev), exp(-h * 5.0) * 0.6);
+		if (!cube && nt > 0.0) {
+			vec3 q3 = d * 150.0; vec3 i = floor(q3); float r = hash(i);
+			col += vec3(0.95, 0.95, 1.0) * step(0.9955, r) * smoothstep(0.34, 0.0, length(fract(q3) - 0.5)) * smoothstep(0.03, 0.4, d.y) * nt * 1.6 * fract(r * 7919.0);
+		}
+		if (!cube) { col += mix(vec3(8.0, 7.4, 6.2), vec3(6.0, 3.6, 1.6), ev) * smoothstep(0.99975, 0.99990, c) * (1.0 - nt) + vec3(1.35, 1.32, 1.2) * smoothstep(0.99962, 0.99968, c) * nt; }
+		col = mix(col, cl, k * mix(0.94, 0.80, nt));
 	}
-	return mix(col, vec3(0.78, 0.78, 0.74), smoothstep(0.0, -0.12, d.y));
+	return mix(col, mix(mix(vec3(0.78, 0.78, 0.74), vec3(0.62, 0.40, 0.30), ev), vec3(0.035, 0.036, 0.055), nt), smoothstep(0.0, -0.12, d.y));
 }
 vec3 lid(vec3 d, vec3 s) {
 	float h = max(d.y, 0.0), c = max(dot(d, s), 0.0);

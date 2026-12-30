@@ -195,17 +195,20 @@ func light(k: float) -> void:
 	var env: Environment = look.env
 	var sun: DirectionalLight3D = look.sun
 	var late := smoothstep(0.35, 1.0, dusk)
-	sun.light_color = (a.sun as Color).lerp(b.sun, k).lerp(Color(0.80, 0.88, 1.0), late * 0.8)
-	sun.light_energy = lerpf(a.e, b.e, k) * lerpf(1.0, 0.42, late)
+	var then_ := lerpf(float(was == THEN), float(at == THEN), k)             # 1923 gets a gold evening, then a moon
+	var gold := then_ * smoothstep(0.25, 0.6, dusk) * (1.0 - smoothstep(0.72, 0.95, dusk))
+	sun.light_color = (a.sun as Color).lerp(b.sun, k).lerp(Color(0.80, 0.88, 1.0), late * 0.8).lerp(Color(1.0, 0.60, 0.30), gold)
+	sun.light_energy = lerpf(a.e, b.e, k) * lerpf(1.0, 0.42, late) * lerpf(1.0, 0.45, then_ * smoothstep(0.75, 1.0, dusk))
 	sun.shadow_opacity = lerpf(a.sh, b.sh, k)
 	env.ambient_light_energy = lerpf(a.amb, b.amb, k) * lerpf(1.0, 1.35, late)
-	env.fog_light_color = (a.fog as Color).lerp(b.fog, k).lerp(Color(0.20, 0.125, 0.10), late * 0.75)
+	env.fog_light_color = (a.fog as Color).lerp(b.fog, k).lerp(Color(0.20, 0.125, 0.10).lerp(Color(0.10, 0.10, 0.15), then_), late * 0.75).lerp(Color(0.62, 0.38, 0.26), gold * 0.7)
 	env.fog_density = lerpf(a.d, b.d, k)
 	env.tonemap_exposure = lerpf(a.ex, b.ex, k)
 	env.adjustment_saturation = lerpf(a.sat, b.sat, k)
 	env.adjustment_contrast = lerpf(a.con, b.con, k)
 	env.glow_intensity = lerpf(a.glow, b.glow, k)
 	(look.sky as ShaderMaterial).set_shader_parameter("turn", k)
+	RenderingServer.global_shader_parameter_set("m23_eve", smoothstep(0.3, 1.0, dusk))
 	# it isn't the same time of day in all three, either: the shadows swing round as it turns
 	var el := deg_to_rad(lerpf(lerpf(a.up, b.up, k), 3.2, pow(dusk, 0.8)))
 	var az := deg_to_rad(lerpf(lerpf(a.way, b.way, k), -38.0, dusk))

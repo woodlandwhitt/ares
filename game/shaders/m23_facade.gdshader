@@ -120,7 +120,9 @@ void fragment() {
 	vec3 sky_hi = mat3(vec3(0.2, 0.36, 0.62), vec3(0.17, 0.17, 0.12), vec3(0.42, 0.29, 0.2)) * on_;
 	vec3 sky_lo = mat3(vec3(0.8, 0.82, 0.8), vec3(0.4, 0.38, 0.26), vec3(0.78, 0.53, 0.34)) * on_;
 	float day = dot(on_, vec3(1.0, 0.7, 0.85));
-	float lamps = 0.16 * on_.x;
+	float eve_ = m23_eve * on_.x;
+	float lamps = (0.16 + 0.42 * smoothstep(0.1, 0.7, eve_)) * on_.x;
+	day *= mix(1.0, 0.14, eve_);
 	vec2 p = UV;
 	vec2 half_ = UV2 * 0.5;
 	int kind = int(id.r * 32.0 + 0.5);
@@ -433,7 +435,7 @@ void fragment() {
 	if (glass > 0.0) {
 		float f = 0.1 + 0.9 * pow(1.0 - cosv, 4.0);
 		em += back(vec3(rd.x, rd.y, -rd.z), cosv, at, sky_hi, sky_lo, day) * f * glass;
-		em += glow * glass;
+		em += glow * glass * (1.0 + 1.3 * eve_);
 		c *= 1.0 - f * glass;
 		ro = mix(ro, 0.12, glass);
 		sp = mix(sp, 0.6, glass);
@@ -457,6 +459,7 @@ void fragment() {
 		c = mix(o, c, clamp(glass * 1.4, 0.0, 1.0) * 0.7);
 	}
 	ALBEDO = c;
+	if (m23_eve > 0.2) { em += c * street_lamps(wpos_, normalize(wn)) * (1.0 - glass); }
 	EMISSION = em + dial_static(wpos_);
 	ROUGHNESS = ro;
 	SPECULAR = sp;

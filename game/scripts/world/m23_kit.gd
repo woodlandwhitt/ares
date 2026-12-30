@@ -17,7 +17,7 @@ const CITY := {"ashlar": [0, Color(0.71, 0.66, 0.56)], "ashlar_brown": [0, Color
 	"enam_green": [2, Color(0.12, 0.25, 0.17)], "enam_red": [2, Color(0.38, 0.09, 0.075)], "enam_navy": [2, Color(0.11, 0.16, 0.28)], "black": [2, Color(0.075, 0.075, 0.08)],
 	"enam_brown": [2, Color(0.33, 0.2, 0.12)], "enam_cream": [2, Color(0.84, 0.8, 0.68)], "enam_buff": [2, Color(0.76, 0.6, 0.36)],
 	"copper": [2, Color(0.35, 0.55, 0.46)], "brass": [2, Color(0.62, 0.45, 0.18)], "iron": [2, Color(0.11, 0.115, 0.12)], "steel": [2, Color(0.36, 0.2, 0.13)],
-	"lawn": [13, Color(0.17, 0.25, 0.085)], "hedge": [13, Color(0.05, 0.09, 0.03)],
+	"lawn": [13, Color(0.17, 0.25, 0.085)], "hedge": [13, Color(0.07, 0.125, 0.042)], "leafage": [13, Color(0.13, 0.205, 0.075)],
 	"setts": [6, Color(0.4, 0.38, 0.35)], "flags": [7, Color(0.56, 0.54, 0.49)], "herring": [8, Color(0.41, 0.29, 0.235)],
 	"deck": [9, Color(0.7, 0.58, 0.42)], "timber": [10, Color(0.46, 0.38, 0.29)], "mahogany": [11, Color(0.33, 0.175, 0.105)], "oak": [11, Color(0.52, 0.35, 0.19)],
 	"marble": [14, Color(0.72, 0.68, 0.6), Color(0.15, 0.17, 0.15)], "room_red": [3, Color(0.5, 0.17, 0.14), Color(0.3, 0.17, 0.1)],
@@ -25,9 +25,9 @@ const CITY := {"ashlar": [0, Color(0.71, 0.66, 0.56)], "ashlar_brown": [0, Color
 	"hull": [1, Color(0.55, 0.53, 0.5)], "canvas": [5, Color(0.72, 0.66, 0.52)], "paper": [5, Color(0.86, 0.82, 0.7)], "char": [10, Color(0.085, 0.075, 0.065)],
 	"rubble": [17, Color(0.5, 0.46, 0.4)], "rubble_brick": [17, Color(0.42, 0.22, 0.16)], "bark": [10, Color(0.12, 0.105, 0.09)], "gold": [2, Color(0.8, 0.56, 0.2)],
 	"far_stone": [16, Color(0.7, 0.66, 0.57), Color(0.12, 0.15, 0.18)], "far_brick": [16, Color(0.5, 0.27, 0.2), Color(0.1, 0.13, 0.16)], "far_tan": [16, Color(0.66, 0.53, 0.39), Color(0.12, 0.14, 0.16)],
-	"concrete": [5, Color(0.46, 0.45, 0.41)]}
+	"lantern": [18, Color(1.0, 0.80, 0.50)], "concrete": [5, Color(0.46, 0.45, 0.41)]}
 ## How much of Mars has settled on each, at the start: streets most, polished things least.
-const SETTLED := {"setts": 0.62, "flags": 0.5, "herring": 0.55, "lawn": 0.85, "hedge": 0.4, "deck": 0.45, "timber": 0.5, "copper": 0.25, "brass": 0.15, "marble": 0.2, "room_red": 0.0}
+const SETTLED := {"setts": 0.62, "flags": 0.5, "herring": 0.55, "lawn": 0.85, "hedge": 0.4, "leafage": 0.4, "deck": 0.45, "timber": 0.5, "copper": 0.25, "brass": 0.15, "marble": 0.2, "room_red": 0.0, "lantern": 0.2}
 
 static var _mats := {}
 static var _prims := {}

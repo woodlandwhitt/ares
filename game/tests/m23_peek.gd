@@ -1,6 +1,6 @@
 extends Node
 ## m23_peek OUT STAGE [WAIT] views... : Off the Dial in play, at a stage, from a camera you place ("x,y,z:x,y,z[:fov]"),
-## "t0", "t1" and "t2" go to a station, "wait:3" waits, "do:l.x()" does. Or through Buttons's own eyes ("eyes:x,y,z:yaw:pitch"). HUD=1 keeps the visor on.
+## "t0", "t1" and "t2" go to a station, "wait:3" waits, "do:l.x()" does, "here" shoots again, "ride:X:yaw:pitch" is on the train. Or through Buttons's own eyes ("eyes:x,y,z:yaw:pitch"). HUD=1 keeps the visor on.
 func _ready() -> void:
 	var a := OS.get_cmdline_user_args()
 	Game.testing = false
@@ -31,6 +31,13 @@ func _ready() -> void:
 			l.dial.jump(int(q[0][1]))
 			l._turning(l.dial.at, Vector3.ZERO)
 			continue
+		elif q[0] == "ride":                   # "ride:X:yaw:pitch[:along]": aboard, with the train that far down the line
+			if not l._bound:
+				l._aboard()
+			l.look.train.position.x = float(q[1])
+			l.player.global_position = Vector3(float(q[1]) - 15.5 + (float(q[4]) if q.size() > 4 else 0.6), 1.14, l.look.train.position.z)
+			l.player.face(deg_to_rad(float(q[2])), deg_to_rad(float(q[3])))
+			l.player.cam.current = true
 		elif q[0] == "wait":
 			await get_tree().create_timer(float(q[1])).timeout
 			continue
@@ -39,6 +46,8 @@ func _ready() -> void:
 			e.parse(q[1], ["l"])
 			e.execute([l])
 			continue
+		elif q[0] == "here":                   # wherever the eyes are by now
+			pass
 		else:
 			var f := q[0].split_floats(",")
 			var t := q[1].split_floats(",")

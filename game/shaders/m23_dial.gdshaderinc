@@ -5,8 +5,22 @@
 global uniform vec3 m23_from;
 global uniform vec3 m23_to;
 global uniform vec4 m23_wave;            // where it started, and how far it's got
+global uniform float m23_eve;             // how late it is: the lamps come on in 1923
 float dial_far(vec3 p) { return distance(p, m23_wave.xyz) + (gn(p.xz * 1.9 + p.y * 1.3) - 0.5) * 2.6; }
 vec3 dial_at(vec3 p) { return mix(m23_to, m23_from, smoothstep(m23_wave.w - 0.7, m23_wave.w, dial_far(p))); }
+// The avenue's lamps, every sixteen metres up both sides, on whatever's near them. Worked out rather than lit: that's
+// sixteen lamps, and a phone hardly notices.
+vec3 street_lamps(vec3 p, vec3 n) {
+	if (m23_eve < 0.2 || abs(p.x) > 18.0 || p.z < -88.0 || p.z > 56.0) { return vec3(0.0); }
+	float o = 0.0;
+	for (int s = 0; s < 2; s++) {
+		float z0 = s == 0 ? -76.0 : -68.0;
+		vec3 d = vec3(s == 0 ? -6.2 : 6.2, 4.55, z0 + 16.0 * clamp(floor((p.z - z0) / 16.0 + 0.5), 0.0, 7.0)) - p;
+		float r2 = dot(d, d);
+		o += clamp(dot(n, d) / sqrt(r2 + 0.01) * 0.85 + 0.15, 0.0, 1.0) / (1.0 + r2 * 0.12);
+	}
+	return vec3(1.0, 0.63, 0.30) * o * 2.9 * smoothstep(0.2, 0.45, m23_eve) * dial_at(p).x;
+}
 // the static on the edge of the ring
 vec3 dial_static(vec3 p) {
 	float d = dial_far(p) - m23_wave.w;

@@ -44,6 +44,7 @@ void fragment() {
 	float e = max(length(dFdx(p)), length(dFdy(p)));
 	float far = smoothstep(0.012, 0.05, e);
 	vec3 c = base;
+	float lit_ = 0.0;
 	float h = 0.0;
 	float ro = 0.85;
 	float sp = 0.25;
@@ -261,9 +262,14 @@ void fragment() {
 		float ww = smoothstep(0.02 + e * 0.4, 0.0, max(abs(f.x) - 0.24, abs(f.y) - 0.27)) * (1.0 - step(0.7, an.y));
 		c = base * (0.86 + 0.24 * mid) * (0.9 + 0.2 * rnd(floor(p.xx * 0.09)));
 		c *= 1.0 - 0.25 * smoothstep(0.5, 0.8, gn(vec2(p.x * 0.9, p.y * 0.08)));
-		c = mix(c, base * 1.18, smoothstep(0.045, 0.02, abs(fract(g.y) - 0.04)) * (1.0 - step(0.7, an.y)));
+		float wall = 1.0 - step(0.7, an.y);
+		vec3 trim = mix(base, vec3(0.60, 0.55, 0.46), 0.55);
+		c = mix(c, trim, smoothstep(0.03, 0.015, abs(fract(g.y) - 0.04)) * wall * 0.8);
+		c = mix(c, trim, smoothstep(0.02 + e * 0.4, 0.0, max(abs(f.x) - 0.27, abs(f.y + 0.02) - 0.31)) * wall * 0.7);       // the stone round each window
 		c = mix(c, alt * (0.6 + 1.1 * n), ww);
+		c = mix(c, vec3(0.42, 0.40, 0.35), ww * smoothstep(0.022 + e * 0.3, 0.008, min(abs(f.x), abs(f.y + 0.01))) * (1.0 - smoothstep(0.03, 0.12, e)));   // and its sash
 		ro = mix(0.9, 0.35, ww);
+		lit_ = ww * step(0.72, rnd(floor(g) * 1.7 + floor(wp.xz * 0.011) * 3.0)) * (0.55 + 0.45 * n);
 	}
 	// what's left of one
 	if (mode == 17) {
@@ -287,7 +293,10 @@ void fragment() {
 	c = mix(c, vec3(0.3, 0.27, 0.22) * (0.55 + 0.9 * gn(wp.xz * 9.0 + wp.y * 7.0)), edge_ * 0.75);
 #endif
 	sp *= 1.0 - 0.7 * smoothstep(0.7, 0.95, ro);
-	EMISSION = dial_static(wp);
+	vec3 em = m23_eve < 0.2 ? vec3(0.0) : c * street_lamps(wp, normalize(wn));
+	if (mode == 18) { em += base * (0.12 + 2.6 * smoothstep(0.2, 0.45, m23_eve)) * dial_at(wp).x; }          // a lantern's glass
+	if (mode == 16 && m23_eve > 0.2) { em += vec3(1.0, 0.62, 0.27) * lit_ * 0.75 * smoothstep(0.2, 0.7, m23_eve) * dial_at(wp).x; }
+	EMISSION = em + dial_static(wp);
 	ALBEDO = c;
 	ROUGHNESS = ro;
 	SPECULAR = sp;

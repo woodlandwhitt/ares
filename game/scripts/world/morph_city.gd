@@ -1240,10 +1240,12 @@ func _lamps() -> void:
 			var L := 4.0 if v == 0 else 3.0
 			kit.rod("iron", foot, foot + up * L, 0.08, 8)
 			var head := foot + up * (L + 0.12)
-			kit.box("black", head, Vector3(0.36, 0.3, 0.36))
-			kit.cone("black", head + Vector3(0, 0.15, 0), 0.32, 0.3, 4)
-			if v == 0:
-				kit.ball("enam_cream", head, 0.15)
+			kit.box("black", head - Vector3(0, 0.17, 0), Vector3(0.34, 0.06, 0.34))
+			kit.box("lantern", head + Vector3(0, 0.03, 0), Vector3(0.29, 0.36, 0.29))
+			for cx: float in [-0.15, 0.15]:
+				for cz: float in [-0.15, 0.15]:
+					kit.box("black", head + Vector3(cx, 0.03, cz), Vector3(0.035, 0.36, 0.035))
+			kit.cone("black", head + Vector3(0, 0.21, 0), 0.32, 0.3, 4)
 		kit.on = M23Kit.ALL
 	for i in HORNS.size() + 1:
 		var roof := i == ROOF_HORN
@@ -1821,7 +1823,7 @@ func _line() -> void:
 		if p.x < 190.0 or i % 4 == 0:
 			_poplar(p, r.randf_range(6.5, 11.0))
 		for j in 3:
-			kit.ball("hedge", p + Vector3(3.0 + j * 1.9, 0.35, 5.0 + r.randf_range(-0.3, 0.3)), r.randf_range(0.8, 1.15))
+			kit.ball("leafage", p + Vector3(3.0 + j * 1.9, 0.35, 5.0 + r.randf_range(-0.3, 0.3)), r.randf_range(0.8, 1.15))
 	for q: Array in [[Vector3(128, 0, LINE_Z - 22.0), 0.2], [Vector3(236, 0, LINE_Z - 26.0), -0.3]]:
 		_cottage(q[0], q[1])
 	kit.on = M23Kit.ALL                       # the harbour light, on its rock: it's the one thing out here all three agree about
@@ -1868,7 +1870,7 @@ func _poplar(p: Vector3, h: float) -> void:
 	for i in 4:
 		var u := i / 3.0
 		var w := (0.85 + 0.5 * sin(u * PI * 0.9 + 0.35)) * (1.0 - u * 0.45) * h * 0.105
-		kit._put("hedge", M23Kit._prim("sphere"), Transform3D(lean * Basis.from_scale(Vector3(w * 2.0, h * 0.42, w * 2.0)), p + lean * Vector3(sin(i * 2.4 + p.x) * 0.12, h * (0.3 + u * 0.52), cos(i * 1.9) * 0.12)))
+		kit._put("leafage", M23Kit._prim("sphere"), Transform3D(lean * Basis.from_scale(Vector3(w * 2.0, h * 0.42, w * 2.0)), p + lean * Vector3(sin(i * 2.4 + p.x) * 0.12, h * (0.3 + u * 0.52), cos(i * 1.9) * 0.12)))
 
 func _cottage(p: Vector3, yaw: float) -> void:
 	var b := Basis(Vector3.UP, yaw)
