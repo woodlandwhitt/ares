@@ -3,6 +3,11 @@ extends "res://tests/basin_run.gd"
 const Film := preload("res://scripts/world/night_shift.gd")
 const Type := preload("res://scripts/ui/subtitle.gd")
 
+func fits(tag: Label3D,w: float,h: float) -> bool:
+	var size_ := tag.font.get_multiline_string_size(tag.text,HORIZONTAL_ALIGNMENT_CENTER,-1,tag.font_size)
+	size_.y += tag.text.count("\n")*tag.line_spacing
+	return size_.x*tag.pixel_size<=w and size_.y*tag.pixel_size<=h
+
 func station(i: int, choice: int, live: bool) -> void:
 	var before: Dictionary = Game.progress.duplicate(true)
 	var f := Film.new()
@@ -14,6 +19,7 @@ func station(i: int, choice: int, live: bool) -> void:
 	for j in 3:
 		f._next()
 	f._process(12)
+	check(fits(f.counter,7.,.48) and fits(f.order,.91,.44),"desk sign and order fit the printed area")
 	check(f.waiting and f.shot==2 and f.caption=="","the film waits for you")
 	if choice<0:
 		f.finish()
@@ -22,6 +28,7 @@ func station(i: int, choice: int, live: bool) -> void:
 		e.action = "pick1" if choice==0 else "pick2"
 		e.pressed = true
 		f._input(e)
+		check(fits(f.order,.91,.44),"receipt fits after the decision")
 		check(f.shot==3 and not f.waiting and f.line=="mc%02d"%(6*i+4+choice),"the lever changes the next performance")
 		if live:
 			check(Game.dispatched(i)==(choice==1),"dispatch available to the next level")

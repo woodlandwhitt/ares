@@ -17,6 +17,7 @@ func use_at(k: Variant,offset := Vector3(0,0,1.87)) -> void:
 	var t: Thing = L.targets[k]
 	var at := t.global_position
 	at.y = L.SITE.y+.064 if L.stage in L.GROUND else .064
+	if k in ["pier","depart"]: at.y = L.shore.position.y+.064
 	await to(at+offset)
 	await tick(.14)
 	var d: Vector3 = t.global_position-L.player.cam.global_position
@@ -39,6 +40,27 @@ func pressure() -> void:
 				await get_tree().process_frame
 		await tap("use")
 		await tick(.52)
+
+func touch_board() -> void:
+	var active := Controls.touch_active
+	Controls.touch_active = true
+	var board: Array = L.panel.tiles.duplicate()
+	# Isolate IN while exercising the other tiles, then finish on the inlet.
+	L.panel.tiles[0] = 5
+	var count := 0
+	for i in [11,10,9,8,7,6,5,4,3,2,1,0]:
+		var want: int = L.panel.spun(L.panel.tiles[i])
+		for down in [true,false]:
+			var finger := InputEventScreenTouch.new()
+			finger.position = L.panel.get_global_transform_with_canvas()*L.panel.bounds_[i].get_center()
+			finger.index = 3
+			finger.pressed = down
+			get_viewport().push_input(finger,true)
+		if L.panel.which==i and L.panel.tiles[i]==want: count += 1
+	check(count==12,"each touch turns just its painted tile")
+	L.panel.tiles = board
+	L.panel._power()
+	Controls.touch_active = active
 
 func circuit() -> void:
 	for i in 12:
@@ -133,6 +155,7 @@ func _ready() -> void:
 	check(L.stage=="bus","pressure held in all three bands")
 	await load_leg("sender")
 	await use_at("bus",Vector3(-1.81,0,0))
+	touch_board()
 	await circuit()
 	check(L.stage=="lens","rotated a live path from input to output")
 	await use_at("lens",Vector3(-1.91,0,0))
@@ -165,12 +188,14 @@ func _ready() -> void:
 	check(L.orbit.holo.visible and L.orbit.sector.visible,"ninth dimension through the windows")
 	await skip()
 	check(L.stage=="nine" and L._echo()==2,"Nibs answers the old call in reverse")
-	await fly(false)
+	await tap("pick1")
+	check(L.run.index==0 and L.panel.bar>0.,"wrong knock keeps the reply open")
+	await tap("pick3")
 	await load_leg("sender")
 	check(L.run.index==1 and L._echo()==0,"resume at second echo")
-	await fly(false)
-	await fly(false)
-	check(L.stage=="out","escape has a distinct gate")
+	await tap("pick1")
+	await tap("pick2")
+	check(L.stage=="out","reverse reply opens a route")
 	await fly(false)
 	await skip()
 	check(L.stage=="fall" and L.drive.velocity.length()>110.,"incoming at speed")
@@ -187,7 +212,38 @@ func _return_trip() -> void:
 	await load_leg("coast")
 	await skip()
 	check(L.orbit.planet.visible and not L.orbit.space.mars.visible,"orbit the ringed ocean world")
-	for i in 3: await fly()
+	await fly()
+	check(L.mode=="descent" and L.shore.cam.current,"cross the cloud deck")
+	Controls.bot_move = Vector2.LEFT
+	await tick(.7)
+	check(L._drift<11.,"steer during descent")
+	Controls.bot_move = Vector2.ZERO
+	await tap("radio")
+	await tick(8.6)
+	check(L.panel.ok and absf(L._drift)<.1,"landing assist holds the pad")
+	await tap("use")
+	await tick(2.8)
+	check(L.stage=="pier" and L.player.is_on_floor(),"touchdown on a solid deck")
+	await load_leg("coast")
+	check(L.stage=="pier" and L.player.cam.current and L.shore.visible,"reload on the pier")
+	Controls.bot_move = Vector2.DOWN
+	await tick(1.2)
+	Controls.bot_move = Vector2.ZERO
+	check(L.player.position.z< -18. and L.player.is_on_floor(),"walk from the pad onto the pier")
+	await use_at("pier")
+	for i in 1200:
+		if L.mode=="light": break
+		await get_tree().process_frame
+	check(L.mode=="light","listen to the previous chapter's message")
+	await tap("pick1")
+	for i in 860:
+		if L.stage=="depart": break
+		await get_tree().process_frame
+	check(L.run.get("light")=="lamp","leave a light for Okafor")
+	await load_leg("coast")
+	check(L.stage=="depart" and L.shore.lit,"the lamp stays on after reload")
+	await use_at("depart",Vector3(0,0,-1.88))
+	await tick(3.36)
 	await settle()
 	await tick(.26)
 	check(L.film!=null and L.film.section=="rise","a second ship leaves the sea")
@@ -202,7 +258,12 @@ func _return_trip() -> void:
 	check(not L.cabin.crew.gary.visible and L.cabin.mirror.visible,"set for seven, nobody home")
 	await use_at("book",Vector3(-1.6,0,.36))
 	await use_at("box",Vector3(.1,0,1.53))
+	await reach_shot(2)
+	check(L.cabin.crew.gary.is_visible_in_tree() and L.film.cam.current,"see Gary on the live shot")
+	await reach_shot(3)
+	check(L.cabin.mirror.visible and not L.cabin.crew.gary.visible,"recorded voice returns to the empty ship")
 	await skip()
+	check(not L.cabin.crew.gary.visible and L.cabin.mirror.visible,"skip restores the empty cabin")
 	check(L.mode=="answer" and L.hud.choices.size()==2,"give the recorder a sound")
 	await tap("pick1")
 	await tick(.28)
@@ -231,7 +292,12 @@ func _return_trip() -> void:
 	await reach_shot(4)
 	check(L.cabin.arms[0].rotation.x>.67 and L.cabin.arms[1].rotation.x<0.,"Gary waits and pulls the blue handle")
 	await skip()
-	for i in 3: await fly(false)
+	await tap("jump")
+	await tick(3.06)
+	check(L.run.index==1 and L.orbit.twin.visible,"the pursuer mimics our stop")
+	await load_leg("homeward")
+	await tap("ability")
+	await tick(3.36)
 	check(L.film!=null and L.film.shots[2][5]=="arc101","Buttons provides the reply")
 	await skip()
 	await tap("radio")
@@ -259,6 +325,26 @@ func _return_trip() -> void:
 	check(L.drive.hull==100 and L.player.free,"pressure repair restores the hull")
 	await use_at("helm",Vector3(1.06,0,.52))
 	check(L.mode=="helm" and L.drive.pos==parked and L.cabin.pilot.current,"same ship position on return to helm")
+	L.drive.pos = Vector3(0,0,-1030)
+	await tick(.2)
+	check(L.hud.action=="DROP","a low pass in free flight offers landing")
+	await tap("use")
+	await tap("radio")
+	await tick(8.74)
+	await tap("use")
+	await tick(2.8)
+	await use_at("pier")
+	for i in 1200:
+		if L.mode=="light": break
+		await get_tree().process_frame
+	await tap("pick2")
+	for i in 860:
+		if L.stage=="depart": break
+		await get_tree().process_frame
+	check(not L.shore.lit and Game.progress.coast.light=="lamp","free flight can cut the line without rewriting the campaign")
+	await use_at("depart",Vector3(0,0,-1.88))
+	await tick(3.38)
+	check(L.stage=="free" and L.orbit.system=="tide" and L.drive.pos.distance_to(Vector3(0,0,-1030))<.2,"return to the same orbit")
 	var drive = L.Drive.new()
 	drive.start(Vector3.ZERO,Vector3.FORWARD)
 	drive.velocity = Vector3.FORWARD*160.

@@ -7,11 +7,10 @@ const TIDE := Vector3(0,0,-1830)
 const COPY := Vector3(-1630,240,-3280)
 const GATE := Vector3(440,180,-1720)
 const AIRFIELD := Vector3(20,-112,-544)
-const DIM := [Vector3(-510,195,-880),Vector3(440,-190,-1200),Vector3(215,440,-620)]
 const BUOYS := [Vector3(-336,117,-660),Vector3(313,-64,-1160)]
-const LISTEN := [Vector3(-890,122,-1370),Vector3(-1170,-245,-2250),Vector3(-690,182,-3040)]
+const ENTRY := Vector3(-120,50,-1050)
+const ASCENT := Vector3(-690,182,-3040)
 const EXIT := Vector3(0,0,-2050)
-const PATH := [Vector3(-126,-98,-649),Vector3(230,139,-1345),Vector3(35,-23,-2110)]
 var space := Space.new()
 var sector := Node3D.new()
 var outside := Node3D.new()
@@ -53,6 +52,10 @@ func build(eye: Vector3) -> void:
 	_planet_shader.set_shader_parameter("cloud",preload("res://textures/planet_earth_cloud.jpg"))
 	_planet_shader.set_shader_parameter("coast",preload("res://textures/planet_mars.jpg"))
 	planet.get_node("Ball").material_override = _planet_shader
+	var air := ShaderMaterial.new()
+	air.shader = preload("res://shaders/airglow.gdshader")
+	planet.get_child(1).material_override = air
+	planet.get_child(1).scale = Vector3.ONE*1.025
 	for body: Node3D in [planet,space.earth,space.mars]:
 		body.reparent(sector,false)
 	planet.position = TIDE
@@ -103,22 +106,26 @@ func _make_ring() -> void:
 	sector.add_child(ring)
 
 func _make_marks() -> void:
-	for i in 3:
-		var node := Node3D.new()
-		sector.add_child(node)
-		marks.append(node)
-		hoop(Vector3.ZERO,22.,1.8,SLATE,true,28)
-		hoop(Vector3.ZERO,20.5,.85,ICE,true,28)
-		for j in 3:
-			var a := TAU*j/3
-			var v := Vector3(cos(a),sin(a),0)
-			beam(v*18.,v*28.,2.85,FOIL)
-			piece(v*28.,Vector3.ONE*3.54,AMBER,2)
-		for j in i+1: piece(Vector3((j-i*.5)*5,14,0),Vector3(2.2,5.,2.),ICE)
+	# Navigation satellites mark useful destinations without a flight obstacle.
+	for i in 4:
+		var node := gauge if i==3 else Node3D.new()
+		if i!=3:
+			sector.add_child(node)
+			marks.append(node)
+		var lamp := AMBER if i==3 else ICE
+		piece(Vector3.ZERO,Vector3(5,7,5),FOIL,1)
+		for y in [-3.5,3.5]: piece(Vector3(0,y,0),Vector3(5.6,.64,5.6),STEEL,1)
+		for sign_ in [-1.,1.]:
+			beam(Vector3.ZERO,Vector3(sign_*15.,0,0),.62,PORCELAIN)
+			piece(Vector3(sign_*10.,0,0),Vector3(11.1,5.,.25),STEEL)
+			for j in 5:
+				for k in [-1.,1.]:
+					piece(Vector3((5.7+j*2.16)*sign_,k*1.2,-.16),Vector3(2.02,2.21,.09),SLATE)
+			piece(Vector3(15.7*sign_,0,0),Vector3(.46,5.3,.48),lamp)
+		beam(Vector3.ZERO,Vector3(0,8,0),.27,PORCELAIN)
+		piece(Vector3(0,8,0),Vector3.ONE*1.8,lamp,2)
+		for j in i+1: piece(Vector3((j-i*.5)*.98,0,-2.48),Vector3(.68,2.7,.37),lamp)
 		batch(node,9400.)
-	hoop(Vector3.ZERO,48,2.4,AMBER,true,44)
-	hoop(Vector3.ZERO,52,1.4,ICE,true,44)
-	batch(gauge,9400.)
 
 func _rubble(zone: String) -> void:
 	for n in debris.get_children(): n.queue_free()
@@ -136,10 +143,11 @@ func _rubble(zone: String) -> void:
 			if zone=="tide":
 				var a := random.randf_range(.0,TAU)
 				p = TIDE+ring.basis*Vector3(sin(a),random.randf_range(-.18,.18),cos(a))*random.randf_range(812.,1353.)
+				if p.z>-1290. and Vector2(p.x+60.,p.y-25.).length()<215.: continue
 			elif zone=="return": p.y += 70.
 			if p.length()<90.: continue
 			var clear := true
-			for dest: Vector3 in BUOYS+LISTEN+[GATE,AIRFIELD,COPY]:
+			for dest: Vector3 in BUOYS+[ENTRY,ASCENT,GATE,AIRFIELD,COPY]:
 				if p.distance_to(dest)<122.: clear = false
 			if not clear: continue
 			var b := Basis.from_euler(Vector3(p.x,p.z,p.y))*(2.*size_/box.size.length())

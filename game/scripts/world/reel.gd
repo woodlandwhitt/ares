@@ -22,6 +22,7 @@ var skip := Rect2()
 
 func roll() -> void:
 	process_mode = Node.PROCESS_MODE_PAUSABLE
+	cam.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	add_child(cam)
 	cam.current = true
 	var layer := CanvasLayer.new()

@@ -43,12 +43,12 @@ func mark_transfer() -> void:
 	var to := Vector3(bank,1.95,1.38)
 	var target := Vector3(bank,1.78,0.1)
 	var spool := Vector3(signf(bank)*2.25,1.39,2.96)
-	var close := Vector3(0,1.375,3.91)
+	var close := Vector3(0,1.51,4.05)
 	shots = [
 		[from,to,target,38,2.45,"mc%02d"%start,""],
-		[spool+Vector3(-0.74,0.48,1.16),spool+Vector3(-0.12,0.14,0.98),spool,42,2.5,"mc%02d"%(start+1),""],
-		[Vector3(1.32,2.1,4.6),Vector3(0.1,1.8,4.4),Vector3(0,1.29,3.06),34,2.5,"mc%02d"%(start+2),""],
-		[Vector3(0,1.28,3.89),close,Vector3(0,1.305,3.13),41,2.8,"mc%02d"%(start+3),""],
+		[spool+Vector3(-0.74,0.48,1.48),spool+Vector3(-0.12,0.14,1.35),spool-Vector3.UP*.08,44,2.5,"mc%02d"%(start+1),""],
+		[Vector3(1.32,2.1,4.6),Vector3(0.1,1.8,4.4),Vector3(0,1.34,3.06),38,2.5,"mc%02d"%(start+2),""],
+		[Vector3(0,1.52,4.12),close,Vector3(0,1.37,3.03),50,2.8,"mc%02d"%(start+3),""],
 		[Vector3(0,1.72,1.4),Vector3(bank*0.07,1.72,1.04),Vector3(0,1.83,0.18),41,3.2,"mc%02d"%(start+5),""]]
 
 func cut() -> void:

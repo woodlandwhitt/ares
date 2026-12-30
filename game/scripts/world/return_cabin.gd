@@ -7,7 +7,7 @@ const CHAIRS := {"ares":[-1.08,-3.56,.52,1.03],"gary":[1.08,-3.56,.54,.84],
 const STATIONS := [Vector3(-3.41,1.33,5.94),Vector3(3.41,1.33,5.94),Vector3(3.41,1.33,2.85)]
 const FLIGHT := Vector3(-1.08,1.13,-3.49)
 const COLLAR := Vector3(0,1.34,8.48)
-const BLACK_BOX := Vector3(-2.72,1.16,-4.83)
+const BLACK_BOX := Vector3(-2.69,1.105,-4.68)
 var belts := {}
 var crew := {}
 var pilot := Camera3D.new()
@@ -152,7 +152,9 @@ func _seat(who: String) -> void:
 	for side in [-1.,1.]:
 		beam(p+Vector3(.36*w*side,-.12,.11),p+Vector3(.36*w*side,.81*w,.29*w),.052,FOIL)
 		piece(p+Vector3(.246*w*side,.237*w,.35*w),Vector3(.07,.061,.052),AMBER)
-	solid(Vector3(p.x,.7,p.z),Vector3(.87*w,1.46,.85*w))
+	# Cover the shoulder straps and the space occupied by seated knees and boots.
+	solid(Vector3(p.x,.86,p.z),Vector3(.98*w,1.72,.96*w))
+	solid(Vector3(p.x,.36,p.z-.61*w),Vector3(.79*w,.72,.35*w))
 	stencil(p+Vector3(0,.76*w,.365*w),who.to_upper(),.54*w,.122*w)
 
 func _console() -> void:
@@ -206,7 +208,12 @@ func _console() -> void:
 			piece(q,Vector3(.159,.31,.095),INK)
 			piece(q+Vector3(0,.043,.056),Vector3(.098,.064,.012),AMBER if j%8==1 else JADE)
 			piece(q+Vector3(0,-.063,.085),Vector3(.04,.044,.107),PORCELAIN)
-	recorder = prop("radio",Vector3(-2.69,.834,-4.729),.384)
+	# Raise the recorder above the switches so its face stays clear of the desk.
+	piece(Vector3(-2.69,.937,-4.676),Vector3(.59,.079,.394),FOIL)
+	recorder = prop("radio",Vector3(-2.69,.98,-4.68),.489)
+	stencil(Vector3(-2.69,.936,-4.475),"FLIGHT RECORDER    /    02",.524,.044,0,ICE)
+	light(Vector3(-2.66,1.46,-4.29),Color("ffbb82"),1.42,1.37)
+
 func _service() -> void:
 	for i in 3:
 		var p: Vector3 = STATIONS[i]

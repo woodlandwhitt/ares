@@ -635,7 +635,7 @@ func _finish(answer: String) -> void:
 	hud.list = []
 	await hud.title("WAKE-UP CALL    /    %d OF 3 REPLIES"%replies.size(),"NEXT    /    RETURN TO SENDER",3.2)
 	if not Game.testing:
-		Game.go("res://scenes/title.tscn")
+		Game.go("res://scenes/sender.tscn")
 
 func goal() -> Variant:
 	if stage<=WINDOW:

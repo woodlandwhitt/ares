@@ -364,3 +364,17 @@ Three playable chapters take the crew back to Mars. In **The Quiet Side**, liste
 The four chapters include 112 new voiced lines. Finish **Wake-Up Call** to start Chapter 17. Finish Chapter 17 to unlock **Archive → Free flight**, with four sectors and six drifting Providence recordings.
 
 Fly with the left stick, drag to steer, and tap AIM to track a target. CRUISE keeps the engines on. BRAKE stops the ship. Use CAM to change views and RISE to leave the seat when stopped in calm space.
+
+## Build 30
+
+**The night phone**
+
+The lift now takes you straight from Wake-Up Call to the roof of the Meridian in Chapter 17. Pay attention to who answers the phone when you get to the coast.
+
+- **Return to Sender** lets you tap each IN/OUT tile directly. Answer Nibs on the glass in the ninth dimension. The flight rings are gone.
+- **The Quiet Side** takes you down through moving clouds to the drowned Meridian. Steer against the wind, land on the deck and walk the pier. The hotel remembers your call from Mars.
+- **The Ship Next Door** shows the recorder and the crew at opposite ends of the cable. Look for a new message on page forty.
+- **Home by Ear** puts another ship on your tail. Cut your engines and watch what it does. Mission Control has a rebuilt console and newly fitted printouts.
+- **Free Flight** lets you revisit the landing site and try the other decision without changing the campaign.
+
+At the Meridian, brake and tap DROP. Steer to the green band or tap AIM for assistance. Tap LAND when steady. In Free Flight, slow below 5 m/s within 290 m of the ocean, away from the drifting recorders.

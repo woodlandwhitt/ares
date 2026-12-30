@@ -1,6 +1,7 @@
 extends Level
 ## One flight model and four independent chapter journals. Checkpoints use
 ## safe positions in the sector, so reloading never depends on the camera.
+const Shore := preload("res://scripts/world/littoral.gd")
 const Field := preload("res://scripts/world/impact_field.gd")
 const Vessel := preload("res://scripts/world/return_cabin.gd")
 const Orbit := preload("res://scripts/world/return_orbit.gd")
@@ -16,9 +17,10 @@ const TASKS := {
 	"seat":"Take the pilot seat","beacon":"Scan two beacons in Mars orbit",
 	"warp":"Trace the distress call","nine":"Answer the knocks in reverse",
 	"out":"Leave the ninth dimension","fall":"Brake above the ocean",
-	"listen":"Triangulate the hotel signal","dock":"Match the other ship",
+	"listen":"Descend to the Meridian","descent":"Land on the hotel pier",
+	"pier":"Answer the night phone","depart":"Return to your ship","dock":"Match the other ship",
 	"book":"Recover page forty","box":"Find the flight recorder",
-	"escape":"Bring the recorder back","run":"Follow the echoes",
+	"escape":"Bring the recorder back","run":"Lose the other ship",
 	"fork":"Identify the real return","mars":"Bring her down at the lift",
 	"free":"Explore the flight sectors"}
 const CACHE := ["Coolant pump","Power cell","Stellar lens"]
@@ -32,7 +34,7 @@ const EARTH := Vector3(-590,193,-2950)
 const HOME := Vector3(754,-194,-3010)
 const NOTES := [
 	"The Meridian played our warning nineteen minutes before we made it. The ship left seven places for us.",
-	"Seven lit rooms on the far coast. We followed the gaps between them to a second set of seats.",
+	"The hotel called us by name. The ship that rose from the sea had a place for every one of us.",
 	"Page forty was back in the binder. Okafor knew what the recording could never copy.",
 	"The lift was still waiting. Earth has two receipts for seven passengers."]
 @export var leg := 0
@@ -41,6 +43,12 @@ var stage := ""
 var mode := "film"
 var book: Dictionary
 var run: Dictionary
+var shore: Shore
+var _drift := 0.
+var _lateral := 0.
+var _glide := 0.
+var _guidance := false
+var _return_fix := Vector3.ZERO
 var field: Field
 var cabin := Vessel.new()
 var orbit := Orbit.new()
@@ -106,13 +114,20 @@ func _ready() -> void:
 		run[k] = run[k].map(func(i): return int(i))
 	for k in ["seed","index","hits","rescues","slips","hull"]: run[k] = int(run[k])
 	stage = run.step
+	# Old saves may be halfway around the planet or on a retired ring.
+	if stage in ["listen","run"] and not run.has("approach"):
+		run.index = 0
+		run.pos = []
+	run.approach = true
 	base("ares")
 	player.speed_scale = 1.15
 	player.cam.far = 1200
 	hud.claims = {}
 	panel.level = self
 	hud.add_child(panel)
-	hud.move_child(panel,hud.draw_.get_index())
+	# Let the board receive taps before the stick, with controls drawn on top.
+	hud.draw_.z_index = 1
+	hud.touch.z_index = 2
 	add_child(cabin)
 	cabin.build()
 	add_child(orbit)
@@ -242,10 +257,11 @@ func _sync() -> void:
 	var fix := mode=="fix"
 	var danger := mode=="walk" and (stage in GROUND or stage in ["box","escape"])
 	var b := hud.touch.buttons
-	b.jump[3] = helm or mode=="walk" or (fix and panel.task==0)
-	b.jump[0] = "BRAKE" if helm else ("PUMP" if fix else "JUMP")
-	b.radio[3] = helm or danger
-	b.radio[0] = "AIM" if helm else "CUT"
+	var flying := helm or mode=="descent"
+	b.jump[3] = flying or mode=="walk" or (fix and panel.task==0)
+	b.jump[0] = "BRAKE" if flying else ("PUMP" if fix else "JUMP")
+	b.radio[3] = flying or danger
+	b.radio[0] = "AIM" if flying else "CUT"
 	b.ability[3] = helm or danger or fix
 	b.ability[0] = "CRUISE" if helm else ("BACK" if fix else ("PA" if leg==0 else "THROW"))
 	b.thumb[3] = helm
@@ -253,7 +269,7 @@ func _sync() -> void:
 	b.kit[0] = "RISE"
 	b.kit[3] = false
 	hud.helmet = mode=="walk"
-	hud.touch.stick = helm or mode=="walk" or (fix and panel.task>0)
+	hud.touch.stick = flying or mode=="walk" or (fix and panel.task==2)
 	hud.playing = mode!="film"
 	_refresh = 0.
 
@@ -280,6 +296,7 @@ func _movie(which: String) -> void:
 	await film.finished
 	film.queue_free()
 	film = null
+	if which=="tape": cabin.change(true,false)
 	for a: CrewBody in cabin.crew.values():
 		a.stop_speaking()
 		a.aims.clear()
@@ -314,6 +331,7 @@ func _reset() -> void:
 		h.hide()
 		h.awake = false
 	if field: field.visible = stage in GROUND
+	if stage in ["descent","pier","depart"]: return
 	if stage in GROUND:
 		orbit.surface(true)
 		cabin.hide()
@@ -353,7 +371,9 @@ func _reset() -> void:
 	_update_items()
 
 func _resume() -> void:
-	if stage in GROUND or stage in VISIT or stage in SERVICE:
+	if stage in ["descent","pier","depart"]:
+		_surface_start()
+	elif stage in GROUND or stage in VISIT or stage in SERVICE:
 		mode = "walk"
 		panel.mode = "escape" if stage=="escape" else ""
 		panel.queue_redraw()
@@ -407,18 +427,21 @@ func hint() -> void:
 		"field": message = "Follow the blue lamps. PA draws suits away. CUT kills the call." if touch else "Blue lamps mark parts. F draws suits away. R cuts the call."
 		"board": message = "The hatch is open. Two amber radios hold the staff logs."
 		"seat": message = "Take the left seat. Gary's in the right one."
-		"beacon","run","free": message = "Left stick to fly. Drag to turn. AIM tracks. BRAKE stops." if touch else "WASD to fly. Mouse to steer. R tracks. Space brakes. T changes view."
-		"warp": message = "Fly anywhere. Brake at the amber ring to cut the signal."
-		"nine": message = "Fly through the numbered echoes in reverse order."
-		"out": message = "Fly through the exit ring."
+		"beacon","free": message = "Left stick to fly. Drag to turn. AIM tracks. BRAKE stops." if touch else "WASD to fly. Mouse to steer. R tracks. Space brakes. T changes view."
+		"warp": message = "Brake near the amber transmitter to cut the signal."
+		"nine","descent": return
+		"run": message = "Go now. It’s still waiting for our engines." if run.index else "That ship followed us. Cut thrust before it learns our heading."
+		"pier": message = "Someone’s calling from the end of the pier. Follow the lamps."
+		"depart": message = "Something is moving under the deck. Get back to the hatch."
+		"out": message = "The glass is opening. Fly toward the break in the sky."
 		"fall": message = "BRAKE    /    Hold above the water" if touch else "SPACE    /    Brake above the water"
-		"listen": message = "Take three readings. Brake and scan in the dark between pulses."
+		"listen": message = "The hotel is in the planet’s shadow. Brake at the cloud tops, then DROP."
 		"dock": message = "Come to a stop beside the copy. Open the pressure collar."
 		"book": message = "Check Zebra's seat. What did the ship put back?"
 		"box": message = "The recorder is on the left side of the flight deck."
 		"escape": message = "Lure it forward with THROW. Return to the aft collar." if touch else "F to lure it forward. R to cut the tape. Escape aft."
 		"fork": message = "Which opening waited for your answer?"
-		"mars": message = "Brake above the amber ring. Hold steady to land."
+		"mars": message = "Brake near the lift beacon. Hold steady to land."
 	hud.tell(message,5.)
 
 func _recover(i: int) -> void:
@@ -486,6 +509,11 @@ func _launch() -> void:
 func _page() -> void:
 	if mode!="walk" or stage!="book": return
 	run.evidence.append(transcript("arc82"))
+	var light: String = Game.progress.get("coast",{}).get("light","")
+	if light!="":
+		var margin := "In the margin, in your handwriting. “Thanks for leaving the light on.”" if light=="lamp" else "A wet thumbprint. Under it, “I found you in the dark.”"
+		run.evidence.append(margin)
+		hud.tell(margin,5.)
 	_checkpoint("box")
 	_update_items()
 	_sync()
@@ -507,6 +535,10 @@ func _recorder() -> void:
 	hud.choose(radio_choices().map(func(o):return o[0]))
 
 func radio_choices() -> Array:
+	if mode=="light":
+		return [["Leave a light for Okafor",_switch_light.bind("lamp")],["Cut the line",_switch_light.bind("dark")]]
+	if mode=="echo":
+		return [["1    Port glass",_reply.bind(0)],["2    Windshield",_reply.bind(1)],["3    Starboard glass",_reply.bind(2)]]
 	if mode=="sample" and _held_for>=2.74:
 		return [["Keep channel A",_compare.bind(0)],["Keep channel B",_compare.bind(1)],["Listen again",_sample]]
 	if mode=="answer":
@@ -633,6 +665,9 @@ func _cut() -> void:
 	hud.tell("Carrier off",1.04)
 
 func _walk_tick(dt: float) -> void:
+	if stage in ["pier","depart"]:
+		_shore_walk()
+		return
 	if _aboard:
 		_refresh -= dt
 		if _refresh<=0.:
@@ -730,6 +765,15 @@ func _listen_can(dt: float,use: bool) -> void:
 	panel.aux = "PROVIDENCE   /   %d OF 6"%count
 	panel.ok = panel.speed<5.
 	panel.note = "Stop anywhere to change sector"
+	if _district==1 and (not _can or panel.range_m>110.):
+		var height := drive.pos.distance_to(Orbit.TIDE)-695.
+		if height<290.:
+			panel.note = "Brake below 5 m/s to visit the Meridian"
+			if panel.ok:
+				hud.action = "DROP"
+				panel.note = "Tap DROP to land" if touch else "Press E to begin descent"
+				if use: _enter_air()
+			return
 	if _can:
 		panel.caption = "PRV %02d"%(_can.serial+1)
 		if panel.range_m<91.:
@@ -758,7 +802,9 @@ func _listen_can(dt: float,use: bool) -> void:
 		hud.action = "JUMP"
 		panel.note = "AIM for recorder   /   JUMP to change sector" if touch else "R tracks recorder   /   E jumps to next sector"
 		if not _can: panel.note = "Tap JUMP to change sector" if touch else "E to change sector"
+		if _district==1: panel.note = "Fly within 290 m of the ocean to land   /   JUMP to leave" if touch else "Fly within 290 m of the sea to land   /   E to jump"
 		if use:
+			_return_fix = Vector3.ZERO
 			_district = (_district+1)%4
 			_hold("helm")
 			_reset()
@@ -780,17 +826,17 @@ func _echo() -> int:
 func _point() -> Vector3:
 	match stage:
 		"beacon": return Orbit.BUOYS[run.index]
-		"nine": return Orbit.DIM[_echo()]
+		"nine": return Orbit.EXIT
 		"out": return Orbit.EXIT
 		"fall": return Orbit.TIDE
-		"listen": return Orbit.LISTEN[run.index]
+		"listen": return Orbit.ENTRY
 		"dock": return Orbit.COPY
-		"run": return Orbit.PATH[run.index]
+		"run": return HOME
 		"fork": return EARTH if _side==0 else HOME
 		"mars": return Orbit.AIRFIELD
 		"free":
 			if _can: return _can.position
-			return [Orbit.GATE,Orbit.LISTEN[0],Orbit.EXIT,HOME][_district]
+			return [Orbit.GATE,Orbit.ENTRY,Orbit.EXIT,HOME][_district]
 	return Orbit.GATE
 
 func _start_flight() -> void:
@@ -800,6 +846,7 @@ func _start_flight() -> void:
 	cabin.change(false,true)
 	cabin.set_power(3)
 	var p := Vector3.ZERO
+	if practice and _district==1: p = _return_fix
 	if stage=="listen": p = Vector3(0,0,-388)
 	if stage=="mars": p = Vector3(-557,216,-2180)
 	if run.pos.size()==3: p = Vector3(run.pos[0],run.pos[1],run.pos[2])
@@ -822,21 +869,18 @@ func _start_flight() -> void:
 		drive.rocks = orbit.rocks.duplicate()
 		drive.rocks.append(Vector4(Orbit.COPY.x,Orbit.COPY.y,Orbit.COPY.z,17))
 	if leg==1 or stage in ["nine","out","fall"]: cabin.arms[1].rotation.x = .72
+	if stage=="run" and run.index==0: drive.velocity = -drive.attitude.z*113.
 	if stage=="fall": drive.velocity = Vector3(0,0,-138)
 	if stage=="mars": drive.velocity = -drive.attitude.z*72.
 	_turn = -1
 	_knock = -1
 	_cue = .32
-	_limit = _wave()
 	air_of("air_capsule")
 	if not Game.testing and not _sound:
 		_sound = Sfx.loop("hum",self,-32.,"Suit") as AudioStreamPlayer
 	_markers()
 	orbit.update_view(drive.pos,drive.attitude,0.)
 	_view()
-
-func _wave() -> float:
-	return [51.,32.,22.][int(Game.settings.difficulty)]+minf(15.,run.rescues*4.)
 
 func _view() -> void:
 	cabin.visible = not drive.third
@@ -851,6 +895,11 @@ func _helm() -> void:
 	panel.note = ""
 	player.hide()
 	_view()
+	if stage=="nine":
+		mode = "echo"
+		panel.mode = "echo"
+		panel.bar = 0.
+		_sequence(0.)
 	_sync()
 	hint()
 
@@ -905,13 +954,13 @@ func _buckle() -> void:
 func _markers() -> void:
 	for m in orbit.marks: m.hide()
 	orbit.gauge.hide()
-	orbit.twin.visible = stage=="dock"
+	orbit.twin.visible = stage in ["dock","run"]
 	orbit.twin.position = Orbit.COPY
-	if stage=="fall" or _can: return
-	if stage in ["nine","fork"]:
-		for i in (3 if stage=="nine" else 2):
+	if stage in ["fall","nine","run","listen"] or _can or (practice and _district==1): return
+	if stage=="fork":
+		for i in 2:
 			var m := orbit.marks[i]
-			m.position = Orbit.DIM[i] if stage=="nine" else [EARTH,HOME][i]
+			m.position = [EARTH,HOME][i]
 			m.show()
 	elif stage in ["warp","out","mars","free"]:
 		orbit.gauge.position = _point()
@@ -992,7 +1041,6 @@ func _fly(dt: float) -> void:
 	match stage:
 		"beacon","warp","listen","dock","mars":
 			_approach(dt,use)
-		"nine": _sequence(dt)
 		"out":
 			panel.caption = "EXIT"
 			panel.ok = true
@@ -1011,22 +1059,7 @@ func _fly(dt: float) -> void:
 				panel.bar = minf(1.,_stable/.8)
 				if _stable>.8: _interlude()
 			else: _stable = 0.
-		"run":
-			_limit -= dt
-			panel.caption = "ECHO %d"%int(run.index+1)
-			panel.fault = _limit<8.
-			panel.aux = "FOLD CLOSES   /   %.1f S"%_limit
-			panel.bar = clampf(_limit/_wave(),0,1)
-			panel.note = "Cross the blue rings at speed"
-			if _limit<=0.:
-				_grace = .0
-				caught(null)
-			elif panel.range_m<39.:
-				_return_sound()
-				if run.index==2: _fork()
-				else:
-					_next_mark("run",run.index+1)
-					_limit = _wave()
+		"run": _evade(dt)
 		"fork": _fork_tick(dt,use)
 		"free": _listen_can(dt,use)
 	if mode!="helm": return
@@ -1044,8 +1077,6 @@ func _approach(dt: float,use: bool) -> void:
 	var near := panel.range_m<radius
 	var slow := panel.speed<speed
 	var touch := Controls.on_phone()
-	var pulse := fposmod(orbit.time*2.49+PI*.5,TAU)/TAU
-	var gap := stage!="listen" or pulse<.36 or pulse>.64
 	var action := "SCAN"
 	match stage:
 		"beacon":
@@ -1055,12 +1086,9 @@ func _approach(dt: float,use: bool) -> void:
 			panel.caption = "CARRIER"
 			action = "CUT"
 		"listen":
-			panel.caption = "FIX %d"%int(run.index+1)
-			panel.aux = "QUIET   /   LISTEN" if gap else "PULSE   /   WAIT"
-			panel.bar = pulse
-			if not gap and _turn!=1: Sfx.ui("ping",-15,.71)
-			_turn = 0 if gap else 1
-			action = "LISTEN"
+			panel.caption = "MERIDIAN"
+			panel.aux = "COAST   /   LANDING CLEARANCE"
+			action = "DROP"
 		"dock":
 			panel.caption = "TWIN"
 			action = "DOCK"
@@ -1070,7 +1098,7 @@ func _approach(dt: float,use: bool) -> void:
 	if near and slow: _stable += dt
 	else: _stable = 0.
 	var wait_for := 1.42 if stage in ["dock","mars"] else .0
-	panel.ok = near and slow and gap and _stable>=wait_for
+	panel.ok = near and slow and _stable>=wait_for
 	var stop_at := panel.speed*panel.speed/434.
 	panel.fault = panel.range_m<radius+stop_at+24. and not slow
 	if panel.ok:
@@ -1081,11 +1109,9 @@ func _approach(dt: float,use: bool) -> void:
 		panel.note = "Hold steady"
 		panel.bar = minf(1.,_stable/wait_for)
 		panel.aux = "MATCHING VELOCITY" if stage=="dock" else "GEAR DOWN"
-	elif near and not gap: panel.note = "Wait for the dark"
 	else: panel.note = "AIM tracks   /   CRUISE flies" if touch else "R to track    F to cruise    SPACE to brake"
 	if not use: return
 	if not panel.ok:
-		if near and not gap: run.slips += 1
 		Sfx.ui("alarm",-18)
 		return
 	Sfx.ui("button",-6)
@@ -1099,11 +1125,7 @@ func _approach(dt: float,use: bool) -> void:
 				chat(["arc44","arc45"])
 				hint()
 		"warp": _warp()
-		"listen":
-			var i := int(run.index)
-			chat(["arc%02d"%(71+i)])
-			if i==2: _rise()
-			else: _next_mark("listen",i+1)
+		"listen": _enter_air()
 		"dock": _dock()
 		"mars": _land()
 
@@ -1114,43 +1136,66 @@ func _next_mark(next: String,i: int) -> void:
 	_turn = -1
 
 func _sequence(dt: float) -> void:
-	var want := _echo()
 	var n: int = run.order.size()
 	_cue -= dt
-	if _cue<=0. and _knock<n:
-		_knock += 1
-		_cue = .83
+	panel.bar = maxf(0.,panel.bar-dt)
+	if _cue<=0.:
+		_knock = wrapi(_knock+1,0,n+1)
+		_cue = .84 if _knock<n else 3.2
 		if _knock<n:
 			var j := int(run.order[_knock])
 			Sfx.ui("knock",-5,.83+.2*j)
 			Controls.buzz(36+j*14,.34)
-	for i in 3:
-		var flash: bool = _knock>=0 and _knock<n and i==run.order[_knock]
-		orbit.marks[i].scale = Vector3.ONE*(1.44 if flash else (1.15 if i==want else 1.))
-	var seq := ""
-	for i in n: seq += str(int(run.order[n-1-i])+1)+"  "
-	panel.aux = "REPLY   /   "+seq
-	panel.caption = "KNOCK %d"%(want+1)
-	panel.note = "Fly through the echoes   /   %d of %d"%[int(run.index+1),n]
-	for i in 3:
-		var distance := drive.pos.distance_to(Orbit.DIM[i])
-		if distance>76. and _turn==i: _turn = -1
-		if distance>34. or _turn==i: continue
-		_turn = i
-		if i==want:
-			Sfx.ui("knock",-4,.83+.2*i)
-			if run.index==n-1:
-				_next_mark("out",0)
-				hint()
-			else:
-				_next_mark("nine",run.index+1)
-				_turn = i
-		else:
-			run.slips += 1
-			hud.tell("Wrong echo. Follow the knocks backwards.",2.1)
-			Sfx.ui("feedback",-13)
-			drive.stop()
-		break
+	panel.side = _knock
+	panel.step = int(run.index)
+	if hud.choices.is_empty(): hud.choose(radio_choices().map(func(o):return o[0]))
+
+func _reply(i: int) -> void:
+	if mode!="echo": return
+	if i!=_echo():
+		run.slips += 1
+		panel.bar = 1.65
+		Sfx.ui("feedback",-13)
+		return
+	panel.bar = 0.
+	Sfx.ui("knock",-4,.83+.2*i)
+	if run.index+1==run.order.size():
+		_checkpoint("out")
+		_reset()
+		_resume()
+	else:
+		_checkpoint("nine",run.index+1,true)
+
+func _evade(dt: float) -> void:
+	# The pursuer mimics our engines. Go dark, then outrun its delayed reply.
+	var silent: bool = run.index==0
+	var t := clampf(_stable/2.2,0.,1.)
+	var delta := Vector3(42.-64.*t if silent else -22.-t*61.,9.+sin(_clock)*5.,-83.+(0. if silent else t*140.))
+	orbit.twin.position = drive.pos+drive.attitude*delta
+	orbit.twin.basis = drive.attitude*Basis(Vector3.FORWARD,sin(_clock*.78)*.38)
+	var touch := Controls.on_phone()
+	panel.caption = "PURSUIT"
+	panel.target = orbit.twin.global_position
+	panel.range_m = delta.length()
+	panel.fault = silent
+	if silent:
+		panel.aux = "COPY TRACKING OUR ENGINES"
+		panel.note = "BRAKE and release stick" if touch else "Space to brake. Release thrust."
+		_stable = _stable+dt if panel.speed<3. and drive.power<.07 else 0.
+	else:
+		panel.aux = "ENGINE ECHO   /   BREAK AWAY"
+		panel.note = "Push forward or tap CRUISE" if touch else "Accelerate with W or F"
+		_stable = maxf(0.,_stable+dt*(1. if panel.speed>86. and drive.power>.59 else -.5))
+	panel.bar = clampf(_stable/2.2,0.,1.)
+	if _stable<2.2: return
+	if silent:
+		_checkpoint("run",1,true)
+		_return_sound()
+		hud.tell("It stopped too. Go, while it’s still listening!",2.4)
+	else:
+		orbit.twin.hide()
+		drive.pos = Vector3(35,-23,-2110)
+		_fork()
 
 func _fork_tick(dt: float,use: bool) -> void:
 	var touch := Controls.on_phone()
@@ -1260,6 +1305,7 @@ func _finish(answer: String) -> void:
 	book.best = mini(int(book.get("best",999999)),ceili(run.time))
 	book.evidence = run.evidence.duplicate()
 	book.evidence.append(NOTES[leg])
+	if leg==1: book.light = run.get("light","")
 	if leg==0: book.order = run.order.duplicate()
 	if leg==2:
 		var replies: Array = book.get_or_add("replies",[])
@@ -1310,22 +1356,218 @@ func _next_chapter() -> void:
 		Game.go("res://scenes/%s.tscn"%("title" if leg==3 else KEYS[leg+1]))
 
 func _process(dt: float) -> void:
-	if mode=="helm" and Controls.tapped("radio"):
+	if mode=="descent" and Controls.tapped("radio"):
+		_guidance = not _guidance
+		Sfx.ui("ping",-11)
+	elif mode=="helm" and Controls.tapped("radio"):
 		_lock()
 	elif mode=="walk" and hud.touch.buttons.radio[3] and Controls.tapped("radio"):
 		_cut()
 	super(dt)
 	if over or get_tree().paused: return
-	if mode in ["walk","fix","helm","sample"]:
+	if mode in ["walk","fix","helm","sample","descent","echo"]:
 		run.time += dt
 		_clock += dt
 	match mode:
 		"walk": _walk_tick(dt)
 		"sample": _sample_tick(dt)
 		"helm": _fly(dt)
+		"descent": _glide_tick(dt)
+		"echo": _sequence(dt)
 		"fix":
 			if panel.advance(dt): _repaired()
-		"answer":
+		"answer","light":
 			if hud.choices.is_empty(): hud.choose(radio_choices().map(func(o):return o[0]))
 		"chart":
 			if Controls.tapped("use"): _next_chapter()
+
+# The flight deck, Mars and the pier occupy separate collision spaces.
+func _shore_view() -> void:
+	if not shore:
+		shore = Shore.new()
+		add_child(shore)
+		shore.position = Vector3(0,-480,0)
+		shore.build()
+		targets.pier = Thing.put(shore,shore.to_global(Shore.STATION),"Answer the night phone",_phone,2.98)
+		targets.depart = Thing.put(shore,shore.to_global(Shore.HATCH),"Return to orbit",_depart,3.1)
+	for key in targets: targets[key].on = key==stage
+	orbit.outside.hide()
+	cabin.hide()
+	shore.show()
+	shore.heard = stage=="depart"
+	shore.lit = run.get("light","")!="dark"
+	var env := orbit.space.env
+	env.sky.sky_material = shore.sky
+	env.fog_enabled = true
+	env.fog_density = .0038
+	env.fog_light_color = Color("82adb9")
+	env.fog_light_energy = .68
+	env.ambient_light_energy = .76
+	env.ambient_light_color = Color("bcd8e9")
+
+func _enter_air() -> void:
+	_hold("entry")
+	run.hull = drive.hull
+	if practice:
+		_return_fix = drive.pos
+		run.erase("light")
+	_checkpoint("descent")
+	_resume()
+
+func _land_camera(f: float) -> void:
+	var ship := shore.disc
+	var altitude := 3.5+100.*pow(1.-f,1.42)
+	var position_ := Vector3(_drift,altitude,175.*(1.-f))
+	ship.position = position_
+	ship.rotation.z = -_lateral*.014
+	ship.gear.visible = f>.69
+	ship.power(0. if f>=1. else .55)
+	shore.sky.set_shader_parameter("altitude",1.-f)
+	orbit.space.env.fog_density = .0038+.018*exp(-pow((f-.29)*12.,2.))
+	shore.cam.current = true
+	shore.cam.fov = 57.
+	var aim := position_.lerp(Vector3.ZERO,.22)
+	var eye := position_+Vector3(0,16.+f*12.,38.)
+	shore.cam.look_at_from_position(shore.to_global(eye),shore.to_global(aim+Vector3.UP*5.))
+	panel.range_m = altitude-3.5
+	panel.speed = _drift
+	panel.bar = f
+
+func _surface_start() -> void:
+	_shore_view()
+	air_of("air_high")
+	_lateral = 0.
+	if stage=="descent":
+		mode = "descent"
+		panel.mode = mode
+		_glide = 0.
+		_drift = 14.
+		_guidance = false
+		panel.ok = false
+		panel.locked = false
+		_land_camera(0.)
+		player.hide()
+		_sync()
+		chat(["arc71"])
+		return
+	panel.mode = ""
+	panel.queue_redraw()
+	_drift = 0.
+	_land_camera(1.)
+	player.show()
+	player.free = true
+	player.looking = true
+	player.seated = false
+	player.let_go()
+	player.cam.far = 1900.
+	player.cam.current = true
+	player.velocity = Vector3.ZERO
+	player.surface = "metal"
+	player.position = shore.position+Vector3(0,.07,-16.7 if stage=="pier" else -43.)
+	player.face(0. if stage=="pier" else PI,-.027)
+	player.reset_physics_interpolation()
+	mode = "walk"
+	_sync()
+	hint()
+
+func _glide_tick(dt: float) -> void:
+	var stick := Controls.move()
+	var steer := stick.x
+	if absf(steer)>.18: _guidance = false
+	var crosswind := (1.-smoothstep(.55,.92,_glide))*sin(_clock*1.6)*4.1
+	var rate := clampf(-_drift*1.85,-13.,13.) if _guidance else steer*15.+crosswind
+	_lateral = move_toward(_lateral,rate,dt*32.)
+	_drift = clampf(_drift+_lateral*dt,-26.,26.)
+	var brake := Controls.held("jump") or stick.y<-.45
+	_glide = minf(.88,_glide+dt*(.107+.051*maxf(0.,stick.y))*(.15 if brake else 1.))
+	_land_camera(_glide)
+	panel.ok = _glide>=.88 and absf(_drift)<=4.2 and absf(_lateral)<3.2
+	panel.locked = _guidance
+	hud.action = "LAND" if panel.ok else ""
+	if panel.ok and Controls.tapped("use"): _touch_down()
+
+func _touch_down() -> void:
+	_hold("landing")
+	var offset := _drift
+	var elapsed := 0.
+	while elapsed<2.48:
+		await get_tree().process_frame
+		if get_tree().paused: continue
+		elapsed += get_process_delta_time()
+		var fraction := smoothstep(0.,2.48,elapsed)
+		_drift = offset*(1.-fraction)
+		_lateral = 0.
+		_land_camera(.88+.12*fraction)
+	Controls.buzz(130,.71)
+	Sfx.ui("land_metal",-5,.82)
+	_checkpoint("pier")
+	_surface_start()
+	chat(["arc72","arc73"])
+
+func _phone() -> void:
+	if mode!="walk" or stage!="pier": return
+	_hold("receiver")
+	shore.heard = true
+	shore.cam.look_at_from_position(shore.to_global(Vector3(.4,2.18,-43.)),shore.to_global(Vector3(0,6.4,-106.)))
+	shore.cam.current = true
+	player.hide()
+	Sfx.ui("click_on",-4)
+	await Voice.speak("bell56",null,"Ship")
+	await Voice.speak({"erase":"bell45","send":"bell48","keep":"bell46"}.get(run.old,"bell46"),null,"Radio")
+	Sfx.ui("knock",-4)
+	await Voice.speak("six5",null,"Radio")
+	mode = "light"
+	panel.mode = "light"
+	_sync()
+	hud.choose(radio_choices().map(func(o):return o[0]))
+
+func _switch_light(how: String) -> void:
+	if mode!="light": return
+	_hold("reply")
+	run.light = how
+	shore.lit = how=="lamp"
+	var record := "The hotel played our call from Mars. "
+	if shore.lit:
+		record += "We left a lamp on for Okafor. Something was waiting outside."
+	else:
+		record += "We cut the line. A guest in room eight tapped on the glass."
+	run.evidence.append(record)
+	Sfx.ui("breaker",-5)
+	await wait(.65)
+	await Voice.speak("far25" if shore.lit else "bell37",null,"Radio")
+	_checkpoint("depart")
+	_surface_start()
+
+func _depart() -> void:
+	if mode!="walk" or stage!="depart": return
+	_hold("liftoff")
+	player.hide()
+	Sfx.ui("ignition",-9)
+	var elapsed := 0.
+	while elapsed<3.1:
+		await get_tree().process_frame
+		if get_tree().paused: continue
+		elapsed += get_process_delta_time()
+		_land_camera(1.-smoothstep(.0,3.1,elapsed))
+	shore.hide()
+	for key in ["pier","depart"]: targets[key].on = false
+	if practice:
+		_checkpoint("free")
+		_reset()
+		_resume()
+		return
+	orbit.select("tide")
+	drive.start(Orbit.ASCENT,Orbit.COPY)
+	drive.hull = run.hull
+	orbit.update_view(drive.pos,drive.attitude,0.)
+	await _rise()
+
+func _shore_walk() -> void:
+	if player.position.y<shore.position.y-1.:
+		_surface_start()
+		return
+	hud.point_at = goal()
+	hud.point_t = .4
+	if stage=="pier" and player.position.z< -30. and once("hotel"):
+		Sfx.ui("knock",-6,.84)
+		hud.tell("The footprints go both ways. Yours are still dry.",4.)

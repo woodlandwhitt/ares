@@ -46,19 +46,19 @@ Use TALK (R) to guide him home along the far side of the glass. Stay within nine
 
 **Chapter 17, Return to Sender.** Finish Wake-Up Call. A message on the roof of the Meridian comes from a ship that hasn't crashed yet. Recover the three parts under blue lamps. PA (F) puts Buttons on a hotel speaker and CUT (R) stops a live transmission. The amber radios hold two optional Providence recordings.
 
-On board, hold PUMP (Space) to raise the pressure and release to let it drop. Tap LOCK (E) in each blue band. Rotate the circuit tiles until the cell powers the drive. Move the optical ring over the gold star and tap SET three times. Take the left seat.
+On board, hold PUMP (Space) to raise the pressure and release to let it drop. Tap LOCK (E) in each blue band. Tap individual tiles to turn them a quarter turn. Connect the illuminated track from IN to OUT. Move the optical ring over the gold star and tap SET three times. Take the left seat.
 
 **At the helm.** The left stick (WASD) gives forward, reverse and side thrust. Drag on the right or use the mouse to turn. The ship coasts when you let go. AIM (R) follows the selected target. Steering by hand releases the lock. CRUISE (F) applies sustained thrust. Tap BRAKE (Space) as the approach warning turns red. USE (E) scans when you're close and slow. CAM (T) switches between the cockpit and an exterior chase view.
 
-In calm space, stop and tap RISE (Tab) to walk around. Repair hull damage at the aft pump. Use the pilot seat to resume flying. In the ninth dimension, follow Nibs's knocks in reverse, then brake as soon as the ocean appears.
+In calm space, stop and tap RISE (Tab) to walk around. Repair hull damage at the aft pump. Use the pilot seat to resume flying. In the ninth dimension, tap the three panes of glass in reverse order. Fly toward the exit and brake when the ocean appears.
 
-**Chapter 18, The Quiet Side.** Take the helm from the interlude. Round the planet and listen between the pulses at three locations. Approach the second ship, brake below 6 m/s and hold for a steady match before docking.
+**Chapter 18, The Quiet Side.** Take the helm from the interlude. Brake at the Meridian signal and tap DROP (E). Steer left or right against the wind. BRAKE slows the descent and AIM centers the ship. When the meter turns green, tap LAND (E). Follow the pier to the night phone, decide what to do with the light and return to the hatch. Approach the second ship, brake below 6 m/s and hold for a steady match before docking.
 
 **Chapter 19, The Ship Next Door.** Look in Zebra's seat and find the recorder on the left of the flight deck. Choose a sound to send back. Compare the recordings and remember what Okafor said about timing. THROW (F) draws a listener forward. CUT (R) stops it. Reach the pressure collar before the other ship folds.
 
-**Chapter 20, Home by Ear.** Cross the three echoes before the fold closes. At the fork, use AIM to switch between channels. Stop at the one that gives you time to answer. Bring the crew down above the service lift.
+**Chapter 20, Home by Ear.** Brake and release the stick until the other ship stops. Accelerate or tap CRUISE while it waits. At the fork, use AIM to switch between channels. Stop at the one that gives you time to answer. Bring the crew down above the service lift.
 
-**Free flight.** Finishing Chapter 17 opens Free flight in the Archive. Explore four sectors and recover six drifting recorders from the Providence. Brake within 91 metres and hold for the download. Stop away from a recorder and use JUMP (E) to change sector. Your story checkpoint stays put.
+**Free flight.** Finishing Chapter 17 opens Free flight in the Archive. Explore four sectors and recover six drifting recorders from the Providence. Brake within 91 metres and hold for the download. Stop away from a recorder and use JUMP (E) to change sector. In the ocean sector, brake within 290 metres of the surface and away from the recorders. DROP takes you down to the pier. Your story checkpoint and phone decision stay put.
 
 **Off the Dial.** A crossover with *Ashfall: Meridian*, outside the story and open from the start. Buttons falls asleep on watch and Meridian comes in on three stations: 1923, Ashfall and Mars. TUNE (F) turns the dial and the street changes round you; RADIO (R) picks a station by name. In 1923 the Wardens walk to the horn that's talking. On Mars the suits walk to your headset, so CUT MIC (F). In Ashfall nobody walks, but watch the counter. What's shut on one station is open on another. Three request cards, one on each, open a third way to sign off.
 

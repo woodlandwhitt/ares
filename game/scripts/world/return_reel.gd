@@ -88,14 +88,11 @@ func _ready() -> void:
 			_shot(Vector3(-2.97,1.27,3.61),Vector3(-3.17,1.14,3.44),Vector3(-3.53,.94,3.05),37,81)
 		"tape":
 			header = "THE OTHER CABIN    /    LOCAL PLAYBACK"
-			_shot(Vector3(-1.99,1.35,-3.78),Vector3(-2.47,1.23,-3.92),Vessel.BLACK_BOX,44,85)
-			_shot(Vector3(1.75,1.61,-4.57),Vector3(1.43,1.49,-4.42),focus.gary,43,86)
-			_shot(Vector3(.12,1.37,-4.24),Vector3(0,1.37,-3.69),Vector3(0,1.38,6.),56,87,2.7)
-			_shot(Vector3(-2.34,1.35,-3.6),Vector3(-2.61,1.26,-4.),Vessel.BLACK_BOX,38,88)
-			_shot(Vector3(-1.39,1.43,-2.22),Vector3(-1.8,1.36,-2.17),focus.nibs,44,89)
-			_shot(Vector3(-1.14,1.57,-.13),Vector3(-1.4,1.4,.15),focus.buttons,51,90)
-			_shot(Vector3(.78,1.51,.21),Vector3(1.17,1.4,.13),focus.zebra,50,91)
-			_shot(Vector3(1.48,1.4,-4.41),Vector3(1.37,1.38,-4.14),focus.gary,50,92)
+			_shot(Vector3(-2.22,1.46,-3.91),Vector3(-2.47,1.36,-4.02),Vessel.BLACK_BOX,44,85)
+			_line(86)
+			_line(87,2.7)
+			_shot(Vector3(-2.91,1.44,-3.92),Vector3(-2.73,1.33,-4.03),Vessel.BLACK_BOX,38,88)
+			_lines(89,92)
 		"fold":
 			header = "THE FIRST CABIN    /    COURSE SET"
 			_lines(95,97)
@@ -150,10 +147,11 @@ func _line(n: int,pad := .0) -> void:
 	var eye: Vector3 = focus[who]-origin
 	var dx := -.53 if eye.x>0. else .53
 	var d := Vector3(dx,.113,-.81)
+	if who!="nibs": d *= 1.16
 	if origin!=Vector3.ZERO:
 		d = Vector3(dx,.04,-1.36)
 		if who=="nibs": d *= .73
-	_shot(eye+d,eye+d*.83,eye-Vector3.UP*.087,46 if n%2 else 41,n,pad)
+	_shot(eye+d,eye+d*.9,eye-Vector3.UP*.067,46 if n%2 else 41,n,pad)
 
 func _window(n: int,secs: float) -> void:
 	_shot(Vector3(-.53,1.62,-4.91),Vector3(-.81,1.75,-5.33),Vector3(-1.,1.78,-14.),63,n,secs)
@@ -166,7 +164,15 @@ func cut() -> void:
 	for a: CrewBody in cast.values():
 		a.stop_speaking()
 		if section in ["crash","land"]: a.play("Idle")
-	if line!="" and section!="tape" and line!="arc05":
+	var playback := line in ["arc85","arc88"]
+	if section=="tape":
+		# Both ships share a set. The voices on the live link are across the cable.
+		cabin.change(playback,false)
+		if not playback:
+			cabin.crew.ares.show()
+			cabin.belts.ares.show()
+		header = "RECORDER    /    LOCAL PLAYBACK" if playback else "OUR CABIN    /    LIVE LINK"
+	if line!="" and not playback and line!="arc05":
 		var actor: CrewBody = cast.get(Voice.lines[line].who)
 		if actor:
 			actor.gaze = shots[shot][0]
@@ -240,7 +246,10 @@ func _process(dt: float) -> void:
 		var p := _from.lerp(Orbit.COPY,travel)
 		orbit.twin.position = p
 		var world := orbit.sector.to_global(p)
-		var off := orbit.sector.basis*Vector3(41.+t*15.,22.,37.)
+		var away := (Orbit.COPY-Orbit.TIDE).normalized()
+		var along := away.cross(Vector3.UP).normalized()
+		var delta := away*(57.+14.*t)+along*24.+Vector3.UP*16. if shot==0 else away*28.-along*(37.+t*8.)+Vector3.UP*9.
+		var off := orbit.sector.basis*delta
 		cam.look_at_from_position(world+off,world)
 		orbit.twin.power(1.-travel)
-	if section=="tape" and shot==2: cabin.ceiling[1].light_energy = .08+absf(sin(9*t))*.61
+	if section=="tape" and shot==3: cabin.ceiling[1].light_energy = .08+absf(sin(9*t))*.61

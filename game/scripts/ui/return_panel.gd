@@ -13,7 +13,7 @@ const PASS_SECONDS := 1.35
 const IMMEDIATE := .02
 const DELAYED := .42
 const MAP := ["THE QUIET SIDE","THE SHIP NEXT DOOR","HOME BY EAR"]
-const NOTE := ["Find a bearing in the lights.","Bring back the recorder.","Fly the crew back to Mars."]
+const NOTE := ["Land at the Meridian.","Bring back the recorder.","Fly the crew back to Mars."]
 const PIPES := [10,12,6,8,4,5,5,1,1,3,11,10]
 const DIRECTIONS := [Vector2i.UP,Vector2i.RIGHT,Vector2i.DOWN,Vector2i.LEFT]
 var mode := ""
@@ -87,13 +87,20 @@ func _geometry() -> void:
 
 func _input(event: InputEvent) -> void:
 	if mode!="fix" or task!=1 or get_tree().paused or _boot>0.: return
-	if event is InputEventScreenTouch and event.pressed:
-		for i in bounds_.size():
-			if bounds_[i].has_point(event.position):
-				which = i
-				_turn()
-				get_viewport().set_input_as_handled()
-				return
+	if event is InputEventScreenTouch:
+		if not event.pressed: return
+	elif event is InputEventMouseButton:
+		if not event.pressed or event.button_index!=MOUSE_BUTTON_LEFT: return
+		if event.device==InputEvent.DEVICE_ID_EMULATION or Input.mouse_mode==Input.MOUSE_MODE_CAPTURED: return
+	else: return
+	_geometry()
+	var point: Vector2 = get_global_transform_with_canvas().affine_inverse()*event.position
+	for i in bounds_.size():
+		if bounds_[i].has_point(point):
+			which = i
+			_turn()
+			get_viewport().set_input_as_handled()
+			return
 
 func spun(p: int) -> int:
 	return ((p<<1)&15)|(p>>3)
@@ -196,6 +203,8 @@ func _draw() -> void:
 			_geometry()
 			_repair(c,safe.size)
 		"helm": _pilot(c,safe.size)
+		"descent": _landing(c,safe.size)
+		"light","echo": _message(c,safe.size)
 		"chart": _chart(c,safe.size)
 		"record": _channels(c,safe.size)
 		"escape":
@@ -212,13 +221,22 @@ func _repair(c: Vector2,s: Vector2) -> void:
 	if task==1:
 		for i in 12:
 			var b := bounds_[i]
-			draw_rect(b.grow(-3.),SHADE)
+			draw_rect(b.grow(-3.),Color("244650") if i==which else SHADE)
+			draw_rect(Rect2(b.position+Vector2(5,5),Vector2(_pitch-10,3)),Color(TEXT,.13))
 			draw_rect(b.grow(-3.),AMBER if i==which else DIM,false,3 if i==which else 1)
 			var at := b.get_center()
 			var col := GREEN if live.has(i) else DIM
 			for j in 4:
-				if int(tiles[i])&(1<<j): draw_line(at,at+Vector2(DIRECTIONS[j])*_pitch*.48,col,9)
-			draw_circle(at,9.,col)
+				if int(tiles[i])&(1<<j):
+					var tip := at+Vector2(DIRECTIONS[j])*_pitch*.48
+					draw_line(at,tip,INK,17)
+					draw_line(at,tip,col,9)
+					draw_line(at,tip,Color(TEXT,.5),2)
+					draw_circle(at.lerp(tip,.83),5.,col)
+			draw_circle(at,15.,INK)
+			draw_circle(at,11.,col)
+			draw_circle(at,6.,SHADE)
+			if live.has(i): draw_circle(at,3.+sin(tick*6.),TEXT)
 		_text(bounds_[0].get_center()-Vector2(_pitch*.82,0),"IN",19,GREEN)
 		_text(bounds_[11].get_center()+Vector2(_pitch*.82,0),"OUT",19,AMBER)
 		note_ = "Tap tiles to turn them. Connect IN to OUT." if Controls.on_phone() else "Move to a tile. E turns it. Connect IN to OUT."
@@ -334,3 +352,43 @@ func _channels(c: Vector2,s: Vector2) -> void:
 			draw_line(spot-Vector2(0,a),spot+Vector2(0,a),color if f<=played else DIM,2.)
 	if bar>=1.:
 		_text(c-Vector2(0,s.y*.348),"WHICH VOICE WAITED?    /    %d OF 2"%(step+1),21,TEXT,"mono",w)
+
+func _message(c: Vector2,s: Vector2) -> void:
+	var m := c-Vector2(0,s.y*.275)
+	var w := minf(600.,s.x*.54)
+	var rect := Rect2(m-Vector2(w*.5,s.y*.117),Vector2(w,s.y*.234))
+	draw_rect(rect,Color(INK,.91))
+	draw_line(rect.position,rect.position+Vector2(w,0),AMBER,3)
+	if mode=="light":
+		_text(m-Vector2(0,s.y*.069),"MERIDIAN     /     NIGHT REGISTER",19,AMBER,"mono",w*.9)
+		_text(m,"Seven signatures. One key still on the hook.",23,TEXT,"bold",w*.94)
+		_text(m+Vector2(0,s.y*.063),"Room 8     /     O. Okafor     /     Arrival tomorrow",18,GREEN,"mono",w*.92)
+		return
+	_text(m-Vector2(0,s.y*.071),"NIBS    /    KNOCK BACK IN REVERSE",19,AMBER,"mono",w*.94)
+	var order: Array = level.run.order
+	for j in order.size():
+		var at := m+Vector2((j-(order.size()-1)*.5)*69,-3.)
+		var sent := j>=order.size()-step
+		draw_circle(at,20.,GREEN if sent else (AMBER if j==side else SHADE))
+		_text(at,str(int(order[j])+1),23,INK if sent or j==side else TEXT,"mono")
+	_text(m+Vector2(0,s.y*.071),"Wrong pane. Read the remaining numbers backwards." if bar>0. else "Last sound first. Choose a pane of glass.",19,RED if bar>0. else TEXT,"bold",w*.92)
+
+func _landing(c: Vector2,s: Vector2) -> void:
+	var h := c-Vector2(0,s.y*.35)
+	var w := minf(510.,s.x*.42)
+	draw_rect(Rect2(h-Vector2(w*.5,50),Vector2(w,100)),Color(INK,.89))
+	var col := GREEN if ok else AMBER
+	var mode_ := "ASSIST" if locked else "MANUAL"
+	_text(h-Vector2(0,24),"MERIDIAN    /    %03d m    /    %s"%[roundi(range_m),mode_],20,col,"mono",w*.9)
+	var mid := h+Vector2(0,15)
+	var unit := w*.016
+	draw_line(mid-Vector2(w*.42,0),mid+Vector2(w*.42,0),DIM,2.)
+	draw_rect(Rect2(mid-Vector2(unit*4.2,9),Vector2(unit*8.4,18)),Color(GREEN,.45))
+	for i in 11:
+		var at := mid+Vector2((i-5)*unit*5,0)
+		draw_line(at-Vector2(0,5),at+Vector2(0,5),DIM,2.)
+	draw_circle(mid+Vector2(unit*speed,0),9.,TEXT)
+	var tip := "Steer left or right. AIM centers. BRAKE slows." if Controls.on_phone() else "A / D to steer. R centers. Space slows."
+	if ok: tip = "Tap LAND for touchdown" if Controls.on_phone() else "Press E for touchdown"
+	elif bar>=.88: tip = "Ease left to the green zone" if speed>0. else "Ease right to the green zone"
+	_text(c+Vector2(0,s.y*.234),tip,21,TEXT,"bold",s.x*.49)
