@@ -63,6 +63,19 @@ texture={
 
 [shader_globals]
 
+gfx_detail={
+"type": "float",
+"value": 1.0
+}
+gfx_noise={
+"type": "sampler2D",
+"value": "res://textures/m23_gnoise.png"
+}
+gfx_fbm={
+"type": "sampler2D",
+"value": "res://textures/m23_gfbm.png"
+}
+
 fine={
 "type": "float",
 "value": 1.0

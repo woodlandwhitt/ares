@@ -1325,9 +1325,98 @@ mc23|control|room|brave|I'm sending them the street map instead.
 mc24|spokes|room|quiet|I'd like to hear what you say in your sleep.
 mc25|control|room|hushed|I've got four originals. Is anybody listening?
 mc26|gary|room|quiet|Take your time. I'm here.
+# --- Crossover: Off the Dial. WMRD, Meridian, June 1923, on the wrong planet. Outside canon: Buttons's dream -------
+# In the rover, on watch
+xo01|zebra|crew|flat|Buttons, it's your watch. Wake me if anything talks.
+xo02|buttons|suit|sleepy|Nothing ever talks. Mostly.
+xo03|gary|room|slow|Four miles an hour. I'm making very good time.
+xo04|wmrd|pa|bright|And that was the Maple Leaf Rag. You're listening to WMRD, the Voice of the Harbor, broadcasting from atop the Hotel Royale.
+xo05|buttons|suit|awake|That's not one of ours.
+xo06|wmrd|pa|smooth|The clocks on the plaza say a quarter to twelve. They have said so for some time.
+xo07|gary|room|slow|Is it lunch?
+xo08|buttons|suit|sleepy|Five more minutes.
+# Founders Avenue
+xo09|buttons|suit|dreamy|Oh, no. I've fallen asleep on the radio again.
+xo10|buttons|suit|awe|Somebody built a whole town out of a song. They got the sky wrong.
+xo11|wmrd|pa|bright|Good afternoon, Meridian! It's a fine June Saturday, nineteen twenty three, and the weather is, ah, red. The weather is red.
+xo12|buttons|suit|flat|Everybody's wearing a hat. Nobody's walking.
+xo13|wmrd|pa|smooth|Please hold still between programs, folks. Our listeners like to know where you are.
+# The newsstand
+xo14|nibs|room|panic|Extra! Extra! Read all about it! Please don't come over here!
+xo15|buttons|room|whisper|Nibs. It's me. You can stop selling papers.
+xo16|nibs|room|whisper|I can't stop. I sold one to a suit. It paid me in teeth.
+xo17|nibs|room|panic|Buttons, the headline's about us. Man walks on Mars. We're not men. Is it about the other ones?
+xo18|buttons|room|calm|It's a dream. Mine, I think. Go to the station and wait for me.
+xo19|nibs|room|quiet|Can I keep the hat?
+xo20|buttons|room|sleepy|It's your hat. It's my dream. Go on.
+# The Meridian Exchange
+xo21|operator|pa|chime|Number, please.
+xo22|buttons|suit|flat|I don't have a number. I'm a koala.
+xo23|operator|pa|chime|I'm sorry. All circuits to Mars are busy. Please hold the line.
+xo24|kepler|room|dreamy|Buttons? I'm up here. There are two moons, and one of them is going backwards.
+xo25|buttons|room|hushed|Kepler, come down before the suits hear you.
+xo26|kepler|room|dreamy|The lift wants a number. The lady says it's the station's letters, in the order the horns say them.
+xo27|operator|pa|chime|Connecting you now. Thank you for using the Meridian Exchange.
+xo28|operator|pa|chime|That isn't a number, dear. That's a noise. I'll put it through anyway.
+xo29|kepler|room|awe|Oh, it's moving. It's lovely in here. It's all hats.
+xo30|kepler|room|quiet|I'll wait at the station. Gary's there. He waved at me. It took a while.
+# The bandstand
+xo31|ares|pa|shout|Ladies and gentlemen! Boys and girls! Welcome to Meridian!
+xo32|ares|pa|bright|Give me a thumbs up! Come on, everybody! There it is!
+xo33|ares|pa|bright|What a crowd tonight. Very quiet. Very respectful. Very close.
+xo34|buttons|suit|flat|He's on every horn in town. He's never been happier.
+xo35|ares|room|glad|Buttons! You made it! Did you see the crowd?
+xo36|buttons|room|calm|They're not a crowd. They're suits in hats.
+xo37|ares|room|quiet|I know. I just didn't want them to be disappointed.
+xo38|ares|room|patient|Thumbs up. That's how we'll know you're all right.
+xo39|ares|room|bright|To the station! Always leave them wanting more.
+# Interruptions from the real rover
+xo40|zebra|crew|sharp|Buttons. You're talking in your sleep, and every suit on Mars just turned round.
+xo41|reg|crew|calm|His pulse is lovely. Let him finish the dream.
+# Union Station
+xo42|gary|room|slow|All aboard. Take your time. I'm going to.
+xo43|buttons|room|sleepy|Gary, you're driving a train.
+xo44|gary|room|slow|It only goes forwards. I like that in a vehicle.
+xo45|wmrd|pa|smooth|Ladies and gentlemen, WMRD signs off at midnight. We have never yet reached midnight.
+xo46|wmrd|pa|quiet|Is there anybody out there who'd like to make a request?
+xo47|buttons|crew|sleepy|WMRD, this is Buttons, on the Ares. Play us something to drive home to.
+xo48|wmrd|pa|glad|A request! From a very long way off. This one's for the folks on the Ares.
+xo49|buttons|crew|quiet|This is Buttons, for WMRD. It's midnight in Meridian. Goodnight, everybody.
+xo50|wmrd|pa|awe|Midnight. Well, I'll be. Goodnight, Meridian.
+xo51|buttons|crew|calm|And now the weather. Tomorrow, dust. The day after, dust. Then, if we're lucky, a little more dust.
+xo52|wmrd|pa|glad|Did you hear that, folks? There's a tomorrow!
+# Back in the rover
+xo53|gary|room|slow|You were talking in your sleep.
+xo54|buttons|room|sleepy|Was I any good?
+xo55|gary|room|slow|You got a request.
+xo56|gary|room|slow|You said goodnight to somebody. They said it back.
+xo57|gary|room|slow|You said there'd be dust tomorrow. I hope you're right.
+# Around town: the horns, and Buttons on the air
+xo58|wmrd|pa|bright|WMRD, the Voice of the Harbor. Stay tuned, and stay put.
+xo59|wmrd|pa|smooth|Lost something? Lost somebody? Stand by your nearest loudspeaker, and we'll come and find you.
+xo60|wmrd|pa|bright|A word for the gentleman in the space suit. Lovely suit. Wrong planet.
+xo61|wmrd|pa|smooth|Telegram for Mister Okafor. Telegram for Mister Okafor. No? Telegrams so rarely are good news.
+xo62|wmrd|pa|bright|Here's a little tune to stand still to.
+xo63|buttons|crew|sleepy|Hello? Anybody? I'm in a town. It's got hats.
+xo64|buttons|crew|sleepy|This is Buttons. Over. Under. Whatever.
+xo65|buttons|crew|tired|Is this thing on? Please say it isn't.
+xo66|buttons|suit|flat|There. Have a different station.
+# WMRD as Ashfall: Meridian has him: his own recordings, copied from that game (tools/voice/crossover.py)
+xo70|wmrd|pa|bright|Good afternoon, Meridian! This is WMRD, the Voice of the Harbor, broadcasting from atop the Hotel Royale.
+xo71|wmrd|pa|bright|WMRD brings you the latest in syncopated music. Roll back the rugs, ladies and gentlemen.
+xo72|wmrd|pa|smooth|The Harbor Line reminds patrons that the twelve-ten departs from Union Station, platform one. All aboard, as they say.
+xo73|wmrd|pa|smooth|Weather for Meridian: fair and mild, with not a cloud in the sky. As yesterday. As tomorrow.
+xo74|wmrd|pa|smooth|This hour of music comes to you by courtesy of Pell and Daughter, Market Street, toys and fine clockwork since eighteen ninety.
+xo75|wmrd|pa|smooth|A reminder from the Department of Streets: pedestrians will kindly cross at the corners, and motorists will kindly let them.
+xo76|wmrd|pa|bright|Tonight at the Orpheum, Mister Charles Chaplin in The Pilgrim. Matinee at two, if you can't wait.
+xo77|wmrd|pa|smooth|Sal Marconi wishes it known that the best shave on Market Street is still thirty-five cents, and the conversation is free.
+xo78|wmrd|pa|smooth|News of the city: the new Exchange building rises another floor. Our engineers tell us it will be the tallest in the state.
+xo79|wmrd|pa|quiet|Is anyone listening? This is WMRD. The clocks on the plaza say a quarter to twelve. They have said so for some time.
+xo80|wmrd|pa|quiet|And now, a waltz, for all the sweethearts in Meridian, and for anyone who has lost theirs.
+xo81|wmrd|pa|smooth|WMRD signs off at midnight. We have never yet reached midnight. Here is another tune.
 """
 NAMES = {"ares": "ARES", "zebra": "ZEBRA", "nibs": "NIBS", "kepler": "KEPLER", "reg": "REG", "buttons": "BUTTONS", "gary": "GARY",
-	"human": "VOICE", "ship": "SHIP", "zebra_copy": "ZEBRA", "crewman": "RECORDING", "okafor": "RECORDING", "marsh": "RECORDING", "pruitt": "RECORDING", "delacroix": "RECORDING", "spokes": "SPOKESPERSON", "reporter": "REPORTER", "control": "MISSION CONTROL", "ian": "IAN", "shelby": "SHELBY", "ballgame": "RADIO"}
+	"human": "VOICE", "ship": "SHIP", "zebra_copy": "ZEBRA", "crewman": "RECORDING", "okafor": "RECORDING", "marsh": "RECORDING", "pruitt": "RECORDING", "delacroix": "RECORDING", "spokes": "SPOKESPERSON", "reporter": "REPORTER", "control": "MISSION CONTROL", "ian": "IAN", "shelby": "SHELBY", "ballgame": "RADIO", "wmrd": "WMRD", "operator": "OPERATOR"}
 WHOSE = {"six1": "HALE", "six2": "MARSH", "six3": "PRUITT", "six4": "DELACROIX", "six5": "OKAFOR", "six6": "LINDQVIST", "tp1": "DELACROIX", "tp2": "PRUITT", "tp3": "MARSH", "tp4": "OKAFOR", "tp5": "HALE"}      # these six are signed
 WHOSE.update({"perch05": "DELACROIX", "perch07": "DELACROIX", "tea02": "LEAF", "tea03": "LEAF",
 	"tea09": "THE OTHER BUTTONS", "tea12": "THE OTHER BUTTONS", "far24": "PRUITT", "far25": "OKAFOR",
@@ -1343,7 +1432,7 @@ for l in S.strip().splitlines():
 	if not l.strip() or l.startswith("#"): continue
 	i, who, ch, mood, text = l.split("|", 4)
 	assert i not in out, i
-	out[i] = {"who": who, "name": WHOSE.get(i, "MISSION CONTROL" if who == "spokes" and ch == "open" else NAMES[who]), "ch": ch, "mood": mood, "text": text, "click": who not in ("human", "zebra_copy") and ch in ("crew", "open", "pa") and who != "ship"}
+	out[i] = {"who": who, "name": WHOSE.get(i, "MISSION CONTROL" if who == "spokes" and ch == "open" else NAMES[who]), "ch": ch, "mood": mood, "text": text, "click": who not in ("human", "zebra_copy", "wmrd", "operator") and ch in ("crew", "open", "pa") and who != "ship"}
 # what the radio says back: pieces of lines the crew has already said, cut out of the recordings themselves
 for i, who, name, text, src in [("x1", "ares_copy", "ARES", "We are... afraid.", "m33"), ("x2", "ares_copy", "ARES", "This is Ares Actual.", "m33"), ("x3", "okafor_copy", "VOICE", "All six.", "y2"), ("x4", "zebra_copy", "ZEBRA", "What do you want?", "g87"),
 	("x5", "ares_copy", "ARES", "Kepler. Keep left. Keep left.", "j43"), ("x6", "ares_copy", "ARES", "Right. You're doing great. Keep going.", "j75"), ("x7", "ares_copy", "ARES", "I can't see you. I'm worried. Come home.", "j77"),

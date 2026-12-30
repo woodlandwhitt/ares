@@ -39,6 +39,18 @@ NASA and USGS don't endorse this game.
 
 - **Dela Gothic One** by artakana. **Barlow** and **Barlow Condensed** by Jeremy Tribby. **Share Tech Mono** by Carrois Apostrophe. The first crew's handwriting is **Reenie Beanie** by James Grieshaber and **Covered By Your Grace** by Kimberly Geswein.
 
+## Off the Dial, the crossover with Ashfall: Meridian
+
+*Ashfall: Meridian* (github.com/woodlandwhitt/ashfall) is Ian Whittington's other game. Its 1923 Meridian lends this
+crossover its look and its sound.
+
+- **1923's stonework, glass, awnings and paint:** Ashfall's own shaders and facade builder (`shaders/m23_*`, `scripts/world/m23_facade.gd`, `textures/m23_gnoise.png`, `textures/m23_gfbm.png`), made for that game, with Martian dust added for this one.
+- **The horse:** Quaternius' "Ultimate Animated Animals" horse, CC0 1.0, as packed for Ashfall (`models/m23/horse.glb`).
+- **WMRD's records:** "Maple Leaf Rag" (Scott Joplin, 1899), "Alexander's Ragtime Band" (Irving Berlin, 1911) and "Jeanie with the Light Brown Hair" (Stephen Foster, 1854), all public domain, played for Ashfall from the scores in the music21 corpus (BSD licence) with synthesized instruments and a gramophone's sound. "The Halcyon Waltz" was written for Ashfall.
+- **The city's sounds:** the steam whistle, the engine's chuff, hooves, a motor horn and a streetcar's bell, made for Ashfall.
+- **Sign lettering:** Playfair Display by Claus Eggers Sørensen, SIL Open Font Licence 1.1 (`fonts/LICENSE_m23_PlayfairDisplay_OFL.txt`).
+- **Voices:** WMRD's announcer and the Exchange's operator are voiced the way Ashfall voices its people, with **Kokoro** (82M, hexgrad, Apache Licence 2.0) through kokoro-onnx (thewh1teagle, MIT). For now the crew's lines in Off the Dial are Kokoro too: a stand-in voice for each, brought to that character's own pitch, until they're recorded with VoxCPM2 like the rest (`tools/voice/crossover.py` says how).
+
 ## Made for this game
 
 The seven crew, their suits and hands, the spokesperson, the press, the press room, the cabin and its binder, the crew quarters, what the dust remembers, the first crew's suits, the camp, its shelter and the box, the capsule, the *Providence* inside and out, the terrain, the script, every sound effect and all of the music. The tools that make them are in `tools/`.

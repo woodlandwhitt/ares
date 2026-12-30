@@ -337,6 +337,9 @@ func _chapters() -> void:
 		var tag := "LOCKED" if locked else Menu.Chapters.progress(key,tapes,scraps)
 		if key == "deck":
 			tag = "BONUS  ·  "+tag
+		elif key == "meridian":
+			var ends: int = (Game.progress.get("meridian", {}).get("ends", []) as Array).size()
+			tag = "CROSSOVER" + ("  ·  %d/3 SIGN-OFFS" % ends if ends > 0 else "")
 		menu.items.append([entry[1],note,entry[0],tag,locked])
 		_do.append(_select_chapter.bind(key,locked))
 	_add("Back", "", _items)

@@ -330,3 +330,17 @@ The guest book is ringing again. Nibs is on the other side of the glass. He can 
 - Discover three replies and four new patches. Replays change the knocks, recording locations and wire timing. The game remembers your best time and which replies you’ve tried.
 
 Finish Chapter 15, The Lodger, to unlock Wake-Up Call. If you already settled the bill, you can start Chapter 16 from the title screen.
+
+## Build 28
+
+**Off the Dial — a crossover with Ashfall: Meridian**
+
+Buttons fell asleep on watch with the radio on. WMRD, the Voice of the Harbor, came in from June 1923. Now Founders Avenue runs across Mars, and every citizen is an empty suit in a hat.
+
+- Walk 1923 Meridian under a Martian sky: Union Station, the Meridian Exchange going up in steel, the Hotel Royale with WMRD on its roof, a streetcar, a Model T, a horse looking for grass in the dust, and a clock tower that has said a quarter to twelve for some time.
+- The rule hasn't changed. WMRD's announcer comes out of the horn nearest you, and the suits walk to it. TUNE sends the programme to another horn. CUT MIC stops your own voice.
+- Find Nibs selling papers, put a call through the Exchange's switchboard to bring Kepler down, get Ares off the bandstand, and catch the Harbor Line before midnight. Gary is driving the train. Of course he is.
+- Hear 66 new voiced lines with lip sync, three request cards, three ways to sign WMRD off and four new patches.
+
+Pick Off the Dial in chapter select. It's a bonus, outside the story, open from the start. Existing saves carry over.
+

@@ -44,6 +44,8 @@ Race Gary back to the blue stripe at reception. Use DECOY to draw the suits asid
 
 Use TALK (R) to guide him home along the far side of the glass. Stay within nine metres. CUT MIC (R) stops Nibs and the empty suits. Wait for CLEAR before sending him over a live wire. THROW (F) sends your voice to a wall speaker and draws the suits away. Listen to both amber booths for a third way to answer the guest book. You can go back for a missed recording before you decide.
 
+**Off the Dial.** A crossover with *Ashfall: Meridian*, outside the story and open from the start. Buttons falls asleep on watch and WMRD's 1923 Meridian comes in over the radio, on Mars. WMRD comes out of the horn nearest you, and the suits in hats walk to it. TUNE (F) sends it to another horn. Find the crew, put a call through the Exchange, and catch the Harbor Line before midnight. Three request cards open a third way to sign off.
+
 **Quick hands.** Hit two correct breakers within five seconds in Chapter 1 to blow leaves out of the vent. Hit GRAB when a panel falls in Chapter 3. Three consecutive teal gates in Chapter 10 recharge FLOOR IT and give Nibs a spare decoy at the next stop.
 
 **Back on the road.** Answer the second knock with HORN to shorten the decoy cooldown at your next stop. On Main Street each powered shop gives Nibs a PA announcement. Use it to move the suits out of your way.
@@ -77,6 +79,7 @@ Use TALK (R) to guide him home along the far side of the glass. Stay within nine
     godot --headless --fixed-fps 60 --path game res://tests/basin_run.tscn        # a robot wanders about the Basin
     godot --headless --fixed-fps 60 --path game res://tests/morning_run.tscn       # Chapter 9, a rescue, save and replay
     godot --headless --fixed-fps 60 --path game res://tests/dream_run.tscn         # Chapter 13, blink doors, radio, escape and replies
+    godot --headless --fixed-fps 60 --path game res://tests/meridian_run.tscn      # Off the Dial: on foot through 1923, all five stages, three sign-offs
     godot --headless --fixed-fps 60 --path game res://tests/night_run.tscn         # subtitle sizes, choices, campaign handoff and the hidden exchange
     godot --headless --fixed-fps 60 --path game res://tests/lodger_run.tscn        # Chapter 15, room calls, chase, save and three replies
     godot --headless --fixed-fps 60 --path game res://tests/wake_run.tscn          # Chapter 16, knocks, escort, reloads and all replies
