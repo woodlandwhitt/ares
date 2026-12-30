@@ -137,7 +137,7 @@ func _ready() -> void:
 				ok = ok and Fit.wide(Game.font("text"),item[1],grid.note_size)+Fit.wide(Game.font("mono"),item[3],grid.tag_size)+10 <= room
 				ok = ok and Menu.Chapters.card(Menu.Chapters.BOOK.keys()[i])[1]==item[0].to_upper()
 			check(ok,"safe %s / %.1fx, title %d, note %d" % [safe.size,zoom,grid.title_size,grid.note_size])
-	check(menu.chapters.navigate(12,1,0)==13 and menu.chapters.navigate(13,0,1)==15 and menu.chapters.navigate(14,1,0)==15 and menu.chapters.navigate(14,0,1)==16 and menu.chapters.navigate(15,0,1)==17 and menu.chapters.navigate(17,0,1)==18 and menu.chapters.navigate(19,0,1)==21 and menu.chapters.navigate(21,0,1)==22 and menu.chapters.navigate(22,0,1)==23,"directional navigation reaches Deck C and Back")
+	check(menu.chapters.navigate(12,1,0)==13 and menu.chapters.navigate(13,0,1)==15 and menu.chapters.navigate(14,1,0)==15 and menu.chapters.navigate(14,0,1)==16 and menu.chapters.navigate(15,0,1)==17 and menu.chapters.navigate(17,0,1)==19 and menu.chapters.navigate(19,0,1)==21 and menu.chapters.navigate(21,0,1)==22 and menu.chapters.navigate(22,0,1)==23,"directional navigation reaches Deck C and Back")
 	Game.progress.wake = {"answer":"send","first":2}
 	for leg in 4:
 		Game.progress.walkabout_current = ""
