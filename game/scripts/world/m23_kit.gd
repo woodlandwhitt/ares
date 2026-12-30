@@ -1,8 +1,14 @@
 class_name M23Kit
 extends RefCounted
 ## Off the Dial: 1923 put together out of blocks. Boxes, cylinders and gables are gathered by what they're made of and
-## merged into one mesh a material, so a whole street front is a handful of draws. The materials are Ashfall's
-## (shaders/m23_city.gdshader), and every one of them has some of Mars on it (its `dust`).
+## merged into one mesh a material and a stretch of street, so a whole street front is a handful of draws. The materials
+## are Ashfall's (shaders/m23_city.gdshader). `on` is which stations a thing's there on: what's made while it's set to one
+## of them is only drawn there, and only in the way there.
+const THEN := 1                           # WMRD: Meridian, June 1923
+const AFTER := 2                          # Meridian Free Radio: Ashfall
+const MARS := 4                           # Channel 8
+const ALL := 7
+const CELL := 44.0                        # how much of the street goes in one mesh
 
 ## What 1923 is made of: [the shader's mode, its colour, a second one]. From Ashfall: Meridian's dream_facade.gd.
 const CITY := {"ashlar": [0, Color(0.71, 0.66, 0.56)], "ashlar_brown": [0, Color(0.45, 0.31, 0.24)], "ashlar_grey": [0, Color(0.6, 0.6, 0.58)],
@@ -16,36 +22,42 @@ const CITY := {"ashlar": [0, Color(0.71, 0.66, 0.56)], "ashlar_brown": [0, Color
 	"deck": [9, Color(0.7, 0.58, 0.42)], "timber": [10, Color(0.46, 0.38, 0.29)], "mahogany": [11, Color(0.33, 0.175, 0.105)], "oak": [11, Color(0.52, 0.35, 0.19)],
 	"marble": [14, Color(0.72, 0.68, 0.6), Color(0.15, 0.17, 0.15)], "room_red": [3, Color(0.5, 0.17, 0.14), Color(0.3, 0.17, 0.1)],
 	"brick": [15, Color(0.52, 0.24, 0.17)], "brick_dark": [15, Color(0.36, 0.17, 0.13)], "brick_tan": [15, Color(0.64, 0.48, 0.33)],
-	"hull": [1, Color(0.55, 0.53, 0.5)]}
+	"hull": [1, Color(0.55, 0.53, 0.5)], "canvas": [5, Color(0.72, 0.66, 0.52)], "paper": [5, Color(0.86, 0.82, 0.7)], "char": [10, Color(0.085, 0.075, 0.065)],
+	"rubble": [17, Color(0.5, 0.46, 0.4)], "rubble_brick": [17, Color(0.42, 0.22, 0.16)], "bark": [10, Color(0.12, 0.105, 0.09)], "gold": [2, Color(0.8, 0.56, 0.2)],
+	"far_stone": [16, Color(0.7, 0.66, 0.57), Color(0.12, 0.15, 0.18)], "far_brick": [16, Color(0.5, 0.27, 0.2), Color(0.1, 0.13, 0.16)], "far_tan": [16, Color(0.66, 0.53, 0.39), Color(0.12, 0.14, 0.16)],
+	"concrete": [5, Color(0.46, 0.45, 0.41)]}
 ## How much of Mars has settled on each, at the start: streets most, polished things least.
 const SETTLED := {"setts": 0.62, "flags": 0.5, "herring": 0.55, "lawn": 0.85, "hedge": 0.4, "deck": 0.45, "timber": 0.5, "copper": 0.25, "brass": 0.15, "marble": 0.2, "room_red": 0.0}
 
 static var _mats := {}
 static var _prims := {}
-var parts := {}                          # material -> Array[[Mesh, Transform3D]]
-var solids: Array[AABB] = []             # what you can't walk through
+var on := ALL                            # which stations what's made next is on
+var ruin := false                        # what's made next is part of a building: Ashfall's had the top off it
+var parts := {}                          # [material, stations, ruin, stretch] -> Array[[Mesh, Transform3D]]
+var solids: Array = []                   # what you can't walk through: [middle, size, basis, stations]
+var dial: M23Dial                        # what comes and goes with the dial goes on its list
 var far := 0.0                           # nothing drawn from further than this (0: always)
 var shadows := true
 
-static func mat(k: String) -> ShaderMaterial:
-	if _mats.has(k):
-		return _mats[k]
+static func mat(k: String, stations := ALL, ruined := false) -> ShaderMaterial:
+	var key := "%s@%d%s" % [k, stations, "r" if ruined else ""]
+	if _mats.has(key):
+		return _mats[key]
 	var s: Array = CITY[k]
 	var m := ShaderMaterial.new()
-	m.shader = load("res://shaders/m23_city.gdshader")
+	m.shader = load("res://shaders/m23_city%s.gdshader" % ("_ruin" if ruined else ("" if stations == ALL else "_only")))
 	m.set_shader_parameter("mode", s[0])
 	m.set_shader_parameter("base", s[1])
 	if s.size() > 2:
 		m.set_shader_parameter("alt", s[2])
 	m.set_shader_parameter("dust", float(SETTLED.get(k, 0.32)))
-	_mats[k] = m
+	if stations != ALL:
+		m.set_shader_parameter("only", mask(stations))
+	_mats[key] = m
 	return m
 
-## Mars gets in: 0 is how it was, 1 is twice as much. Everything at once.
-static func dusty(by: float) -> void:
-	for k: String in _mats:
-		(_mats[k] as ShaderMaterial).set_shader_parameter("dust", clampf(float(SETTLED.get(k, 0.32)) * by, 0.0, 1.0))
-	M23Facade.dusty(by)
+static func mask(stations: int) -> Vector3:
+	return Vector3(float(stations & 1), float((stations >> 1) & 1), float((stations >> 2) & 1))
 
 static func _prim(k: String) -> Mesh:
 	if not _prims.has(k):
@@ -69,9 +81,10 @@ static func _prim(k: String) -> Mesh:
 	return _prims[k]
 
 func _put(m: String, mesh: Mesh, t: Transform3D) -> void:
-	if not parts.has(m):
-		parts[m] = []
-	parts[m].append([mesh, t])
+	var k: Array = [m, on, ruin, int(floorf(t.origin.z / CELL))]
+	if not parts.has(k):
+		parts[k] = []
+	parts[k].append([mesh, t])
 
 ## A block: its middle, its size, turned about the vertical by yaw.
 func box(m: String, c: Vector3, s: Vector3, yaw := 0.0) -> void:
@@ -82,9 +95,18 @@ func box_b(m: String, c: Vector3, s: Vector3, b: Basis) -> void:
 	_put(m, _prim("box"), Transform3D(b * Basis.from_scale(s), c))
 
 ## A block that's in the way, too.
-func wall(m: String, c: Vector3, s: Vector3) -> void:
-	box(m, c, s)
-	solids.append(AABB(c - s * 0.5, s))
+func wall(m: String, c: Vector3, s: Vector3, yaw := 0.0) -> void:
+	box(m, c, s, yaw)
+	solid(c, s, Basis(Vector3.UP, yaw))
+
+## A block turned any way at all, that you can stand on or bump into.
+func wall_b(m: String, c: Vector3, s: Vector3, b: Basis) -> void:
+	box_b(m, c, s, b)
+	solid(c, s, b)
+
+## Something in the way that isn't drawn.
+func solid(c: Vector3, s: Vector3, b := Basis()) -> void:
+	solids.append([c, s, b, on])
 
 ## A post or a pipe: from its foot a, r wide, L long, up along b's Y.
 func cyl(m: String, a: Vector3, r: float, length: float, seg := 8, b := Basis()) -> void:
@@ -110,34 +132,41 @@ func ball(m: String, c: Vector3, r: float) -> void:
 func gable(m: String, c: Vector3, w: float, h: float, d: float, yaw := 0.0) -> void:
 	_put(m, _prim("prism"), Transform3D(Basis(Vector3.UP, yaw) * Basis.from_scale(Vector3(w, h, d)), c + Vector3.UP * h * 0.5))
 
-## Everything, as one mesh a material, under parent. Returns the meshes made.
+## Everything, as one mesh a material and stretch of street, under parent. Returns the meshes made.
 func commit(parent: Node3D, nm := "Kit") -> Array[MeshInstance3D]:
 	var out: Array[MeshInstance3D] = []
-	for m: String in parts:
+	for k: Array in parts:
 		var st := SurfaceTool.new()
 		st.begin(Mesh.PRIMITIVE_TRIANGLES)
-		for p: Array in parts[m]:
+		for p: Array in parts[k]:
 			st.append_from(p[0], 0, p[1])
 		var mi := MeshInstance3D.new()
-		mi.name = "%s_%s" % [nm, m]
+		mi.name = "%s_%s_%d_%d" % [nm, k[0], k[1], int(k[3]) + 9]
 		mi.mesh = st.commit()
-		mi.material_override = mat(m)
+		mi.material_override = mat(k[0], k[1], k[2])
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if shadows else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		if far > 0.0:
 			mi.visibility_range_end = far
 		parent.add_child(mi)
+		if dial and int(k[1]) != ALL:
+			dial.add_only(mi, k[1])
 		out.append(mi)
 	parts.clear()
-	if not solids.is_empty():
-		var body := StaticBody3D.new()
-		body.name = nm + "Solid"
-		for a in solids:
-			var c := CollisionShape3D.new()
-			var s := BoxShape3D.new()
-			s.size = a.size
-			c.shape = s
-			c.position = a.get_center()
-			body.add_child(c)
-		parent.add_child(body)
-		solids.clear()
+	var bodies := {}
+	for q: Array in solids:
+		if not bodies.has(q[3]):
+			var body := StaticBody3D.new()
+			body.name = "%sSolid%d" % [nm, q[3]]
+			bodies[q[3]] = body
+		var c := CollisionShape3D.new()
+		var s := BoxShape3D.new()
+		s.size = q[1]
+		c.shape = s
+		c.transform = Transform3D(q[2], q[0])
+		bodies[q[3]].add_child(c)
+	for k: int in bodies:
+		parent.add_child(bodies[k])
+		if k != ALL:
+			dial.add_solid(bodies[k], k)
+	solids.clear()
 	return out

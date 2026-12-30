@@ -44,6 +44,7 @@ var fine: M23Kit = null
 func _fine() -> M23Kit:
 	if fine == null:
 		fine = M23Kit.new()
+		fine.ruin = true
 		fine.far = 62.0
 		fine.shadows = false
 	return fine
@@ -117,15 +118,6 @@ static func material(which: String) -> ShaderMaterial:
 		m.shader = load("res://shaders/m23_facade.gdshader")
 	_m[which] = m
 	return m
-
-# the sky in the glass, and how many rooms are lit (dusk)
-static func light(day: float, lamps: float, hi: Color, lo: Color) -> void:
-	for w in ["plain", "cut"]:
-		var m := material(w)
-		m.set_shader_parameter("day", day)
-		m.set_shader_parameter("lamps", lamps)
-		m.set_shader_parameter("sky_hi", Vector3(hi.r, hi.g, hi.b))
-		m.set_shader_parameter("sky_lo", Vector3(lo.r, lo.g, lo.b))
 
 func commit(parent: Node3D, nm: String) -> void:
 	if fine:
@@ -287,8 +279,3 @@ func fascia(k, O: Vector3, n: Vector3, w: float, wood: String) -> void:
 	f2.box(wood, P.call(w * 0.5, 3.33, 0.12), _sz(t, w - 0.1, 0.07, 0.24), 0)
 	k.box(wood, P.call(w * 0.5, 3.94, 0.17), _sz(t, w - 0.04, 0.1, 0.36), 0)
 	f2.box(wood, P.call(w * 0.5, 4.02, 0.22), _sz(t, w + 0.04, 0.06, 0.46), 0)
-
-## Mars gets in here too.
-static func dusty(by: float) -> void:
-	for w in ["plain", "cut"]:
-		material(w).set_shader_parameter("dust", clampf(0.22 * by, 0.0, 1.0))

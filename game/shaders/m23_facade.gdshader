@@ -5,25 +5,9 @@ render_mode cull_back;
 // stands behind it is worked out by following the eye in: the reveal of the brickwork, the sashes one behind the other,
 // their bars, a blind or a pair of curtains, the room. Nothing there costs a corner more than the painted grey panes did.
 // UV: metres from the piece's middle; UV2: its size; COLOR: what it is, its own number, its paint, how it's divided.
-#include "res://shaders/m23_noise.gdshaderinc"
-// ---- Off the Dial: the city on Mars. Red dust settles on what faces up, drifts against the foot of every wall, and
-// greys the paint a little everywhere. dust = how much of Mars has got in.
-uniform float dust = 0.0;
-vec3 mars_dust(vec3 c, vec3 wp_, vec3 n, inout float ro) {
-	float up = clamp(n.y, 0.0, 1.0);
-	float drift = (1.0 - smoothstep(0.0, 0.55 + 0.5 * gn(wp_.xz * 0.6), wp_.y)) * (1.0 - up);
-	float k = dust * clamp(0.18 + up * 0.55 * smoothstep(0.35, 0.7, gn(wp_.xz * 0.35 + 4.0) * 0.6 + 0.4) + drift * 0.85, 0.0, 1.0);
-	vec3 red = mix(vec3(0.62, 0.36, 0.22), vec3(0.74, 0.5, 0.34), gn(wp_.xz * 2.7));
-	ro = mix(ro, 0.95, k);
-	return mix(c, red * (0.85 + 0.3 * gn(wp_.xz * 19.0)), k);
-}
-
+#include "res://shaders/m23_dial.gdshaderinc"
+uniform float dust = 0.3;
 //CUT
-uniform vec3 sky_hi = vec3(0.16, 0.3, 0.52);
-uniform vec3 sky_lo = vec3(0.72, 0.73, 0.7);
-uniform float day = 1.0;          // how bright the sky is that the glass gives back
-uniform float lamps = 0.0;        // how many of the rooms are lit
-
 varying flat vec4 id;
 varying vec3 wv;                  // the way in from the eye: across, up, and out of the wall
 varying vec3 wn;
@@ -40,7 +24,7 @@ void vertex() {
 float inside(vec2 p, vec2 h, float e) { vec2 d = abs(p) - h; return 1.0 - smoothstep(-e, e, max(d.x, d.y)); }
 float rnd(float s, float k) { return fract(sin(s * 91.7 + k * 17.3) * 4375.85); }
 // what the glass gives back: the sky, and the roofs across the way with their own rows of windows
-vec3 back(vec3 d, float cosv, vec2 at) {
+vec3 back(vec3 d, float cosv, vec2 at, vec3 sky_hi, vec3 sky_lo, float day) {
 	// (old glass isn't flat: each pane bends it its own way)
 	float w = gn(at * 2.1) - 0.5;
 	float up = d.y / max(length(d.xz), 0.001) + w * 0.12;
@@ -67,7 +51,7 @@ float grid(vec2 u, vec2 n, vec2 size, float w, float e) {
 	return max(a, b);
 }
 // behind the glass: 0 a home, 1 an office or a workshop, 2 a shop's window with its goods in it
-vec3 room(vec2 p, vec2 s, vec2 h, float seed, int what, out vec3 glow) {
+vec3 room(vec2 p, vec2 s, vec2 h, float seed, int what, float lamps, out vec3 glow) {
 	glow = vec3(0.0);
 	vec2 a = p + s * 0.2;
 	float r = rnd(seed, 1.0);
@@ -129,6 +113,14 @@ vec3 room(vec2 p, vec2 s, vec2 h, float seed, int what, out vec3 glow) {
 	return c;
 }
 void fragment() {
+	vec3 wpos_ = (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	vec3 on_ = dial_at(wpos_);            // WMRD, Ashfall, Mars
+	if (on_.y > 0.5 && fallen(wpos_)) { discard; }
+	// the sky the glass gives back, and how many of the rooms are lit: there's nobody home but in 1923
+	vec3 sky_hi = mat3(vec3(0.2, 0.36, 0.62), vec3(0.17, 0.17, 0.12), vec3(0.42, 0.29, 0.2)) * on_;
+	vec3 sky_lo = mat3(vec3(0.8, 0.82, 0.8), vec3(0.4, 0.38, 0.26), vec3(0.78, 0.53, 0.34)) * on_;
+	float day = dot(on_, vec3(1.0, 0.7, 0.85));
+	float lamps = 0.16 * on_.x;
 	vec2 p = UV;
 	vec2 half_ = UV2 * 0.5;
 	int kind = int(id.r * 32.0 + 0.5);
@@ -210,7 +202,7 @@ void fragment() {
 		glass = g;
 		at = cc + seed * 9.0 + (up ? 0.0 : 3.0);
 		if (g > 0.01 && kind != 7) {
-			vec3 r_ = room(q, s, ho, seed, what, glow);
+			vec3 r_ = room(q, s, ho, seed, what, lamps, glow);
 			c = mix(c, r_ * mix(0.6, 1.0, shd), g);
 		}
 	} else if (kind == 1) {
@@ -243,7 +235,7 @@ void fragment() {
 				glass = g * (1.0 - b) * 0.7;
 				glow = pg * 0.3 * lamps;
 			} else {
-				vec3 r_ = room(vec2(q.x, q.y - (ri + tr) * 0.5), s, vec2(half_.x, (tr - ri) * 0.5), seed, 2, glow);
+				vec3 r_ = room(vec2(q.x, q.y - (ri + tr) * 0.5), s, vec2(half_.x, (tr - ri) * 0.5), seed, 2, lamps, glow);
 				c = mix(c, r_, g);
 				glass = g;
 			}
@@ -418,10 +410,29 @@ void fragment() {
 		ro = 0.9;
 		sp = 0.2;
 	}
+	if (glass > 0.0 && on_.x < 0.98) {
+		// after: most of the panes are out, with teeth left round the edge, and some have been boarded over. On Mars
+		// they're whole, and you can't see through them for the dust
+		float k = rnd(seed, 31.0);
+		vec2 u = abs(p) / half_;
+		float teeth = smoothstep(0.42, 0.46, gn(p * 5.0 + seed * 60.0) * 0.55 + 0.55 * max(u.x, u.y) - 0.16);
+		vec3 hole = vec3(0.014, 0.013, 0.011);
+		float out_ = step(k, 0.78) * (1.0 - teeth) * on_.y;
+		vec2 b = vec2(p.x, p.y + p.x * (rnd(floor((p.y + p.x * 0.08) / 0.27), seed) - 0.5) * 0.12);
+		float bd = step(0.6, k) * step(k, 0.78) * step(0.035, abs(fract(b.y / 0.27) - 0.5) * 0.0 + 0.27 * (0.5 - abs(fract(b.y / 0.27) - 0.5))) * on_.y;
+		vec3 board = vec3(0.23, 0.18, 0.13) * (0.55 + 0.6 * gn(vec2(b.x * 3.0, b.y * 40.0))) * (0.7 + 0.5 * rnd(floor(b.y / 0.27), seed + 3.0));
+		c = mix(c, hole, out_);
+		c = mix(c, board, bd);
+		float film = clamp(0.5 + 0.35 * gn(p * 1.7 + seed * 9.0) + 0.4 * smoothstep(-0.2, -1.0, p.y / half_.y), 0.0, 0.92) * on_.z;
+		c = mix(c, vec3(0.42, 0.25, 0.155) * (0.7 + 0.5 * gn(p * 23.0)), film * glass);
+		glass *= (1.0 - max(out_, bd)) * (1.0 - film * 0.85) * mix(1.0, 0.5, on_.y);
+		glow *= on_.x;
+		ro = mix(ro, 0.9, max(max(out_, bd), film * 0.8));
+	}
 	// what the pane gives back, over what's behind it
 	if (glass > 0.0) {
 		float f = 0.1 + 0.9 * pow(1.0 - cosv, 4.0);
-		em += back(vec3(rd.x, rd.y, -rd.z), cosv, at) * f * glass;
+		em += back(vec3(rd.x, rd.y, -rd.z), cosv, at, sky_hi, sky_lo, day) * f * glass;
 		em += glow * glass;
 		c *= 1.0 - f * glass;
 		ro = mix(ro, 0.12, glass);
@@ -437,12 +448,16 @@ void fragment() {
 		vec3 r2 = cross(NORMAL, dx);
 		float det = dot(dx, r1);
 		vec3 g = sign(det) * (dFdx(h) * r1 + dFdy(h) * r2);
-		NORMAL = normalize(mix(normalize(abs(det) * NORMAL - g * 0.7), NORMAL, far));
+		if (abs(det) > 1e-10) { NORMAL = normalize(mix(normalize(abs(det) * NORMAL - g * 0.7), NORMAL, far)); }
 	}
-	vec3 wpos_ = (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz;
-	c = mars_dust(c, wpos_, wn, ro);
+	{
+		vec3 o = c * on_.x;
+		if (on_.y > 0.003) { vec3 wc = ash_fall(c, wpos_, wn, ro); o += mix(wc, c, step(dot(c, vec3(1.0)), 0.06)) * on_.y; }
+		if (on_.z > 0.003) { o += mars_dust(c, wpos_, wn, dust, ro) * on_.z; }
+		c = mix(o, c, clamp(glass * 1.4, 0.0, 1.0) * 0.7);
+	}
 	ALBEDO = c;
-	EMISSION = em;
+	EMISSION = em + dial_static(wpos_);
 	ROUGHNESS = ro;
 	SPECULAR = sp;
 }
