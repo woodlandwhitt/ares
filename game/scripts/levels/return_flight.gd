@@ -65,6 +65,7 @@ var _sound: AudioStreamPlayer
 var _ending := false
 var _signal := false
 var _district := 0
+var _aboard := false
 
 func _new_trip() -> Dictionary:
 	var wake: Dictionary = Game.progress.get("wake",{})
@@ -114,6 +115,11 @@ func _ready() -> void:
 		field.hide()
 	if not practice and leg==0: _field_set()
 	if leg==2: _mirror_set()
+	else:
+		targets.helm = Thing.put(cabin,Vessel.FLIGHT,"Take the helm",_buckle,2.55)
+		targets.patch = Thing.put(cabin,Vessel.STATIONS[0],"Repressurise the hull",_patch,2.68)
+		targets.helm.on = false
+		targets.patch.on = false
 	_hold("film")
 	_checkpoint(stage)
 	_reset()
@@ -232,6 +238,8 @@ func _sync() -> void:
 	b.ability[0] = "CRUISE" if helm else ("BACK" if fix else ("PA" if leg==0 else "THROW"))
 	b.thumb[3] = helm
 	b.thumb[0] = "CAM"
+	b.kit[0] = "RISE"
+	b.kit[3] = false
 	hud.helmet = mode=="walk"
 	hud.touch.stick = helm or mode=="walk" or (fix and panel.task>0)
 	hud.playing = mode!="film"
@@ -365,6 +373,7 @@ func _update_items() -> void:
 	_refresh = 0.
 func goal() -> Variant:
 	if mode!="walk": return null
+	if _aboard: return targets.patch if targets.patch.on else targets.helm
 	if stage!="field": return targets.get(stage)
 	var best: Thing
 	var d := INF
@@ -378,6 +387,9 @@ func goal() -> Variant:
 
 func hint() -> void:
 	var touch := Controls.on_phone()
+	if _aboard:
+		hud.tell("Use the aft pump to repair the hull. Return to the left seat to fly." if drive.hull<100 else "Take the left seat when you're ready to fly.",4.2)
+		return
 	var message: String = TASKS[stage]
 	match stage:
 		"field": message = "Follow the blue lamps. PA draws suits away. CUT kills the call." if touch else "Blue lamps mark parts. F draws suits away. R cuts the call."
@@ -433,6 +445,14 @@ func _fix(i: int) -> void:
 	Sfx.ui("switch",-5)
 
 func _repaired() -> void:
+	if _aboard:
+		drive.hull = 100
+		run.hull = 100
+		_save()
+		Sfx.ui("power_up",-8)
+		_wander(false)
+		hud.tell("Hull pressure restored",2.3)
+		return
 	var done := panel.task
 	_checkpoint(SERVICE[done+1])
 	_hold("walk")
@@ -511,6 +531,9 @@ func ability() -> void:
 			drive.brake = false
 			Sfx.ui("switch",-12,1.15 if drive.cruise else .88)
 		"fix":
+			if _aboard:
+				_wander(false)
+				return
 			_hold("walk")
 			_resume()
 		"walk":
@@ -536,6 +559,13 @@ func _cut() -> void:
 	hud.tell("Carrier off",1.04)
 
 func _walk_tick(dt: float) -> void:
+	if _aboard:
+		_refresh -= dt
+		if _refresh<=0.:
+			_refresh = .14
+			hud.point_at = goal()
+			hud.point_t = .58
+		return
 	_grace = maxf(0.,_grace-dt)
 	_cool = maxf(0.,_cool-dt)
 	_call -= dt
@@ -648,6 +678,7 @@ func _start_flight() -> void:
 	if stage=="dock":
 		drive.rocks = orbit.rocks.duplicate()
 		drive.rocks.append(Vector4(Orbit.COPY.x,Orbit.COPY.y,Orbit.COPY.z,17))
+	if leg==1 or stage in ["nine","out","fall"]: cabin.arms[1].rotation.x = .72
 	if stage=="fall": drive.velocity = Vector3(0,0,-138)
 	if stage=="mars": drive.velocity = -drive.attitude.z*72.
 	_turn = -1
@@ -679,6 +710,54 @@ func _helm() -> void:
 	_view()
 	_sync()
 	hint()
+
+# Once the drive is cold, unbuckle and examine the same cabin in
+# free fall. The helm is still in exactly the sector we left it in.
+func _wander(stand := true) -> void:
+	_hold("walk")
+	_aboard = true
+	drive.velocity = Vector3.ZERO
+	drive.power = 0.
+	orbit.ours.hide()
+	cabin.show()
+	cabin.change(false,true)
+	cabin.crew.ares.hide()
+	cabin.belts.ares.hide()
+	cabin.instruments(0,drive.hull,roundi(drive.pos.distance_to(_point())),"PARK")
+	player.show()
+	player.seated = false
+	player.free = true
+	player.looking = true
+	player.surface = "metal"
+	if stand:
+		player.position = Vector3(0,.07,-2.88)
+		player.face(.59,-.11)
+		player.reset_physics_interpolation()
+		Sfx.ui("latch",-6)
+	player.cam.far = 18000.
+	player.cam.current = true
+	targets.helm.on = true
+	targets.patch.on = drive.hull<100
+	hud.list = [["DRIVE","PARK",true],["HULL","%d / 100"%drive.hull,drive.hull==100]]
+	_sync()
+	hint()
+
+func _patch() -> void:
+	if not _aboard or drive.hull==100: return
+	_hold("fix")
+	panel.open(0,run.seed)
+	hud.action = "LOCK"
+	_sync()
+
+func _buckle() -> void:
+	if not _aboard: return
+	targets.helm.on = false
+	targets.patch.on = false
+	_aboard = false
+	_hold("helm")
+	cabin.change(false,true)
+	Sfx.ui("latch",-6,.81)
+	_helm()
 
 func _markers() -> void:
 	for m in orbit.marks: m.hide()
@@ -748,6 +827,11 @@ func _fly(dt: float) -> void:
 	panel.fault = false
 	panel.note = ""
 	hud.action = ""
+	var can_rise := stage in ["beacon","warp","listen","dock","mars","free"] and panel.speed<.5 and not drive.cruise
+	hud.touch.buttons.kit[3] = can_rise
+	if can_rise and Controls.tapped("kit"):
+		_wander()
+		return
 	var use := Controls.tapped("use")
 	var touch := Controls.on_phone()
 	if drive.pos.length()>5900.:
@@ -813,6 +897,8 @@ func _fly(dt: float) -> void:
 					_resume()
 					Sfx.ui("power_up",-5)
 	if mode!="helm": return
+	if can_rise and not touch and panel.range_m>168. and hud.note_t<=0.:
+		panel.note = "TAB to walk inside   /   F to cruise"
 	if hud.note_t>0.: panel.aux = ""
 	_refresh -= dt
 	if _refresh<=0.:
