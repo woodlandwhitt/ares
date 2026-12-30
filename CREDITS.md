@@ -49,7 +49,7 @@ lends this crossover its look, its people and its sound.
 - **The trees:** made in code for Ashfall (`models/m23/trees.scn`, `textures/m23_leaf.png`).
 - **The horse:** Quaternius' "Ultimate Animated Animals" horse, CC0 1.0, as packed for Ashfall (`models/m23/horse.glb`).
 - **WMRD's records:** "Maple Leaf Rag" (Scott Joplin, 1899), "Alexander's Ragtime Band" (Irving Berlin, 1911) and "Jeanie with the Light Brown Hair" (Stephen Foster, 1854), all public domain, played for Ashfall from the scores in the music21 corpus (BSD licence) with synthesized instruments and a gramophone's sound. "The Halcyon Waltz" was written for Ashfall.
-- **The city's sounds:** the steam whistle, the engine's chuff, hooves, a motor horn, a streetcar's bell, the gulls, the harbour, the wind, the counter and the bell that strikes twelve, made for Ashfall. The crowd is from the **Oculus Audio Pack**, as Ashfall has it.
+- **The city's sounds:** the steam whistle, the engine's chuff, a streetcar's bell, the gulls, the harbour and the bell that strikes twelve, made for Ashfall by its own code. The crowd, the wind and the counter are ARES's own.
 - **Sign lettering:** Playfair Display by Claus Eggers Sørensen, SIL Open Font Licence 1.1 (`fonts/LICENSE_m23_PlayfairDisplay_OFL.txt`).
 - **WMRD and Free Radio's voices:** Ashfall's own two announcers: **Piper** (MIT) with its LibriTTS voice (Zen et al., 2019, openslr.org/60, CC BY 4.0), speakers 288 and 380. Twelve of WMRD's lines and seven of Free Radio's are Ashfall's own recordings.
 - **Addie and the operator's voices:** **Kokoro** (82M, hexgrad, Apache Licence 2.0) through kokoro-onnx (thewh1teagle, MIT). Addie is the voice Ashfall gave her.

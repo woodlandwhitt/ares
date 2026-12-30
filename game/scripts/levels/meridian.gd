@@ -338,8 +338,8 @@ func _loop(path: String, db: float, bus := "Air", at := 0.0) -> AudioStreamPlaye
 func _sounds() -> void:
 	if Game.testing:
 		return
-	_airs2 = {THEN: _loop("res://audio/m23/crowd.ogg", -60.0), AFTER: _loop("res://audio/m23/wind.ogg", -60.0), MARS: _loop("res://audio/air_mars.ogg", -60.0)}
-	var s := (load("res://audio/m23/maple_leaf_rag.ogg") as AudioStreamOggVorbis).duplicate() as AudioStreamOggVorbis
+	_airs2 = {THEN: _loop("res://audio/murmur.ogg", -60.0), AFTER: _loop("res://audio/air_high.ogg", -60.0), MARS: _loop("res://audio/air_mars.ogg", -60.0)}
+	var s := (load("res://audio/m23/%s.ogg" % ("maple_leaf_rag" if stage < EXCHANGE else "alexanders_ragtime_band")) as AudioStreamOggVorbis).duplicate() as AudioStreamOggVorbis
 	s.loop = true
 	for i in look.horn_tops.size():
 		var p := AudioStreamPlayer3D.new()
@@ -365,7 +365,7 @@ func _sounds() -> void:
 
 func _mix(secs := 0.9) -> void:
 	for k: int in _airs2:
-		create_tween().tween_property(_airs2[k], "volume_db", [-19.0, -9.0, -12.0][k] if k == dial.at else -60.0, secs)
+		create_tween().tween_property(_airs2[k], "volume_db", [-27.0, -11.0, -12.0][k] if k == dial.at else -60.0, secs)
 	for i in _records.size():
 		var off: bool = SWITCHES.has(i) and SWITCHES.find(i) in run.cut
 		var up := -60.0 if dial.at != THEN or off or mode == "film" else (-22.0 if Radio.busy() else -9.0)
@@ -404,7 +404,7 @@ func _turning(to: int, _from: Vector3) -> void:
 func _turned(_to: int) -> void:
 	_rule()
 	if hud:
-		hud.claims = {"AIR": "NOMINAL", "SUIT": "NOMINAL", "STATION": M23Dial.SHORT[dial.at]}
+		hud.claims = {"AIR": "NOMINAL", "SUIT": "NOMINAL", "AWAKE": "NO"}
 	_mix(0.3)
 
 ## Your hand on the dial. It won't turn if it'd put you inside something.
@@ -1117,12 +1117,21 @@ func _ride() -> void:
 	player.crowd = []
 	await say("xo198")
 	await _past(128.0)
+	var sea: AudioStreamPlayer
 	if not Game.testing:
-		Sfx.ui("m23/gull1", -14)
+		Sfx.ui("m23/gull1", -14, 1.0, "Air")
+		sea = _loop("res://audio/m23/lap.ogg", -50.0)
+		create_tween().tween_property(sea, "volume_db", -13.0, 2.5).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
 	await say("xo191")
 	await wait(1.6)
 	await say("xo193")
+	if sea:
+		Sfx.ui("m23/gull2", -17, 1.0, "Air")
 	await _past(196.0)
+	if sea:
+		var out := create_tween()
+		out.tween_property(sea, "volume_db", -60.0, 0.8)
+		out.tween_callback(sea.queue_free)
 	dial.turn(AFTER, null, true)
 	await wait(2.4)
 	await say("xo192")
@@ -1490,7 +1499,7 @@ func _process(dt: float) -> void:
 		if air <= 0.0:
 			air = randf_range(17.0, 24.0) * [1.0, 1.0, 0.8][dial.at] * [1.25, 1.0, 0.75][Game.settings.difficulty]
 			_programme()
-		if stage in [GATE, PLAZA] and dial.at == THEN and player.position.z > City.GATE_Z:
+		if stage in [GATE, PLAZA] and dial.at == THEN and player.position.z > City.GATE_Z and player.position.z < 27.0:
 			show -= dt
 			if show <= 0.0 and run.cut.size() < 3:
 				show = randf_range(5.5, 8.0)
