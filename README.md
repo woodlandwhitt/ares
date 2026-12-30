@@ -6,7 +6,7 @@ A cinematic first-person sci-fi adventure for Android, from Ian Whittington's an
 
 **The rule:** while anyone is on the radio, the empty suits walk toward the nearest voice. When the air is quiet, they don't move at all.
 
-**Playable here.** The backyard, the press conference, Chapters 1 to 8, all four endings, Deck C, and the first eight chapters of Walkabout.
+**Playable here.** The backyard, the press conference, Chapters 1 to 8, all four endings, Deck C, and twelve chapters of Walkabout through Chapter 20.
 
 **On air.** In P2, hold EYES (E on a keyboard) to stay awake. Try an early blink or let the red light catch you sleeping. Each answer gets a different reaction from the crew.
 
@@ -43,6 +43,22 @@ Race Gary back to the blue stripe at reception. Use DECOY to draw the suits asid
 **Chapter 16, Wake-Up Call.** Finish The Lodger to unlock the telephone exchange. As Buttons, jump the red sweep, duck into one of six booths or hit SNOOZE (F). Find the clock and answer Nibs by playing his knocks backwards. Use REPEAT (F) to see and hear them again.
 
 Use TALK (R) to guide him home along the far side of the glass. Stay within nine metres. CUT MIC (R) stops Nibs and the empty suits. Wait for CLEAR before sending him over a live wire. THROW (F) sends your voice to a wall speaker and draws the suits away. Listen to both amber booths for a third way to answer the guest book. You can go back for a missed recording before you decide.
+
+**Chapter 17, Return to Sender.** Finish Wake-Up Call. A message on the roof of the Meridian comes from a ship that hasn't crashed yet. Recover the three parts under blue lamps. PA (F) puts Buttons on a hotel speaker and CUT (R) stops a live transmission. The amber radios hold two optional Providence recordings.
+
+On board, hold PUMP (Space) to raise the pressure and release to let it drop. Tap LOCK (E) in each blue band. Rotate the circuit tiles until the cell powers the drive. Move the optical ring over the gold star and tap SET three times. Take the left seat.
+
+**At the helm.** The left stick (WASD) gives forward, reverse and side thrust. Drag on the right or use the mouse to turn. The ship coasts when you let go. AIM (R) follows the selected target. Steering by hand releases the lock. CRUISE (F) applies sustained thrust. Tap BRAKE (Space) as the approach warning turns red. USE (E) scans when you're close and slow. CAM (T) switches between the cockpit and an exterior chase view.
+
+In calm space, stop and tap RISE (Tab) to walk around. Repair hull damage at the aft pump. Use the pilot seat to resume flying. In the ninth dimension, follow Nibs's knocks in reverse, then brake as soon as the ocean appears.
+
+**Chapter 18, The Quiet Side.** Take the helm from the interlude. Round the planet and listen between the pulses at three locations. Approach the second ship, brake below 6 m/s and hold for a steady match before docking.
+
+**Chapter 19, The Ship Next Door.** Look in Zebra's seat and find the recorder on the left of the flight deck. Choose a sound to send back. Compare the recordings and remember what Okafor said about timing. THROW (F) draws a listener forward. CUT (R) stops it. Reach the pressure collar before the other ship folds.
+
+**Chapter 20, Home by Ear.** Cross the three echoes before the fold closes. At the fork, use AIM to switch between channels. Stop at the one that gives you time to answer. Bring the crew down above the service lift.
+
+**Free flight.** Finishing Chapter 17 opens Free flight in the Archive. Explore four sectors and recover six drifting recorders from the Providence. Brake within 91 metres and hold for the download. Stop away from a recorder and use JUMP (E) to change sector. Your story checkpoint stays put.
 
 **Off the Dial.** A crossover with *Ashfall: Meridian*, outside the story and open from the start. Buttons falls asleep on watch and Meridian comes in on three stations: 1923, Ashfall and Mars. TUNE (F) turns the dial and the street changes round you; RADIO (R) picks a station by name. In 1923 the Wardens walk to the horn that's talking. On Mars the suits walk to your headset, so CUT MIC (F). In Ashfall nobody walks, but watch the counter. What's shut on one station is open on another. Three request cards, one on each, open a third way to sign off.
 
@@ -91,6 +107,7 @@ Use TALK (R) to guide him home along the far side of the glass. Stay within nine
     godot --headless --fixed-fps 60 --path game res://tests/leak_run.tscn         # tries to fall out of every chapter
     godot --headless --fixed-fps 60 --path game res://tests/recap_run.tscn        # the recap for every kind of player, and the comfort settings
     godot --headless --fixed-fps 60 --path game res://tests/tapes_run.tscn        # finds and plays all twenty recordings
+    godot --headless --fixed-fps 60 --path game res://tests/return_run.tscn        # Chapters 17 to 20 and Free flight
     tools/story.sh                                                                # the whole game, one save, every loss and every ending
     tools/check.sh                                                               # every script loads
     tools/shot.sh out.jpg tests/stage.tscn crew                                  # a photograph from the phone's renderer

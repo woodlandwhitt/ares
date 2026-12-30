@@ -235,3 +235,10 @@ One line for each judgment call, newest last.
 - **Twelve strikes.** The run can't be failed. Each stroke picks a station there's no wall on where you're standing. Being caught costs the run, not the night.
 - **Three sign-offs.** A request, a goodnight, or, with all three cards, the weather. Each is saved. The clocks reach midnight only in the sign-off.
 - **The crew's voices.** VoxCPM2 couldn't be fetched when these were made, so each line is that character's own recordings, rebuilt (see CREDITS). `perform.py`, `judge.py` and `mix.py` will still do them the usual way with `--only`.
+
+## Build 29
+
+- **Who made the call?** The first warning at the Meridian comes from the crew's own flight nineteen minutes ahead. The Repeater has a voice and a signal to copy. Ares has a reason to take the transmitter away from camp. The hotel decision determines Buttons's answer at the lift. Old saves retain the first knock, and new saves carry the whole sequence.
+- **Two levers.** Gary's hand reaches for red on the outbound flight. On the return he names the blue handle and waits for Ares. His new patience is what the crew needs to recognize a real reply. The choice of a knock or a snore survives the chapter change.
+- **Same ship, two views.** The pilot and chase camera use one position and attitude in a compressed sector. The world moves into the pilot's frame, keeping the cabin and its collision geometry stable. Collision checks subdivide fast movement. Tracking turns the ship. The pilot still has to thrust, brake, choose a signal and match speed.
+- **The long way home.** The interlude separates the crash and jump from three different problems. Read a bearing without transmitting. Get the recorder off a folding ship. Recognize a reply without leading the Repeater to Earth. Each leg has its own chapter card, save and replay. The free flight collection lives outside the campaign journals.

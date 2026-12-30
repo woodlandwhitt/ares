@@ -1499,6 +1499,119 @@ xo93|dj|pa|smooth|Reminder that the old reactor still hums. Do not go and listen
 xo94|dj|pa|smooth|Night coming on. Lights off, doors barred, and if something knocks twice, don't answer.
 xo95|dj|pa|smooth|That was a song. This is me. Between us we've got a radio station.
 xo96|dj|pa|smooth|Here's one for everybody walking the valley tonight. Keep your canteen full and your boots dry.
+# --- Walkabout. Return to Sender and the three legs home -----------------------------------
+arc01|nibs|suit|quiet|Buttons? Play the last one.
+arc02|buttons|suit|awake|I erased the lot. Where's it keeping this one?
+arc03|buttons|suit|quiet|Your copy's in my pocket. What's ringing?
+arc04|buttons|suit|hushed|We sent everything to Earth. That was quick.
+arc05|ares|suit|afraid|Get away from the windows!
+arc06|zebra|suit|flat|Commander, when did you record that?
+arc07|ares|suit|hushed|I didn't.
+arc08|kepler|suit|panic|Something just came down through the clouds!
+arc09|reg|suit|calm|Can either of you tell me what it is?
+arc10|buttons|suit|flat|Well, it's unidentified. And it's finished flying.
+arc11|gary|suit|slow|Still an object.
+arc12|ares|suit|brave|Helmets on. If anybody's alive, we get them out.
+arc13|reg|suit|sharp|The wreck's calling for help. Every suit in the valley can hear it.
+arc14|buttons|suit|awake|I'll put my voice on the hotel speakers. Give me a nod.
+arc15|buttons|room|bright|Valet parking! Anybody lose a very large dinner plate?
+arc16|kepler|suit|hushed|It dragged the sand uphill. Look at the furrow.
+arc17|reg|suit|calm|That's the pump. Mind the frost.
+arc18|nibs|suit|quiet|There's a handprint in the ice. Inside the pipe.
+arc19|reg|suit|brave|Good. The cell's still warm. That's our power.
+arc20|zebra|suit|afraid|That's a human serial number. It's off the Providence.
+arc21|kepler|suit|awe|It's a lens. Tilt it. You can see two skies.
+arc22|ares|suit|quiet|Found the latch. Gary, stay behind me.
+arc23|gary|suit|calm|Way ahead of you.
+arc24|ares|suit|tired|How did you get in there?
+arc25|gary|suit|slow|Door was open.
+arc26|kepler|suit|quiet|Seven seats. Whoever built this knew about Gary.
+arc27|zebra|suit|hushed|There's a dent in mine where I keep my binder.
+arc28|reg|suit|calm|Fix the cooling loop first. Keep the needle in the blue.
+arc29|reg|suit|bright|That's pressure. Now give me a path from the cell to the drive.
+arc30|buttons|suit|tired|Lovely. The seat's warm. I'm trying not to think about that.
+arc31|kepler|suit|patient|Line up the two stars. The one that moves is ours.
+arc32|pruitt|tape|afraid|Found my own wrench in the sand. I'm still holding it.
+arc33|okafor|tape|quiet|Don't give it a map. Give it a sound you know.
+arc34|nibs|suit|afraid|The distress call's coming from under the seats.
+arc35|ares|suit|brave|We take the transmitter away from camp. One orbit. Straight back.
+arc36|gary|suit|quiet|You fly. I'll read.
+arc37|buttons|suit|flat|What's that one say?
+arc38|gary|suit|slow|I'll let you know.
+arc39|kepler|suit|bright|We're clear. That's Mars below us. That's our little hotel!
+arc40|reg|suit|calm|Take her out to the two beacons. Brake before you scan.
+arc41|nibs|suit|glad|I can see our footprints from here!
+arc42|buttons|suit|flat|Those are canyons, mate.
+arc43|nibs|suit|quiet|One of them just took another step.
+arc44|kepler|suit|hushed|The signal's nineteen minutes ahead of us.
+arc45|zebra|suit|sharp|The beacon's clear. We can shut that thing up now.
+arc46|ares|suit|calm|Gary, pull the little lever by your knee. The brake.
+arc47|gary|suit|patient|This knee?
+arc48|buttons|suit|panic|That's the other bloody lever!
+arc49|kepler|suit|panic|We're at warp speed! There's a hole opening in front of us!
+arc50|gary|suit|hushed|Found the brake.
+arc51|ares|suit|shout|Get away from the windows!
+arc52|nibs|suit|afraid|That's the message. We just made it.
+arc53|kepler|suit|hushed|I'm looking at the back of my own head.
+arc54|zebra|suit|sharp|Count the axes, Kepler. How many?
+arc55|kepler|suit|afraid|Nine. We're in the ninth dimension.
+arc56|buttons|suit|hushed|Who's holding my hand?
+arc57|gary|suit|quiet|I am.
+arc58|buttons|suit|afraid|Right. Who's holding the other one?
+arc59|nibs|suit|brave|I'll knock on the glass. Remember how you answered me?
+arc60|kepler|suit|brave|There's the exit! Take us through!
+arc61|reg|suit|shout|Planet! Brake! Both hands!
+arc62|ares|suit|afraid|Tell me that's Mars.
+arc63|kepler|suit|quiet|Mars hasn't got an ocean.
+arc64|nibs|suit|hushed|It's got our hotel.
+arc65|gary|suit|quiet|I got us lost.
+arc66|ares|suit|quiet|Yeah. Come sit with me. Let's get us found.
+arc67|zebra|suit|calm|We need a bearing, a way back through, and a place to land.
+arc68|buttons|suit|flat|And seven pairs of dry trousers.
+arc69|kepler|suit|awe|The lights on the coast are blinking. Watch the dark side.
+arc70|reg|suit|sharp|The signal's drowning in sunlight. Get behind the planet.
+arc71|nibs|suit|quiet|It's all the lights in all the rooms. One at a time.
+arc72|kepler|suit|hushed|That's a pulse. It's trying to draw us a map.
+arc73|zebra|suit|sharp|Don't send our position. Listen between the pulses.
+arc74|nibs|suit|panic|Something's coming up out of the water!
+arc75|gary|suit|quiet|That's our ship.
+arc76|buttons|suit|flat|Good. Tell them they can have the payments.
+arc77|kepler|suit|hushed|They've got a light on in the cabin. Just one.
+arc78|ares|suit|brave|Bring us alongside. No radio. We go across on a cable.
+arc79|reg|suit|calm|Pressure's equal. You can open the collar.
+arc80|nibs|suit|afraid|They've got our breakfast on the table.
+arc81|buttons|suit|hushed|I hadn't worked out how to make that egg yet.
+arc82|zebra|suit|quiet|Somebody put page forty back in my book.
+arc83|ares|suit|afraid|Whoever it is, they're still here.
+arc84|reg|suit|sharp|Pull the flight recorder. Watch what moves when the tape plays.
+arc85|gary|suit|quiet|I can hear myself apologising.
+arc86|ares|suit|quiet|You can stop now, Gary.
+arc87|gary|suit|afraid|I did.
+arc88|okafor|tape|hushed|It gets the words right. It never waits for the answer.
+arc89|nibs|suit|brave|Leave it a sound. Something that can't tell it where Earth is.
+arc90|buttons|suit|calm|Use my snoring. Let it put the whole planet to sleep.
+arc91|zebra|suit|flat|For once, I agree with Buttons.
+arc92|gary|suit|brave|Use my knock. I'll wait for it to answer.
+arc93|kepler|suit|panic|The other ship's folding up! Get back across!
+arc94|reg|suit|sharp|Cable's clear. We've got a way home.
+arc95|gary|suit|quiet|Could I do the lever this time?
+arc96|buttons|suit|flat|Has anybody got a pencil? I'm updating my will.
+arc97|ares|suit|patient|Tell me which one. Then wait for my hand.
+arc98|gary|suit|calm|Short lever. Blue stripe. Your hand.
+arc99|kepler|suit|awake|Two ways out. One goes straight to Earth.
+arc100|ares|suit|brave|If it follows us there, we take it home to everybody.
+arc101|nibs|suit|hushed|I can hear Buttons snoring. That's our way back.
+arc102|nibs|suit|quiet|One long knock. It waited for you, Gary.
+arc103|reg|suit|sharp|There's Mars! Bleed off speed. Watch the rocks.
+arc104|zebra|suit|quiet|I can see the lift. They're still holding it for us.
+arc105|ares|suit|quiet|Seven down. Seven breathing.
+arc106|gary|suit|quiet|I used the right one.
+arc107|buttons|suit|calm|You did, mate. You got us home.
+arc108|nibs|suit|bright|Now can we have breakfast?
+arc109|buttons|suit|tired|Oh, for the love of...
+arc110|control|room|hushed|Sir, the missing crew just landed on Mars.
+arc111|spokes|room|smooth|Which crew?
+arc112|control|room|afraid|That's what they asked me.
 """
 NAMES = {"ares": "ARES", "zebra": "ZEBRA", "nibs": "NIBS", "kepler": "KEPLER", "reg": "REG", "buttons": "BUTTONS", "gary": "GARY",
 	"human": "VOICE", "ship": "SHIP", "zebra_copy": "ZEBRA", "crewman": "RECORDING", "okafor": "RECORDING", "marsh": "RECORDING", "pruitt": "RECORDING", "delacroix": "RECORDING", "spokes": "SPOKESPERSON", "reporter": "REPORTER", "control": "MISSION CONTROL", "ian": "IAN", "shelby": "SHELBY", "ballgame": "RADIO", "wmrd": "WMRD", "operator": "OPERATOR", "dj": "FREE RADIO", "addie": "ADDIE"}
@@ -1509,7 +1622,7 @@ WHOSE.update({"perch05": "DELACROIX", "perch07": "DELACROIX", "tea02": "LEAF", "
 	"desk05": "DIRECTOR", "desk06": "NIGHT DESK", "desk07": "DIRECTOR"})
 WHOSE.update({"inn18":"OKAFOR", "inn19":"PRUITT", "inn38":"NIGHT DESK", "inn29":"FRONT DESK", "inn43":"FRONT DESK"})
 WHOSE.update({"bell01":"FRONT DESK", "bell15":"EXCHANGE", "bell17":"OKAFOR", "bell18":"PRUITT",
-	"bell44":"EXCHANGE", "bell53":"NIGHT DESK", "bell54":"DIRECTOR", "bell55":"NIGHT DESK", "bell56":"EXCHANGE"})
+	"bell44":"EXCHANGE", "bell53":"NIGHT DESK", "bell54":"DIRECTOR", "bell55":"NIGHT DESK", "bell56":"EXCHANGE","arc32":"PRUITT","arc33":"OKAFOR","arc88":"OKAFOR","arc110":"NIGHT DESK","arc111":"DIRECTOR","arc112":"NIGHT DESK"})
 for k in range(1, 26):
 	WHOSE["mc%02d" % k] = "DIRECTOR" if k in (2, 6, 7, 9, 12, 14, 18, 20, 24) else "NIGHT DESK"
 out = {}

@@ -11575,6 +11575,902 @@
   "text": "Here's one for everybody walking the valley tonight. Keep your canteen full and your boots dry.",
   "click": false
  },
+ "arc01": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "quiet",
+  "text": "Buttons? Play the last one.",
+  "click": false
+ },
+ "arc02": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "awake",
+  "text": "I erased the lot. Where's it keeping this one?",
+  "click": false
+ },
+ "arc03": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "quiet",
+  "text": "Your copy's in my pocket. What's ringing?",
+  "click": false
+ },
+ "arc04": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "hushed",
+  "text": "We sent everything to Earth. That was quick.",
+  "click": false
+ },
+ "arc05": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "suit",
+  "mood": "afraid",
+  "text": "Get away from the windows!",
+  "click": false
+ },
+ "arc06": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "suit",
+  "mood": "flat",
+  "text": "Commander, when did you record that?",
+  "click": false
+ },
+ "arc07": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "suit",
+  "mood": "hushed",
+  "text": "I didn't.",
+  "click": false
+ },
+ "arc08": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "suit",
+  "mood": "panic",
+  "text": "Something just came down through the clouds!",
+  "click": false
+ },
+ "arc09": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "suit",
+  "mood": "calm",
+  "text": "Can either of you tell me what it is?",
+  "click": false
+ },
+ "arc10": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "flat",
+  "text": "Well, it's unidentified. And it's finished flying.",
+  "click": false
+ },
+ "arc11": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "suit",
+  "mood": "slow",
+  "text": "Still an object.",
+  "click": false
+ },
+ "arc12": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "suit",
+  "mood": "brave",
+  "text": "Helmets on. If anybody's alive, we get them out.",
+  "click": false
+ },
+ "arc13": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "suit",
+  "mood": "sharp",
+  "text": "The wreck's calling for help. Every suit in the valley can hear it.",
+  "click": false
+ },
+ "arc14": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "awake",
+  "text": "I'll put my voice on the hotel speakers. Give me a nod.",
+  "click": false
+ },
+ "arc15": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "room",
+  "mood": "bright",
+  "text": "Valet parking! Anybody lose a very large dinner plate?",
+  "click": false
+ },
+ "arc16": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "suit",
+  "mood": "hushed",
+  "text": "It dragged the sand uphill. Look at the furrow.",
+  "click": false
+ },
+ "arc17": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "suit",
+  "mood": "calm",
+  "text": "That's the pump. Mind the frost.",
+  "click": false
+ },
+ "arc18": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "quiet",
+  "text": "There's a handprint in the ice. Inside the pipe.",
+  "click": false
+ },
+ "arc19": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "suit",
+  "mood": "brave",
+  "text": "Good. The cell's still warm. That's our power.",
+  "click": false
+ },
+ "arc20": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "suit",
+  "mood": "afraid",
+  "text": "That's a human serial number. It's off the Providence.",
+  "click": false
+ },
+ "arc21": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "suit",
+  "mood": "awe",
+  "text": "It's a lens. Tilt it. You can see two skies.",
+  "click": false
+ },
+ "arc22": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "suit",
+  "mood": "quiet",
+  "text": "Found the latch. Gary, stay behind me.",
+  "click": false
+ },
+ "arc23": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "suit",
+  "mood": "calm",
+  "text": "Way ahead of you.",
+  "click": false
+ },
+ "arc24": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "suit",
+  "mood": "tired",
+  "text": "How did you get in there?",
+  "click": false
+ },
+ "arc25": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "suit",
+  "mood": "slow",
+  "text": "Door was open.",
+  "click": false
+ },
+ "arc26": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "suit",
+  "mood": "quiet",
+  "text": "Seven seats. Whoever built this knew about Gary.",
+  "click": false
+ },
+ "arc27": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "suit",
+  "mood": "hushed",
+  "text": "There's a dent in mine where I keep my binder.",
+  "click": false
+ },
+ "arc28": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "suit",
+  "mood": "calm",
+  "text": "Fix the cooling loop first. Keep the needle in the blue.",
+  "click": false
+ },
+ "arc29": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "suit",
+  "mood": "bright",
+  "text": "That's pressure. Now give me a path from the cell to the drive.",
+  "click": false
+ },
+ "arc30": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "tired",
+  "text": "Lovely. The seat's warm. I'm trying not to think about that.",
+  "click": false
+ },
+ "arc31": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "suit",
+  "mood": "patient",
+  "text": "Line up the two stars. The one that moves is ours.",
+  "click": false
+ },
+ "arc32": {
+  "who": "pruitt",
+  "name": "PRUITT",
+  "ch": "tape",
+  "mood": "afraid",
+  "text": "Found my own wrench in the sand. I'm still holding it.",
+  "click": false
+ },
+ "arc33": {
+  "who": "okafor",
+  "name": "OKAFOR",
+  "ch": "tape",
+  "mood": "quiet",
+  "text": "Don't give it a map. Give it a sound you know.",
+  "click": false
+ },
+ "arc34": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "afraid",
+  "text": "The distress call's coming from under the seats.",
+  "click": false
+ },
+ "arc35": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "suit",
+  "mood": "brave",
+  "text": "We take the transmitter away from camp. One orbit. Straight back.",
+  "click": false
+ },
+ "arc36": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "suit",
+  "mood": "quiet",
+  "text": "You fly. I'll read.",
+  "click": false
+ },
+ "arc37": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "flat",
+  "text": "What's that one say?",
+  "click": false
+ },
+ "arc38": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "suit",
+  "mood": "slow",
+  "text": "I'll let you know.",
+  "click": false
+ },
+ "arc39": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "suit",
+  "mood": "bright",
+  "text": "We're clear. That's Mars below us. That's our little hotel!",
+  "click": false
+ },
+ "arc40": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "suit",
+  "mood": "calm",
+  "text": "Take her out to the two beacons. Brake before you scan.",
+  "click": false
+ },
+ "arc41": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "glad",
+  "text": "I can see our footprints from here!",
+  "click": false
+ },
+ "arc42": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "flat",
+  "text": "Those are canyons, mate.",
+  "click": false
+ },
+ "arc43": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "quiet",
+  "text": "One of them just took another step.",
+  "click": false
+ },
+ "arc44": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "suit",
+  "mood": "hushed",
+  "text": "The signal's nineteen minutes ahead of us.",
+  "click": false
+ },
+ "arc45": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "suit",
+  "mood": "sharp",
+  "text": "The beacon's clear. We can shut that thing up now.",
+  "click": false
+ },
+ "arc46": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "suit",
+  "mood": "calm",
+  "text": "Gary, pull the little lever by your knee. The brake.",
+  "click": false
+ },
+ "arc47": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "suit",
+  "mood": "patient",
+  "text": "This knee?",
+  "click": false
+ },
+ "arc48": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "panic",
+  "text": "That's the other bloody lever!",
+  "click": false
+ },
+ "arc49": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "suit",
+  "mood": "panic",
+  "text": "We're at warp speed! There's a hole opening in front of us!",
+  "click": false
+ },
+ "arc50": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "suit",
+  "mood": "hushed",
+  "text": "Found the brake.",
+  "click": false
+ },
+ "arc51": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "suit",
+  "mood": "shout",
+  "text": "Get away from the windows!",
+  "click": false
+ },
+ "arc52": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "afraid",
+  "text": "That's the message. We just made it.",
+  "click": false
+ },
+ "arc53": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "suit",
+  "mood": "hushed",
+  "text": "I'm looking at the back of my own head.",
+  "click": false
+ },
+ "arc54": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "suit",
+  "mood": "sharp",
+  "text": "Count the axes, Kepler. How many?",
+  "click": false
+ },
+ "arc55": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "suit",
+  "mood": "afraid",
+  "text": "Nine. We're in the ninth dimension.",
+  "click": false
+ },
+ "arc56": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "hushed",
+  "text": "Who's holding my hand?",
+  "click": false
+ },
+ "arc57": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "suit",
+  "mood": "quiet",
+  "text": "I am.",
+  "click": false
+ },
+ "arc58": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "afraid",
+  "text": "Right. Who's holding the other one?",
+  "click": false
+ },
+ "arc59": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "brave",
+  "text": "I'll knock on the glass. Remember how you answered me?",
+  "click": false
+ },
+ "arc60": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "suit",
+  "mood": "brave",
+  "text": "There's the exit! Take us through!",
+  "click": false
+ },
+ "arc61": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "suit",
+  "mood": "shout",
+  "text": "Planet! Brake! Both hands!",
+  "click": false
+ },
+ "arc62": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "suit",
+  "mood": "afraid",
+  "text": "Tell me that's Mars.",
+  "click": false
+ },
+ "arc63": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "suit",
+  "mood": "quiet",
+  "text": "Mars hasn't got an ocean.",
+  "click": false
+ },
+ "arc64": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "hushed",
+  "text": "It's got our hotel.",
+  "click": false
+ },
+ "arc65": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "suit",
+  "mood": "quiet",
+  "text": "I got us lost.",
+  "click": false
+ },
+ "arc66": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "suit",
+  "mood": "quiet",
+  "text": "Yeah. Come sit with me. Let's get us found.",
+  "click": false
+ },
+ "arc67": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "suit",
+  "mood": "calm",
+  "text": "We need a bearing, a way back through, and a place to land.",
+  "click": false
+ },
+ "arc68": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "flat",
+  "text": "And seven pairs of dry trousers.",
+  "click": false
+ },
+ "arc69": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "suit",
+  "mood": "awe",
+  "text": "The lights on the coast are blinking. Watch the dark side.",
+  "click": false
+ },
+ "arc70": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "suit",
+  "mood": "sharp",
+  "text": "The signal's drowning in sunlight. Get behind the planet.",
+  "click": false
+ },
+ "arc71": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "quiet",
+  "text": "It's all the lights in all the rooms. One at a time.",
+  "click": false
+ },
+ "arc72": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "suit",
+  "mood": "hushed",
+  "text": "That's a pulse. It's trying to draw us a map.",
+  "click": false
+ },
+ "arc73": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "suit",
+  "mood": "sharp",
+  "text": "Don't send our position. Listen between the pulses.",
+  "click": false
+ },
+ "arc74": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "panic",
+  "text": "Something's coming up out of the water!",
+  "click": false
+ },
+ "arc75": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "suit",
+  "mood": "quiet",
+  "text": "That's our ship.",
+  "click": false
+ },
+ "arc76": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "flat",
+  "text": "Good. Tell them they can have the payments.",
+  "click": false
+ },
+ "arc77": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "suit",
+  "mood": "hushed",
+  "text": "They've got a light on in the cabin. Just one.",
+  "click": false
+ },
+ "arc78": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "suit",
+  "mood": "brave",
+  "text": "Bring us alongside. No radio. We go across on a cable.",
+  "click": false
+ },
+ "arc79": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "suit",
+  "mood": "calm",
+  "text": "Pressure's equal. You can open the collar.",
+  "click": false
+ },
+ "arc80": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "afraid",
+  "text": "They've got our breakfast on the table.",
+  "click": false
+ },
+ "arc81": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "hushed",
+  "text": "I hadn't worked out how to make that egg yet.",
+  "click": false
+ },
+ "arc82": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "suit",
+  "mood": "quiet",
+  "text": "Somebody put page forty back in my book.",
+  "click": false
+ },
+ "arc83": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "suit",
+  "mood": "afraid",
+  "text": "Whoever it is, they're still here.",
+  "click": false
+ },
+ "arc84": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "suit",
+  "mood": "sharp",
+  "text": "Pull the flight recorder. Watch what moves when the tape plays.",
+  "click": false
+ },
+ "arc85": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "suit",
+  "mood": "quiet",
+  "text": "I can hear myself apologising.",
+  "click": false
+ },
+ "arc86": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "suit",
+  "mood": "quiet",
+  "text": "You can stop now, Gary.",
+  "click": false
+ },
+ "arc87": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "suit",
+  "mood": "afraid",
+  "text": "I did.",
+  "click": false
+ },
+ "arc88": {
+  "who": "okafor",
+  "name": "OKAFOR",
+  "ch": "tape",
+  "mood": "hushed",
+  "text": "It gets the words right. It never waits for the answer.",
+  "click": false
+ },
+ "arc89": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "brave",
+  "text": "Leave it a sound. Something that can't tell it where Earth is.",
+  "click": false
+ },
+ "arc90": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "calm",
+  "text": "Use my snoring. Let it put the whole planet to sleep.",
+  "click": false
+ },
+ "arc91": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "suit",
+  "mood": "flat",
+  "text": "For once, I agree with Buttons.",
+  "click": false
+ },
+ "arc92": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "suit",
+  "mood": "brave",
+  "text": "Use my knock. I'll wait for it to answer.",
+  "click": false
+ },
+ "arc93": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "suit",
+  "mood": "panic",
+  "text": "The other ship's folding up! Get back across!",
+  "click": false
+ },
+ "arc94": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "suit",
+  "mood": "sharp",
+  "text": "Cable's clear. We've got a way home.",
+  "click": false
+ },
+ "arc95": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "suit",
+  "mood": "quiet",
+  "text": "Could I do the lever this time?",
+  "click": false
+ },
+ "arc96": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "flat",
+  "text": "Has anybody got a pencil? I'm updating my will.",
+  "click": false
+ },
+ "arc97": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "suit",
+  "mood": "patient",
+  "text": "Tell me which one. Then wait for my hand.",
+  "click": false
+ },
+ "arc98": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "suit",
+  "mood": "calm",
+  "text": "Short lever. Blue stripe. Your hand.",
+  "click": false
+ },
+ "arc99": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "suit",
+  "mood": "awake",
+  "text": "Two ways out. One goes straight to Earth.",
+  "click": false
+ },
+ "arc100": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "suit",
+  "mood": "brave",
+  "text": "If it follows us there, we take it home to everybody.",
+  "click": false
+ },
+ "arc101": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "hushed",
+  "text": "I can hear Buttons snoring. That's our way back.",
+  "click": false
+ },
+ "arc102": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "quiet",
+  "text": "One long knock. It waited for you, Gary.",
+  "click": false
+ },
+ "arc103": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "suit",
+  "mood": "sharp",
+  "text": "There's Mars! Bleed off speed. Watch the rocks.",
+  "click": false
+ },
+ "arc104": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "suit",
+  "mood": "quiet",
+  "text": "I can see the lift. They're still holding it for us.",
+  "click": false
+ },
+ "arc105": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "suit",
+  "mood": "quiet",
+  "text": "Seven down. Seven breathing.",
+  "click": false
+ },
+ "arc106": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "suit",
+  "mood": "quiet",
+  "text": "I used the right one.",
+  "click": false
+ },
+ "arc107": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "calm",
+  "text": "You did, mate. You got us home.",
+  "click": false
+ },
+ "arc108": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "bright",
+  "text": "Now can we have breakfast?",
+  "click": false
+ },
+ "arc109": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "tired",
+  "text": "Oh, for the love of...",
+  "click": false
+ },
+ "arc110": {
+  "who": "control",
+  "name": "NIGHT DESK",
+  "ch": "room",
+  "mood": "hushed",
+  "text": "Sir, the missing crew just landed on Mars.",
+  "click": false
+ },
+ "arc111": {
+  "who": "spokes",
+  "name": "DIRECTOR",
+  "ch": "room",
+  "mood": "smooth",
+  "text": "Which crew?",
+  "click": false
+ },
+ "arc112": {
+  "who": "control",
+  "name": "NIGHT DESK",
+  "ch": "room",
+  "mood": "afraid",
+  "text": "That's what they asked me.",
+  "click": false
+ },
  "x1": {
   "who": "ares_copy",
   "name": "ARES",

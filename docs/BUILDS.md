@@ -345,3 +345,22 @@ Buttons fell asleep on watch with the radio on. Meridian came in on three statio
 - 158 voiced lines with lip sync, all seven of the crew, three request cards, three ways to sign WMRD off and four new patches.
 
 Pick Off the Dial in chapter select. It's a bonus, outside the story, open from the start. Existing saves carry over.
+
+## Build 29
+
+**Chapter 17 — Return to Sender**
+
+The last message in the Meridian is a warning from Ares. He swears he never recorded it. Then something comes down outside the hotel.
+
+- Search the wreck, use the hotel speakers to keep the empty suits away, and recover two optional staff recordings.
+- Board a craft with a seat for each member of the crew. Prime the cooling loop, rewire the bus, and align a lens that can see two skies.
+- Fly from the cockpit or chase camera. Stop in orbit to unbuckle and repair hull damage. Gary has one job and two levers.
+- Pass through a wormhole, use Nibs's knock to escape the ninth dimension, and brake above a world with an ocean.
+
+**Interlude — Nineteen Minutes Early**
+
+Three playable chapters take the crew back to Mars. In **The Quiet Side**, listen to the lights and match a ship rising out of the sea. In **The Ship Next Door**, someone has left breakfast on the table. Bring back the recorder before the cabin folds. In **Home by Ear**, trust Gary with the controls again. Mission Control is waiting for a landing report.
+
+The four chapters include 112 new voiced lines. Finish **Wake-Up Call** to start Chapter 17. Finish Chapter 17 to unlock **Archive → Free flight**, with four sectors and six drifting Providence recordings.
+
+Fly with the left stick, drag to steer, and tap AIM to track a target. CRUISE keeps the engines on. BRAKE stops the ship. Use CAM to change views and RISE to leave the seat when stopped in calm space.
