@@ -331,9 +331,9 @@ The guest book is ringing again. Nibs is on the other side of the glass. He can 
 
 Finish Chapter 15, The Lodger, to unlock Wake-Up Call. If you already settled the bill, you can start Chapter 16 from the title screen.
 
-## Off the Dial
+## Build 28
 
-**A crossover with Ashfall: Meridian**
+**Off the Dial — a crossover with Ashfall: Meridian**
 
 Buttons fell asleep on watch with the radio on. Meridian came in on three stations at once: June 1923, Ashfall seventy years later, and Mars. It's one street, and the dial changes which one you're standing in.
 

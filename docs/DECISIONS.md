@@ -222,7 +222,7 @@ One line for each judgment call, newest last.
 - **Talk him home.** Nibs and the suits share one active radio transmission. Cutting the mic stops everyone. Throwing a line from a real wall horn lets him keep running. The midpoint freezes the suits where the last transmission left them. Save booth numbers, taps, staff recordings, faults, elapsed play time and the current leg. Allow the player to return to any missed booth after the rescue.
 - **Good mornings.** Okafor made seven recordings. Pruitt knew what a recorded greeting could miss. The return address on Earth is the director’s house. Keep the identity of the person who answered unresolved. The crew cannot hear the Earth cutaway. Save one of erase, keep or send for Return to Sender.
 
-## Off the Dial
+## Build 28, Off the Dial
 
 - **Outside the story.** A dream of Buttons's, on watch in the rover. It changes no fact of the show or the campaign and writes nothing the campaign reads. It has its own save section, `progress.meridian`.
 - **Two Meridians.** ARES already has the Meridian, the hotel and its exchange. The crossover keeps Ashfall's Meridian, the city, and lets the names rhyme. WMRD's announcer says what he says in Ashfall: the clocks say a quarter to twelve, and the station signs off at a midnight it has never reached. Addie stopped the clocks there too.
