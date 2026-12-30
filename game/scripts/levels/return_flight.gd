@@ -71,6 +71,7 @@ var _can: Canister
 var _captured: Array = []
 var _scan := 0.
 var _channel := 0
+var _echo_player: AudioStreamPlayer
 var _held_for := .0
 var _received := 0
 var _late := 0
@@ -530,7 +531,7 @@ func _sample() -> void:
 	panel.bar = 0.
 	_channel = 0
 	_held_for = 0.
-	_return_sound()
+	_send_click()
 	hud.tell("Okafor said the copy never waits. Keep the channel that answers late.",2.65)
 
 func _compare(which: int) -> void:
@@ -557,20 +558,36 @@ func _compare(which: int) -> void:
 	_call = 3.51
 	chat(["arc93"])
 
+func _send_click() -> void:
+	Sfx.ui("click_on",-6,1.,"Suit",self)
+	Controls.buzz(23,.42)
+
 func _sample_tick(dt: float) -> void:
 	_held_for += dt
-	panel.bar = minf(1.,_held_for/2.7)
-	if _channel==0 and _held_for>.99:
-		_channel = 1
-		_return_sound()
-	if _channel==1 and _held_for>1.85:
+	var pass_time := _held_for/Console.PASS_SECONDS
+	panel.bar = minf(1.,pass_time*.5)
+	# Each row gets its own click and answer. The screen, controller
+	# and audio all follow the same playhead, including on a replay.
+	if _channel==1 and pass_time>=1.:
 		_channel = 2
-		Sfx.ui("click_on",-9)
+		_send_click()
+	if _channel in [0,2]:
+		var row := 0 if _channel==0 else 1
+		var delay := Console.DELAYED if row==_late else Console.IMMEDIATE
+		if pass_time>=row+delay:
+			_channel += 1
+			_return_sound(.31*Console.PASS_SECONDS)
 	if _held_for>=2.74 and hud.choices.is_empty():
 		hud.choose(radio_choices().map(func(o):return o[0]))
 
-func _return_sound() -> void:
-	Sfx.ui("purr" if run.sound=="snore" else "knock",-4,.71)
+func _return_sound(length_ := 1.72) -> void:
+	if is_instance_valid(_echo_player): _echo_player.queue_free()
+	_echo_player = Sfx.ui("purr" if run.sound=="snore" else "knock",-4,.71,"Suit",self)
+	if _echo_player:
+		var fade := _echo_player.create_tween()
+		fade.tween_interval(length_-.115)
+		fade.tween_property(_echo_player,"volume_db",-60.,.115)
+		fade.tween_callback(_echo_player.queue_free)
 	Controls.buzz(62,.53)
 
 func _cross() -> void:

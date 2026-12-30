@@ -123,7 +123,6 @@ func _ground() -> void:
 		a.rotation.y = dx*.09
 		a.treads = false
 		focus[k] = a.skel.global_transform*a.skel.get_bone_global_pose(a.skel.find_bone("Head")).origin
-		if focus[k].y-origin.y<.63: focus[k] = a.position+Vector3.UP*1.49
 	if landing:
 		insert = 0
 		_shot(Vector3(-28,2,-10),Vector3(-21,4,-9),Field.CENTER+Vector3.UP*4,62,0,3.64)
@@ -150,7 +149,9 @@ func _line(n: int,pad := .0) -> void:
 	var eye: Vector3 = focus[who]-origin
 	var dx := -.53 if eye.x>0. else .53
 	var d := Vector3(dx,.113,-.81)
-	if origin!=Vector3.ZERO: d = Vector3(dx,.04,-1.36)
+	if origin!=Vector3.ZERO:
+		d = Vector3(dx,.04,-1.36)
+		if who=="nibs": d *= .73
 	_shot(eye+d,eye+d*.83,eye-Vector3.UP*.087,46 if n%2 else 41,n,pad)
 
 func _window(n: int,secs: float) -> void:
@@ -225,7 +226,8 @@ func _process(dt: float) -> void:
 			cue("land_metal",-6,.67)
 	if line=="arc48" or line=="arc98":
 		var frac := smoothstep(.26,.71,t)
-		cabin.lever(1 if line=="arc48" else 0,frac)
+		var reach := smoothstep(.01,.21,t)*(1.-smoothstep(.79,.98,t))
+		cabin.lever(1 if line=="arc48" else 0,frac,reach)
 		if not _hit and frac>.72:
 			_hit = true
 			cue("lever",-2)

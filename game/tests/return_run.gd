@@ -87,8 +87,17 @@ func fly(stop := true) -> void:
 	else:
 		check(L.mode!="helm" or L.stage!=step or L.run.index!=index,"cross "+step+" "+str(index))
 
+func grip(shot: int,lever: int) -> void:
+	await reach_shot(shot)
+	await tick(L.film.duration*.47)
+	var sk: Skeleton3D = L.cabin.crew.gary.skel
+	var hand := sk.global_transform*sk.get_bone_global_pose(sk.find_bone("hand_r"))
+	var grip_at: Vector3 = L.cabin.arms[lever].to_global(Vector3.UP*(.269 if lever==0 else .345))
+	check((hand*Vector3(-.024,.085,.009)).distance_to(grip_at)<.064,"Gary reaches the moving grip "+str(lever))
+
 func _ready() -> void:
 	Game.testing = true
+	seed(28017)
 	Game.settings.difficulty = 1
 	Game.settings.quality = 1
 	Game.settings.subtitles = true
@@ -96,6 +105,8 @@ func _ready() -> void:
 		"wake":{"answer":"keep","first":1,"call":[1,0,2]}}
 	await load_leg("sender")
 	check(L.film!=null and L.film.shots[1][5]=="arc03" and L.field.visible,"personal message on the lift")
+	var opener: Vector3 = L.film.focus.nibs-L.film.cast.nibs.position
+	check(opener.y>.5 and opener.y<.72,"lift close-up at Nibs's eye level")
 	await reach_shot(8)
 	check(L.field.disc.position.distance_to(L.Field.CENTER)<.1 and L.field.hatch.visible,"crash animation settles on the ground")
 	await skip()
@@ -147,6 +158,7 @@ func _ready() -> void:
 	await fly()
 	await fly()
 	check(L.film!=null and L.film.section=="warp","only cut the signal at the carrier")
+	await grip(2,1)
 	await reach_shot(3)
 	check(L.cabin.arms[1].rotation.x>.64 and L.cabin.arms[0].rotation.x<0.,"Gary threw the red lever")
 	await reach_shot(7)
@@ -193,7 +205,11 @@ func _return_trip() -> void:
 	await skip()
 	check(L.mode=="answer" and L.hud.choices.size()==2,"give the recorder a sound")
 	await tap("pick1")
-	await tick(3.)
+	await tick(.28)
+	check(L._channel==(0 if L._late==0 else 1),"first audio gap matches the trace")
+	await tick(1.35)
+	check(L._channel==(2 if L._late==1 else 3),"second audio gap matches the trace")
+	await tick(1.37)
 	check(L.mode=="sample" and L.panel.bar==1.,"compare the two recordings")
 	await tap("pick%d"%(2-L._late))
 	check(L._mistakes==1 and L._received==0,"instant copy moves the suit closer")
@@ -211,6 +227,7 @@ func _return_trip() -> void:
 	await tick(4.64)
 	check(Game.progress.double.answer=="snore","get back across")
 	await load_leg("homeward")
+	await grip(3,0)
 	await reach_shot(4)
 	check(L.cabin.arms[0].rotation.x>.67 and L.cabin.arms[1].rotation.x<0.,"Gary waits and pulls the blue handle")
 	await skip()

@@ -9,6 +9,9 @@ const DIM := Color("90a7ad")
 const INK := Color("0b171f")
 const SHADE := Color("112932")
 const STEPS := ["PUMP    /    CLOSED LOOP","DRIVE BUS    /    ISOLATE","SIGHT    /    COLLIMATE"]
+const PASS_SECONDS := 1.35
+const IMMEDIATE := .02
+const DELAYED := .42
 const MAP := ["THE QUIET SIDE","THE SHIP NEXT DOOR","HOME BY EAR"]
 const NOTE := ["Find a bearing in the lights.","Bring back the recorder.","Fly the crew back to Mars."]
 const PIPES := [10,12,6,8,4,5,5,1,1,3,11,10]
@@ -314,14 +317,20 @@ func _channels(c: Vector2,s: Vector2) -> void:
 		var at := p+Vector2(100,(i+.5)*row)
 		var color := AMBER if i==0 else GREEN
 		_text(at-Vector2(57,0),labels[i],18,color,"mono")
-		var offset := .42 if i==side+1 else .02
+		var offset := DELAYED if i==side+1 else IMMEDIATE
+		var active := 1 if bar<.5 else 2
+		var played := clampf(bar*2.-maxi(i-1,0),0.,1.)
+		if bar<1. and (i==0 or i==active):
+			played = fmod(bar*2.,1.)
+			var head := at+Vector2(played*(w-106.),0)
+			draw_line(head-Vector2(0,row*.44),head+Vector2(0,row*.44),TEXT,2.)
 		for j in 116:
 			var f := float(j)/116.
 			var t := (f-offset)*3.2
 			var a := 1.
-			if t>0. and t<1. and f<=bar:
+			if t>0. and t<1. and f<=played:
 				a = row*.41*sin(t*PI)*(.4+.6*absf(sin(t*43.)))
 			var spot := at+Vector2(f*(w-106.),0)
-			draw_line(spot-Vector2(0,a),spot+Vector2(0,a),color if f<=bar else DIM,2.)
+			draw_line(spot-Vector2(0,a),spot+Vector2(0,a),color if f<=played else DIM,2.)
 	if bar>=1.:
 		_text(c-Vector2(0,s.y*.348),"WHICH VOICE WAITED?    /    %d OF 2"%(step+1),21,TEXT,"mono",w)

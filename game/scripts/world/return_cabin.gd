@@ -298,16 +298,18 @@ func instruments(speed: int,hull: int,distance: int,nav: String) -> void:
 	for i in 8:
 		if readouts[i].text!=text[i]: readouts[i].text = text[i]
 
-func lever(i: int, fraction: float) -> void:
+func lever(i: int, fraction: float, reach := 1.) -> void:
 	arms[i].rotation.x = lerpf(-.136,.72,fraction)
 	var target := arms[i].position+arms[i].basis*Vector3.UP*(.269 if i==0 else .345)
 	var g: CrewBody = crew.gary
 	# Solve the elbow in the plane of the grip and outside of the sleeve.
 	var shoulder: Vector3 = g.skel.global_transform*g.skel.get_bone_global_pose(g.skel.find_bone("upperarm_r")).origin
-	var delta := target-shoulder
+	# The wrist sits behind the palm. Let the fingers close over the
+	# handle instead of centring the glowing grip on the suit cuff.
+	var delta := target+Vector3(.051,-.048,.051)-shoulder
 	var dir := delta.normalized()
-	var d := clampf(delta.length()-.058,.13,.546)
+	var d := clampf(delta.length(),.13,.546)
 	var elbow := Vector3(.6,-1.,.27).slide(dir).normalized()
 	var upper := dir*(d*.5)+elbow*sqrt(.274*.274-.25*d*d)
-	g.aims.r = [upper,dir*d-upper,1.]
+	g.aims.r = [upper,dir*d-upper,reach]
 	g.gaze = target
