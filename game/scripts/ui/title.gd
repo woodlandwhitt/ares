@@ -79,6 +79,12 @@ var _listing := false
 var _kit: Kit
 var _do: Array = []
 
+const RETURN := ["sender","coast","double","homeward"]
+
+func _return_open(i: int) -> bool:
+	var prior: String = "wake" if i==0 else RETURN[i-1]
+	return Game.progress.get(prior,{}).has("answer") or Game.progress.has(RETURN[i])
+
 func _items() -> void:
 	menu.home = Menu.Home.new()
 	_binder = Game.log_line("ended" if not (Game.progress.get("ends",[]) as Array).is_empty() else str(Game.progress.chapter))
@@ -99,11 +105,24 @@ func _items() -> void:
 	var active := String(p.get("walkabout_current", ""))
 	if not p.get(active, {}).has("run"):
 		active = ""
-		for key in ["wake", "lodger", "dish", "dream", "bird", "street", "road", "walk"]:
+		for key in ["homeward","double","coast","sender","wake", "lodger", "dish", "dream", "bird", "street", "road", "walk"]:
 			if p.get(key, {}).has("run"):
 				active = key
 				break
-	if _wake_open() and active in ["","wake"]:
+	var leg := -1
+	for i in RETURN.size():
+		if _return_open(i) and active in ["",RETURN[i]]: leg = i
+	if leg>=0:
+		var scene: String = RETURN[leg]
+		var logbook: Dictionary = p.get(scene,{})
+		var verb := "Continue" if logbook.has("run") else ("Replay" if logbook.has("answer") else "Start")
+		var description: String = Menu.Chapters.BOOK[scene][1]
+		if logbook.has("run"):
+			description = logbook.run.get("task",description)
+		elif logbook.has("best"):
+			description += "   •   Best %ds"%int(logbook.best)
+		_add(verb+" Chapter "+str(17+leg),description,func(): _go(scene))
+	elif _wake_open() and active in ["","wake"]:
 		var line: Dictionary = p.get("wake",{})
 		var action := "Continue" if line.has("run") else ("Replay" if line.has("answer") else "Start")
 		var detail := "Wake-Up Call"
@@ -213,6 +232,9 @@ func _archive() -> void:
 	var ends: Array = p.get("ends",[])
 	if not ends.is_empty():
 		_add("Endings","%d of 4" % ends.size(), _endings)
+	if p.get("sender",{}).has("answer"):
+		menu.line = 60
+		_add("Free flight","Four sectors",func(): _go("free_orbit"))
 	_add("Night shift","Four desk recordings",_night_shift)
 	_add("Mission Control","Intercept 14",_intercept)
 	_add("Back","",_items)
@@ -330,6 +352,8 @@ func _chapters() -> void:
 	var tapes := Game.tapes()
 	var scraps: Array = Game.progress.get("scraps",[])
 	var gates := {"morning": not (Game.progress.get("ends",[]) as Array).is_empty(), "road": _road_open(), "street": _street_open(), "bird": _bird_open(), "dream": _dream_open(), "dish": _dish_open(), "lodger": _lodger_open(), "wake": _wake_open()}
+	for i in RETURN.size():
+		gates[RETURN[i]] = _return_open(i)
 	for key: String in Menu.Chapters.BOOK:
 		var entry: Array = Menu.Chapters.BOOK[key]
 		var locked: bool = not gates.get(key,true) and not Game.settings.dev

@@ -2,6 +2,12 @@ class_name Patches
 extends RefCounted
 ## Things worth sewing on. Every one's given by Ares, mostly for something that went wrong. [name, what for, color, is it a secret]
 const ALL := {
+	"sender": ["Special Delivery", "Survive the ninth dimension.", "66bdcd", false],
+	"spares": ["Finders Keepers", "Recover both Providence logs at the crash site.", "c59254", true],
+	"coast": ["Night Watch", "Read the lights on the ocean world.", "477db4", false],
+	"double": ["Table for Eight", "Carry the other ship’s recorder home.", "9469ab", false],
+	"homeward": ["Seven Breathing", "Bring the crew back to the Meridian.", "d87849", false],
+	"testpilot": ["By Hand", "Land on Mars without a rescue or a hull strike.", "54c598", true],
 	"wake": ["Room for Two", "Get Nibs out of the exchange.", "347b76", false],
 	"collect": ["Collect Call", "Send both unedited recordings.", "b76d43", true],
 	"softly": ["Light on Your Feet", "Miss every sweep and live wire. No wrong taps or rescues.", "694780", true],

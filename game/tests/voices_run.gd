@@ -16,7 +16,7 @@ func _ready() -> void:
 		elif not Voice.lines[id].has("cut_from") and mouths.get(id,"")=="":
 			missing.append(id+" (mouth)")
 	check(missing.is_empty(),"script has recordings and mouth tracks. Missing "+str(missing))
-	var batches := {"cab":13,"perch":10,"tea":16,"far":25,"desk":7,"inn":52,"mc":26,"hot":25,"rig":16,"bell":56}
+	var batches := {"cab":13,"perch":10,"tea":16,"far":25,"desk":7,"inn":52,"mc":26,"hot":25,"rig":16,"bell":56,"arc":112}
 	for key: String in batches:
 		for i in int(batches[key]):
 			var id := key+"%02d"%(i+1)

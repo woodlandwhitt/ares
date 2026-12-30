@@ -612,6 +612,7 @@ func _finish(answer: String) -> void:
 	stage = OUT
 	book.answer = answer
 	book.first = int(run.call[0])
+	book.call = run.call.duplicate()
 	book.shelf = int(run.archives[0])
 	book.best = mini(int(book.get("best",99999)),ceili(run.time))
 	book.evidence = run.evidence.duplicate()

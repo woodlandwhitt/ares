@@ -20,6 +20,10 @@ const BOOK := {
 	"dish": ["14", "It's Only Us", "Turn the dish. Keep the line private.", "CHAPTER FOURTEEN"],
 	"lodger": ["15", "The Lodger", "One guest. Three doors. Race Gary.", "CHAPTER FIFTEEN"],
 	"wake": ["16", "Wake-Up Call", "Two sides of the glass. One voice.", "CHAPTER SIXTEEN"],
+	"sender": ["17", "Return to Sender", "An unidentified object. Seven seats.", "CHAPTER SEVENTEEN"],
+	"coast": ["18", "The Quiet Side", "Follow the lights around the planet.", "CHAPTER EIGHTEEN"],
+	"double": ["19", "The Ship Next Door", "Breakfast for seven. Nobody home.", "CHAPTER NINETEEN"],
+	"homeward": ["20", "Home by Ear", "Wait for the answer. Bring them home.", "CHAPTER TWENTY"],
 	"deck": ["EX", "Deck C", "The radio and what it brings.", "BONUS CHAPTER"]
 }
 
@@ -65,14 +69,14 @@ func layout(safe: Rect2, entries: Array, scale_: float) -> void:
 	var w := safe.size.x * 0.91
 	var col := (w-24.0)*0.5
 	var pitch := (safe.end.y-12-top)/ceilf((entries.size()-1)*0.5)
-	var height := pitch-3
+	var height := pitch-2
 	gap = clampf(col*0.12,56,80)
 	var bold := Game.font("bold")
 	var text := Game.font("text")
 	var mono := Game.font("mono")
-	tag_size = int(minf(16*scale_,height*0.215))
-	title_size = int(minf(30*scale_,height*0.46))
-	note_size = int(minf(19*scale_,height*0.29))
+	tag_size = int(minf(16*scale_,height*0.30))
+	title_size = int(minf(30*scale_,height*0.542))
+	note_size = int(minf(19*scale_,height*0.345))
 	for i in entries.size()-1:
 		var side := 1 if i==entries.size()-2 else i%2
 		var r := Rect2(left+side*(col+24),top+floorf(i*0.5)*pitch,col,height)
@@ -113,9 +117,9 @@ func paint(view: Control, entries: Array, focus: int) -> void:
 		var entry: Array = entries[i]
 		var locked: bool = entry[4]
 		var accent := Game.ORANGE if on else (Color(Game.CREAM,0.55) if locked else Color("ffb47f"))
-		var y := r.position.y+r.size.y*0.46
+		var y := r.position.y+r.size.y*0.482
 		var x := r.position.x+gap
-		var y2 := y+r.size.y*0.37
+		var y2 := y+r.size.y*0.40
 		view.draw_rect(r,Color(Game.ORANGE,0.17) if on else Color(Game.CREAM,0.042))
 		if on:
 			view.draw_rect(Rect2(r.position,Vector2(4,r.size.y)),Game.ORANGE)
