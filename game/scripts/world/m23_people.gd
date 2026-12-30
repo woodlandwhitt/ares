@@ -13,6 +13,16 @@ static var _mats := {}
 static var _hats: Node3D
 static var _trees: Node3D
 
+# These template scenes live outside the tree. The town uses duplicates
+# of the hats and shares only the tree mesh resources.
+static func release_templates() -> void:
+	if is_instance_valid(_hats):
+		_hats.free()
+	_hats = null
+	if is_instance_valid(_trees):
+		_trees.free()
+	_trees = null
+
 static func paint(d: Dictionary, stations: int, more := {}) -> Material:
 	if d.get("_class", "") != "":
 		d = {"_shader": "dream_cloth.gdshader", "coat": Color(0.42, 0.42, 0.44)}        # what a Warden has for a face

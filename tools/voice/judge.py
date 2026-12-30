@@ -44,10 +44,11 @@ def from_script(takes):
 	"""Which words belong to which take; and the voices themselves, to compare with."""
 	import perform as P, subprocess
 	L = P.script(); o = {}; N = "Ten Nine Eight Seven Six Five Four Three Two One".split()
-	for w in P.SELF:
+	for f in glob.glob(takes + "/*@*.pt"): k = os.path.basename(f)[:-3]; i = k.split("@")[0]; o[k] = ["control", N[int(i.split("-")[1])]] if i.startswith("e11-") else [L[i]["who"], L[i]["text"]]
+	# Crossover guests can have finished clips without being in this recording session.
+	for w in sorted({P.base(who) for who, _ in o.values()}):
 		p = "%s/REF-%s" % (takes, w); o["REF-" + w] = [w, ""]
 		if not os.path.exists(p + ".wav"): subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", os.path.join(P.HERE, "voices", w + ".ogg"), p + ".wav"], check=True); open(p + ".pt", "w").close()
-	for f in glob.glob(takes + "/*@*.pt"): k = os.path.basename(f)[:-3]; i = k.split("@")[0]; o[k] = ["control", N[int(i.split("-")[1])]] if i.startswith("e11-") else [L[i]["who"], L[i]["text"]]
 	return o
 if __name__ == "__main__":
 	import engine as E

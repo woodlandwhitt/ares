@@ -91,6 +91,7 @@ func _ready() -> void:
 	stage = int(run.stage)
 	base("buttons")
 	Game.returning = false
+	tree_exiting.connect(M23People.release_templates)
 	look = City.new()
 	add_child(look)
 	look.setup()
