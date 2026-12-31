@@ -321,6 +321,11 @@ func reach(chapter: String, point: int) -> void:
 
 const ORDER := ["backyard", "opening", "launch", "mars", "wreck", "arrival", "climb", "hush", "bones", "actual", "aboard"]
 
+const WALK := ["morning", "road", "street", "bird", "dream", "dish", "lodger", "wake", "sender", "coast", "double", "homeward"]
+
+static func log_key(chapter: String) -> String:
+	return "walk" if chapter == "morning" else chapter
+
 ## Going back to an old chapter never moves your place in the story. It gets a bookmark of its own.
 const SEWN := {"opening": "late", "launch": "awake", "mars": "seven", "wreck": "landing", "arrival": "smallest", "climb": "letter", "hush": "left", "bones": "quiet", "actual": "bones"}      # getting to here means you did that
 

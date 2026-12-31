@@ -67,6 +67,9 @@ var visitor: HostBody
 
 func _welcome() -> void:
 	chapter = "morning"
+	if is_instance_valid(_loops.get("music")):              # it's got its own
+		_loops.music.queue_free()
+	_loops.erase("music")
 	time_switch.label = "Read Gary's watch"
 	Game.progress.walkabout_current = "walk"
 	book = Game.progress.get_or_add("walk", {})
@@ -134,7 +137,16 @@ func _seconds() -> float:
 func _intro() -> void:
 	await hud.chapter_title("morning", 3.6)
 	if (run.bunks as Array).is_empty():
+		await roll_film(film("wake"))
+	if (run.bunks as Array).is_empty():
 		hud.tell(OPEN[run.ending], 6.0)
+
+func film(which: String) -> Walk:
+	var f := Walk.new()
+	f.level = self
+	f.section = which
+	f.ground = func(x: float, z: float) -> Vector3: return look.on_ground(x, z)
+	return f
 
 func _checked(i: int) -> void:
 	bunks[i].on = false
@@ -412,6 +424,9 @@ func _answer(reply: String) -> void:
 	night = false
 	_lamp.visible = false
 	air_of("air_mars")
+	await wait(1.6)
+	hud.note_t = 0.0
+	await roll_film(film("leave"))
 	Game.carry_on("road", "ROLL CALL    /    %d S    /    BEST %d S" % [int(run.time), int(book.best)], "SEVEN PRESENT",
 		"The town powers our recycler. Twelve days of air. Gary takes the wheel. Nibs packs eleven lunches.")
 
@@ -544,3 +559,9 @@ func _sit_up() -> void:
 func _nights(_dt: float) -> void:
 	# Only the two suits at the live recorder belong to this night.
 	pass
+
+func music_now() -> Array:
+	if recording and not hosts.is_empty():
+		return ["music_chase", -17.0]
+	var at := int(run.get("step", -1))
+	return ["music_morning", -14.0] if at < 1 or finished else ["music_dish", -17.0]

@@ -1,5 +1,6 @@
 extends Node3D
 ## The mail truck. Local forward is -Z.
+const Stage := preload("res://scripts/world/stage_set.gd")
 const RUST := Color("b54220")
 const IVORY := Color("dbc699")
 const BLACK := Color("26242a")
@@ -89,7 +90,7 @@ func _ready() -> void:
 			Props.many(wheel,BoxMesh.new(),rubber,bolts,16,false)
 	panel(Vector3(-0.29,1.445,-1.36),Vector3(0.085,0.085,0.39),STEEL,-0.37)
 	for c: Color in _blocks:
-		Props.many(self,BoxMesh.new(),paint(c,c == Game.CREAM),_blocks[c],100)
+		Props.many(self,BoxMesh.new(),paint(c,true) if c == Game.CREAM else Stage.aged(c,0.55,0.35 if c in [STEEL,BLACK] else 0.05,0,["plate",0.5,0.0,1.0,1.0]),_blocks[c],100)
 	var rim := TorusMesh.new()
 	rim.inner_radius = 0.18
 	rim.outer_radius = 0.21

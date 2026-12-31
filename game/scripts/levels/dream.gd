@@ -94,6 +94,8 @@ func _exit_tree() -> void:
 
 func _intro() -> void:
 	await hud.chapter_title(chapter,3.3)
+	if stage==INTERVIEW and mode=="walk":
+		await roll_film(film("questions"))
 	_started = true
 	if stage!=INTERVIEW or mode!="walk":
 		return
@@ -104,6 +106,13 @@ func _intro() -> void:
 	if stage==INTERVIEW and mode=="walk":
 		Voice.speak("tea01")
 		_guide()
+
+func film(which: String) -> Walk:
+	var f := Walk.new()
+	f.level = self
+	f.section = which
+	f.stage = set_
+	return f
 
 func _spawn() -> void:
 	for i in 2:
@@ -546,6 +555,7 @@ func _wake() -> void:
 	hud.tell(ENDS[run.answer],6.8)
 	await wait(6.8)
 	Sfx.ui("click",-3)
+	await roll_film(film("beds"))
 	Game.carry_on("dish","FIVE MORE MINUTES    /    %d BLINKS"%int(run.blinks),"07 : 00",
 		"Kepler circles a speck in the photograph. It's the big dish on the far side. In the second picture it’s pointing at camp.")
 
@@ -659,3 +669,6 @@ func _process(dt: float) -> void:
 	if _refresh<=0:
 		_refresh = 0.1
 		_display()
+
+func music_now() -> Array:
+	return ["music_dream", -13.0]

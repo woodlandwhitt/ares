@@ -79,6 +79,9 @@ func _ready() -> void:
 	_sync()
 	_spawn()
 	_checkpoint()
+	for i in mini(stage,2):
+		if stage < 3:
+			_let_out()
 	Game.fade(0,0.8)
 	if stage==0 and run.checks.is_empty():
 		_intro()
@@ -106,6 +109,8 @@ func _new_shift() -> void:
 
 func _intro() -> void:
 	await hud.chapter_title("street",3.4)
+	if mode == "walk" and stage == 0:
+		await roll_film(film("doors"))
 	if mode != "walk" or stage > 0:
 		return
 	var greeting: String = {"ride":"The cab is empty. Wet footprints lead to the diner.",
@@ -120,6 +125,13 @@ func _intro() -> void:
 		Radio.say("n3",player)
 	else:
 		Radio.say("u82",player)
+
+func film(which: String) -> Walk:
+	var f := Walk.new()
+	f.level = self
+	f.section = which
+	f.guest = town.special
+	return f
 
 func _checkpoint() -> void:
 	var z: float = 7.4 if stage==0 else Town.Z[int(run.order[stage-1])]
@@ -327,6 +339,8 @@ func _connect_grid(link: String) -> void:
 	await wait(0.4)
 	await _dark()
 	_back()
+	if stage < 3:
+		_let_out()
 	echo = 8.0
 	if stage==3:
 		if run.link=="call":
@@ -398,6 +412,7 @@ func _finish(answer: String) -> void:
 	await Game.fade(0,0.8)
 	hud.tell(OUTCOMES[answer],5)
 	await wait(5)
+	await roll_film(film("whistle"))
 	Game.carry_on("bird","MAIN STREET, MARS    /    %d OF 3 CHECKS" % run.checks.size(),"OPEN ALL NIGHT",
 		"Reg hears the bird whistle from the empty cage. The tunnel whistles back." if answer=="claim" else "A whistle comes from the service tunnel. Reg goes to find out who answered.")
 
@@ -413,6 +428,89 @@ func _transmit() -> void:
 	silence()
 	Radio.say(["n82","n97","n83","n86"][stage],player,{"copy":true,"tape":false})
 	echo = 10.0 if Game.settings.difficulty==0 else 7.5
+
+# ---- shop dummies ----------------------------------------------------------------------------------------------------------
+# They only move when nobody's looking, and they never get up to do it. What they want is for the suits to hear you.
+class Stray:
+	var body: Node3D
+	var home := Vector3.ZERO
+	var near := 0.0
+	var rest := 6.0
+	var scrape := 0.0
+var strays: Array[Stray] = []
+var _caught_out := 0
+
+func _let_out() -> void:
+	var most := 1 if Game.settings.difficulty==0 else 2
+	if strays.size() >= mini(stage,most) or town._porcelain == null:
+		return
+	var i := int(run.order[strays.size()])
+	var s := Stray.new()
+	s.body = Node3D.new()
+	var m := MeshInstance3D.new()
+	m.mesh = town._porcelain
+	s.body.add_child(m)
+	add_child(s.body)
+	s.home = Vector3(-int(run.sides[i])*10.6,0.0,Town.Z[i]+1.2)
+	s.body.position = s.home
+	if strays.size() == 1:                     # the second one's been to some trouble
+		var tag := Label3D.new()
+		tag.text = "NIBS"
+		tag.font = Game.font("bold")
+		tag.font_size = 40
+		tag.pixel_size = 0.0021
+		tag.modulate = Game.INK
+		tag.outline_size = 10
+		tag.outline_modulate = Game.CREAM
+		s.body.add_child(tag)
+		tag.position = Vector3(0.09,0.92,0.15)
+	strays.append(s)
+
+func _seen(at: Vector3) -> bool:
+	if not player.cam.is_position_in_frustum(at) and not player.cam.is_position_in_frustum(at+Vector3.UP*0.7):
+		return false
+	var hit := get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(player.eye(),at+Vector3.UP*0.5,1,[player.get_rid()]))
+	return hit.is_empty()
+
+func _creep(dt: float) -> void:
+	for s in strays:
+		s.rest -= dt
+		var at := s.body.position+Vector3.UP*0.6
+		var gap := Vector2(player.position.x-s.body.position.x,player.position.z-s.body.position.z)
+		if _seen(at):
+			s.near = 0.0
+			if gap.length() < 5.5 and s.body.position.distance_to(s.home) > 2.0 and once("stray%d"%_caught_out):
+				_caught_out += 1
+				Sfx.at("creak",at,-4,0.6)
+				Patches.give("window_shop")
+				if quiet() and _caught_out <= 4:
+					chat([["st01","st02","st03","st04"][_caught_out-1]])
+			continue
+		if s.rest > 0.0 or player.position.z < -36.0:
+			continue
+		if gap.length() > 1.55:
+			var way := path(s.body.position,player.position)
+			var to_ := way[mini(1,way.size()-1)]
+			var d := Vector3(to_.x-s.body.position.x,0,to_.z-s.body.position.z)
+			var pace := (1.25 if Game.settings.difficulty==0 else 1.75)*(1.0 if gap.length() > 4.0 else 0.6)
+			s.body.position += d.limit_length(pace*dt)
+			s.body.rotation.y = atan2(gap.x,gap.y)
+			s.scrape -= dt
+			if s.scrape <= 0.0:
+				s.scrape = randf_range(0.8,1.5)
+				Sfx.at("creak",s.body.position,-9,randf_range(1.2,1.5),4.0)
+		else:
+			s.near += dt
+			if s.near > 1.1:                    # a tap on the shoulder
+				s.near = 0.0
+				s.rest = 15.0
+				s.body.position = s.home
+				Sfx.at("palm",player.position+player.cam.global_basis.z*0.7+Vector3.UP*0.5,-2,1.15)
+				Controls.buzz(70,0.8)
+				player.shake = 0.35 if not Game.settings.reduced_flash else 0.0
+				if not Radio.busy():
+					hud.tell("Something taps your shoulder. The nearest seat is empty, and your microphone's on.",4.5)
+					_transmit()
 
 func ability() -> void:
 	if mode!="walk" or over:
@@ -487,6 +585,7 @@ func _process(dt: float) -> void:
 	echo -= dt
 	if echo<=0 and not Radio.busy():
 		_transmit()
+	_creep(dt)
 	hud.touch.buttons.ability[0] = "CUT MIC" if Radio.busy() else ("STREET" if _side_trip else "CHECKS")
 	_refresh -= dt
 	if _refresh > 0:
@@ -526,3 +625,7 @@ func _process(dt: float) -> void:
 				hud.tell("A map came down the wire. CHECKS routes you to the blue booths.",5.3)
 	if stage>run.pages.size():
 		hud.list.append(["PA" if Controls.on_phone() else "PA  [R]","Divert ×%d"%(stage-run.pages.size()),false])
+
+## It comes out of the ceiling, and it's louder in the streets you've lit.
+func music_now() -> Array:
+	return ["music_street", [-24.0, -19.0, -16.0, -14.0][mini(stage, 3)]]

@@ -9,6 +9,67 @@ var receiver: Node3D
 var glow := {}
 var _parts := {}
 
+const Stage := preload("res://scripts/world/stage_set.gd")
+const LINEN := Color("cfb089")
+const PILLOW := Color("efe3c8")
+const BLANKETS := [Color("416465"), Color("925134")]
+static var _cushion: ArrayMesh
+
+## A box with nothing sharp about it: mattresses, blankets, pillows.
+static func cushion() -> ArrayMesh:
+	if _cushion:
+		return _cushion
+	var ball := SphereMesh.new()
+	ball.radius = 1.0
+	ball.height = 2.0
+	ball.radial_segments = 32
+	ball.rings = 15
+	var a := ball.get_mesh_arrays()
+	var v: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
+	var n: PackedVector3Array = a[Mesh.ARRAY_NORMAL]
+	for i in v.size():
+		var p := v[i].normalized()
+		var k := pow(pow(absf(p.x), 5.0) + pow(absf(p.y), 5.0) + pow(absf(p.z), 5.0), -0.2)
+		p *= k
+		v[i] = p * 0.5
+		n[i] = Vector3(signf(p.x) * pow(absf(p.x), 4.0), signf(p.y) * pow(absf(p.y), 4.0), signf(p.z) * pow(absf(p.z), 4.0)).normalized()
+	a[Mesh.ARRAY_VERTEX] = v
+	a[Mesh.ARRAY_NORMAL] = n
+	_cushion = ArrayMesh.new()
+	_cushion.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a)
+	return _cushion
+
+## Bulbs on a wire, from post to post. It's come down at the eighth stop.
+func _string_up(metal: Color) -> void:
+	var tops: Array[Vector3] = []
+	for i in 8:
+		var q := CAMP + Vector2.from_angle((i + 0.5) * TAU / 8) * 7.7
+		var foot := land.on_ground(q.x, q.y)
+		_part(Transform3D(Basis.IDENTITY, foot), Vector3(0, 1.35, 0), Vector3(0.07, 2.9, 0.07), metal)
+		_solid(self, Transform3D(Basis.IDENTITY, foot + Vector3.UP * 1.3), Vector3(0.16, 2.6, 0.16))
+		tops.append(foot + Vector3.UP * 2.74)
+	var bulbs: Array[Transform3D] = []
+	for i in 8:
+		var a := tops[i]
+		var b := tops[(i + 1) % 8]
+		if i == 6:                                       # here
+			b = a.lerp(b, 0.62)
+			b.y = land.height(b.x, b.z) + 0.04
+		var was := a
+		for j in range(1, 9):
+			var t := j / 8.0
+			var p := a.lerp(b, t) - Vector3.UP * 0.62 * 4.0 * t * (1.0 - t) * (0.5 if i == 6 else 1.0)
+			p.y = maxf(p.y, land.height(p.x, p.z) + 0.03)
+			var d := p - was
+			_part(Transform3D(Basis.looking_at(d.normalized(), Vector3.UP), (was + p) * 0.5), Vector3.ZERO, Vector3(0.014, 0.014, d.length()), metal)
+			if j < 8:
+				bulbs.append(Transform3D(Basis.from_scale(Vector3.ONE * 0.075), p - Vector3.UP * 0.05))
+			was = p
+	var ball := SphereMesh.new()
+	ball.radial_segments = 8
+	ball.rings = 4
+	Props.many(self, ball, lit(Color("ffc27a")), bulbs, 90.0, false)
+
 func _paint(c: Color) -> StandardMaterial3D:
 	var m := StandardMaterial3D.new()
 	m.albedo_color = c
@@ -60,7 +121,7 @@ func pitch(ground: BasinLook, names: Array) -> void:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var metal := Color("494647")
-	var linen := Color("cfb089")
+	var linen := LINEN
 	for i in 8:
 		var angle := i * TAU / 8
 		var out := Vector2.from_angle(angle)
@@ -77,10 +138,11 @@ func pitch(ground: BasinLook, names: Array) -> void:
 			continue
 		var q := CAMP + out * 5.9
 		var t := Transform3D(Basis(Vector3.UP, PI / 2 - angle), land.on_ground(q.x, q.y))
-		var cloth := Color("925134") if i % 2 else Color("416465")
-		_part(t, Vector3(0, 0.33, 0), Vector3(0.88, 0.12, 2.15), linen)
-		_part(t, Vector3(0, 0.41, -0.32), Vector3(0.89, 0.09, 1.42), cloth)
-		_part(t, Vector3(0, 0.46, 0.75), Vector3(0.62, 0.16, 0.35), Color("efe3c8"))
+		var cloth: Color = BLANKETS[i % 2]
+		_part(t, Vector3(0, 0.33, 0), Vector3(0.90, 0.19, 2.18), linen)
+		_part(t, Vector3(0, 0.40, -0.34), Vector3(0.97, 0.17, 1.46), cloth)
+		_part(t, Vector3(0, 0.445, 0.40), Vector3(0.95, 0.11, 0.30), linen)      # turned down
+		_part(t, Vector3(0, 0.48, 0.80), Vector3(0.64, 0.20, 0.38), PILLOW)
 		for side in [-1, 1]:
 			_part(t, Vector3(side * 0.46, 0.30, 0), Vector3(0.045, 0.06, 2.25), metal)
 			for end in [-1, 1]:
@@ -103,8 +165,10 @@ func pitch(ground: BasinLook, names: Array) -> void:
 		tag.visibility_range_end = 12
 		add_child(tag)
 		tag.position = t * Vector3(0, 0.45, -1.118)
+	_string_up(metal)
 	for color: Color in _parts:
-		Props.many(self, BoxMesh.new(), _paint(color), _parts[color], 75.0)
+		var soft: bool = color in [LINEN, PILLOW] or color in BLANKETS
+		Props.many(self, cushion() if soft else BoxMesh.new(), Stage.aged(color, 0.95 if soft else 0.5, 0.0 if soft else 0.35, 1 if soft else 0, ["cloth", 1.9, 0.0, 0.0, 0.5] if soft else []), _parts[color], 75.0)
 	st.generate_tangents()
 	var tracks := MeshInstance3D.new()
 	tracks.mesh = st.commit()

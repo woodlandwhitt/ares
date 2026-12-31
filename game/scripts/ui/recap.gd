@@ -21,20 +21,44 @@ static func beats(d: Dictionary) -> Array:
 		["bones", "tube" if gone.call("lost_reg") else "hall", ["q48"] if gone.call("lost_reg") else ["q78"], 20 if gone.call("lost_reg") else 5],
 		["bones", "across", ["q70"], 4],
 		["actual", "ship", ["a61"], 8],
+		["morning", "eight", ["wk02"], 4],
+		["road", "road", ["wk22", "wk23", "wk24"], 5],
+		["street", "street", ["wk27", "wk28"], 5],
+		["bird", "bird", ["wk38"], 7],
+		["dream", "beds", ["wk48", "wk49", "wk50"], 7],
+		["dish", "dish", ["far10"], 5],
+		["lodger", "hotel", ["inn27", "inn28"], 6],
+		["wake", "glass", ["bell40", "bell41"], 8],
+		["sender", "saucer", ["arc65", "arc66"], 7],
+		["coast", "ocean", ["arc75", "arc76"], 5],
+		["double", "twin", ["arc88"], 7],
+		["homeward", "home", ["arc105"], 9],
 	]
+
+## How far somebody's got, with the later chapters on the end. Those keep a logbook each.
+static func reached(p: Dictionary) -> int:
+	var far := Game.ORDER.find(String(p.get("chapter", "backyard")))
+	if (p.get("ends", []) as Array).is_empty():
+		return far
+	far = Game.ORDER.size()
+	for i in Game.WALK.size():
+		if (p.get(Game.log_key(Game.WALK[i]), {}) as Dictionary).has("answer"):
+			far = Game.ORDER.size() + i + 1
+	return far
 
 const LEAST := 13.0
 const MOST := 21.0
 
 ## What to show somebody who's got this far. The latest first, whoever's missing always, and then back into order.
 static func pick(p: Dictionary) -> Array:
-	var far := Game.ORDER.find(String(p.get("chapter", "backyard")))
+	var far := reached(p)
+	var way: Array = Game.ORDER + Game.WALK
 	var said: Array = p.get("said", [])
 	var all := []
 	var n := 0
 	for b: Array in beats(p.get("done", {})):
 		n += 1
-		var c := Game.ORDER.find(b[0])
+		var c := way.find(b[0])
 		if c >= far or (said.size() > 40 and not (b[2] as Array).all(func(k): return k in said)):
 			continue
 		var secs := 0.7
@@ -50,6 +74,13 @@ static func pick(p: Dictionary) -> Array:
 			t += b.secs
 	out.sort_custom(func(a, b): return a.n < b.n)
 	return out
+
+## What it's called, wherever they're about to be.
+static func coming(p: Dictionary) -> String:
+	if (p.get("ends", []) as Array).is_empty():
+		return String(CALLED.get(String(p.chapter), "ARES"))
+	var i := reached(p) - Game.ORDER.size()
+	return String(Passage.Chapters.BOOK[Game.WALK[mini(i, Game.WALK.size() - 1)]][1])
 
 static func any(p: Dictionary) -> bool:
 	return not pick(p).is_empty()
@@ -165,7 +196,7 @@ func _paint() -> void:
 	if _card > 0.5:
 		var a := smoothstep(0.0, 0.25, _k if _card > 1.5 else _t)
 		var top := "PREVIOUSLY, ON" if _card < 1.5 else "AND NOW"
-		var big := "ARES" if _card < 1.5 else String(CALLED.get(String(Game.progress.chapter), "ARES"))
+		var big := "ARES" if _card < 1.5 else coming(Game.progress)
 		var fs := Fit.size(title, big, int(s.y * (0.26 if _card < 1.5 else 0.15)), s.x * 0.84)
 		face.draw_string(mono, Vector2(s.x * 0.5 - Fit.wide(mono, top, 22) * 0.5, s.y * 0.40), top, HORIZONTAL_ALIGNMENT_LEFT, -1, 22, Color(Game.ORANGE, a))
 		face.draw_string(title, Vector2(s.x * 0.5 - Fit.wide(title, big, fs) * 0.5, s.y * 0.42 + fs * 0.92), big, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(Game.CREAM, a))

@@ -61,6 +61,24 @@ var _rescue := false
 var _decision := false
 var _turn := 0.0
 var reply_timer := -1.0
+# after the gates, each stretch has something of its own: a ramp, a field of dust devils, and company
+const WILD := 292.0
+const RAMP := 338.0
+const RAMP_LONG := 7.0
+const RAMP_UP := 0.2126                    # twelve degrees
+const DEVILS := [306.0, 340.0, 372.0, 404.0]
+const COPIES := ["n97", "u75", "ba67", "j15"]
+var lift := 0.0                           # how far off the ground
+var rise := 0.0
+var flying := false
+var devils: Array = []                    # [what you see, how far along, which side it comes from, how far across it is, has it had you]
+var spin := 0.0
+var clinger: HostBody                     # the one on the bonnet
+var grip := -1.0                          # how much of a hold it's got. Under nothing: there isn't one
+var _hold_t := 0.0
+var _swerve := 0.0
+var _call_t := 0.0
+var _chased := false
 const CALLS := [["cab03","cab04"],["cab05","cab06"],["cab07","cab08"]]
 
 func _ready() -> void:
@@ -110,6 +128,10 @@ func _ready() -> void:
 
 func _intro() -> void:
 	await hud.chapter_title("road", 3.1)
+	if stage == 0 and leg == 0 and not run.get("opened", false):
+		await roll_film(film("mirrors"))
+		run.opened = true
+		Game.save()
 	if stage == 0 and leg == 0:
 		hud.tell("Twelve days of air. A thousand miles to restart the grid. At four miles an hour, we'll need eleven days.",7)
 		chat(["g50","ba45"])
@@ -119,8 +141,24 @@ func _intro() -> void:
 				hud.tell(RECEPTION[run.reply],5)
 			chat(["cab01","cab02"])
 
+func film(which: String) -> Walk:
+	var f := Walk.new()
+	f.level = self
+	f.section = which
+	f.truck = rover
+	f.ground = func(x: float, z: float) -> Vector3: return look.on_ground(x, z)
+	return f
+
 func _leg() -> void:
 	reply_timer = -1.0
+	lift = 0.0
+	rise = 0.0
+	flying = false
+	spin = 0.0
+	grip = -1.0
+	clinger = null
+	_chased = false
+	devils.clear()
 	hud.touch.buttons.radio[3] = false
 	if not run.parked:
 		run.leg_tags = 0
@@ -194,6 +232,10 @@ func _leg() -> void:
 		_bar(stop,foot+Vector3.UP*1.59,Vector3(0.96,0.15,0.14),Game.RED)
 		obstacles.append(rubble)
 	_build_station(Vector3(0,0,-(leg+1)*LEG))
+	if leg == 0:
+		_ramp(metres+RAMP)
+	elif leg == 1:
+		_devils()
 	rider = HostBody.new()
 	stop.add_child(rider)
 	var post := metres+145
@@ -288,11 +330,12 @@ func _service_state() -> void:
 	status.material_override = Truck.paint(Game.TEAL if run.loaded else Game.ORANGE,true)
 
 func _pose(dt: float) -> void:
-	var at := look.on_ground(rover.position.x if dt > 0 else 0.0,-metres)
+	var at := look.on_ground(rover.position.x if dt > 0 else 0.0,-metres,lift)
 	rover.position = at
 	var grade := (look.height(at.x,at.z-1.5)-look.height(at.x,at.z+1.5))/3
 	var yaw := -atan2(side_speed,maxf(speed,4.0))*0.52
-	rover.rotation = Vector3(atan(grade),yaw,-0.035*_turn)
+	var nose := clampf(rise*0.075,-0.17,0.21) if flying else (0.21 if lift > 0.02 else 0.0)
+	rover.rotation = Vector3(lerp_angle(rover.rotation.x,atan(grade)+nose,1.0 if dt<=0 else 1-exp(-dt*9.0)),yaw,-0.035*_turn+sin(spin*9.0)*spin*0.09)
 	player.limit_at = yaw
 	player.yaw = lerp_angle(player.yaw,yaw,1-exp(-dt*3.8))
 	player.position = rover.to_global(Vector3(-0.29,1.96,-0.52))-Vector3.UP*float(player.who.eye)
@@ -329,6 +372,7 @@ func _physics_process(dt: float) -> void:
 		side_speed = 0
 	else:
 		rover.position.x = clampf(rover.position.x+side_speed*dt,-17,17)
+	_wild(d,dt)
 	_pose(dt)
 	if d > 121 and once("pass%d"%leg):
 		chat([["ba68","u22"],["e46","e48"],["e55","e56","e57"]][leg])
@@ -368,8 +412,197 @@ func _physics_process(dt: float) -> void:
 		Game.save()
 		_park()
 
+func _ramp(d: float) -> void:
+	var x := look.lane(d)
+	var t := look.on_ground(x,-d)
+	var deck := Node3D.new()
+	stop.add_child(deck)
+	deck.position = t+Vector3.UP*0.05
+	var plate := _bar(deck,Vector3(0,RAMP_LONG*RAMP_UP*0.5,-RAMP_LONG*0.5),Vector3(5.6,0.16,RAMP_LONG*1.03),Truck.STEEL,false)
+	plate.rotation.x = atan(RAMP_UP)
+	for i in 5:
+		var z := 0.7+i*1.4
+		var stripe := _bar(deck,Vector3(0,z*RAMP_UP+0.095,-z),Vector3(4.4-0.5*i,0.03,0.24),Game.ORANGE)
+		stripe.rotation.x = atan(RAMP_UP)
+	for side: int in [-1,1]:
+		for i in 3:
+			var z := 2.3+i*2.2
+			_bar(deck,Vector3(side*2.6,z*RAMP_UP*0.5-0.2,-z),Vector3(0.16,z*RAMP_UP+0.4,0.16),Truck.RUST,false)
+	# the old crew's idea of a road sign
+	var p := look.on_ground(x+4.4,-d+24)
+	_bar(stop,p+Vector3.UP*1.0,Vector3(0.1,2.0,0.1),Truck.STEEL,false)
+	_bar(stop,p+Vector3.UP*2.0,Vector3(2.3,0.84,0.09),Truck.BLACK,false)
+	var sign := Label3D.new()
+	sign.text = "BRIDGE OUT"
+	sign.font = Game.font("bold")
+	sign.pixel_size = 0.008
+	sign.font_size = 44
+	sign.modulate = Game.CREAM
+	stop.add_child(sign)
+	sign.position = p+Vector3(0,2.0,0.06)
+	Fit.label(sign,2.1)
+
+static var _devil_mat: ShaderMaterial
+
+func _devils() -> void:
+	if not _devil_mat:
+		_devil_mat = ShaderMaterial.new()
+		_devil_mat.shader = load("res://shaders/dust_devil.gdshader")
+		_devil_mat.set_shader_parameter("macro",load("res://textures/macro.png"))
+	for i in DEVILS.size():
+		var m := MeshInstance3D.new()
+		var q := QuadMesh.new()
+		q.size = Vector2(34,40)
+		m.mesh = q
+		m.material_override = _devil_mat
+		m.custom_aabb = AABB(Vector3(-18,-1,-18),Vector3(36,43,36))
+		m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		stop.add_child(m)
+		var d := metres+float(DEVILS[i])
+		var side := 1.0 if (i+int(run.seed))%2 else -1.0
+		m.position = look.on_ground(look.lane(d)+side*19.0,-d)
+		devils.append([m,d,side,19.0,false])
+
+## Everything that isn't gates.
+func _wild(d: float, dt: float) -> void:
+	spin = maxf(0.0,spin-dt*0.8)
+	match leg:
+		0: _jump(d,dt)
+		1: _dodge(d,dt)
+		2: _company(d,dt)
+
+func _jump(d: float, dt: float) -> void:
+	if d > RAMP-46 and once("hill"):
+		chat(["jp01","jp02"])
+	var along := d-RAMP
+	if not flying and along >= 0.0 and along < RAMP_LONG and absf(rover.position.x-look.lane(metres)) < 2.9:
+		lift = along*RAMP_UP
+		if along+speed*dt >= RAMP_LONG:
+			flying = true
+			rise = speed*RAMP_UP
+			Sfx.ui("air_out",-8,0.8)
+	elif flying:
+		rise -= 3.71*dt                          # it's Mars. Things take their time
+		lift += rise*dt
+		if lift <= 0.0:
+			lift = 0.0
+			flying = false
+			Sfx.ui("rattle",-2,0.8)
+			Controls.buzz(150,1.0)
+			player.shake = 0.9 if not Game.settings.reduced_flash else 0.0
+			for side: int in [-1,1]:
+				look.puff(rover.to_global(Vector3(side*1.2,0,-1.2)),1.0)
+			chat(["jp03"])
+			Patches.give("airborne")
+	elif lift > 0.0:
+		lift = maxf(0.0,lift-dt*4.0)
+
+func _dodge(d: float, dt: float) -> void:
+	if d > WILD-36 and once("devils"):
+		chat(["rd01","rd02","rd03","rd04"])
+		hud.tell("Dust devils. Watch which way each one is walking, and go behind it.",5)
+	for v: Array in devils:
+		var ahead: float = v[1]-metres
+		if ahead < 74.0 and ahead > -14.0:
+			v[3] = maxf(-19.0,v[3]-dt*(4.2 if Game.settings.difficulty==0 else 5.6))
+			var x: float = look.lane(v[1])+v[2]*v[3]
+			(v[0] as Node3D).position = look.on_ground(x,-v[1])
+			if not v[4] and absf(ahead) < 2.6 and absf(x-rover.position.x) < 2.9:
+				v[4] = true
+				run.hits = int(run.hits)+1
+				spin = 1.0
+				speed *= 0.35
+				boost = 0.0
+				rover.position.x = clampf(rover.position.x-v[2]*2.2,-15,15)
+				player.shake = 0.8 if not Game.settings.reduced_flash else 0.0
+				Controls.buzz(180,0.9)
+				Sfx.ui("air_out",-2,0.5)
+				hud.tell("Behind it, not in front. It doesn't look where it's going.",3)
+
+## The dashboard radio comes on, and they can hear it. So they run.
+func _company(d: float, dt: float) -> void:
+	if d > WILD-40 and not _chased and reply_timer < 0:
+		_chased = true
+		Sfx.ui("click_on",-3)
+		hud.tell("The dashboard radio has switched itself on. They can hear it.",4)
+		chat(["rd05","rd06","rd07"])
+		clinger = HostBody.new()
+		rover.add_child(clinger)
+		clinger.glow = 0.75
+		clinger.position = Vector3(8.5,-0.4,-17.0)
+		clinger.rotation.y = PI*0.88
+		clinger.walk(2.3)
+		var t := create_tween()
+		t.tween_property(clinger,"position",Vector3(1.9,-0.1,-5.2),1.9)
+		t.tween_property(clinger,"position",Vector3(0.62,0.42,-2.86),0.42).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		t.tween_callback(_caught_on)
+	if _chased and leg==2 and clinger:
+		_call_t -= dt
+		if _call_t <= 0.0 and not Radio.busy():
+			_call_t = 5.5
+			Radio.say(COPIES[randi()%COPIES.size()],rover,{"copy":true,"tape":false})
+	if grip < 0.0 or not clinger:
+		return
+	_hold_t += dt
+	var pull := absf(_turn-_swerve)
+	_swerve = lerpf(_swerve,_turn,1-exp(-dt*5.0))
+	grip = clampf(grip-pull*dt*(1.35 if Game.settings.difficulty==0 else 1.0),0.0,1.0)
+	hud.ring = 1.0-grip
+	speed = minf(speed,8.0)
+	clinger.position.x = 0.62-_turn*0.34+sin(_hold_t*7.0)*0.02
+	clinger.rotation.z = _turn*0.30*(1.0-grip)
+	if once("roof_line") :
+		chat(["rd08","rd09"])
+	if int(_hold_t*1.1) != int((_hold_t-dt)*1.1):
+		Sfx.ui("palm",-7,randf_range(0.8,1.0))
+		Controls.buzz(34,0.4)
+	if grip <= 0.0 or _hold_t > 10.5:
+		_let_go(grip <= 0.0)
+
+func _caught_on() -> void:
+	if stage != 0 or leg != 2 or not is_instance_valid(clinger):
+		return
+	clinger.at_glass = true
+	clinger.reach_out()
+	for k: String in ["l","r"]:
+		clinger.suit.aims[k] = [Vector3(-0.42 if k=="l" else 0.42,0.30,-0.86),Vector3(-0.10 if k=="l" else 0.10,0.42,-0.90),1.0]
+	clinger.suit.gaze = player.cam
+	grip = 1.0
+	_hold_t = 0.0
+	_swerve = _turn
+	Sfx.ui("slam",-4,0.8)
+	Controls.buzz(160,1.0)
+	player.shake = 0.7 if not Game.settings.reduced_flash else 0.0
+	hud.tell("It's on the front! Swerve left and right to shake it off.",5)
+
+func _let_go(won: bool) -> void:
+	var off := clinger
+	clinger = null
+	grip = -1.0
+	hud.ring = -1.0
+	silence()
+	Sfx.ui("suit_move",-3,0.9)
+	var t := create_tween()
+	t.tween_property(off,"position",off.position+Vector3(5.2*(1.0 if _turn<=0 else -1.0),-0.9,3.5),0.75)
+	t.parallel().tween_property(off,"rotation:z",1.3*(-1.0 if _turn<=0 else 1.0),0.6)
+	t.tween_callback(off.queue_free)
+	if won:
+		boost = 3.0
+		chat(["rd10","rd11","rd12"])
+		Patches.give("passenger_off")
+	else:
+		run.hits = int(run.hits)+1
+		hud.tell("It lets go on its own. There's a handprint on the windscreen, on the inside.",5)
+
 func _park() -> void:
 	reply_timer = -1
+	if is_instance_valid(clinger):
+		clinger.queue_free()
+	clinger = null
+	grip = -1.0
+	hud.ring = -1.0
+	lift = 0.0
+	flying = false
 	hud.touch.buttons.radio[3] = false
 	stage = 1
 	boost = 0
@@ -572,10 +805,8 @@ func _finish(answer: String) -> void:
 			await wait(0.64)
 	await wait(4)
 	Sfx.ui("rumble",-7,0.75)
-	Voice.speak("cab13")
-	await wait(3.4)
-	if not Game.testing:
-		await Game.night_shift(3)
+	rider.hide()
+	await roll_film(film("lunch"))
 	Game.carry_on("street","DAY 11    /    1,000 MILES    /    %d OF 15 SIGNALS"%score,"WE'RE THERE",
 		"The lift drops under Mars. Three dark streets and a diner. Nibs takes the torch.")
 
@@ -720,3 +951,10 @@ func hint() -> void:
 		hud.tell("Time lapse. CRUISE drives, pull back to brake. Collect 12 signals between teal posts to decode the knocks.",7)
 	else:
 		hud.tell("Follow the arrow back to Gary. "+RETURN[leg]+"." if hatch.on else TASK[leg],7)
+
+func music_now() -> Array:
+	if clinger and leg == 2:
+		return ["music_chase", -10.0]
+	if is_instance_valid(reel) or _decision:
+		return ["music_dish", -19.0]
+	return (["music_road", -13.0] if leg < 2 else ["music_road", -16.0, 0.84]) if stage == 0 else []

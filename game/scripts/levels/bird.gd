@@ -123,6 +123,8 @@ func _ready() -> void:
 
 func _intro() -> void:
 	await hud.chapter_title(chapter,3.35)
+	if stage == INTAKE and not over:
+		await roll_film(film("rude"))
 	if stage != INTAKE or over:
 		return
 	_briefed = true
@@ -132,6 +134,12 @@ func _intro() -> void:
 	await wait(5.5)
 	if stage==INTAKE and run.found.is_empty():
 		hud.tell("The real call ends on a rising whistle. Turn to listen. The other vents play it backwards.",6.8)
+
+func film(which: String) -> Walk:
+	var f := Walk.new()
+	f.level = self
+	f.section = which
+	return f
 
 func _spawn() -> void:
 	for i in (1 if Game.settings.difficulty==0 else 2):
@@ -563,7 +571,7 @@ func _finish() -> void:
 		Sfx.ui("bird_call",-6)
 	hud.tell(ENDING[run.answer],6)
 	await wait(6)
-	Sfx.ui("kettle_start",-9,0.84)
+	await roll_film(film("ink"))
 	Game.carry_on("dream","PRETTY BIRD    /    %d OF 4 WITNESSES"%run.found.size(),"CASE CLOSED",
 		"Back at camp, Buttons asks for five more minutes. His eyes are closed. The voice comes from inside the kettle.")
 
@@ -772,3 +780,8 @@ func _process(dt: float) -> void:
 	if _refresh<=0:
 		_refresh = 0.1
 		_display()
+
+func music_now() -> Array:
+	if stage == RETURN and not over:
+		return ["music_chase", -14.0]
+	return ["music_bird", -13.0 if stage < WARD or over else -19.0]

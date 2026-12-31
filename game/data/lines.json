@@ -10103,6 +10103,574 @@
   "text": "You have one unheard message.",
   "click": false
  },
+ "wk01": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "suit",
+  "mood": "slow",
+  "text": "That's my alarm. It's set for Thursday.",
+  "click": false
+ },
+ "wk02": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "suit",
+  "mood": "flat",
+  "text": "Seven bunks. Seven breakfasts. Eight sets of footprints.",
+  "click": false
+ },
+ "wk03": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "sleepy",
+  "text": "One of us walks in our sleep.",
+  "click": false
+ },
+ "wk04": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "afraid",
+  "text": "In somebody else's boots?",
+  "click": false
+ },
+ "wk05": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "suit",
+  "mood": "hushed",
+  "text": "They stop at every bed. Then they stand there a while.",
+  "click": false
+ },
+ "wk06": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "suit",
+  "mood": "brave",
+  "text": "All right. Nobody panic. Count heads, check the beds, find out who's up early.",
+  "click": false
+ },
+ "wk07": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "suit",
+  "mood": "calm",
+  "text": "It's only Tuesday.",
+  "click": false
+ },
+ "wk08": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "suit",
+  "mood": "flat",
+  "text": "The recycler's on its backup. Twelve days of air. After that it's a very quiet morning.",
+  "click": false
+ },
+ "wk09": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "suit",
+  "mood": "awe",
+  "text": "There's a town. Under the dust. A thousand miles that way.",
+  "click": false
+ },
+ "wk10": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "suit",
+  "mood": "bright",
+  "text": "Then we go and turn the lights on. Who's driving?",
+  "click": false
+ },
+ "wk11": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "suit",
+  "mood": "calm",
+  "text": "I've got a licence.",
+  "click": false
+ },
+ "wk12": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "suit",
+  "mood": "flat",
+  "text": "Gary. This was issued next March.",
+  "click": false
+ },
+ "wk13": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "awake",
+  "text": "How long's it going to take?",
+  "click": false
+ },
+ "wk14": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "suit",
+  "mood": "slow",
+  "text": "Eleven days.",
+  "click": false
+ },
+ "wk15": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "quiet",
+  "text": "I'll make sandwiches.",
+  "click": false
+ },
+ "wk16": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "suit",
+  "mood": "bright",
+  "text": "Mirrors. Belts. Thumbs up. You've got this, buddy!",
+  "click": false
+ },
+ "wk17": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "suit",
+  "mood": "slow",
+  "text": "Which one's the big pedal?",
+  "click": false
+ },
+ "wk18": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "panic",
+  "text": "I've changed my mind about the front seat!",
+  "click": false
+ },
+ "wk19": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "suit",
+  "mood": "flat",
+  "text": "There's only a front seat.",
+  "click": false
+ },
+ "wk20": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "calm",
+  "text": "Send us a postcard, mate.",
+  "click": false
+ },
+ "wk21": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "tired",
+  "text": "Eleven days. Eleven lunches. I've only got one left.",
+  "click": false
+ },
+ "wk22": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "suit",
+  "mood": "calm",
+  "text": "I saved you mine.",
+  "click": false
+ },
+ "wk23": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "awake",
+  "text": "Which one?",
+  "click": false
+ },
+ "wk24": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "suit",
+  "mood": "slow",
+  "text": "All of them.",
+  "click": false
+ },
+ "wk25": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "hushed",
+  "text": "It's a street. There's a whole street down here.",
+  "click": false
+ },
+ "wk26": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "suit",
+  "mood": "slow",
+  "text": "There's parking.",
+  "click": false
+ },
+ "wk27": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "afraid",
+  "text": "If I'm not back in an hour, come and find me.",
+  "click": false
+ },
+ "wk28": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "suit",
+  "mood": "calm",
+  "text": "I'll set off now.",
+  "click": false
+ },
+ "wk29": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "hushed",
+  "text": "Reg? There's something whistling in the pipes.",
+  "click": false
+ },
+ "wk30": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "suit",
+  "mood": "sharp",
+  "text": "Does it go up at the end?",
+  "click": false
+ },
+ "wk31": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "whisper",
+  "text": "Yes.",
+  "click": false
+ },
+ "wk32": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "suit",
+  "mood": "quiet",
+  "text": "Don't touch anything. I'm on my way.",
+  "click": false
+ },
+ "wk33": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "suit",
+  "mood": "slow",
+  "text": "How will I know it's you coming back?",
+  "click": false
+ },
+ "wk34": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "suit",
+  "mood": "flat",
+  "text": "I'll be rude.",
+  "click": false
+ },
+ "wk35": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "suit",
+  "mood": "calm",
+  "text": "It can copy that.",
+  "click": false
+ },
+ "wk36": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "suit",
+  "mood": "sharp",
+  "text": "Not well.",
+  "click": false
+ },
+ "wk37": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "suit",
+  "mood": "slow",
+  "text": "Did you find her?",
+  "click": false
+ },
+ "wk38": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "suit",
+  "mood": "quiet",
+  "text": "Seven. There were seven of them. I've put it in ink.",
+  "click": false
+ },
+ "wk39": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "suit",
+  "mood": "calm",
+  "text": "Camp rang. Buttons wants five more minutes.",
+  "click": false
+ },
+ "wk40": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "suit",
+  "mood": "flat",
+  "text": "Buttons always wants five more minutes.",
+  "click": false
+ },
+ "wk41": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "suit",
+  "mood": "slow",
+  "text": "That was on Sunday.",
+  "click": false
+ },
+ "wk42": {
+  "who": "reporter",
+  "name": "REPORTER",
+  "ch": "room",
+  "mood": "sharp",
+  "text": "Buttons! Over here! Are you asleep?",
+  "click": false
+ },
+ "wk43": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "room",
+  "mood": "sleepy",
+  "text": "Resting my eyes. Next question.",
+  "click": false
+ },
+ "wk44": {
+  "who": "reporter",
+  "name": "REPORTER",
+  "ch": "room",
+  "mood": "hushed",
+  "text": "Sir? There's a suit standing behind you.",
+  "click": false
+ },
+ "wk45": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "room",
+  "mood": "calm",
+  "text": "There's always a suit standing behind me.",
+  "click": false
+ },
+ "wk46": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "glad",
+  "text": "You're awake! You snored for nine hours!",
+  "click": false
+ },
+ "wk47": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "tired",
+  "text": "I was working.",
+  "click": false
+ },
+ "wk48": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "suit",
+  "mood": "hushed",
+  "text": "I took a picture while you were out. It's the big dish. It's turned round.",
+  "click": false
+ },
+ "wk49": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "awake",
+  "text": "Which way's it looking?",
+  "click": false
+ },
+ "wk50": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "suit",
+  "mood": "quiet",
+  "text": "At the beds.",
+  "click": false
+ },
+ "rd01": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "panic",
+  "text": "Gary! That hill's moving!",
+  "click": false
+ },
+ "rd02": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "suit",
+  "mood": "slow",
+  "text": "Which way?",
+  "click": false
+ },
+ "rd03": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "scream",
+  "text": "Towards us!",
+  "click": false
+ },
+ "rd04": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "suit",
+  "mood": "calm",
+  "text": "That's handy. I was going to drive round it.",
+  "click": false
+ },
+ "rd05": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "panic",
+  "text": "They're running! Gary, they're running!",
+  "click": false
+ },
+ "rd06": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "suit",
+  "mood": "slow",
+  "text": "We're doing four.",
+  "click": false
+ },
+ "rd07": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "scream",
+  "text": "Do five!",
+  "click": false
+ },
+ "rd08": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "suit",
+  "mood": "calm",
+  "text": "There's one on the front.",
+  "click": false
+ },
+ "rd09": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "panic",
+  "text": "Shake it off! Left! No, the other left!",
+  "click": false
+ },
+ "rd10": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "suit",
+  "mood": "slow",
+  "text": "Sorry, sir.",
+  "click": false
+ },
+ "rd11": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "awake",
+  "text": "You said sorry to it!",
+  "click": false
+ },
+ "rd12": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "suit",
+  "mood": "quiet",
+  "text": "It said please.",
+  "click": false
+ },
+ "rd13": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "glad",
+  "text": "It let go! You did it! We're doing six!",
+  "click": false
+ },
+ "jp01": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "panic",
+  "text": "Gary, there's a hill! There's no other side to the hill!",
+  "click": false
+ },
+ "jp02": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "suit",
+  "mood": "calm",
+  "text": "There's always another side.",
+  "click": false
+ },
+ "jp03": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "glad",
+  "text": "We flew! Four miles an hour, and we flew!",
+  "click": false
+ },
+ "st01": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "whisper",
+  "text": "That one was sitting down.",
+  "click": false
+ },
+ "st02": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "afraid",
+  "text": "I'm going to blink now. Nobody do anything.",
+  "click": false
+ },
+ "st03": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "hushed",
+  "text": "Why's that one got a name badge? Why's it got my name on it?",
+  "click": false
+ },
+ "st04": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "brave",
+  "text": "You're only shop dummies. I've been stared at by worse. I've been on television.",
+  "click": false
+ },
+ "st05": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "panic",
+  "text": "All right! We're closed! We're closed!",
+  "click": false
+ },
  "mc01": {
   "who": "control",
   "name": "NIGHT DESK",

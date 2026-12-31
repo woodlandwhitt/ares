@@ -434,6 +434,7 @@ func _previously(then := Callable()) -> void:
 	Game.fade(0.0, 0.6)
 
 func _go(scene: String, cp := 0, remind := false) -> void:
+	remind = remind or (scene in Game.WALK and Game.away())
 	if remind and Recap.any(Game.progress):
 		Game.passage.prepare(scene)
 		_previously(func(): Game.go("res://scenes/%s.tscn" % scene, cp, 0.5))

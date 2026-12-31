@@ -1932,3 +1932,14 @@ func _shore_walk() -> void:
 	if stage=="pier" and player.position.z< -30. and once("pier"+str(run.site)):
 		Sfx.ui("knock",-6,.84)
 		hud.tell(["The footprints go both ways. Yours are still dry.","Each dish points at a different patch of empty sky.","Something in the cage is tapping a spoon against the bars."][run.site],4.)
+
+func music_now() -> Array:
+	if stage in ["run", "escape"] and mode != "film":
+		return ["music_chase", -13.0]
+	if stage in ["nine", "out", "book", "box", "dock"]:
+		return ["music_twin", -13.0]
+	if stage in ["listen", "roam", "pier", "depart"]:
+		return ["music_ocean", -13.0]
+	if stage in ["field", "board", "cool", "bus", "lens"]:
+		return ["music_dish", -15.0]
+	return ["music_fly", -14.0]

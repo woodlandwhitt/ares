@@ -1298,6 +1298,78 @@ bell53|control|room|afraid|Sir, a family just answered the recording.
 bell54|spokes|room|smooth|How much did we charge for the return call?
 bell55|control|room|hushed|It's your house, sir.
 bell56|ship|room|chime|You have one unheard message.
+# build 33: Chapters 9 to 13 get films of their own, and the road and the shop windows get livelier
+wk01|gary|suit|slow|That's my alarm. It's set for Thursday.
+wk02|zebra|suit|flat|Seven bunks. Seven breakfasts. Eight sets of footprints.
+wk03|buttons|suit|sleepy|One of us walks in our sleep.
+wk04|nibs|suit|afraid|In somebody else's boots?
+wk05|reg|suit|hushed|They stop at every bed. Then they stand there a while.
+wk06|ares|suit|brave|All right. Nobody panic. Count heads, check the beds, find out who's up early.
+wk07|gary|suit|calm|It's only Tuesday.
+wk08|zebra|suit|flat|The recycler's on its backup. Twelve days of air. After that it's a very quiet morning.
+wk09|kepler|suit|awe|There's a town. Under the dust. A thousand miles that way.
+wk10|ares|suit|bright|Then we go and turn the lights on. Who's driving?
+wk11|gary|suit|calm|I've got a licence.
+wk12|zebra|suit|flat|Gary. This was issued next March.
+wk13|nibs|suit|awake|How long's it going to take?
+wk14|gary|suit|slow|Eleven days.
+wk15|nibs|suit|quiet|I'll make sandwiches.
+wk16|ares|suit|bright|Mirrors. Belts. Thumbs up. You've got this, buddy!
+wk17|gary|suit|slow|Which one's the big pedal?
+wk18|nibs|suit|panic|I've changed my mind about the front seat!
+wk19|zebra|suit|flat|There's only a front seat.
+wk20|buttons|suit|calm|Send us a postcard, mate.
+wk21|nibs|suit|tired|Eleven days. Eleven lunches. I've only got one left.
+wk22|gary|suit|calm|I saved you mine.
+wk23|nibs|suit|awake|Which one?
+wk24|gary|suit|slow|All of them.
+wk25|nibs|suit|hushed|It's a street. There's a whole street down here.
+wk26|gary|suit|slow|There's parking.
+wk27|nibs|suit|afraid|If I'm not back in an hour, come and find me.
+wk28|gary|suit|calm|I'll set off now.
+wk29|nibs|suit|hushed|Reg? There's something whistling in the pipes.
+wk30|reg|suit|sharp|Does it go up at the end?
+wk31|nibs|suit|whisper|Yes.
+wk32|reg|suit|quiet|Don't touch anything. I'm on my way.
+wk33|gary|suit|slow|How will I know it's you coming back?
+wk34|reg|suit|flat|I'll be rude.
+wk35|gary|suit|calm|It can copy that.
+wk36|reg|suit|sharp|Not well.
+wk37|gary|suit|slow|Did you find her?
+wk38|reg|suit|quiet|Seven. There were seven of them. I've put it in ink.
+wk39|gary|suit|calm|Camp rang. Buttons wants five more minutes.
+wk40|reg|suit|flat|Buttons always wants five more minutes.
+wk41|gary|suit|slow|That was on Sunday.
+wk42|reporter|room|sharp|Buttons! Over here! Are you asleep?
+wk43|buttons|room|sleepy|Resting my eyes. Next question.
+wk44|reporter|room|hushed|Sir? There's a suit standing behind you.
+wk45|buttons|room|calm|There's always a suit standing behind me.
+wk46|nibs|suit|glad|You're awake! You snored for nine hours!
+wk47|buttons|suit|tired|I was working.
+wk48|kepler|suit|hushed|I took a picture while you were out. It's the big dish. It's turned round.
+wk49|buttons|suit|awake|Which way's it looking?
+wk50|kepler|suit|quiet|At the beds.
+rd01|nibs|suit|panic|Gary! That hill's moving!
+rd02|gary|suit|slow|Which way?
+rd03|nibs|suit|scream|Towards us!
+rd04|gary|suit|calm|That's handy. I was going to drive round it.
+rd05|nibs|suit|panic|They're running! Gary, they're running!
+rd06|gary|suit|slow|We're doing four.
+rd07|nibs|suit|scream|Do five!
+rd08|gary|suit|calm|There's one on the front.
+rd09|nibs|suit|panic|Shake it off! Left! No, the other left!
+rd10|gary|suit|slow|Sorry, sir.
+rd11|nibs|suit|awake|You said sorry to it!
+rd12|gary|suit|quiet|It said please.
+rd13|nibs|suit|glad|It let go! You did it! We're doing six!
+jp01|nibs|suit|panic|Gary, there's a hill! There's no other side to the hill!
+jp02|gary|suit|calm|There's always another side.
+jp03|nibs|suit|glad|We flew! Four miles an hour, and we flew!
+st01|nibs|suit|whisper|That one was sitting down.
+st02|nibs|suit|afraid|I'm going to blink now. Nobody do anything.
+st03|nibs|suit|hushed|Why's that one got a name badge? Why's it got my name on it?
+st04|nibs|suit|brave|You're only shop dummies. I've been stared at by worse. I've been on television.
+st05|nibs|suit|panic|All right! We're closed! We're closed!
 # Night shift, the return path. Seen by the audience between chapters.
 mc01|control|room|awake|We lost the picture. Are we declaring an emergency?
 mc02|spokes|room|calm|We're declaring a short break.

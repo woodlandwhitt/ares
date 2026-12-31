@@ -261,8 +261,57 @@ func _tell(k: String, id: String, gap := 0.4) -> void:
 		return
 	if crew.has(k) or k == "ares":
 		_look_at(k)
+	_beat += 1
+	var close := k != "ares" and (_beat % 3 != 1) and _close_on(k)
 	await say(id)
-	await wait(gap)
+	await wait(minf(gap, 0.35) if close else gap)
+	if close:
+		_back_to_me()
+		await wait(maxf(0.0, gap - 0.35))
+
+var _beat := 0
+var _eye: Camera3D                        # across the cabin, for whoever's talking
+
+## Cut to a face. From Ares's seat most of the view is Kepler.
+func _close_on(k: String) -> bool:
+	if (Game.testing and not Game.has_meta("films")) or not crew.has(k) or not player.seated:
+		return false
+	if not _eye:
+		_eye = Camera3D.new()
+		_eye.near = 0.03
+		_eye.far = 60.0
+		_eye.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+		add_child(_eye)
+	var b: CrewBody = crew[k]
+	var h := b.skel.global_transform * b.skel.get_bone_global_pose(b.skel.find_bone("Head")).origin
+	var from: Vector3
+	match k:
+		"kepler":
+			from = Vector3(0.35, 1.45, -0.69)
+			_eye.fov = 52.0
+		"zebra":
+			from = h + Vector3(0.39, 0.03, -0.84)
+			_eye.fov = 42.0
+		"buttons":
+			from = h + Vector3(-0.76, 0.03, 0.32)
+			_eye.fov = 42.0
+		"gary":
+			from = h + Vector3(0.45, 0.06, 0.79)
+			_eye.fov = 42.0
+		_:
+			var in_ := Vector3(-h.x, 0.0, -h.z)
+			from = h + in_.normalized().rotated(Vector3.UP, 0.30 if h.x > 0.0 else -0.30) * 0.74 + Vector3.UP * 0.04
+			_eye.fov = 44.0
+	_eye.look_at_from_position(from, h - Vector3.UP * 0.05)
+	_eye.current = true
+	player.visible = false
+	hud.visor.visible = false
+	return true
+
+func _back_to_me() -> void:
+	player.cam.current = true
+	player.visible = true
+	hud.visor.visible = true
 
 ## Page 40. It's on the floor now.
 func _torn() -> void:

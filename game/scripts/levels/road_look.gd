@@ -1,6 +1,6 @@
 extends MarsLook
 ## Three playable stretches of a thousand-mile journey. Level turnouts for repairs.
-const LEG := 340.0
+const LEG := 470.0
 var pattern := 0
 
 func lane(d: float) -> float:
@@ -25,7 +25,7 @@ func build(seed_: int) -> void:
 	mat.set_shader_parameter("macro",load("res://textures/macro.png"))
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 1700+seed_
-	for part in 10:
+	for part in 13:
 		var st := SurfaceTool.new()
 		st.begin(Mesh.PRIMITIVE_TRIANGLES)
 		for row in 61:
@@ -64,7 +64,7 @@ func build(seed_: int) -> void:
 	glow.emission_energy_multiplier = 2.2
 	var rubber := StandardMaterial3D.new()
 	rubber.albedo_color = Color("713f2d")
-	for j in 6:
+	for j in 9:
 		var ruts: Array[Transform3D] = []
 		var marks: Array[Transform3D] = []
 		for i in range(j*85,(j+1)*85):

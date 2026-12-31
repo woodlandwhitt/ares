@@ -546,3 +546,6 @@ func _process(dt: float) -> void:
 	if mode=="walk" and _refresh<=0:
 		_display()
 		_refresh = 0.10
+
+func music_now() -> Array:
+	return ["music_chase", -14.0] if stage in [RUN, LAST] and mode == "walk" else ["music_dish", -14.0]

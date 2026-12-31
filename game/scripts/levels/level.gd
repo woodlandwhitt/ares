@@ -221,6 +221,43 @@ func moments(dt: float, all: Dictionary) -> void:
 			chat(all[k])
 			return
 
+# ---- music --------------------------------------------------------------------------------------------------------------
+
+var _band: Node
+var _tuned := ""
+var _tune_t := 0.0
+
+## What ought to be playing right now: [name, how loud, how fast]. Nothing at all, for the levels that see to it themselves.
+func music_now() -> Array:
+	return []
+
+## Asked twice a second. One piece goes out as the next comes in.
+func _play_on(dt: float) -> void:
+	_tune_t -= dt
+	if _tune_t > 0.0:
+		return
+	_tune_t = 0.5
+	var m := music_now()
+	var n: String = "" if m.is_empty() else m[0]
+	if n == _tuned or Game.testing:
+		return
+	_tuned = n
+	var quick := n == "music_chase"
+	if is_instance_valid(_band):
+		var was := _band
+		var t := create_tween()
+		t.tween_property(was, "volume_db", -60.0, 0.6 if quick else 2.6)
+		t.tween_callback(was.queue_free)
+	_band = null
+	if n == "":
+		return
+	var loud: float = m[1] if m.size() > 1 else -14.0
+	_band = Sfx.loop(n, self, loud if quick else -46.0, "Music")
+	if _band:
+		_band.pitch_scale = m[2] if m.size() > 2 else 1.0
+		if not quick:
+			create_tween().tween_property(_band, "volume_db", loud, 2.4).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+
 # ---- what it's like here ----------------------------------------------------------------------------------------------
 
 ## The sound of a place. One at a time: the last one fades out as this one comes in.
@@ -253,6 +290,7 @@ func floor_at(p: Vector3) -> String:
 
 func _process(dt: float) -> void:
 	idle += dt
+	_play_on(dt)
 	if player and is_instance_valid(player) and hud and not over:
 		_helping(dt)
 		_near_things(dt)
@@ -320,6 +358,56 @@ func pause_now() -> void:
 	_pause = load("res://scripts/ui/pause.gd").new()
 	_pause.level = self
 	hud.add_child(_pause)
+	if is_instance_valid(reel):
+		reel.card.visible = false
+		_pause.tree_exited.connect(func():
+			if is_instance_valid(reel):
+				reel.card.visible = true)
+
+const Walk := preload("res://scripts/world/walk_reel.gd")
+var reel: Node3D                          # the film that's on, if there is one
+
+## Step outside for a minute and watch. Everything's put back how it was found.
+func roll_film(film: Node3D) -> void:
+	if Game.testing and not Game.has_meta("films"):
+		film.free()
+		return
+	silence()
+	Controls.release_all()
+	var was := [player.free, player.looking, hud.playing]
+	player.free = false
+	player.looking = false
+	player.visible = false
+	hud.playing = false
+	hud.draw_.visible = false
+	hud.visor.visible = false
+	hud.note_t = 0.0
+	reel = film
+	var walkers: Array = get_tree().get_nodes_in_group("hosts").filter(func(h): return h.visible)
+	for h: Node3D in walkers:
+		h.visible = false
+	var ran := [is_processing(), is_physics_processing()]
+	set_process(false)                       # nothing out there gets to start without you
+	set_physics_process(false)
+	add_child(film)
+	await film.finished
+	film.queue_free()
+	reel = null
+	set_process(ran[0])
+	set_physics_process(ran[1])
+	for h: Variant in walkers:
+		if is_instance_valid(h):
+			h.visible = true
+	player.visible = true
+	player.cam.current = true
+	player.free = was[0]
+	player.looking = was[1]
+	hud.playing = was[2]
+	hud.subs.clear()
+	hud.caps.clear()
+	hud.draw_.visible = true
+	hud.visor.visible = true
+	Controls.release_all()
 
 ## No violence is shown. It goes dark, and it says the last thing you said, in your voice.
 func caught(_by: Node) -> void:
