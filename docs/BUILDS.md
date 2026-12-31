@@ -410,3 +410,18 @@ The Quiet Side is now 804 km around. Fly through 18 km of atmosphere, pass the c
 Meet Mica at Reedbank, ring Sedge’s bells at Rimewatch and help Brass deliver a letter that reaches into Chapter 19. Across the world, a small barn owl is doing a perfect impression of Sedge. He says he stopped yesterday.
 
 All four side jobs are optional. Chapter 18 and Free Flight keep separate inventories, crops and settlement records.
+
+## Build 33
+
+**No more going back to the menu**
+
+Chapters 9 to 20 now run straight on, one into the next. A card tells you what your last decision did while the next place is built behind it. Tap to move along.
+
+- **Ten new films** open and close Chapters 9 to 13, with 71 new lines. The crew find eight sets of footprints round seven bunks. Gary passes his mirrors. Reg promises to be rude.
+- **Thirteen pieces of music** for Chapters 9 to 20, which had none: a road song, a lobby, a detective, a telephone exchange, an ocean, and one for running away to.
+- **The drive** in Chapter 10 has a ramp, a field of dust devils to go behind, and something on the front of the truck. Swerve left and right to shake it off.
+- **The shop dummies** in Chapter 11 have started coming out of their windows. They only move when you aren't looking, and they never get up to do it.
+- **Six faces instead of one neck.** The endings of Chapter 8 cut to whoever's talking.
+- **Main Street, the ducts, the dream, the hotel and the exchange** have worn paint, panel joints, wood and carpet. The Chapter 9 camp has real beds and a string of lamps. The ocean world has a blue sky, and the smeared ground there is fixed.
+- **Easier to read.** What's happening is written on a dark strip, follows your text size, and moves out of the way of a new patch. The checklist is bigger. Breaker switches no longer sit under their own menu.
+- "Previously, on ARES" now knows about Chapters 9 to 20, and there are credits after Chapter 20.

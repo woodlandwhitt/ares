@@ -24,6 +24,9 @@ func _ready() -> void:
 				break
 			if film.shot != was and film.elapsed > film.duration * 0.5:
 				was = film.shot
+				if OS.has_environment("CLEAN"):
+					for c: CanvasLayer in get_tree().root.find_children("*", "CanvasLayer", true, false):
+						c.visible = false
 				RenderingServer.viewport_set_update_mode(vp, RenderingServer.VIEWPORT_UPDATE_ALWAYS)
 				for i in 7:
 					await RenderingServer.frame_post_draw

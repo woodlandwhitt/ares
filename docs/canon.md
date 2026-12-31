@@ -63,6 +63,7 @@ The show comes first. If the game contradicts this page, the game is wrong.
 - There's a figure in Kepler's photographs that wasn't there when they were taken.
 - Something outside the cabin can do a drip, and has a go at a kettle.
 - The Basin, "a day nobody wrote down": the first crew left crates, signs, a ball field, a swimming pool and a door out there.
+- **Build 33, small things.** A suit held on to the front of the truck, and said please. Gary saved Nibs all eleven of his lunches. The lamps round the camp have come down at the eighth stop. One of the shop dummies on Main Street wears a badge that says NIBS. Reg has written "seven" in ink.
 
 ## Outside canon
 

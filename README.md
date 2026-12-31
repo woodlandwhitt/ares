@@ -22,11 +22,11 @@ A cinematic first-person sci-fi adventure for Android, from Ian Whittington's an
 
 **Chapter 9, Good Morning, Probably.** Finish any ending, then pick Chapter 9 on the title screen and choose who goes on watch. Older saves with an ending work too. Check seven bunks, find the extra stop and follow the orange arrow. The kit map marks the current destination. Ordinary Basin trips are still available separately.
 
-**Chapter 10, Are We There Yet.** Camp has twelve days of backup air. Gary needs eleven to reach the underground grid. Play the last 340 metres of three approaches in time lapse. Tap CRUISE, steer through the teal posts and pull back to brake. FLOOR IT speeds up the approach. Twelve of fifteen signals let Gary answer the passenger in a new way.
+**Chapter 10, Are We There Yet.** Camp has twelve days of backup air. Gary needs eleven to reach the underground grid. Play the last 470 metres of three approaches in time lapse. Tap CRUISE, steer through the teal posts and pull back to brake. Each approach has something of its own after the posts: a ramp, dust devils (go behind them), and a passenger on the front (swerve left and right). FLOOR IT speeds up the approach. Twelve of fifteen signals let Gary answer the passenger in a new way.
 
 As Nibs, use DECOY to send the suits after a roadside speaker. Bring a replacement battery back to the rover, fill a coolant flask at 40–65% pressure at the next stop and call the freight lift at the last. The title screen can resume the trip at a stop.
 
-**Chapter 11, Main Street, Mars.** Follow the red breakers underground to get the recycler running again. The passenger decision travels with you. Choose how to contact camp. Tap CUT MIC when you hear your voice. While the line is quiet, use CHECKS to find the blue booths. Three claim checks open another reply at the diner.
+**Chapter 11, Main Street, Mars.** Follow the red breakers underground to get the recycler running again. The passenger decision travels with you. Choose how to contact camp. Tap CUT MIC when you hear your voice. Keep an eye on the shop dummies: they only move when you don't. While the line is quiet, use CHECKS to find the blue booths. Three claim checks open another reply at the diner.
 
 **Chapter 12, Pretty Bird.** Finish the diner shift to follow Reg below Main Street. Tap LISTEN to repeat the rising whistle. The visor shows the direction and pitch even with sound off. Cross on blue and tap FOLD when the fan lights go red. Find the patient card, then stand still at the right speakers. CUT MIC stops the suits. Reg can step away from the nest to finish interviewing the witnesses.
 

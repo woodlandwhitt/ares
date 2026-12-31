@@ -31,10 +31,18 @@ func _process(dt: float) -> void:
 	t = 0.0
 	busy = true
 	var a := Time.get_ticks_msec()
+	var up: Array = []
+	if OS.has_environment("CLEAN"):
+		up = get_tree().root.find_children("*", "CanvasLayer", true, false).filter(func(c): return c.visible)
+		for c: CanvasLayer in up:
+			c.visible = false
 	_dark(false)
 	await RenderingServer.frame_post_draw
 	await RenderingServer.frame_post_draw
-	get_viewport().get_texture().get_image().save_jpg("%s/%03d.jpg" % [out, n], 0.86)
+	get_viewport().get_texture().get_image().save_jpg("%s/%03d.jpg" % [out, n], 0.90)
+	for c: Variant in up:
+		if is_instance_valid(c):
+			c.visible = true
 	_dark(true)
 	print("pic %d  %d ms, dark for %d ms  drawn %d" % [n, Time.get_ticks_msec() - a, a - last, Engine.get_frames_drawn()])
 	last = Time.get_ticks_msec()
