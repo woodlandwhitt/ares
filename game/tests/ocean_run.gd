@@ -25,8 +25,8 @@ func _ready() -> void:
 	await load_leg("coast")
 	check(L.mode=="helm" and L.ocean.active and L.hud.action=="MAP","old descent becomes a controllable approach")
 	await press_button("use")
-	check(L.mode=="atlas" and L.hud.choice_rects.size()==4,"MAP responds to a screen tap")
-	if L.hud.choice_rects.size()==4:
+	check(L.mode=="atlas" and L.hud.choice_rects.size()==6,"MAP responds to a screen tap")
+	if L.hud.choice_rects.size()==6:
 		var p: Vector2 = L.hud.choice_rects[1].get_center()
 		finger(p,true)
 		finger(p,false)
@@ -46,6 +46,16 @@ func _ready() -> void:
 	L.run.step = "pier"
 	await load_leg("coast")
 	check(L.shore.site==1 and L.player.is_on_floor(),"resume on a different hemisphere")
+	await press_button("ability")
+	check(L.stage=="roam" and L.tides.walk.swim,"leave the story pier for a swim")
+	await load_leg("coast")
+	await press_button("ability")
+	await tap("pick4")
+	await tick(.3)
+	check(L.player.target==L.tides.walk.hatch,"return to the starboard ladder")
+	await press_button("use")
+	await tick(.32)
+	check(L.stage=="pier" and L.run.site==1 and L.player.pilot==null,"climb back to unfinished port job")
 	await use_at("pier")
 	await _wait_mode("sonar")
 	for i in 196:

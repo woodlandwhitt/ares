@@ -52,9 +52,15 @@ On board, hold PUMP (Space) to raise the pressure and release to let it drop. Ta
 
 In calm space, stop and tap RISE (Tab) to walk around. Repair hull damage at the aft pump. Use the pilot seat to resume flying. In the ninth dimension, tap the three panes of glass in reverse order. Fly toward the exit and brake when the ocean appears.
 
-**Chapter 18, The Quiet Side.** Fly straight through the clouds. Drag to pitch and turn. Brake to level off, then cruise to follow the horizon around the planet. Hold CLIMB (Tab) for vertical thrust. The atmosphere begins 300 metres above the sea.
+**Chapter 18, The Quiet Side.** The ocean world has a 128 km radius. Fly through 18 km of atmosphere and cross the cloud deck at 2,580 m. Watch the heat gauge and height above ground (AGL). Drag to steer, brake to level off and hold CLIMB (Tab) to gain altitude. The ship cruises fastest above 6.5 km. Cruise near sea level to scout a beach.
 
-**Landing.** AIM and CRUISE guide you in. MAP (E) in the atmosphere plots a course to another port. Steer to take over at any time. Bring the ship within 18 metres of a pad, below 32 metres altitude and under 8 m/s. Tap LAND (E) to settle onto the deck. Use the hatch to take off, even if you still have work left on shore.
+**Navigation.** MAP (E) lists story ports and settlements. Pick Choose anywhere on globe to tap a spot on the chart. Confirm with Set course, then engage CRUISE (F). On a keyboard, move the crosshair with WASD and confirm with E. The white circle marks the ship. Blue squares mark villages. Green squares mark your buildings. Select My settlements on the chart for a list.
+
+**Landing.** From anywhere inside the atmosphere tap LAND (L) for a powered descent to the ground below. Brake or steer to cancel before the gear extends. A building or pier under the ship shifts touchdown to a clear patch beside it. The saucer floats on pontoons at sea. USE (E) at the hatch launches. SWIM (F) on a pier takes you down the starboard ladder. Climb back up to finish a story job. PACK can bring you back to your ship or ladder.
+
+**Island life.** You can breathe on the surface. SCAN (R) finds components and caches. Scan again to cycle targets. PACK (F) holds jobs, plans, tools and six collectible keepsakes. Trade pearls with Mica, Sedge, Brass or Pip. Their four jobs are optional. The two owls live on opposite sides of the world.
+
+**Settlements.** Pick Build a settlement from PACK. The plan places a structure seven metres ahead, on land or afloat. Leave space around the ship and clear any loot from the site. A starter kit covers a habitat and a garden. Approach a garden and use it to sow, water and harvest. Crops grow during play. Help a keeper and use a habitat to invite a resident. Residents water crops within 95 m and collect coils. A trading post links your base to the island merchants.
 
 **Three bearings.** Answer the Meridian night phone. At Gale Array, tap PING (E) while the line crosses the green band. At Keel Sound, haul both cables and open the cage. Fly low over the poles for two optional transmissions. Once you have all three bearings, follow the high orbit course to the other ship. Brake below 6 m/s and hold for a steady match before docking.
 
@@ -62,7 +68,7 @@ In calm space, stop and tap RISE (Tab) to walk around. Repair hull damage at the
 
 **Chapter 20, Home by Ear.** Brake and release the stick until the other ship stops. Accelerate or tap CRUISE while it waits. At the fork, use AIM to switch between channels. Stop at the one that gives you time to answer. Bring the crew down above the service lift.
 
-**Free flight.** Finishing Chapter 17 opens Free flight in the Archive. Explore four sectors and recover six drifting recorders from the Providence. Brake within 91 metres and hold for the download. Stop away from a recorder and use JUMP (E) to change sector. Fly through the ocean planet’s clouds to explore all three ports. Climb back into orbit and stop to change sector. Your campaign decisions stay put.
+**Free flight.** Finishing Chapter 17 opens Free flight in the Archive. Explore four sectors and recover six drifting recorders from the Providence. Brake within 91 metres and hold for the download. Stop away from a recorder and use JUMP (E) to change sector. Fly through the ocean planet’s clouds to explore, settle, and visit the three story ports. Free flight has its own pack, job history and buildings. Climb back into orbit and stop to change sector. Your campaign decisions stay put.
 
 **Off the Dial.** A crossover with *Ashfall: Meridian*, outside the story and open from the start. Buttons falls asleep on watch and Meridian comes in on three stations: 1923, Ashfall and Mars. TUNE (F) turns the dial and the street changes round you; RADIO (R) picks a station by name. In 1923 the Wardens walk to the horn that's talking. On Mars the suits walk to your headset, so CUT MIC (F). In Ashfall nobody walks, but watch the counter. What's shut on one station is open on another. Three request cards, one on each, open a third way to sign off.
 
@@ -112,6 +118,8 @@ In calm space, stop and tap RISE (Tab) to walk around. Repair hull damage at the
     godot --headless --fixed-fps 60 --path game res://tests/recap_run.tscn        # the recap for every kind of player, and the comfort settings
     godot --headless --fixed-fps 60 --path game res://tests/tapes_run.tscn        # finds and plays all twenty recordings
     godot --headless --fixed-fps 60 --path game res://tests/return_run.tscn        # Chapters 17 to 20 and Free flight
+    godot --headless --fixed-fps 60 --path game res://tests/ocean_run.tscn         # saved approaches, touchscreen and harbour swimming
+    godot --headless --fixed-fps 60 --path game res://tests/islands_run.tscn       # atmospheric entry, free landing, jobs, crops and settlement saves
     tools/story.sh                                                                # the whole game, one save, every loss and every ending
     tools/check.sh                                                               # every script loads
     tools/shot.sh out.jpg tests/stage.tscn crew                                  # a photograph from the phone's renderer

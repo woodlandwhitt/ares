@@ -394,3 +394,19 @@ Three ports triangulate a moving signal. Visit them in any order.
 Drag to steer. BRAKE levels the ship. CRUISE follows the horizon. Hold CLIMB to leave the atmosphere. For a guided approach, use AIM and CRUISE. MAP sets a new course in the atmosphere. When you’re below 32 m and moving under 8 m/s over a pad, tap LAND. Take off at the hatch and stay as long as you like.
 
 Two more calls are hidden under the polar lights. Fly low over the green crosses on the globe to hear them. When all three ports are clear, select high orbit and follow the signal to the other ship.
+
+## Build 32
+
+**The owl that answered**
+
+The Quiet Side is now 804 km around. Fly through 18 km of atmosphere, pass the clouds and follow the shore until you see somewhere worth staying. The chart, flight controls and terrain all use the same globe.
+
+- **LAND** starts a controlled descent below the ship. Brake or steer to cancel before final approach. The pilot clears obstacles and deploys pontoons over water.
+- **MAP → Choose anywhere on globe** lets you set a bearing with a tap. Select **Set course**, then **CRUISE**. Fly high for fast crossings, low to explore. **My settlements** lists your buildings.
+- **SWIM** takes you off the story piers. **PACK → Return to the ship** brings you to your hatch or ladder. The air is breathable and refills the suit reserve.
+- **SCAN** finds salvage. Trade, craft swim fins and an echo scanner, repair the hull or hunt for six keepsakes.
+- **PACK → Build a settlement** places a garden, habitat or trading post seven metres ahead. Grow air reeds, frost peas and lantern fruit. Invite residents to water nearby gardens and salvage parts. You can build on water, too.
+
+Meet Mica at Reedbank, ring Sedge’s bells at Rimewatch and help Brass deliver a letter that reaches into Chapter 19. Across the world, a small barn owl is doing a perfect impression of Sedge. He says he stopped yesterday.
+
+All four side jobs are optional. Chapter 18 and Free Flight keep separate inventories, crops and settlement records.

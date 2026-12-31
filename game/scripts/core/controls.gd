@@ -15,7 +15,7 @@ var _tapped := {}
 
 const AXES := {"forward": [KEY_W, JOY_AXIS_LEFT_Y, -1], "back": [KEY_S, JOY_AXIS_LEFT_Y, 1], "left": [KEY_A, JOY_AXIS_LEFT_X, -1], "right": [KEY_D, JOY_AXIS_LEFT_X, 1],
 	"look_up": [KEY_UP, JOY_AXIS_RIGHT_Y, -1], "look_down": [KEY_DOWN, JOY_AXIS_RIGHT_Y, 1], "look_left": [KEY_LEFT, JOY_AXIS_RIGHT_X, -1], "look_right": [KEY_RIGHT, JOY_AXIS_RIGHT_X, 1]}
-const BUTTONS := {"jump": [KEY_SPACE, JOY_BUTTON_A], "use": [KEY_E, JOY_BUTTON_X], "radio": [KEY_R, JOY_BUTTON_Y], "ability": [KEY_F, JOY_BUTTON_B],
+const BUTTONS := {"land": [KEY_L, JOY_BUTTON_RIGHT_STICK], "jump": [KEY_SPACE, JOY_BUTTON_A], "use": [KEY_E, JOY_BUTTON_X], "radio": [KEY_R, JOY_BUTTON_Y], "ability": [KEY_F, JOY_BUTTON_B],
 	"run": [KEY_SHIFT, JOY_BUTTON_LEFT_STICK], "thumb": [KEY_T, JOY_BUTTON_DPAD_UP], "pause": [KEY_ESCAPE, JOY_BUTTON_START], "hint": [KEY_H, JOY_BUTTON_DPAD_DOWN], "kit": [KEY_TAB, JOY_BUTTON_BACK],
 	"neck_up": [KEY_Q, JOY_BUTTON_RIGHT_SHOULDER], "neck_down": [KEY_Z, JOY_BUTTON_RIGHT_STICK],
 	"photo": [KEY_C, JOY_BUTTON_DPAD_UP],

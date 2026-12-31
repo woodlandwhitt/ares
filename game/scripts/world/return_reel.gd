@@ -17,7 +17,7 @@ var _from := Vector3.ZERO
 
 func _ready() -> void:
 	cam.near = .028
-	cam.far = 18000.
+	cam.far = 410000.
 	# Let the script route the hotel warning and the recorder through their own speakers.
 	channel = ""
 	cast = cabin.crew
@@ -70,7 +70,7 @@ func _ready() -> void:
 			_line(70)
 		"rise":
 			header = "NIGHT SIDE    /    SECOND CONTACT"
-			_from = Orbit.TIDE+(Orbit.COPY-Orbit.TIDE).normalized()*682.
+			_from = Orbit.TIDE+(Orbit.COPY-Orbit.TIDE).normalized()*(Orbit.Globe.R-13.)
 			orbit.twin.show()
 			orbit.twin.position = _from
 			_window(74,3.42)

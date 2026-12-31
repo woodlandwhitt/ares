@@ -87,6 +87,17 @@ func _geometry() -> void:
 		bounds_.append(Rect2(_origin+p*_pitch,Vector2.ONE*_pitch))
 
 func _input(event: InputEvent) -> void:
+	if mode=="worldmap" and not get_tree().paused:
+		if (event is InputEventScreenTouch and event.pressed) or (event is InputEventMouseButton and event.pressed and event.button_index==MOUSE_BUTTON_LEFT and event.device!=InputEvent.DEVICE_ID_EMULATION):
+			var pos: Vector2 = get_global_transform_with_canvas().affine_inverse()*event.position
+			if map_rect.has_point(pos):
+				cursor = (pos-map_rect.position)/map_rect.size
+			elif map_ok.has_point(pos): level._pin(_axis(cursor))
+			elif map_home.has_point(pos): level.tides.homes.directory(true,0)
+			elif map_back.has_point(pos): level._open_chart(false)
+			else: return
+			get_viewport().set_input_as_handled()
+		return
 	if mode!="fix" or task!=1 or get_tree().paused or _boot>0.: return
 	if event is InputEventScreenTouch:
 		if not event.pressed: return
@@ -207,7 +218,18 @@ func _draw() -> void:
 		"air":
 			_pilot(c,safe.size)
 			_globe(c,safe.size)
-		"atlas","salvage": _brief(c,safe.size)
+			var heat: float = level.ocean.heat
+			if heat>.09:
+				for j in 12:
+					var b := safe.grow(-j*3.)
+					draw_rect(b,Color(1.,.278,.068,(1.-j/12.)*heat*.38),false,3.)
+			var hi := c-Vector2(safe.size.x*.325,safe.size.y*.19)
+			_text(hi,"HEAT %d%%"%roundi(heat*100.),16,AMBER if heat>.45 else TEXT,"mono")
+			_text(hi+Vector2(0,25),"%d m AGL"%maxi(0,roundi(Pilot.height(level.drive.pos)-maxf(0.,level.ocean.floor_m))),16,TEXT,"mono")
+		"atlas","villages","salvage": _brief(c,safe.size)
+		"journal": _journal(c,safe.size)
+		"hike": _hike(c,safe.size)
+		"worldmap": _chart_world(c,safe.size)
 		"sonar": _sonar(c,safe.size)
 		"light","echo": _message(c,safe.size)
 		"chart": _chart(c,safe.size)
@@ -282,7 +304,7 @@ func _pilot(c: Vector2,s: Vector2) -> void:
 	# A course to the far hemisphere lies along the horizon, through open air.
 	if mode=="air" and range_m>252.:
 		var up: Vector3 = (level.drive.pos-level.Orbit.TIDE).normalized()
-		var bearing := Pilot.normal(level.ocean.nav).slide(up).normalized()
+		var bearing: Vector3 = level.ocean.bearing().slide(up).normalized()
 		var local: Vector3 = level.drive.attitude.transposed()*bearing
 		if local.z>-.16:
 			p = c+Vector2(signf(local.x) if absf(local.x)>.01 else 1.,0.)*s.x
@@ -316,7 +338,7 @@ func _pilot(c: Vector2,s: Vector2) -> void:
 		draw_rect(Rect2(here-Vector2(188,21),Vector2(376,42)),Color(INK,.85))
 		_text(here,aux,20,col,"mono",355.)
 		if bar>0.: draw_rect(Rect2(here+Vector2(-188,20),Vector2(376*bar,3)),col)
-	if note!="":
+	if note!="" and level.hud.subs.is_empty():
 		var y := s.y*(.308 if mode=="air" else .235)
 		if mode=="air":
 			var w := minf(s.x*.48,Fit.wide(Game.font("bold"),note,20)+32.)
@@ -409,26 +431,31 @@ func _globe(c: Vector2,s: Vector2) -> void:
 		var pt := p+Vector2(pole.dot(right),-pole.dot(forward))*r*.89
 		draw_line(pt-Vector2(4,0),pt+Vector2(4,0),GREEN,2.)
 		draw_line(pt-Vector2(0,4),pt+Vector2(0,4),GREEN,2.)
-	for i in 3:
+	for i in [0,1,2,4,5,6,7]:
 		var n := Pilot.normal(i)
 		var q := Vector2(n.dot(right),-n.dot(forward))
 		var at := p+q*r
 		if n.dot(up)<0.: at = p+q.normalized()*(r-4.)
 		var col := GREEN if i in level.run.sites else AMBER
-		if n.dot(up)>0.: draw_circle(at,4.4,col)
+		if i>=4: draw_rect(Rect2(at-Vector2(4.,4.),Vector2(8,8)),Color("82ddfa"),n.dot(up)>0.)
+		elif n.dot(up)>0.: draw_circle(at,4.4,col)
 		else: draw_arc(at,4.4,0.,TAU,18,col,1.8,true)
 		if i==level.ocean.nav: draw_arc(at,8,0.,TAU,24,TEXT,1.6,true)
 	draw_colored_polygon(PackedVector2Array([p-Vector2(0,8),p+Vector2(5,5),p+Vector2(0,2),p+Vector2(-5,5)]),TEXT)
 
 func _brief(c: Vector2,s: Vector2) -> void:
-	var p := c-Vector2(0,s.y*.28)
+	var p := c-Vector2(0,s.y*.332)
 	var w := minf(630.,s.x*.57)
 	draw_rect(Rect2(p-Vector2(w*.5,58),Vector2(w,116)),Color(INK,.91))
 	draw_line(p-Vector2(w*.5,58),p+Vector2(w*.5,-58),GREEN,2.)
-	if mode=="atlas":
+	if mode=="villages":
+		_text(p-Vector2(0,33),"ISLAND RELAYS    /    %d JOBS COMPLETE"%level.tides.data.jobs.count(3),19,GREEN,"mono",w*.92)
+		_text(p,"Settlements",27,TEXT,"title",w*.89)
+		_text(p+Vector2(0,34),"Land by the beacon. Walk up to the keeper and tap USE.",18,TEXT,"bold",w*.92)
+	elif mode=="atlas":
 		_text(p-Vector2(0,33),"OCEAN     /     %d OF 3 BEARINGS"%level.run.sites.size(),19,GREEN,"mono",w*.91)
 		_text(p,"Plot a course",27,TEXT,"title",w*.89)
-		_text(p+Vector2(0,34),"Fly low over the polar lights to hear two lost calls.",18,DIM,"bold",w*.94)
+		_text(p+Vector2(0,34),"Blue squares mark villages. Choose anywhere for a custom pin.",18,DIM,"bold",w*.94)
 	else:
 		_text(p-Vector2(0,33),"KEEL SOUND     /     PROVIDENCE",19,AMBER,"mono",w*.91)
 		_text(p,"A spoon. A tape. A little girl’s return address.",22,TEXT,"bold",w*.94)
@@ -452,3 +479,103 @@ func _sonar(c: Vector2,s: Vector2) -> void:
 	draw_line(needle-Vector2(0,55),needle+Vector2(0,55),TEXT if ok else AMBER,4.)
 	var tip := "Tap PING inside the green band" if Controls.on_phone() else "Press E inside the green band"
 	_text(p+Vector2(0,81),"Lost the echo. Try the next sweep." if fault else tip,21,RED if fault else TEXT,"bold",w*.92)
+
+var map_rect := Rect2()
+var map_ok := Rect2()
+var map_home := Rect2()
+var map_back := Rect2()
+var ocean_map: ImageTexture
+var cursor := Vector2(.5,.5)
+
+func _axis(uv: Vector2) -> Vector3:
+	var a := (uv.x-.5)*TAU
+	var b := (.5-uv.y)*PI
+	return Vector3(sin(a)*cos(b),sin(b),cos(a)*cos(b))
+
+func _dot(n: Vector3) -> Vector2:
+	return Vector2(.5+atan2(n.x,n.z)/TAU,.5-asin(clampf(n.y,-1.,1.))/PI)
+
+func open_map() -> void:
+	mode = "worldmap"
+	cursor = _dot((level.drive.pos-Pilot.Orbit.TIDE).normalized())
+	if ocean_map: return
+	var img := Image.create(328,164,false,Image.FORMAT_RGB8)
+	var dyes := [Color("55956b"),Color("d1e6ee"),Color("556088"),Color("b59472"),Color("133656")]
+	for y in 164:
+		for x in 328:
+			var n := _axis(Vector2(x+.5,y+.5)/Vector2(328,164))
+			var h := Pilot.Globe.height(n)
+			var hue: Color = dyes[Pilot.Globe.climate(n,h)]
+			img.set_pixel(x,y,hue.lightened(.19*exp(-absf(h)/32.)).darkened(.26*absf(sin(h*.011))))
+	ocean_map = ImageTexture.create_from_image(img)
+
+func chart_input(dt: float) -> void:
+	var m := Controls.move()
+	cursor = (cursor+dt*Vector2(m.x*.29,-m.y*.58)).clamp(Vector2.ZERO,Vector2.ONE)
+	if Controls.tapped("use"): level._pin(_axis(cursor))
+	elif Controls.tapped("ability"): level.tides.homes.directory(true,0)
+	elif Controls.tapped("jump"): level._open_chart(false)
+
+func _chart_world(c: Vector2,s: Vector2) -> void:
+	var w := minf(s.y*1.22,s.x*.81)
+	map_rect = Rect2(c-Vector2(w*.5,w*.25+12.),Vector2(w,w*.5))
+	draw_rect(Rect2(c-s*.5,s),Color(INK,.92))
+	draw_texture_rect(ocean_map,map_rect,false)
+	draw_rect(map_rect,GREEN,false,2.)
+	for j in range(1,8):
+		var a := map_rect.position+Vector2(w*j/8.,0.)
+		draw_line(a,a+Vector2(0,w*.5),Color(TEXT,.17))
+	for j in range(1,4):
+		var a := map_rect.position+Vector2(0.,w*j/8.)
+		draw_line(a,a+Vector2(w,0.),Color(TEXT,.17))
+	for i in [0,1,2,4,5,6,7]:
+		var pt := map_rect.position+_dot(Pilot.normal(i))*map_rect.size
+		draw_circle(pt,7.,INK)
+		draw_circle(pt,4.8,Color("64edff") if i>=4 else AMBER)
+		_text(pt+Vector2(0.,-15. if i!=5 else 17.),Pilot.NAMES[i],15,TEXT)
+	for f in level.tides.homes.sites:
+		var pt := map_rect.position+_dot(level.Jobs.Walk.read(f.n))*map_rect.size
+		draw_rect(Rect2(pt-Vector2(4,4),Vector2(8,8)),GREEN)
+	var ship := map_rect.position+_dot((level.drive.pos-Pilot.Orbit.TIDE).normalized())*map_rect.size
+	draw_arc(ship,11.,0.,TAU,28,TEXT,2.)
+	var pin := map_rect.position+cursor*map_rect.size
+	for d in [Vector2.RIGHT,Vector2.DOWN]:
+		draw_line(pin-d*15.,pin+d*15.,INK,5.)
+		draw_line(pin-d*15.,pin+d*15.,AMBER,2.5)
+	var n := _axis(cursor)
+	var h := Pilot.Globe.height(n)
+	var at := Vector2(c.x,map_rect.position.y)
+	_text(at-Vector2(0,67),"THE QUIET SIDE     /     TAP ANYWHERE TO PLACE A BEARING" if Controls.on_phone() else "MOVE WITH WASD   /   E FOR COURSE   /   F FOR HOMES   /   SPACE TO GO BACK",18,GREEN,"mono",w)
+	_text(at-Vector2(0,31),Pilot.Globe.coords(n)+"     •     "+Pilot.Globe.BIOME[Pilot.Globe.climate(n,h)].to_upper()+"     •     %d km"%roundi(n.angle_to((level.drive.pos-Pilot.Orbit.TIDE).normalized())*Pilot.R*.001),22,TEXT,"bold",w)
+	map_back = Rect2(map_rect.position+Vector2(0,map_rect.size.y+23),Vector2(.29*w,62))
+	map_home = Rect2(map_back.position+Vector2(w*.305,0),Vector2(.348*w,62))
+	map_ok = Rect2(map_back.position+Vector2(w*.67,0),Vector2(.33*w,62))
+	var j := 0
+	for button in [map_back,map_home,map_ok]:
+		draw_rect(button,Color("174353") if j!=2 else GREEN)
+		_text(button.get_center(),["Back","My settlements","Set course"][j],23,INK if j==2 else TEXT,"bold",button.size.x*.94)
+		j += 1
+
+func _journal(c: Vector2,s: Vector2) -> void:
+	var jobs = level.tides
+	var y := c.y-s.y*.329
+	var w := minf(742.,s.x*.619)
+	var left := c.x-w*.5
+	var margin := minf(67.,s.y*.106)
+	var col := AMBER if jobs.speaker>=0 else GREEN
+	draw_rect(Rect2(left,y-margin,w,margin*2.),Color(INK,.942))
+	draw_rect(Rect2(left,y-margin,w,3.),col)
+	_text(Vector2(c.x,y-margin*.58),jobs.title,20,col,"mono",w*.94)
+	_text(Vector2(c.x,y+.5),jobs.line1,23,TEXT,"bold",w*.94)
+	_text(Vector2(c.x,y+margin*.57),jobs.line2,21,TEXT,"bold",w*.94)
+
+func _hike(c: Vector2,s: Vector2) -> void:
+	var w := minf(509.,s.x*.44)
+	var p := c-Vector2(0,s.y*.423)
+	draw_rect(Rect2(p-Vector2(w*.5,24),Vector2(w,48)),Color(INK,.84))
+	draw_rect(Rect2(p-Vector2(w*.5,24),Vector2(w,2)),GREEN)
+	_text(p-Vector2(w*.30,0),"O2  21%   OPEN",18,GREEN,"mono",w*.35)
+	_text(p+Vector2(w*.10,0),status,18,TEXT,"mono",w*.34)
+	_text(p+Vector2(w*.38,0),"%d m"%roundi(range_m) if range_m<1000. else "%.1f km"%(range_m*.001),18,AMBER,"mono",w*.20)
+	if level.hud.note_t<=0. and caption!="":
+		_text(p+Vector2(0,53),caption,20,TEXT,"bold",w)

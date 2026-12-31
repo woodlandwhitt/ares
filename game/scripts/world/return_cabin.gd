@@ -46,7 +46,7 @@ func build() -> void:
 		belts[k] = belt
 	pilot.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	pilot.near = .035
-	pilot.far = 18000.
+	pilot.far = 410000.
 	pilot.fov = 76.
 	belts.ares.first_person(pilot)
 	pilot.position = belts.ares.eye_position()+Vector3(0,.04,-.057)

@@ -3,12 +3,13 @@ const Disc := preload("res://scripts/world/saucer.gd")
 const Ninth := preload("res://scripts/world/ninth.gd")
 const SUN := Vector3(.71,.37,.58)
 const MARS := Vector3(0,-1010,-650)
-const TIDE := Vector3(0,0,-1830)
-const COPY := Vector3(-1630,240,-3280)
+const Globe := preload("res://scripts/world/quiet_side.gd")
+const TIDE := Globe.TIDE
+const COPY := Globe.COPY
 const GATE := Vector3(440,180,-1720)
 const AIRFIELD := Vector3(20,-112,-544)
 const BUOYS := [Vector3(-336,117,-660),Vector3(313,-64,-1160)]
-const ENTRY := Vector3(-120,50,-1050)
+const ENTRY := Globe.ENTRY
 const EXIT := Vector3(0,0,-2050)
 var space := Space.new()
 var sector := Node3D.new()
@@ -48,22 +49,25 @@ func build(eye: Vector3) -> void:
 	lit.light_cull_mask = 2
 	lit.light_energy = 1.62
 	lit.shadow_enabled = false
-	planet = space._planet(695.,{"day":"mars"},Color(.2,.85,1.),.84,0.)
+	planet = space._planet(Globe.R,{"day":"mars"},Color(.2,.85,1.),.84,0.)
 	_planet_shader.shader = preload("res://shaders/pelagic.gdshader")
 	_planet_shader.set_shader_parameter("ripple",preload("res://textures/g_rock.png"))
-	planet.get_node("Ball").mesh.radial_segments = 224
-	planet.get_node("Ball").mesh.rings = 112
+	planet.get_node("Ball").mesh.radial_segments = 176
+	planet.get_node("Ball").mesh.rings = 168
 	sector.add_child(ports)
 	_planet_shader.set_shader_parameter("coast",preload("res://textures/planet_mars.jpg"))
 	planet.get_node("Ball").material_override = _planet_shader
+	var pads := PackedVector3Array()
+	for i in 8: pads.append(Globe.axis(i))
+	_planet_shader.set_shader_parameter("pads",pads)
 	var air := ShaderMaterial.new()
 	air.shader = preload("res://shaders/airglow.gdshader")
 	planet.get_child(1).material_override = air
 	planet.get_child(1).scale = Vector3.ONE*1.025
 	var shell := MeshInstance3D.new()
 	shell.mesh = SphereMesh.new()
-	shell.mesh.radius = 798.
-	shell.mesh.height = 1596.
+	shell.mesh.radius = Globe.R+Globe.CLOUD
+	shell.mesh.height = 2.*(Globe.R+Globe.CLOUD)
 	shell.mesh.radial_segments = 112
 	shell.mesh.rings = 56
 	shell.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -94,7 +98,7 @@ func build(eye: Vector3) -> void:
 	chase.position = eye+Vector3(0,11.8,34.)
 	chase.rotation.x = -.195
 	chase.fov = 66.
-	chase.far = 18000.
+	chase.far = 410000.
 	chase.near = .35
 	add_child(chase)
 	for child: GeometryInstance3D in outside.find_children("*","GeometryInstance3D",true,false):
@@ -109,7 +113,7 @@ func _make_ring() -> void:
 		for j in [0,1,2,2,1,3]:
 			var a: float = TAU*(i+int(j/2.))/120.
 			st.set_uv(Vector2(j%2,0.))
-			st.add_vertex(Vector3(sin(a),0,cos(a))*(1042.+j%2*321.))
+			st.add_vertex(Vector3(sin(a),0,cos(a))*(164000.+j%2*29000.))
 	ring = MeshInstance3D.new()
 	ring.mesh = st.commit()
 	var mat := ShaderMaterial.new()
@@ -157,7 +161,7 @@ func _rubble(zone: String) -> void:
 			var size_ := random.randf_range(1.5,19.)
 			if zone=="tide":
 				var a := random.randf_range(.0,TAU)
-				p = TIDE+ring.basis*Vector3(sin(a),random.randf_range(-.18,.18),cos(a))*random.randf_range(1045.,1353.)
+				p = TIDE+ring.basis*Vector3(sin(a),random.randf_range(-.18,.18),cos(a))*random.randf_range(164000.,193000.)
 				if p.z>-1290. and Vector2(p.x+60.,p.y-25.).length()<215.: continue
 			elif zone=="return": p.y += 70.
 			if p.length()<90.: continue
@@ -239,10 +243,12 @@ func _process(dt: float) -> void:
 
 func _atmosphere(at: Vector3,pose: Basis) -> void:
 	var up := (at-TIDE).normalized()
-	var h := at.distance_to(TIDE)-695.
-	var density := 1.-smoothstep(19.,294.,h)
-	var mist := 1.-smoothstep(0.,32.,absf(h-103.))
+	var h := at.distance_to(TIDE)-Globe.R
+	var density := 1.-smoothstep(80.,Globe.EDGE,h)
+	var mist := 1.-smoothstep(0.,760.,absf(h-Globe.CLOUD))
 	var day := smoothstep(-.27,.51,up.dot(SUN))
+	_planet_shader.set_shader_parameter("focus",Globe.basis_at(up,Vector3.UP))
+	_planet_shader.set_shader_parameter("altitude",h)
 	sky.set_shader_parameter("radial",up)
 	sky.set_shader_parameter("air",density)
 	sky.set_shader_parameter("mist",mist)
@@ -251,7 +257,7 @@ func _atmosphere(at: Vector3,pose: Basis) -> void:
 	env.fog_enabled = density>.001
 	env.fog_light_color = Color("466183").lerp(Color("bedce5"),day)
 	env.fog_light_energy = .76
-	env.fog_density = .00145*density+.012*mist
+	env.fog_density = (.000009+.00026*(1.-smoothstep(12.,940.,h)))*density+.00142*mist
 	env.ambient_light_energy = .32+density*.24
 	env.ambient_light_color = Color("afc6e4").lerp(Color("76a3d4"),density*(1.-day))
 	# Keep the trailing camera above the ocean on a steep climb.

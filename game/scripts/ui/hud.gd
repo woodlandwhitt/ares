@@ -20,6 +20,7 @@ var choice_rects: Array[Rect2] = []
 var display := 1.0                       # how bright the visor's own display is
 var claims := {"AIR": "NOMINAL", "SUIT": "NOMINAL", "MORALE": "HIGH"}
 var prompt := ""
+var low_prompt := false
 var subs: Array = []                     # {name, color, text, left, dir, click}
 var card := {}                           # a full-screen title: {top, big, t}
 var note := ""
@@ -351,7 +352,12 @@ func _paint() -> void:
 	# the middle of the view
 	if playing and choices.is_empty() and not (reading() and holding.covers(s * 0.5)):
 		var c := s * 0.5
-		if prompt != "":
+		if prompt!="" and low_prompt:
+			var at := c+Vector2(0,s.y*.253)
+			var w := Fit.wide(bold,prompt,21)+38.
+			draw_.draw_rect(Rect2(at-Vector2(.5*w,23.),Vector2(w,43.)),Color(Game.INK,.82))
+			_text(bold,at+Vector2(0,6.),prompt,21,Game.CREAM,true,3)
+		elif prompt != "":
 			draw_.draw_circle(c, 9.0, Color(Game.CREAM, 0.9), false, 2.0, true)
 			_text(bold, c + Vector2(0, 40), prompt, Fit.size(bold, prompt, 20, s.x * 0.5), Game.CREAM, true, 6)
 		else:

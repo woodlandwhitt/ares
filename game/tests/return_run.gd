@@ -237,7 +237,7 @@ func _return_trip() -> void:
 	await tick(2.91)
 	check(L.ocean.active and L.ocean.nav==1 and L.Pilot.distance(L.drive.pos,0)<1.,"takeoff stays over the Meridian")
 	await tap("use")
-	check(L.mode=="atlas" and L.hud.choices.size()==4,"plot any route")
+	check(L.mode=="atlas" and L.hud.choices.size()==6,"plot any route")
 	await tap("pick2")
 	await _fly_to_port(1)
 	await use_at("pier")
@@ -267,6 +267,9 @@ func _return_trip() -> void:
 	await tick(2.91)
 	check(L.ocean.nav==3 and L.mode=="helm","the player flies the ascent")
 	await tap("ability")
+	for j in 4800:
+		if L.mode!="helm": break
+		L._fly(.05)
 	await _wait_mode("film")
 	await settle()
 	await tick(.26)
@@ -349,7 +352,7 @@ func _return_trip() -> void:
 	check(L.drive.hull==100 and L.player.free,"pressure repair restores the hull")
 	await use_at("helm",Vector3(1.06,0,.52))
 	check(L.mode=="helm" and L.drive.pos==parked and L.cabin.pilot.current,"same ship position on return to helm")
-	L.drive.pos = Vector3(0,0,-1030)
+	L.drive.pos = L.Orbit.ENTRY
 	await tick(.2)
 	check(L.hud.action=="MAP" and L.orbit.planet.visible,"free flight crosses into air")
 	await _fly_to_port(0)
@@ -368,18 +371,21 @@ func _return_trip() -> void:
 	# Leave the programmed course by hand, and find the two polar broadcasts.
 	L.drive.assist = false
 	for latitude in [Vector3.UP,Vector3.DOWN]:
-		L.drive.pos = L.Orbit.TIDE+latitude*776.
+		L.drive.pos = L.Orbit.TIDE+latitude*(L.Pilot.R+81.)
 		L.drive.attitude = Basis.looking_at(Vector3.RIGHT,latitude)
 		L.ocean.enter(L.drive)
 		await tick(.1)
 	check(L.run.poles==["north","south"],"both polar transmissions are available off course")
 	await tap("jump")
 	Controls.press("kit")
-	await tick(6.1)
+	for j in 1400:
+		if not L.ocean.active: break
+		L._fly(.05)
 	Controls.release("kit")
-	check(not L.ocean.active and L.mode=="helm" and L.Pilot.height(L.drive.pos)>312.,"CLIMB returns to space without changing scenes")
+	await tick(.12)
+	check(not L.ocean.active and L.mode=="helm" and L.Pilot.height(L.drive.pos)>L.Pilot.EDGE,"CLIMB returns to space without changing scenes")
 	await tap("jump")
-	await tick(.72)
+	await tick(3.)
 	check(L.hud.action=="JUMP","a stop above the clouds restores sector travel")
 	await tap("use")
 	check(L.orbit.system=="nine" and L.drive.pos.length()<.1,"jump cleanly after a surface visit")
@@ -413,11 +419,11 @@ func _fly_to_port(i: int) -> void:
 	var low := false
 	if not L.drive.assist: await tap("radio")
 	if not L.drive.cruise: await tap("ability")
-	for frame in 4000:
+	for frame in 5300:
 		if L.hud.action=="LAND": break
 		var p: Vector3 = L.drive.pos
-		await get_tree().process_frame
-		if L.drive.pos.distance_to(p)>3.01 or globe!=L.orbit.planet or not globe.is_visible_in_tree(): smooth = false
+		L._fly(.05)
+		if L.drive.pos.distance_to(p)>214. or globe!=L.orbit.planet or not globe.is_visible_in_tree(): smooth = false
 		if L.Pilot.height(p)<103.: low = true
 	check(smooth and low and L.mode=="helm","continuous flight to "+L.Pilot.NAMES[i])
 	check(L.hud.action=="LAND" and L.Pilot.distance(L.drive.pos,i)<18.,"within landing envelope")
@@ -428,24 +434,24 @@ func _fly_to_port(i: int) -> void:
 func _full_lap() -> void:
 	var pilot = L.Pilot.new()
 	var d = L.Drive.new()
-	var start: Vector3 = L.Orbit.TIDE+Vector3.BACK*770.
+	var start: Vector3 = L.Orbit.TIDE+Vector3.BACK*(L.Pilot.R+7650.)
 	d.start(start,start+Vector3.UP)
 	d.attitude = Basis.looking_at(Vector3.UP,Vector3.BACK)
-	d.velocity = Vector3.UP*55.
+	d.velocity = Vector3.UP*4100.
 	d.cruise = true
 	pilot.enter(d)
 	var stable := true
 	var other_side := false
-	var dt := TAU*770./(55.*1800.)
-	for j in 1800:
+	var dt: float = TAU*(L.Pilot.R+7650.)/(4100.*3600.)
+	for j in 3600:
 		pilot.step(d,dt,Vector2.ZERO,Vector2.ZERO,false)
-		if absf(L.Pilot.height(d.pos)-75.)>.3 or not d.attitude.is_finite(): stable = false
-		if (d.pos-L.Orbit.TIDE).z< -769.: other_side = true
-	check(stable and other_side and d.pos.distance_to(start)<.6,"manual full lap over both poles at constant altitude")
+		if absf(L.Pilot.height(d.pos)-7650.)>35. or not d.attitude.is_finite(): stable = false
+		if (d.pos-L.Orbit.TIDE).z< -L.Pilot.R: other_side = true
+	check(stable and other_side and d.pos.distance_to(start)<64.,"manual full lap over both poles at constant altitude")
 	pilot.step(d,dt,Vector2.ZERO,Vector2(.37,-.46),false)
 	check(pilot.tilt>.4 and pilot.heading.x>.25,"manual yaw and pitch are local to the pilot")
 	d.stop()
-	for j in 25: pilot.step(d,dt,Vector2.ZERO,Vector2.ZERO,false)
+	for j in 90: pilot.step(d,dt,Vector2.ZERO,Vector2.ZERO,false)
 	check(is_zero_approx(pilot.tilt) and d.velocity.length()<.01,"braking levels and holds the ship")
-	for j in 210: pilot.step(d,dt,Vector2.ZERO,Vector2.ZERO,true)
-	check(not pilot.active and L.Pilot.height(d.pos)>312.,"manual climb out anywhere")
+	for j in 520: pilot.step(d,dt,Vector2.ZERO,Vector2.ZERO,true)
+	check(not pilot.active and L.Pilot.height(d.pos)>L.Pilot.EDGE,"manual climb out anywhere")

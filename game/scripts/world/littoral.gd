@@ -37,11 +37,13 @@ func build(index: int) -> void:
 	cam.near = .12
 	cam.far = 3200.
 	_deck()
+	# Starboard access to the water.
+	for x in [-.6,.6]: beam(Vector3(19.5,-2.65,x),Vector3(19.5,.78,x),.076,IVORY)
+	for j in 8: beam(Vector3(19.5,.13-j*.34,-.62),Vector3(19.5,.13-j*.34,.62),.078,AMBER)
 	match site:
 		0: _hotel()
 		1: _array()
 		2: _wreck()
-	_stacks()
 	batch(self,1100.)
 	for dims in [Vector3(12.8,6.,0.),Vector3(19.,1.,-.5)]:
 		var support := StaticBody3D.new()
@@ -177,25 +179,6 @@ static func basalt(mesh_: Mesh) -> StandardMaterial3D:
 	rock.roughness = .48
 	rock.metallic = .15
 	return rock
-
-func _stacks() -> void:
-	var rng := RandomNumberGenerator.new()
-	rng.seed = 4197+site*29
-	for key in ["boulder_b","rock_a","boulder_d"]:
-		var rock := Props.mesh(key)
-		var box := rock.get_aabb()
-		var poses: Array[Transform3D] = []
-		for i in 34:
-			var a := rng.randf_range(0.,TAU)
-			var r := rng.randf_range(95.,192.) if i>8 else rng.randf_range(29.,91.)
-			var p := Vector3(sin(a)*r,-3.-r*r/(2.*Pilot.R),cos(a)*r)
-			if absf(p.x)<22. or (p.z> -35. and absf(p.x)<52.): continue
-			if p.z< -44. and p.z> -141. and absf(p.x)<49.: continue
-			var tall := minf(20.,r*rng.randf_range(.08,.32))
-			var scale_ := Vector3(rng.randf_range(.41,1.2),1.,.87)*tall
-			var basis_ := Basis(Vector3.UP,a).scaled(scale_/box.size)
-			poses.append(Transform3D(basis_,p-basis_*box.get_center()))
-		Props.many(self,rock,basalt(rock),poses,700.,false)
 
 func _array() -> void:
 	# Three parabolic hydrophone relays, collecting the same burst out of phase.
