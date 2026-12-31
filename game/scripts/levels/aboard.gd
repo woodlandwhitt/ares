@@ -262,7 +262,7 @@ func _tell(k: String, id: String, gap := 0.4) -> void:
 	if crew.has(k) or k == "ares":
 		_look_at(k)
 	_beat += 1
-	var close := k != "ares" and (_beat % 3 != 1) and _close_on(k)
+	var close := k != "ares" and (_beat % 4 != 1 or k in ["kepler", "nibs"]) and _close_on(k)
 	await say(id)
 	await wait(minf(gap, 0.35) if close else gap)
 	if close:
@@ -385,8 +385,13 @@ func _call() -> void:
 	if asked.is_empty() and not _choosing and not over:
 		_enough()
 
+## While they're talking, somebody's listening.
 func _mc(id: String) -> void:
+	var on: String = {"f03": "zebra", "f05": "gary", "f09": "buttons", "f07": "zebra", "f16": "gary"}.get(id, "")
+	var close := on != "" and _close_on(on)
 	await Radio.say(id, places.spokes, {"tape": false})
+	if close:
+		_back_to_me()
 
 const ASK := {"f13": ["\"What happened to the first crew?\"", "f07"], "f14": ["\"Did you know?\"", "f16"], "f15": ["\"What if it follows us home?\"", "f06"]}
 

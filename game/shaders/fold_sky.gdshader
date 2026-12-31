@@ -51,10 +51,10 @@ void sky() {
 		float light=dot(radial,normalize(sun));
 		float day=smoothstep(-.27,.51,light);
 		float low=exp(-abs(altitude+.07)*3.7);
-		vec3 dome=mix(vec3(.003,.009,.05),vec3(.023,.19,.47),day);
-		vec3 haze=mix(vec3(.055,.14,.26),vec3(.62,.86,.98),day);
+		vec3 dome=mix(vec3(.003,.009,.05),vec3(.018,.15,.42),day);
+		vec3 haze=mix(vec3(.055,.14,.26),vec3(.40,.62,.77),day);
 		haze+=vec3(.96,.29,.044)*exp(-abs(light)*5.5)*(.31+g);
-		vec3 sky=mix(dome,haze,low)+vec3(1.,.74,.51)*(.51*pow(g,13.)+4.*pow(g,700.));
+		vec3 sky=mix(dome,haze,low)+vec3(1.,.74,.51)*(.36*pow(g,13.)+4.*pow(g,700.));
 		c=mix(c,sky,air*(.81+day*.19));
 		float polar = smoothstep(.73,.95,abs(radial.y))*air;
 		if (polar>0.) {

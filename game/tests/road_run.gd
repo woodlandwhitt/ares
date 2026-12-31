@@ -37,20 +37,38 @@ func _ready() -> void:
 		check(L.cruise,"cruise")
 		await tap("ability")
 		check(L.boost > 0,"floor it")
-		for frame in 3000:
+		var up := 0.0
+		var hits_was: int = L.run.hits
+		var held := false
+		for frame in 4800:
 			if L.stage == 1:
 				break
+			up = maxf(up,L.lift)
+			held = held or L.grip >= 0.0
 			if L.reply_timer>0.85:
 				Controls.press("radio")
 				Controls.release("radio")
 			if L.next_mark < 5:
 				var offset: float = L.beacons[L.next_mark].position.x - L.rover.position.x
 				Controls.bot_move = Vector2(clampf(offset*0.6,-1,1),0)
+			elif L.grip >= 0.0:                      # shake it off
+				Controls.bot_move = Vector2(1 if int(frame/20.0)%2 else -1,0)
 			else:
-				Controls.bot_move = Vector2.ZERO
+				var way: float = L.look.lane(L.metres)
+				for v: Array in L.devils:              # and go behind these
+					var ahead: float = v[1]-L.metres
+					if ahead > -3.0 and ahead < 34.0:
+						way = L.look.lane(v[1])+v[2]*v[3]+v[2]*5.5
+						break
+				var off: float = clampf(way,-14,14)-L.rover.position.x
+				Controls.bot_move = Vector2(clampf(off*0.5,-1,1),0)
 			await get_tree().physics_frame
 		Controls.bot_move = Vector2.ZERO
 		check(L.stage == 1 and not L.player.seated,"parked")
+		match leg:
+			0: check(up > 1.8 and Patches.have("airborne"),"over the ramp, %.1f m up" % up)
+			1: check(L.run.hits-hits_was <= 1,"most dust devils can be dodged (%d hit)" % (L.run.hits-hits_was))
+			2: check(held and L.clinger == null and Patches.have("passenger_off"),"shook it off the front")
 		if L.stage != 1:
 			get_tree().quit(1)
 			return

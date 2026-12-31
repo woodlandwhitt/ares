@@ -78,7 +78,7 @@ var grip := -1.0                          # how much of a hold it's got. Under n
 var _hold_t := 0.0
 var _swerve := 0.0
 var _call_t := 0.0
-var _chased := false
+var _waves := 0
 const CALLS := [["cab03","cab04"],["cab05","cab06"],["cab07","cab08"]]
 
 func _ready() -> void:
@@ -157,7 +157,7 @@ func _leg() -> void:
 	spin = 0.0
 	grip = -1.0
 	clinger = null
-	_chased = false
+	_waves = 0
 	devils.clear()
 	hud.touch.buttons.radio[3] = false
 	if not run.parked:
@@ -521,24 +521,30 @@ func _dodge(d: float, dt: float) -> void:
 
 ## The dashboard radio comes on, and they can hear it. So they run.
 func _company(d: float, dt: float) -> void:
-	if d > WILD-40 and not _chased and reply_timer < 0:
-		_chased = true
-		Sfx.ui("click_on",-3)
-		hud.tell("The dashboard radio has switched itself on. They can hear it.",4)
-		chat(["rd05","rd06","rd07"])
+	if _waves < 2 and d > [WILD-40,WILD+52][_waves] and d < LEG-60 and clinger == null and reply_timer < 0:
+		_waves += 1
+		if _waves == 1:
+			Sfx.ui("click_on",-3)
+			hud.tell("The dashboard radio has switched itself on. They can hear it.",4)
+			chat(["rd05","rd06","rd07"])
+		else:
+			Sfx.ui("click_on",-3,0.8)
+			hud.tell("The radio's back on. So is he.",3)
+		_call_t = 2.0
+		var side := 1.0 if _waves == 1 else -1.0
 		clinger = HostBody.new()
 		rover.add_child(clinger)
 		clinger.glow = 0.75
-		clinger.position = Vector3(8.5,-0.4,-17.0)
-		clinger.rotation.y = PI*0.88
+		clinger.position = Vector3(8.5*side,-0.4,-17.0)
+		clinger.rotation.y = PI*(1.0-0.12*side)
 		clinger.walk(2.3)
 		var t := create_tween()
-		t.tween_property(clinger,"position",Vector3(1.9,-0.1,-5.2),1.9)
-		t.tween_property(clinger,"position",Vector3(0.62,0.42,-2.86),0.42).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		t.tween_property(clinger,"position",Vector3(1.9*side,-0.1,-5.2),1.9)
+		t.tween_property(clinger,"position",Vector3(0.62*side,0.42,-2.86),0.42).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 		t.tween_callback(_caught_on)
-	if _chased and leg==2 and clinger:
+	if leg==2 and clinger:
 		_call_t -= dt
-		if _call_t <= 0.0 and not Radio.busy():
+		if _call_t <= 0.0 and not Radio.busy() and quiet():
 			_call_t = 5.5
 			Radio.say(COPIES[randi()%COPIES.size()],rover,{"copy":true,"tape":false})
 	if grip < 0.0 or not clinger:
@@ -546,10 +552,10 @@ func _company(d: float, dt: float) -> void:
 	_hold_t += dt
 	var pull := absf(_turn-_swerve)
 	_swerve = lerpf(_swerve,_turn,1-exp(-dt*5.0))
-	grip = clampf(grip-pull*dt*(1.35 if Game.settings.difficulty==0 else 1.0),0.0,1.0)
+	grip = clampf(grip-pull*dt*(1.2 if Game.settings.difficulty==0 else 0.85)*(1.0 if _waves == 1 else 0.7),0.0,1.0)
 	hud.ring = 1.0-grip
 	speed = minf(speed,8.0)
-	clinger.position.x = 0.62-_turn*0.34+sin(_hold_t*7.0)*0.02
+	clinger.position.x = (0.62 if _waves == 1 else -0.62)-_turn*0.34+sin(_hold_t*7.0)*0.02
 	clinger.rotation.z = _turn*0.30*(1.0-grip)
 	if once("roof_line") :
 		chat(["rd08","rd09"])
@@ -588,7 +594,7 @@ func _let_go(won: bool) -> void:
 	t.tween_callback(off.queue_free)
 	if won:
 		boost = 3.0
-		chat(["rd10","rd11","rd12"])
+		chat(["rd10","rd11","rd12"] if _waves == 1 else ["rd13"])
 		Patches.give("passenger_off")
 	else:
 		run.hits = int(run.hits)+1

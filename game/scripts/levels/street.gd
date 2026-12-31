@@ -251,6 +251,7 @@ func _prompt() -> void:
 		var helped: bool = stage==0 and run.passenger=="knock"
 		var clue := "   /   "+_code_text() if helped or Game.settings.difficulty==0 or int(run.faults)>=2 and Game.settings.help else ""
 		hud.tell("Switch %d of %d" % [entered+1,run.codes[stage].size()]+clue,60)
+	hud.choice_at = 0.80 if mode=="enter" else 0.5
 	hud.choose(radio_choices().map(func(c): return c[0]))
 
 # Each breaker charges one PA announcement. The nearest voice rule still

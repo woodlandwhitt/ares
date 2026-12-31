@@ -249,16 +249,19 @@ func _atmosphere(at: Vector3,pose: Basis) -> void:
 	var day := smoothstep(-.27,.51,up.dot(SUN))
 	_planet_shader.set_shader_parameter("focus",Globe.basis_at(up,Vector3.UP))
 	_planet_shader.set_shader_parameter("altitude",h)
+	var anchor := (up*Globe.R/1000.).round()*1000.
+	_planet_shader.set_shader_parameter("foot",up*Globe.R-anchor)
 	sky.set_shader_parameter("radial",up)
 	sky.set_shader_parameter("air",density)
 	sky.set_shader_parameter("mist",mist)
 	lit.light_energy = lerpf(1.62,.16+day*1.46,density)
 	var env := space.env
 	env.fog_enabled = density>.001
-	env.fog_light_color = Color("466183").lerp(Color("bedce5"),day)
+	env.fog_light_color = Color("466183").lerp(Color("9cc3d6"),day)
 	env.fog_light_energy = .76
 	env.fog_density = (.000009+.00026*(1.-smoothstep(12.,940.,h)))*density+.00142*mist
 	env.ambient_light_energy = .32+density*.24
+	env.tonemap_exposure = lerpf(1.25,.86,density*day)      # it's daylight down there
 	env.ambient_light_color = Color("afc6e4").lerp(Color("76a3d4"),density*(1.-day))
 	# Keep the trailing camera above the ocean on a steep climb.
 	var eye := Vector3(0,11.8,34.)

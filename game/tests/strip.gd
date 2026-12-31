@@ -16,6 +16,8 @@ func _ready() -> void:
 		most = int(a[3])
 	Game.testing = true
 	Controls.touch_active = OS.has_environment("TOUCH")
+	if OS.has_environment("FILMS"):
+		Game.set_meta("films", true)
 	_dark(true)
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	add_child(load("res://tests/%s.tscn" % a[1]).instantiate())

@@ -7,7 +7,9 @@ uniform vec3 pads[8];
 uniform mat3 focus;
 uniform float altitude;
 uniform float time_;
+uniform vec3 foot;              // where your boots are, from somewhere a whole number of kilometres off: out here a texture runs out of decimal places
 varying vec3 p;
+varying vec3 w;
 varying float h;
 varying float swell;
 const float R=128000.;
@@ -36,6 +38,8 @@ void vertex(){
 	vec2 d=length(NORMAL.xz)<.0001 ? vec2(1.,0.) : normalize(NORMAL.xz);
 	vec3 n=normalize(focus*vec3(d.x*sin(a),cos(a),d.y*sin(a)));
 	p=n*R;
+	// measured from the boots out, so the little triangles there keep their places after the decimal point
+	w=focus*(R*vec3(d.x*sin(a),-2.*sin(a*.5)*sin(a*.5),d.y*sin(a)))+foot;
 	h=relief(n,p);
 	swell=.16*sin(dot(p,vec3(.111,.083,.032))+time_*1.2)+.1*cos(dot(p,vec3(.064,-.12,.11))+time_*.92);
 	VERTEX=p+n*max(h,swell);
@@ -47,10 +51,11 @@ void fragment(){
 	vec3 weight=pow(abs(base),vec3(4.));
 	weight/=dot(weight,vec3(1.));
 	vec2 t=vec2(.019,.036)*time_*(1.-smoothstep(.0,.45,h));
-	float scale=mix(.043,.39,smoothstep(.0,.6,h));
-	vec2 a=texture(ripple,p.yz*scale+t).rg-.5;
-	vec2 b=texture(ripple,p.zx*scale-t).rg-.5;
-	vec2 c=texture(ripple,p.xy*scale+t.yx).rg-.5;
+	// Two sizes that both fit a kilometre exactly. Blending the coordinate itself smears the shoreline.
+	float dry=smoothstep(.0,.6,h);
+	vec2 a=mix(texture(ripple,w.yz*.043+t).rg,texture(ripple,w.yz*.39).rg,dry)-.5;
+	vec2 b=mix(texture(ripple,w.zx*.043-t).rg,texture(ripple,w.zx*.39).rg,dry)-.5;
+	vec2 c=mix(texture(ripple,w.xy*.043+t.yx).rg,texture(ripple,w.xy*.39).rg,dry)-.5;
 	vec3 chop=vec3(0.,a)*weight.x+vec3(b.y,0.,b.x)*weight.y+vec3(c,0.)*weight.z;
 	float close=1.-smoothstep(85.,800.,length(VERTEX));
 	vec3 n=normalize((VIEW_MATRIX*MODEL_MATRIX*vec4(base+chop*.78*close,0.)).xyz);
@@ -67,6 +72,7 @@ void fragment(){
 	water+=vec3(1.,.72,.51)*(.21*pow(spec,25.)+1.9*pow(spec,194.))*day;
 	vec3 slope=normalize(cross(dFdx(VERTEX),dFdy(VERTEX)));
 	if(dot(slope,NORMAL)<0.) slope=-slope;
+	slope=normalize(mix(NORMAL,slope,smoothstep(14.,90.,length(VERTEX))));      // the triangles underfoot are too thin to have an opinion
 	float snow=max(smoothstep(.73,.83,abs(base.y)),smoothstep(270.,383.,h));
 	vec3 grass=mix(vec3(.17,.065,.21),vec3(.13,.32,.088),smoothstep(-.16,.04,lit));
 	vec3 land=mix(vec3(.65,.41,.21),grass,smoothstep(.1,4.3,h));
@@ -74,8 +80,17 @@ void fragment(){
 	land=mix(land,vec3(.61,.84,.95),snow);
 	float grain=dot(chop,vec3(.76,.92,.83));
 	float pattern=sin(.099*p.x+.058*p.y)*sin(.083*p.z-.037*p.x);
+	// up close: what's growing, in clumps, and the bare ground between them
+	float near_=1.-smoothstep(9.,46.,length(VERTEX));
+	vec2 o=mix(mix(w.yz,w.zx,step(weight.x,weight.y)),w.xy,step(max(weight.x,weight.y),weight.z));
+	float clump=texture(coast,o*.031).g*.6+texture(coast,o*.127+.3).g*.4;
+	vec2 blade=texture(ripple,o*vec2(1.71,.83)).rg-.5;
+	float turf=clamp(.5+blade.x*1.7+blade.y*.6,0.,1.);
+	land=mix(land,land*mix(.52,1.38,turf),near_*(1.-snow*.72));
+	land=mix(land,mix(land*vec3(.74,.62,.52)+vec3(.02,.012,.004),land*vec3(1.05,1.12,.90),smoothstep(.30,.52,clump)),(1.-snow)*close*.72);
+	land=mix(land,land*vec3(.80,.90,1.06),snow*smoothstep(.42,.28,clump)*.5);
 	land*=.66+.33*level+close*(.11*pattern+grain);
-	land*=(.42+.25*day+.67*max(dot(slope,l),0.));
-	land+=vec3(.34,.54,.73)*rim*(.13+.59*day);
+	land*=(.31+.21*day+.62*max(dot(normalize(slope+(n-NORMAL)*.9),l),0.));
+	land+=vec3(.26,.42,.58)*rim*(.08+.40*day);
 	ALBEDO=mix(water,land,smoothstep(-.21,.37,h));
 }

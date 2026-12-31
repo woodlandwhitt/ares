@@ -17,6 +17,7 @@ var bars := 0.0                          # 0 none, 1 the full cinema frame
 var choices: Array = []                  # [text, ...]
 var picked_text := ""                     # the one you touched, in its own words
 var choice_rects: Array[Rect2] = []
+var choice_at := 0.5                       # how far across: to one side when what you're choosing between is in front of you
 var display := 1.0                       # how bright the visor's own display is
 var claims := {"AIR": "NOMINAL", "SUIT": "NOMINAL", "MORALE": "HIGH"}
 var prompt := ""
@@ -183,7 +184,7 @@ func _layout() -> void:
 	var all := choices.size() * (h + 10.0) - 10.0
 	var y := clampf(s.y * 0.40, 60.0, maxf(60.0, minf(_low, s.y * 0.92) - all - 16.0))
 	for i in choices.size():
-		choice_rects.append(Rect2(s.x * 0.5 - w * 0.5, y + i * (h + 10.0), w, h))
+		choice_rects.append(Rect2(clampf(s.x * choice_at - w * 0.5, 40.0, s.x - w - 40.0), y + i * (h + 10.0), w, h))
 
 func _process(dt: float) -> void:
 	_t += dt
