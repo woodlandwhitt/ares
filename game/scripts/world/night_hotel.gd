@@ -64,6 +64,7 @@ func _prop(key: String, point: Vector3, size: float, yaw := 0.0) -> Node3D:
 	return Props.place_base(model,point)
 
 func build(side: int) -> void:
+	skins = {WINE: ["cloth",0.9,0.0,0.0,0.5], OAK: ["wood",0.55,0.0,1.0,0.7], GREEN: ["panel",0.45,1.0,0.6,0.7]}
 	_shapes[1].height = 1
 	_shapes[1].radial_segments = 20
 	_shapes[2].radial_segments = 12

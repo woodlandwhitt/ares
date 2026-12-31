@@ -1473,10 +1473,17 @@ func _finish(answer: String) -> void:
 	hud.list = [["TIME","%d s"%ceili(run.time),false],["BEST","%d s"%book.best,ceili(run.time)==book.best],
 		["RESCUES",str(run.rescues),run.rescues==0],["IMPACTS",str(run.hits),run.hits==0]]
 	if leg==3:
-		hud.tell(NOTES[leg],5.)
-		await wait(5.2)
+		await wait(3.8)
 		hud.list = []
-		await hud.title("TWO RETURNS","SEVEN HOME",3.4)
+		if not Game.testing:
+			var roll := Credits.new()
+			roll.ending = ["SEVEN HOME",NOTES[leg]]
+			roll.page = false
+			roll.tune = "music_fly"
+			await Game.fade(1.,.8)
+			add_child(roll)
+			Game.fade(0.,.4)
+			await roll.finished
 	else:
 		await wait(3.8)
 		hud.list = []

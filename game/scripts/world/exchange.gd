@@ -65,6 +65,7 @@ func build(archives: Array) -> void:
 	env.fog_light_energy = .7
 	world.environment = env
 	add_child(world)
+	skins = {WOOD: ["wood",0.53,0.0,1.0,0.7], TILE: ["tread",0.87,1.0,0.7,0.8], TEAL: ["panel",0.33,1.0,0.8,0.8], INK: ["panel",0.62,1.0,0.8,0.8]}
 	_skin(WOOD,preload("res://textures/g_wood.png"),.53,.48)
 	_skin(TILE,preload("res://textures/g_tread.png"),.87,.36)
 	_skin(TEAL,preload("res://textures/g_panel.png"),.33,.42)

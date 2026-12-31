@@ -13,6 +13,8 @@ const ROLL := [["big", "ARES"], ["mid", "HOUR SEVEN"], ["gap", ""], ["small", "C
 	["small", "MOVEMENT"], ["text", "Universal Animation Library, by Quaternius"], ["gap", ""], ["small", "MADE WITH"], ["text", "Godot Engine"], ["gap", ""], ["gap", ""], ["small", "No eucalyptus was wasted."]]
 
 var ending: Array = ["", ""]
+var page := true                          # Zebra's, at the end of Chapter 8
+var tune := "music_last"
 var _face: Control
 var _t := 0.0
 var _phase := 0                           # 0 which one it was, 1 the names, 2 the page
@@ -27,7 +29,7 @@ func _ready() -> void:
 	_face.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_face.draw.connect(_paint)
 	add_child(_face)
-	Sfx.ui("music_last", -5.0, 1.0, "Music")
+	Sfx.ui(tune, -5.0, 1.0, "Music", self)
 
 func _input(e: InputEvent) -> void:
 	# held, it hurries
@@ -40,6 +42,11 @@ func _process(dt: float) -> void:
 		_phase = 1
 		_t = 0.0
 	elif _phase == 1 and _tall > 0.0 and _t * 46.0 > _tall + _face.size.y * 0.72:
+		if not page:
+			if not _done:
+				_done = true
+				finished.emit()
+			return
 		_phase = 2
 		_t = 0.0
 		Sfx.ui("page_0", -8.0, 0.8)
