@@ -39,6 +39,7 @@ var _drawn := -1.0
 var _crisp := 0.0
 
 func _ready() -> void:
+	add_to_group("paper")
 	layer = 9                             # behind the buttons and the subtitles, in front of the world
 	sheet = Control.new()
 	sheet.mouse_filter = Control.MOUSE_FILTER_IGNORE

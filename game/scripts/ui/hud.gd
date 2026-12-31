@@ -320,8 +320,10 @@ func _paint() -> void:
 		_layout()                                        # somebody's started talking: out of their way
 	_side = 0.0
 	# what the visor claims
-	if playing and not list.is_empty():
+	if playing and not list.is_empty() and not _papered(Vector2(s.x * 0.10, s.y * 0.13)):
 		_list(s, mono, bold)
+	else:
+		_listed = Rect2()
 	if playing and not warnings.is_empty():
 		_warn(s, mono)
 	if playing and not vitals.is_empty():
@@ -334,7 +336,7 @@ func _paint() -> void:
 		_wave(s, mono)
 	if words != "" and words_k > 0.0:
 		_words(s, text)
-	if display > 0.01 and playing and helmet and not claims.is_empty():
+	if display > 0.01 and playing and helmet and not claims.is_empty() and not _papered(Vector2(s.x * 0.10, s.y * 0.13)):
 		var g := Color(Color("ffc46b"), 0.86 * display)
 		var ts := clampf(float(Game.settings.text_size), 1.0, 1.4)
 		var n := int(15 * ts)
@@ -714,6 +716,13 @@ func _smell(s: Vector2) -> void:
 		draw_.draw_colored_polygon(PackedVector2Array([q - l, q - l * 0.2 + h, q + l * 0.4 + h * 0.8, q + l, q + l * 0.4 - h * 0.8, q - l * 0.2 - h]), Color(0.50, 0.66, 0.42, scent * 0.8 * sin(t * PI)))
 
 ## What needs doing, in the order it was written down.
+## Is somebody holding the binder over this? What's written in it matters more.
+func _papered(p: Vector2) -> bool:
+	for b: Node in get_tree().get_nodes_in_group("paper"):
+		if b.visible and b.covers(p):
+			return true
+	return false
+
 func _list(s: Vector2, mono: Font, bold: Font) -> void:
 	var ts := clampf(float(Game.settings.text_size), 1.0, 1.4)
 	var n := int(18 * ts)

@@ -424,4 +424,12 @@ Chapters 9 to 20 now run straight on, one into the next. A card tells you what y
 - **Six faces instead of one neck.** The endings of Chapter 8 cut to whoever's talking.
 - **Main Street, the ducts, the dream, the hotel and the exchange** have worn paint, panel joints, wood and carpet. The Chapter 9 camp has real beds and a string of lamps. The ocean world has a blue sky, and the smeared ground there is fixed.
 - **Easier to read.** What's happening is written on a dark strip, follows your text size, and moves out of the way of a new patch. The checklist is bigger. Breaker switches no longer sit under their own menu.
+- **The chase in Chapter 20** lasted four seconds. Now the other ship follows you through a folded hotel, three times. It copies your engines and it can't hear your brakes. Fly through the door that's open, let it come right up beside the window, and stop.
+- **The way home** has a hoop for each of the seven. Everybody answers. Then Ares asks if there's anybody else.
+- **Breakfast in Chapter 19.** The seats were empty. While the tape's playing, and you aren't looking, somebody sits down.
+- **Mica, Sedge, Brass and Pip** have voices, 21 lines between them. So do their complaints.
+- **A way in.** Chapters 2, 3, 4, 5 and 8 open with one long shot that comes down over camp and in through the back of your helmet. Tap to skip it.
+- **The button you need lights up.** CUT flashes when a suit's nearly on you, and BRAKE when it's time. Not on Page 40.
+- **The hotel, the exchange and Main Street are lit by all of their lamps.** Most of each hall was being lit by eight.
+- **Buttons has four announcements** for the lost and found instead of one, and six ways to keep Nibs walking.
 - "Previously, on ARES" now knows about Chapters 9 to 20, and there are credits after Chapter 20.

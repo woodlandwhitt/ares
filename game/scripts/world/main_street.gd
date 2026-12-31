@@ -305,8 +305,8 @@ func _diner() -> void:
 	_solid(Vector3(0,0.48,-47.4),Vector3(10,1,2.1))
 	_part(BELL,Vector3(0.25,0.21,0.25),BRASS,1)
 	_part(BELL+Vector3.UP*0.11,Vector3(0.065,0.08,0.065),LIGHT,2)
-	_word(self,Vector3(0,2.6,-48.29),"TODAY'S SPECIAL",PINK,5.6)
-	sign = _word(self,Vector3(0,1.84,-48.29),"BACK IN 30 YEARS",TILE,5)
+	_word(self,Vector3(0,3.42,-48.29),"TODAY'S SPECIAL",PINK,5.6)
+	sign = _word(self,Vector3(0,2.80,-48.29),"BACK IN 30 YEARS",TILE,5)
 	_light(self,Vector3(0,3,-44),PINK,2.3,9)
 	_light(self,Vector3(0,3,-38),LIGHT,2.0,8)
 	for item in ["kettle","radio"]:

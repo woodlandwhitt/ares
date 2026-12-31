@@ -1987,3 +1987,21 @@ func music_now() -> Array:
 	if stage in ["field", "board", "cool", "bus", "lens"]:
 		return ["music_dish", -15.0]
 	return ["music_fly", -14.0]
+
+## For the developer menu.
+func showpieces() -> Array:
+	match leg:
+		2: return [["Breakfast",_jump_to.bind("box",0)],["The way out",_jump_to.bind("escape",0)]]
+		3: return [["The chase",_jump_to.bind("run",1)],["The last round",_jump_to.bind("run",3)],["The way down",_jump_to.bind("mars",0)]]
+	return []
+
+func _jump_to(where: String,i: int) -> void:
+	if film or practice: return
+	_hold("film")
+	_checkpoint(where,i)
+	run.index = i
+	if guests:
+		guests.clear()
+		guests.seat(7 if where=="escape" else 3)
+	_reset()
+	_resume()

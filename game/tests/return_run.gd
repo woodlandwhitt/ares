@@ -384,6 +384,14 @@ func _return_trip() -> void:
 	check(L.film!=null and L.film.screens.size()==7,"Mission Control got two receipts")
 	await skip()
 	check(Game.progress.homeward.answer=="mars" and not Game.progress.homeward.has("run"),"seven home")
+	var kept: Dictionary = Game.progress.duplicate(true)
+	await load_leg("homeward")
+	if L.film: await skip()
+	for q: Array in L.showpieces():
+		(q[1] as Callable).call()
+		await tick(.4)
+		check(L.mode=="helm" and L.cabin.pilot.current and (L.pursuit.doors!=null)==(L.stage=="run"),"jump straight to "+str(q[0]).to_lower())
+	Game.progress = kept
 	await load_leg("free_orbit")
 	await tap("use")
 	check(L.orbit.system=="tide" and Game.progress.walkabout_current=="homeward" and not Game.progress.sender.has("run"),"free flight leaves campaign progress alone")

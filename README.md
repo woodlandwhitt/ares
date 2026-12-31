@@ -64,9 +64,9 @@ In calm space, stop and tap RISE (Tab) to walk around. Repair hull damage at the
 
 **Three bearings.** Answer the Meridian night phone. At Gale Array, tap PING (E) while the line crosses the green band. At Keel Sound, haul both cables and open the cage. Fly low over the poles for two optional transmissions. Once you have all three bearings, follow the high orbit course to the other ship. Brake below 6 m/s and hold for a steady match before docking.
 
-**Chapter 19, The Ship Next Door.** Look in Zebra's seat and find the recorder on the left of the flight deck. Choose a sound to send back. Compare the recordings and remember what Okafor said about timing. THROW (F) draws a listener forward. CUT (R) stops it. Reach the pressure collar before the other ship folds.
+**Chapter 19, The Ship Next Door.** Look in Zebra's seat and find the recorder on the left of the flight deck. Choose a sound to send back. Compare the recordings and remember what Okafor said about timing. THROW (F) draws a listener forward. CUT (R) stops it. Reach the pressure collar before the other ship folds. The seats were empty when you came aboard.
 
-**Chapter 20, Home by Ear.** Brake and release the stick until the other ship stops. Accelerate or tap CRUISE while it waits. At the fork, use AIM to switch between channels. Stop at the one that gives you time to answer. Bring the crew down above the service lift.
+**Chapter 20, Home by Ear.** Brake and release the stick until the other ship stops. Then tap CRUISE and fly through the open doors. AIM locks on to the next one. When the other ship's right beside the window, BRAKE. Do that three times. At the fork, use AIM to switch between channels. Stop at the one that gives you time to answer. Fly through the seven hoops, then brake above the service lift.
 
 **Free flight.** Finishing Chapter 17 opens Free flight in the Archive. Explore four sectors and recover six drifting recorders from the Providence. Brake within 91 metres and hold for the download. Stop away from a recorder and use JUMP (E) to change sector. Fly through the ocean planet’s clouds to explore, settle, and visit the three story ports. Free flight has its own pack, job history and buildings. Climb back into orbit and stop to change sector. Your campaign decisions stay put.
 
