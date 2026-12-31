@@ -672,3 +672,7 @@ func _process(dt: float) -> void:
 
 func music_now() -> Array:
 	return ["music_dream", -13.0]
+
+## For the developer menu.
+func showpieces() -> Array:
+	return [["Opening film", func(): roll_film(film("questions"))], ["Closing film", func(): roll_film(film("beds"))]]

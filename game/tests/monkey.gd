@@ -2,6 +2,7 @@ extends Node
 ## monkey: presses anything. args: scene checkpoint seconds seed [difficulty] [lost,ids]
 var l: Node
 var caughts := 0
+var low := -9.0 if not OS.get_cmdline_user_args()[0] in ["coast", "free_orbit", "sender", "homeward"] else -900.0
 var smart := false                        # heads for whatever the arrow points at, most of the time
 var _aim := 0.0
 var _off := Vector3.ZERO
@@ -81,6 +82,9 @@ func _ready() -> void:
 			l.hud.choices = []
 		if randf() < dt * 0.02: l.pause_now()
 		var p: Player = l.player
+		if p and p.global_position.y < low:
+			low = p.global_position.y - 5.0
+			print("BAD fell to ", p.global_position, " stage ", l.get("stage"))
 		if p and not (is_finite(p.global_position.x) and is_finite(p.global_position.y)): print("BAD player is at ", p.global_position); break
 	print("done %s cp%s seed %s: %.0fs caught %d end cp %d stage %s at %s" % [a[0], a[1], a[3], t, caughts, Game.checkpoint, l.get("stage") if is_instance_valid(l) else "-", l.player.global_position if is_instance_valid(l) and l.player else "-"])
 	get_tree().quit()

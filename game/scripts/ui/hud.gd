@@ -271,6 +271,7 @@ func reading() -> bool:
 
 var _glass := StyleBoxFlat.new()
 var _note_y := 0.0
+var _listed := Rect2()                    # where the checklist is
 
 ## What's being told: the lines, how big, and how far down. Under a patch, while one's being sewn on.
 func _told(s: Vector2, f: Font) -> Array:
@@ -417,7 +418,7 @@ func _paint() -> void:
 		_line(item[0],item[1],item[2])
 	if not caps.is_empty():
 		_captions(s, text)
-	if point_t > 0.0 and playing and not reading():
+	if point_t > 0.0 and playing and not reading() and not card:
 		_point(s, mono)
 	if note_t > 0.0 and note != "":
 		var na := clampf(note_t, 0, 1)
@@ -431,12 +432,20 @@ func _paint() -> void:
 		for q in nl.size():
 			wide = maxf(wide, Fit.wide(text, nl[q], ns))
 		# a strip of smoked glass behind it: Mars is bright, and signs have words of their own
-		var r := Rect2(s.x * 0.5 - wide * 0.5 - 26.0, top - ns * 1.12, wide + 52.0, nl.size() * ns * 1.28 + ns * 0.52)
+		var mid := s.x * 0.5
+		var r := Rect2(mid - wide * 0.5 - 26.0, top - ns * 1.12, wide + 52.0, nl.size() * ns * 1.28 + ns * 0.52)
+		if playing and not list.is_empty() and r.intersects(_listed):              # over a bit, or down a bit
+			if _listed.end.x + 12.0 + r.size.x < _safe.end.x - 70.0:
+				mid = _listed.end.x + 12.0 + r.size.x * 0.5
+				r.position.x = _listed.end.x + 12.0
+			else:
+				top += _listed.end.y + 10.0 - r.position.y
+				r.position.y = _listed.end.y + 10.0
 		_glass.bg_color = Color(0.035, 0.028, 0.03, (0.90 if reading() else 0.66) * na)
 		_glass.border_color = Color(Game.ORANGE, 0.75 * na)
 		draw_.draw_style_box(_glass, r)
 		for q in nl.size():
-			_text(text, Vector2(s.x * 0.5, top + q * ns * 1.28), nl[q], ns, Color(Game.CREAM, na), true, 3)
+			_text(text, Vector2(mid, top + q * ns * 1.28), nl[q], ns, Color(Game.CREAM, na), true, 3)
 	if bool(Game.settings.show_fps):
 		_text(mono, Vector2(10, s.y - 10), "%d fps  %d draws  %dk tris" % [Engine.get_frames_per_second(), int(RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME)), int(RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME) / 1000.0)], 14, Game.GREEN)
 
@@ -717,7 +726,8 @@ func _list(s: Vector2, mono: Font, bold: Font) -> void:
 		keyw = maxf(keyw, Fit.wide(mono, r[0], n))
 		valw = maxf(valw, Fit.wide(bold, str(r[1]), n))
 	var w := minf(20.0 + keyw + 22.0 + valw + 26.0, s.x * 0.34)
-	draw_.draw_rect(Rect2(x - 12, y - 23 * ts, w, 13 * ts + list.size() * row), Color(Game.INK, 0.62))
+	_listed = Rect2(x - 12, y - 23 * ts, w, 13 * ts + list.size() * row)
+	draw_.draw_rect(_listed, Color(Game.INK, 0.62))
 	draw_.draw_rect(Rect2(x - 12, y - 23 * ts, 3, 13 * ts + list.size() * row), Color(Game.TEAL, 0.9))
 	for r: Array in list:
 		var done: bool = r[2]

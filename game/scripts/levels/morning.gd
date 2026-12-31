@@ -565,3 +565,7 @@ func music_now() -> Array:
 		return ["music_chase", -17.0]
 	var at := int(run.get("step", -1))
 	return ["music_morning", -14.0] if at < 1 or finished else ["music_dish", -17.0]
+
+## For the developer menu.
+func showpieces() -> Array:
+	return [["Opening film", func(): roll_film(film("wake"))], ["Closing film", func(): roll_film(film("leave"))]]

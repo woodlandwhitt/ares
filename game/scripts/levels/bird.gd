@@ -785,3 +785,7 @@ func music_now() -> Array:
 	if stage == RETURN and not over:
 		return ["music_chase", -14.0]
 	return ["music_bird", -13.0 if stage < WARD or over else -19.0]
+
+## For the developer menu.
+func showpieces() -> Array:
+	return [["Opening film", func(): roll_film(film("rude"))], ["Closing film", func(): roll_film(film("ink"))]]

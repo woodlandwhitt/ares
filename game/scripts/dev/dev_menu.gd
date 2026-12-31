@@ -409,6 +409,12 @@ func _p_go() -> void:
 		return
 	_head("In this place")
 	_do([["Where the story wants me", _to_goal], ["The last safe ground", func(): _put(p._safe)], ["Up ten metres", func(): _put(p.global_position + Vector3.UP * 10.0)], ["Turn round", func(): p.yaw += PI]])
+	if level().has_method("showpieces"):
+		_note("Films and set pieces:")
+		_do((level().call("showpieces") as Array).map(func(q: Array): return [q[0], func():
+			hide_()
+			get_tree().paused = false
+			(q[1] as Callable).call()]))
 	var near: Array = get_tree().get_nodes_in_group("things").filter(func(t): return is_instance_valid(t) and t is Thing)
 	near.sort_custom(func(a, b): return a.global_position.distance_to(p.global_position) < b.global_position.distance_to(p.global_position))
 	if not near.is_empty():

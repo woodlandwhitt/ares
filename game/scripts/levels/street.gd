@@ -630,3 +630,11 @@ func _process(dt: float) -> void:
 ## It comes out of the ceiling, and it's louder in the streets you've lit.
 func music_now() -> Array:
 	return ["music_street", [-24.0, -19.0, -16.0, -14.0][mini(stage, 3)]]
+
+## For the developer menu.
+func showpieces() -> Array:
+	return [["Opening film", func(): roll_film(film("doors"))], ["Closing film", func(): roll_film(film("whistle"))], ["Wake the dummies", func():
+		stage = maxi(stage, 1)
+		_let_out()
+		for s in strays:
+			s.rest = 0.0]]

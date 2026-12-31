@@ -964,3 +964,22 @@ func music_now() -> Array:
 	if is_instance_valid(reel) or _decision:
 		return ["music_dish", -19.0]
 	return (["music_road", -13.0] if leg < 2 else ["music_road", -16.0, 0.84]) if stage == 0 else []
+
+## For the developer menu.
+func showpieces() -> Array:
+	return [["Opening film", func(): roll_film(film("mirrors"))], ["Closing film", func(): roll_film(film("lunch"))], ["The ramp", _go_to.bind(0, RAMP - 45.0)],
+		["Dust devils", _go_to.bind(1, WILD - 30.0)], ["Company", _go_to.bind(2, WILD - 45.0)]]
+
+func _go_to(which: int, d: float) -> void:
+	_clear_stop() if hatch else silence()
+	leg = which
+	run.leg = leg
+	run.parked = false
+	run.loaded = false
+	_leg()
+	metres = leg * LEG + d
+	next_mark = 5
+	reply_timer = -1.0
+	once("pass%d" % leg)
+	once("gone%d" % leg)
+	rider.hide()
