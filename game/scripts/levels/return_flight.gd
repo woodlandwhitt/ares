@@ -12,6 +12,9 @@ const Drive := preload("res://scripts/levels/orbit_drive.gd")
 const Console := preload("res://scripts/ui/return_panel.gd")
 const Film := preload("res://scripts/world/return_reel.gd")
 const Desk := preload("res://scripts/world/return_desk.gd")
+const Pursuit := preload("res://scripts/levels/pursuit.gd")
+const Glide := preload("res://scripts/levels/glide.gd")
+const Guests := preload("res://scripts/world/guests.gd")
 const KEYS := ["sender","coast","double","homeward"]
 const TASKS := {
 	"field":"Salvage the pump, cell and lens","board":"Climb into the wreck",
@@ -89,6 +92,9 @@ var _received := 0
 var _late := 0
 var _mistakes := 0
 var _aboard := false
+var pursuit := Pursuit.new()
+var glide := Glide.new()
+var guests: Guests
 
 func _new_trip() -> Dictionary:
 	var wake: Dictionary = Game.progress.get("wake",{})
@@ -236,6 +242,12 @@ func _mirror_set() -> void:
 	targets.box = Thing.put(cabin,Vessel.BLACK_BOX,"Pull the flight recorder",_recorder,2.49)
 	targets.escape = Thing.put(cabin,Vessel.COLLAR,"Cross the cable",_cross,2.51)
 	_host(cabin,0,Rect2(-.47,-4.,.94,11.4),.62)
+	guests = Guests.new()
+	cabin.mirror.add_child(guests)
+	guests.build(Vessel.CHAIRS)
+	guests.clear()
+	if stage=="box": guests.seat(3)
+	if stage=="escape": guests.seat(7)
 
 func _host(parent: Node3D,i: int,zone: Rect2,pace: float) -> void:
 	var h := Host.new()
@@ -476,7 +488,7 @@ func hint() -> void:
 		"beacon","free": message = "Left stick to fly. Drag to turn. AIM tracks. BRAKE stops." if touch else "WASD to fly. Mouse to steer. R tracks. Space brakes. T changes view."
 		"warp": message = "Brake near the amber transmitter to cut the signal."
 		"nine": return
-		"run": message = "Go now. It’s still waiting for our engines." if run.index else "That ship followed us. Cut thrust before it learns our heading."
+		"run": message = "Get up speed. Keep to the open doors. Brake when it’s right beside you." if run.index else "That ship followed us. Cut thrust before it learns our heading."
 		"roam": message = "SCAN for loot. PACK opens jobs, crafting, building and ship return." if touch else "R scans for supplies. F opens your pack."
 		"pier": message = _ground_task()
 		"depart": message = "Follow the lamps back to the ship. The pilot seat is yours."
@@ -488,7 +500,7 @@ func hint() -> void:
 		"box": message = "The recorder is on the left side of the flight deck."
 		"escape": message = "Lure it forward with THROW. Return to the aft collar." if touch else "F to lure it forward. R to cut the tape. Escape aft."
 		"fork": message = "Which opening waited for your answer?"
-		"mars": message = "Brake near the lift beacon. Hold steady to land."
+		"mars": message = "One hoop for each of you. Then brake at the lift and hold steady."
 	hud.tell(message,5.)
 
 func _recover(i: int) -> void:
@@ -782,6 +794,8 @@ func _walk_tick(dt: float) -> void:
 			return
 		if _cool<.7:
 			for m in field.horns: m.material_override = field.coat(Field.AMBER)
+	if stage=="book" and player.position.z<4.7 and once("laid"): chat(["hb34"])
+	if guests and stage!="book": _table(dt)
 	if stage=="escape":
 		_limit -= dt
 		panel.bar = _limit
@@ -815,6 +829,16 @@ func _walk_tick(dt: float) -> void:
 	else:
 		hud.list = [["PAGE 40","FOUND" if stage!="book" else "MISSING",stage!="book"],
 			["RECORDER","SAFE" if stage=="escape" else "LIVE",stage=="escape"]]
+
+# Breakfast for seven. They only move while the tape's playing, like everything else in a suit.
+func _table(dt: float) -> void:
+	guests.most = 5 if stage=="box" else 7
+	if guests.tick(dt,player.cam,Radio.busy()):
+		Sfx.ui("creak",-15,.86+randf()*.3)
+	if stage=="box" and guests.sat.size()>=2 and guests.noticed(player.cam) and quiet() and once("table"):
+		chat(["hb31","hb32"])
+	if stage=="escape" and player.position.z>-1.6 and once("excuse"):
+		chat(["hb33"])
 
 func caught(_by: Node) -> void:
 	if over or mode not in ["walk","helm"] or _grace>0. or Game.has_meta("safe"): return
@@ -921,9 +945,9 @@ func _point() -> Vector3:
 			if ocean.nav==3 and run.sites.size()==3 and Pilot.distance(drive.pos,3)<500.: return Orbit.COPY
 			return Orbit.ENTRY
 		"dock": return Orbit.COPY
-		"run": return HOME
+		"run": return pursuit.goal() if pursuit.doors else HOME
 		"fork": return EARTH if _side==0 else HOME
-		"mars": return Orbit.AIRFIELD
+		"mars": return glide.goal(Orbit.AIRFIELD)
 		"free":
 			if _can: return _can.position
 			return [Orbit.GATE,Orbit.ENTRY,Orbit.EXIT,HOME][_district]
@@ -938,11 +962,17 @@ func _start_flight() -> void:
 	cabin.set_power(3)
 	var p := Vector3.ZERO
 	if stage=="listen": p = Vector3(0,0,-388)
-	if stage=="mars": p = Vector3(-557,216,-2180)
+	if stage=="mars": p = Glide.FROM
 	if run.pos.size()==3: p = Vector3(run.pos[0],run.pos[1],run.pos[2])
 	_side = 0
+	pursuit.end()
+	glide.end()
 	drive.pos = p
 	drive.start(p,_point())
+	if stage=="mars" and run.pos.size()!=3:
+		glide.begin(self)
+		drive.start(p,_point())
+		drive.limit = Glide.FAST
 	if sys=="tide" and Pilot.height(p)<Pilot.EDGE and stage in ["listen","free"]:
 		var up := (p-Orbit.TIDE).normalized()
 		var forward := ocean.bearing().slide(up)
@@ -968,7 +998,9 @@ func _start_flight() -> void:
 		drive.rocks = orbit.rocks.duplicate()
 		drive.rocks.append(Vector4(Orbit.COPY.x,Orbit.COPY.y,Orbit.COPY.z,17))
 	if leg==1 or stage in ["nine","out","fall"]: cabin.arms[1].rotation.x = .72
-	if stage=="run" and run.index==0: drive.velocity = -drive.attitude.z*113.
+	if stage=="run":
+		if run.index==0: drive.velocity = -drive.attitude.z*113.
+		else: pursuit.begin(self)
 	if stage=="fall": drive.velocity = Vector3(0,0,-138)
 	if stage=="mars": drive.velocity = -drive.attitude.z*72.
 	_turn = -1
@@ -1062,7 +1094,7 @@ func _markers() -> void:
 			m.position = [EARTH,HOME][i]
 			m.show()
 	elif stage in ["warp","out","mars","free"]:
-		orbit.gauge.position = _point()
+		orbit.gauge.position = Orbit.AIRFIELD if stage=="mars" else _point()
 		orbit.gauge.show()
 	elif stage!="dock":
 		var index := mini(2,int(run.index))
@@ -1172,7 +1204,13 @@ func _fly(dt: float) -> void:
 			panel.caption = "MERIDIAN"
 			panel.aux = "OCEAN    /    %d m ALT"%roundi(Pilot.height(drive.pos))
 			panel.note = "AIM and CRUISE to enter the atmosphere" if touch else "R to aim   /   F to cruise into the atmosphere"
-		"beacon","warp","dock","mars":
+		"mars":
+			glide.step(dt)
+			dest = _point()
+			panel.range_m = drive.pos.distance_to(dest)
+			panel.target = orbit.sector.to_global(dest)
+			_approach(dt,use)
+		"beacon","warp","dock":
 			_approach(dt,use)
 		"out":
 			panel.caption = "EXIT"
@@ -1207,7 +1245,7 @@ func _fly(dt: float) -> void:
 func _approach(dt: float,use: bool) -> void:
 	var radius := 105. if stage in ["warp","mars"] else 84.
 	var speed := 6. if stage in ["dock","mars"] else 13.
-	var near := panel.range_m<radius
+	var near := panel.range_m<radius and (stage!="mars" or glide.done())
 	var slow := panel.speed<speed
 	var touch := Controls.on_phone()
 	var action := "SCAN"
@@ -1222,14 +1260,14 @@ func _approach(dt: float,use: bool) -> void:
 			panel.caption = "TWIN"
 			action = "DOCK"
 		"mars":
-			panel.caption = "LIFT"
+			panel.caption = "LIFT" if glide.done() else str(Glide.NAMES[glide.next])
 			action = "LAND"
 	if near and slow: _stable += dt
 	else: _stable = 0.
 	var wait_for := 1.42 if stage in ["dock","mars"] else .0
 	panel.ok = near and slow and _stable>=wait_for
 	var stop_at := panel.speed*panel.speed/434.
-	panel.fault = panel.range_m<radius+stop_at+24. and not slow
+	panel.fault = panel.range_m<radius+stop_at+24. and not slow and (stage!="mars" or glide.done())
 	if panel.ok:
 		hud.action = action
 		panel.note = ("Tap " if touch else "E   /   ")+action
@@ -1239,6 +1277,9 @@ func _approach(dt: float,use: bool) -> void:
 		panel.bar = minf(1.,_stable/wait_for)
 		panel.aux = "MATCHING VELOCITY" if stage=="dock" else "GEAR DOWN"
 	else: panel.note = "AIM tracks   /   CRUISE flies" if touch else "R to track    F to cruise    SPACE to brake"
+	if stage=="mars" and not glide.done():
+		panel.aux = "SOUND OFF    /    %d OF 7"%mini(7,glide.next)
+		panel.note = "Through the hoops. The air’s thick, so hold her straight."
 	if not use: return
 	if not panel.ok:
 		Sfx.ui("alarm",-18)
@@ -1295,35 +1336,30 @@ func _reply(i: int) -> void:
 		_checkpoint("nine",run.index+1,true)
 
 func _evade(dt: float) -> void:
-	# The pursuer mimics our engines. Go dark, then outrun its delayed reply.
-	var silent: bool = run.index==0
+	# The pursuer mimics our engines. Go dark first, then find out what it can't hear.
+	if run.index>0:
+		if not pursuit.doors: pursuit.begin(self)
+		pursuit.step(dt)
+		return
 	var t := clampf(_stable/2.2,0.,1.)
-	var delta := Vector3(42.-64.*t if silent else -22.-t*61.,9.+sin(_clock)*5.,-83.+(0. if silent else t*140.))
+	var delta := Vector3(42.-64.*t,9.+sin(_clock)*5.,-83.)
 	orbit.twin.position = drive.pos+drive.attitude*delta
 	orbit.twin.basis = drive.attitude*Basis(Vector3.FORWARD,sin(_clock*.78)*.38)
 	var touch := Controls.on_phone()
 	panel.caption = "PURSUIT"
 	panel.target = orbit.twin.global_position
 	panel.range_m = delta.length()
-	panel.fault = silent
-	if silent:
-		panel.aux = "COPY TRACKING OUR ENGINES"
-		panel.note = "BRAKE and release stick" if touch else "Space to brake. Release thrust."
-		_stable = _stable+dt if panel.speed<3. and drive.power<.07 else 0.
-	else:
-		panel.aux = "ENGINE ECHO   /   BREAK AWAY"
-		panel.note = "Push forward or tap CRUISE" if touch else "Accelerate with W or F"
-		_stable = maxf(0.,_stable+dt*(1. if panel.speed>86. and drive.power>.59 else -.5))
+	panel.fault = true
+	panel.aux = "COPY TRACKING OUR ENGINES"
+	panel.note = "BRAKE and release stick" if touch else "Space to brake. Release thrust."
+	_stable = _stable+dt if panel.speed<3. and drive.power<.07 else 0.
 	panel.bar = clampf(_stable/2.2,0.,1.)
 	if _stable<2.2: return
-	if silent:
-		_checkpoint("run",1,true)
-		_return_sound()
-		hud.tell("It stopped too. Go, while it’s still listening!",2.4)
-	else:
-		orbit.twin.hide()
-		drive.pos = Vector3(35,-23,-2110)
-		_fork()
+	_checkpoint("run",1,true)
+	_return_sound()
+	hud.tell("It stopped too. Go, while it’s still listening!",2.4)
+	chat(["hb01","hb02","hb03"])
+	pursuit.begin(self)
 
 func _fork_tick(dt: float,use: bool) -> void:
 	var touch := Controls.on_phone()
@@ -1413,9 +1449,10 @@ func _home() -> void:
 	_checkpoint("mars")
 	_reset()
 	_resume()
-	chat(["arc103","arc104"])
+	chat(["arc103","hb20"])
 
 func _land() -> void:
+	glide.end()
 	field.show()
 	field.impact(1.)
 	field.hatch.hide()

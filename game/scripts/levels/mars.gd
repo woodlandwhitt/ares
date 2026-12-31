@@ -238,6 +238,8 @@ func _wake() -> void:
 	Game.fade(0.0, 0.0)
 	if not Game.testing:
 		await hud.chapter_title("mars", 3.4)
+	var pod: Vector3 = look.capsule.global_position
+	await crane(look.on_ground(pod.x + 34.0, pod.z + 41.0, 15.0), pod + Vector3.UP * 1.4, 8.0, look.on_ground(pod.x + 7.0, pod.z + 9.0, 3.2), false, 30.0, 0.80)
 	var t := create_tween()
 	t.tween_property(hud, "lids", 0.86, 0.5).set_delay(0.6)
 	t.tween_property(hud, "lids", 1.0, 0.25)

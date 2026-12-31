@@ -154,6 +154,10 @@ func _night() -> void:
 		loop_("breath", "breath", -24.0, "Suit")
 		air_of("air_night")
 		await hud.chapter_title("wreck", 3.6)
+	var out_ := Vector3(-sin(player.yaw), 0, -cos(player.yaw))
+	if await crane(me + out_ * 23.0 + side * 6.0 + Vector3.UP * 9.0, me + Vector3.UP * 1.2, 7.5, me + out_ * 9.5 + side * 1.5 + Vector3.UP * 3.0, true, 34.0, 0.66):
+		Game.fade(1.0, 0.0)
+		Game.fade(0.0, 1.2)
 	hud.playing = true
 	hud.display = 1.0
 	_warnings()

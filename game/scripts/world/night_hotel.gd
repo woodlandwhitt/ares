@@ -69,6 +69,7 @@ func build(side: int) -> void:
 	_shapes[1].radial_segments = 20
 	_shapes[2].radial_segments = 12
 	_shapes[2].rings = 6
+	cell = 9.0
 	var world := WorldEnvironment.new()
 	var env := Environment.new()
 	env.background_mode = Environment.BG_COLOR

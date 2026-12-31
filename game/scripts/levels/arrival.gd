@@ -335,8 +335,9 @@ func _wake() -> void:
 	if not Game.testing:
 		Game.fade(0.0, 0.0)
 		await hud.chapter_title("arrival", 3.6)
-	Game.fade(1.0, 0.0)
-	Game.fade(0.0, 1.8)
+	if not await crane_down(30.0, 13.0, -11.0, 7.0):
+		Game.fade(1.0, 0.0)
+		Game.fade(0.0, 1.8)
 	hud.bars = 1.0
 	await wait(1.6)
 	await Radio.say("p01", look.mast, {"tape": false})

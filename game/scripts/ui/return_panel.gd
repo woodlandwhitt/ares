@@ -214,15 +214,14 @@ func _draw() -> void:
 		"fix":
 			_geometry()
 			_repair(c,safe.size)
-		"helm": _pilot(c,safe.size)
+		"helm":
+			_pilot(c,safe.size)
+			if level.stage=="mars" and level.glide.heat>.05: _warm(safe,level.glide.heat)
 		"air":
 			_pilot(c,safe.size)
 			_globe(c,safe.size)
 			var heat: float = level.ocean.heat
-			if heat>.09:
-				for j in 12:
-					var b := safe.grow(-j*3.)
-					draw_rect(b,Color(1.,.278,.068,(1.-j/12.)*heat*.38),false,3.)
+			if heat>.09: _warm(safe,heat)
 			var hi := c-Vector2(safe.size.x*.325,safe.size.y*.19)
 			_text(hi,"HEAT %d%%"%roundi(heat*100.),16,AMBER if heat>.45 else TEXT,"mono")
 			_text(hi+Vector2(0,25),"%d m AGL"%maxi(0,roundi(Pilot.height(level.drive.pos)-maxf(0.,level.ocean.floor_m))),16,TEXT,"mono")
@@ -236,6 +235,10 @@ func _draw() -> void:
 		"record": _channels(c,safe.size)
 		"escape":
 			_text(c+Vector2(0,-safe.size.y*.24),"COLLAR   /   %.1f S"%bar,27,RED if bar<9. else AMBER,"mono")
+
+func _warm(safe: Rect2,heat: float) -> void:
+	for j in 12:
+		draw_rect(safe.grow(-j*3.),Color(1.,.278,.068,(1.-j/12.)*heat*.38),false,3.)
 
 func _repair(c: Vector2,s: Vector2) -> void:
 	var w := minf(s.x*.517,728.)

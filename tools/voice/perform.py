@@ -16,6 +16,7 @@ SELF = {
 	"reporter": "sharp, clear voice", "control": "level radio voice", "ship": "pleasant artificial announcement voice", "okafor": "low, tired, close voice", "crewman": "tired, shaken, close voice", "human": "weak, trembling voice",
 	"marsh": "warm, brisk, husky voice", "pruitt": "deep, steady, fatherly voice", "delacroix": "light, playful, grinning voice",
 	"ian": "warm, easygoing, mellow young husband's voice", "shelby": "warm, soft, slightly husky young wife's voice", "ballgame": "folksy, quick, nasal radio sportscaster's voice",
+	"mica": "quick, bright, earthy young woman's voice", "sedge": "very old, soft, hooting grandmother's voice", "brass": "gruff, fussy, nasal little old man's voice", "pip": "twitchy, raspy, whispering young man's voice",
 	"wmrd": "bright, quick nineteen-twenties radio announcer's voice", "operator": "crisp, polite nineteen-twenties telephone operator's voice"}
 # and how this line is played
 PLAY = {

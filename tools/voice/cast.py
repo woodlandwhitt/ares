@@ -68,6 +68,19 @@ VOICES = {
 	"ballgame": (["Old-time American baseball radio announcer, fast folksy patter, slightly nasal, tired but cheerful, end of a long game",
 		"Folksy middle-aged radio sportscaster, quick rhythm, bright nasal tenor, a grin through bad news"],
 		"High fly ball, way back, way back, and it's caught. Folks, I have been calling these games for nineteen years, and I have never seen anything quite like this. Stay tuned for the weather."),
+	# the islands
+	"mica": (["Quick, bright, earthy young woman, a gardener out of breath from paddling, warm giggle in the voice, chatty and practical",
+		"Lively young countrywoman, husky and cheerful, talking over running water, friendly, a bit scatterbrained"],
+		"Mind your boots, that's tomorrow's air you're standing on. The reeds like you. They don't lean over like that for just anybody, they never once did it for the postmaster."),
+	"sedge": (["Very old woman, soft breathy hooting voice, dignified, long vowels, a grandmother on a cold morning, tender and stubborn",
+		"Ancient, gentle old lady with a hollow, wavering, musical voice, slow and formal, listening for something far off"],
+		"Who's there? Come into the light, dear, my eyes are only good for mice. I've rung these bells for sixty winters, and I have never once been answered by the right person."),
+	"brass": (["Gruff, fussy little old man, nasal, clipped, clicking consonants, a harbour postmaster who disapproves of everybody",
+		"Crabby, pinched, brisk elderly clerk's voice, sour and precise, secretly fond of his customers"],
+		"Next! No, not you. You haven't got a ticket. Well, there's nobody else in the queue, so I suppose it is you. Parcels on the left, complaints in the sea."),
+	"pip": (["Twitchy, paranoid young man, high raspy whisper, talking far too fast, conspiratorial, glancing over his shoulder",
+		"Nervous, scratchy, quick-talking young man, half whispering gossip, jumpy, delighted by his own bad news"],
+		"Did you hear that? No? Good, because I did it. Mostly. Listen, listen, don't say your name up here, it likes names. It's got four of mine already and I only ever had the one."),
 }
 if __name__ == "__main__":
 	import engine as E

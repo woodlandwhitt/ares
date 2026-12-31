@@ -22,6 +22,27 @@ var clock := 0.
 var home := Vector3.ZERO
 var running := false
 var id_tag: Label3D
+var voice: AudioStreamPlayer3D
+var _talks := 0.
+
+## The words are already up on the card, so this is only the sound of them.
+func speak(id: String) -> void:
+	hush()
+	_talks = Voice.length(id)
+	var s := Voice.stream(id)
+	if s==null or Game.testing: return
+	voice = AudioStreamPlayer3D.new()
+	voice.stream = s
+	voice.bus = "Room"
+	voice.unit_size = 5.
+	voice.volume_db = 3.
+	skull.add_child(voice)
+	voice.play()
+
+func hush() -> void:
+	_talks = 0.
+	if is_instance_valid(voice): voice.queue_free()
+	voice = null
 
 func oval(p: Vector3,s: Vector3,c: Color,tilt := 0.,lean := 0.) -> void:
 	piece(p,s,c,2,Vector3(lean,0,tilt))
@@ -190,4 +211,5 @@ func _process(dt: float) -> void:
 		var sign_ := 1. if side else -1.
 		arms[side].rotation.z = sign_*(.06+.09*sway+(.43 if engaged or running else 0.))
 		if legs.size(): legs[side].rotation.x = sign_*sway*(.92 if running else .074)
-	mouth.scale.y = .028+(.08*absf(sin(clock*11.)) if engaged else 0.)
+	_talks = maxf(0.,_talks-dt)
+	mouth.scale.y = .028+(.08*absf(sin(clock*11.)*sin(clock*4.3+index)) if _talks>0. else 0.)

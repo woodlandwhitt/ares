@@ -39,7 +39,7 @@ func build() -> void:
 	nibs = CrewBody.make("nibs")
 	add_child(nibs)
 	nibs.position = Vector3(-1.38,0,1.0)
-	nibs.rotation.y = 0.55
+	nibs.rotation.y = -0.75
 	nibs.play("Idle")
 	kepler = CrewBody.make("kepler")
 	add_child(kepler)

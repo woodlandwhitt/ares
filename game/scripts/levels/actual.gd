@@ -324,8 +324,9 @@ func _morning() -> void:
 	if not Game.testing:
 		Game.fade(0.0, 0.0)
 		await hud.chapter_title("actual", 3.4)
-	Game.fade(1.0, 0.0)
-	Game.fade(0.0, 1.6)
+	if not await crane_down(13.0, 4.2, -4.0, 6.0):
+		Game.fade(1.0, 0.0)
+		Game.fade(0.0, 1.6)
 	await wait(1.6)
 	await ring("a01")
 	await wait(0.4)

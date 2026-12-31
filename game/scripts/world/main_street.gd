@@ -28,8 +28,16 @@ var counter_items: Array[Node3D] = []
 var special: Node3D
 var env: Environment
 
+## A street's cut into lengths, because one mesh can only be lit by eight lamps.
+const CELL := 13.0
+
 func _part(at: Vector3, dims: Vector3, color: Color, shape := 0, rot := Vector3.ZERO) -> void:
-	var k := [color,shape]
+	if shape == 0 and dims.z > CELL * 1.5 and rot.x == 0.0 and rot.y == 0.0:
+		var n := ceili(dims.z / CELL)
+		for i in n:
+			_part(at + Vector3(0,0,((i + 0.5) / n - 0.5) * dims.z), Vector3(dims.x,dims.y,dims.z / n), color, 0, rot)
+		return
+	var k := [color, shape, floori((_frame * at).z / CELL)]
 	if not _batches.has(k):
 		var group: Array[Transform3D] = []
 		_batches[k] = group

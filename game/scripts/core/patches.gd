@@ -8,6 +8,8 @@ const ALL := {
 	"coast": ["Night Watch", "Read the lights on the ocean world.", "477db4", false],
 	"double": ["Table for Eight", "Carry the other ship’s recorder home.", "9469ab", false],
 	"homeward": ["Seven Breathing", "Bring the crew back to the Meridian.", "d87849", false],
+	"checkout": ["Express Checkout", "Lose the other ship without a scratch.", "a5522f", true],
+	"rollcall": ["All Present", "Fly straight through all seven hoops.", "4f9d8f", true],
 	"testpilot": ["By Hand", "Land on Mars without a rescue or a hull strike.", "54c598", true],
 	"wake": ["Room for Two", "Get Nibs out of the exchange.", "347b76", false],
 	"collect": ["Collect Call", "Send both unedited recordings.", "b76d43", true],

@@ -389,8 +389,9 @@ func _start() -> void:
 	if not Game.testing:
 		Game.fade(0.0, 0.0)
 		await hud.chapter_title("climb", 3.8)
-	Game.fade(1.0, 0.0)
-	Game.fade(0.0, 1.8)
+	if not await crane_down(24.0, 10.0, 8.0, 6.5):
+		Game.fade(1.0, 0.0)
+		Game.fade(0.0, 1.8)
 	hud.bars = 1.0
 	for k in crew:
 		crew[k].gaze = player.cam

@@ -20,6 +20,7 @@ var closing := .0
 var radius := .0
 var center := Vector3.ZERO
 var rocks: Array[Vector4] = []
+var limit := .0                          # how fast the air allows
 
 func start(at: Vector3, aim: Vector3) -> void:
 	pos = at
@@ -39,6 +40,7 @@ func start(at: Vector3, aim: Vector3) -> void:
 	closing = 0.
 	hull = 100
 	hits = 0
+	limit = 0.
 
 func stop() -> void:
 	cruise = false
@@ -74,6 +76,7 @@ func step(dt: float,move: Vector2,look: Vector2,goal: Vector3) -> void:
 		power = lerpf(power,maxf(absf(thrust),absf(move.x)),drag)
 		var dv := (-attitude.z*thrust+attitude.x*move.x).limit_length()
 		var speed := 165. if cruise else 103.
+		if limit>0.: speed = minf(speed,limit)
 		if dv.length_squared()>.002:
 			velocity = velocity.move_toward(dv*speed,dt*(103. if cruise else 77.))
 		else:

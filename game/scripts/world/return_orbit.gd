@@ -1,6 +1,7 @@
 extends "res://scripts/world/saucer_parts.gd"
 const Disc := preload("res://scripts/world/saucer.gd")
 const Ninth := preload("res://scripts/world/ninth.gd")
+const Glide := preload("res://scripts/levels/glide.gd")
 const SUN := Vector3(.71,.37,.58)
 const MARS := Vector3(0,-1010,-650)
 const Globe := preload("res://scripts/world/quiet_side.gd")
@@ -168,6 +169,9 @@ func _rubble(zone: String) -> void:
 			var clear := true
 			for dest: Vector3 in BUOYS+[ENTRY,GATE,AIRFIELD,COPY]:
 				if p.distance_to(dest)<122.: clear = false
+			if zone=="return":                                       # the way down's been swept
+				for k in 15:
+					if p.distance_to(Glide.along(k/14.,AIRFIELD))<62.+size_: clear = false
 			if not clear: continue
 			var b := Basis.from_euler(Vector3(p.x,p.z,p.y))*(2.*size_/box.size.length())
 			poses.append(Transform3D(b,p-b*box.get_center()))

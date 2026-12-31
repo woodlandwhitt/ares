@@ -111,6 +111,7 @@ func end() -> void:
 func resume(message := "") -> void:
 	if speaker>=0:
 		world.folk[speaker].engaged = false
+		world.folk[speaker].hush()
 		level.player.face(_face.x,_face.y)
 	speaker = -1
 	page = ""
@@ -160,6 +161,9 @@ func meet(i: int) -> void:
 	buttons.append(["Barter with "+Folk.NAMES[i],barter])
 	buttons.append(["Leave",resume])
 	menu("talk",head,words[0],words[1],buttons)
+	var said := "own%d%d"%[i,int(data.jobs[i])]
+	if i==2 and data.jobs[2]==3 and data.post!="send": said = "own24"
+	npc.speak(said)
 
 func accept_job(i: int) -> void:
 	if data.jobs[i]!=0: return
@@ -311,6 +315,7 @@ func make_gear(i: int) -> void:
 	bench(["Fins fitted. You swim faster.","Echo scanner fitted. Wider search and six bearings.","Hull patched."][i])
 
 func barter(message := "Trade a pearl for parts, or exchange two reeds.") -> void:
+	if page!="trade": world.folk[speaker].speak("own%d5"%speaker)
 	menu("trade",Folk.NAMES[speaker].to_upper()+"     /     BARTER",manifest(),message,[
 		["Buy 2 coils   /   1 pearl",swap.bind(0)],["Buy a lens   /   1 pearl",swap.bind(1)],
 		["Trade 2 reeds for a pearl",swap.bind(2)],["Leave",resume]])

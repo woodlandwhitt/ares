@@ -9,6 +9,7 @@ const STICK := 92.0
 func _reach() -> float:
 	return STICK * float(Game.settings.stick_size)
 
+var urgent := ""                         # the button that has to be pressed right now
 var buttons := {"jump": ["JUMP", Vector2(0.925, 0.80), 52.0, true], "use": ["USE", Vector2(0.925, 0.565), 48.0, false], "radio": ["RADIO", Vector2(0.815, 0.68), 50.0, true],
 	"ability": ["BIG VOICE", Vector2(0.815, 0.90), 42.0, true], "thumb": ["", Vector2(0.72, 0.92), 32.0, false], "photo": ["PHOTO", Vector2(0.71, 0.90), 40.0, false], "pause": ["II", Vector2(0.955, 0.075), 26.0, true], "hint": ["?", Vector2(0.895, 0.075), 26.0, false], "kit": ["KIT", Vector2(0.835, 0.075), 26.0, false]}
 var hud: Hud
@@ -279,6 +280,10 @@ func _buttons() -> void:
 		if a == "ability" and neck and hud.player:
 			_slider(c, r, lit)
 			continue
+		if a == urgent and not lit:
+			var beat := 1.0 if bool(Game.settings.reduced_flash) else 0.55 + 0.45 * sin(Time.get_ticks_msec() * 0.018)
+			draw_circle(c, r, Color(Game.RED, 0.62 * beat), true, -1.0, true)
+			draw_circle(c, r + 5.0 + 9.0 * beat, Color(Game.RED, 0.95), false, 5.0, true)
 		draw_circle(c, r, Color(Game.INK, 0.62 if lit else 0.32), true, -1.0, true)
 		draw_circle(c, r, Color(Game.ORANGE if lit else Game.CREAM, 0.8), false, 2.0, true)
 		if a == "thumb":

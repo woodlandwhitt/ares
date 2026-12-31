@@ -13039,6 +13039,470 @@
   "text": "That's what they asked me.",
   "click": false
  },
+ "hb01": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "suit",
+  "mood": "sharp",
+  "text": "It's copying our engines. It can't copy the brakes till it hears them.",
+  "click": false
+ },
+ "hb02": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "suit",
+  "mood": "panic",
+  "text": "Those are hotel doors! Go through the one with the light on!",
+  "click": false
+ },
+ "hb03": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "suit",
+  "mood": "sharp",
+  "text": "Wait till it's right beside us. Then brake.",
+  "click": false
+ },
+ "hb04": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "hushed",
+  "text": "There's nobody in there. They're waving.",
+  "click": false
+ },
+ "hb05": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "suit",
+  "mood": "sharp",
+  "text": "Nobody wave back.",
+  "click": false
+ },
+ "hb06": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "suit",
+  "mood": "quiet",
+  "text": "It went past.",
+  "click": false
+ },
+ "hb07": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "bright",
+  "text": "It missed us! It's turning round. I take it back.",
+  "click": false
+ },
+ "hb08": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "suit",
+  "mood": "panic",
+  "text": "It's coming straight at us! Duck!",
+  "click": false
+ },
+ "hb09": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "flat",
+  "text": "It's a spaceship, mate. Where would I duck to?",
+  "click": false
+ },
+ "hb10": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "suit",
+  "mood": "brave",
+  "text": "One more time. It goes when we go. So let it go.",
+  "click": false
+ },
+ "hb11": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "suit",
+  "mood": "quiet",
+  "text": "It's still going.",
+  "click": false
+ },
+ "hb12": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "suit",
+  "mood": "calm",
+  "text": "It thinks we're in front.",
+  "click": false
+ },
+ "hb13": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "quiet",
+  "text": "Should somebody tell it?",
+  "click": false
+ },
+ "hb14": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "suit",
+  "mood": "flat",
+  "text": "No.",
+  "click": false
+ },
+ "hb15": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "suit",
+  "mood": "sharp",
+  "text": "Too soon! It heard us!",
+  "click": false
+ },
+ "hb16": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "panic",
+  "text": "That's my side! It's leaning on my side!",
+  "click": false
+ },
+ "hb20": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "suit",
+  "mood": "brave",
+  "text": "Down we go. Sound off, everybody. Take your time.",
+  "click": false
+ },
+ "hb21": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "suit",
+  "mood": "calm",
+  "text": "Zebra. Here. I've ticked the box.",
+  "click": false
+ },
+ "hb22": {
+  "who": "kepler",
+  "name": "KEPLER",
+  "ch": "suit",
+  "mood": "awake",
+  "text": "Kepler! Here! Oh, look at it! Here!",
+  "click": false
+ },
+ "hb23": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "tired",
+  "text": "Buttons. Regrettably.",
+  "click": false
+ },
+ "hb24": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "bright",
+  "text": "Nibs! I'm here! I'm still here!",
+  "click": false
+ },
+ "hb25": {
+  "who": "reg",
+  "name": "REG",
+  "ch": "suit",
+  "mood": "calm",
+  "text": "Reg. Here. Everybody's got a pulse.",
+  "click": false
+ },
+ "hb26": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "flat",
+  "text": "Gary? He's sitting right next to you, Commander.",
+  "click": false
+ },
+ "hb27": {
+  "who": "gary",
+  "name": "GARY",
+  "ch": "suit",
+  "mood": "quiet",
+  "text": "Sorry. I was waiting for my turn.",
+  "click": false
+ },
+ "hb28": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "suit",
+  "mood": "quiet",
+  "text": "And me. That's seven.",
+  "click": false
+ },
+ "hb29": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "suit",
+  "mood": "hushed",
+  "text": "Anybody else?",
+  "click": false
+ },
+ "hb30": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "suit",
+  "mood": "quiet",
+  "text": "Good.",
+  "click": false
+ },
+ "hb31": {
+  "who": "nibs",
+  "name": "NIBS",
+  "ch": "suit",
+  "mood": "hushed",
+  "text": "Commander? How many of those seats were empty?",
+  "click": false
+ },
+ "hb32": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "suit",
+  "mood": "hushed",
+  "text": "All of them. Why?",
+  "click": false
+ },
+ "hb33": {
+  "who": "ares",
+  "name": "ARES",
+  "ch": "suit",
+  "mood": "afraid",
+  "text": "Excuse me. Sorry. Coming through. Don't get up.",
+  "click": false
+ },
+ "hb34": {
+  "who": "zebra",
+  "name": "ZEBRA",
+  "ch": "suit",
+  "mood": "hushed",
+  "text": "They've laid a place for you. Don't sit in it.",
+  "click": false
+ },
+ "hb40": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "pa",
+  "mood": "bright",
+  "text": "Would the owner of a small white moon please move it? It's blocking the door.",
+  "click": true
+ },
+ "hb41": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "pa",
+  "mood": "flat",
+  "text": "Lost property is now closed. We've lost it.",
+  "click": true
+ },
+ "hb42": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "pa",
+  "mood": "calm",
+  "text": "Could Mister Nobody come to the front desk? There's a call for you.",
+  "click": true
+ },
+ "hb43": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "room",
+  "mood": "calm",
+  "text": "Left foot. Right foot. That's the whole trick, mate.",
+  "click": false
+ },
+ "hb44": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "room",
+  "mood": "bright",
+  "text": "When we get home, I'm teaching you to sleep in.",
+  "click": false
+ },
+ "hb45": {
+  "who": "buttons",
+  "name": "BUTTONS",
+  "ch": "room",
+  "mood": "flat",
+  "text": "I spy with my little eye. No, don't guess. Walk.",
+  "click": false
+ },
+ "own00": {
+  "who": "mica",
+  "name": "MICA",
+  "ch": "room",
+  "mood": "bright",
+  "text": "The children think the reeds make bubbles for fun. They grow our air. Can you open both nursery valves?",
+  "click": false
+ },
+ "own10": {
+  "who": "sedge",
+  "name": "SEDGE",
+  "ch": "room",
+  "mood": "tired",
+  "text": "My chick is lost in the whiteout. She knows our bells. Ring three, one, two. Ignore the fourth. That's Pip, down south.",
+  "click": false
+ },
+ "own20": {
+  "who": "brass",
+  "name": "BRASS",
+  "ch": "room",
+  "mood": "flat",
+  "text": "My courier fell out of the sky with one letter left. Bring two coils and a lens to the wreck. I'll pay double.",
+  "click": false
+ },
+ "own30": {
+  "who": "pip",
+  "name": "PIP",
+  "ch": "room",
+  "mood": "hushed",
+  "text": "I borrowed Sedge's voice. It kept talking after I stopped. Shut off Echo, then Reply. Do not tell it your name.",
+  "click": false
+ },
+ "own01": {
+  "who": "mica",
+  "name": "MICA",
+  "ch": "room",
+  "mood": "bright",
+  "text": "One valve at each end of the nursery. Follow the amber lamps.",
+  "click": false
+ },
+ "own11": {
+  "who": "sedge",
+  "name": "SEDGE",
+  "ch": "room",
+  "mood": "patient",
+  "text": "Ring bell three first, then one, then two. Once each. Get it wrong and the gulls come instead.",
+  "click": false
+ },
+ "own21": {
+  "who": "brass",
+  "name": "BRASS",
+  "ch": "room",
+  "mood": "sharp",
+  "text": "Search the striped cases. I also trade parts for pearls. The courier is by the west lamp.",
+  "click": false
+ },
+ "own31": {
+  "who": "pip",
+  "name": "PIP",
+  "ch": "room",
+  "mood": "sharp",
+  "text": "The west mirror first. East second. If you hear your mother, she's lying. Mine hates phones.",
+  "click": false
+ },
+ "own02": {
+  "who": "mica",
+  "name": "MICA",
+  "ch": "room",
+  "mood": "glad",
+  "text": "That smell? Rain. We haven't had it for eleven years. Take these cuttings. You can grow a garden anywhere.",
+  "click": false
+ },
+ "own12": {
+  "who": "sedge",
+  "name": "SEDGE",
+  "ch": "room",
+  "mood": "quiet",
+  "text": "There. That whistle after the second bell. She heard you. Keep the echo lens. If Pip asks, I'm still taller.",
+  "click": false
+ },
+ "own22": {
+  "who": "brass",
+  "name": "BRASS",
+  "ch": "room",
+  "mood": "flat",
+  "text": "The letter's for somebody on Mars. Signed in your hand. It says 'Don't send the ship.' Still want me to post it?",
+  "click": false
+ },
+ "own32": {
+  "who": "pip",
+  "name": "PIP",
+  "ch": "room",
+  "mood": "hushed",
+  "text": "I sent Sedge an apology. Something sent it back. It had my baby teeth inside. Owls don't have teeth.",
+  "click": false
+ },
+ "own03": {
+  "who": "mica",
+  "name": "MICA",
+  "ch": "room",
+  "mood": "bright",
+  "text": "We named a reed after Gary. It falls over whenever someone mentions the lever.",
+  "click": false
+ },
+ "own13": {
+  "who": "sedge",
+  "name": "SEDGE",
+  "ch": "room",
+  "mood": "calm",
+  "text": "My chick's home. Pip sent a fruit basket. Every apple has the same little bite out of it.",
+  "click": false
+ },
+ "own33": {
+  "who": "pip",
+  "name": "PIP",
+  "ch": "room",
+  "mood": "awake",
+  "text": "Sedge thinks I took up running to get fit. You've heard what's behind me.",
+  "click": false
+ },
+ "own23": {
+  "who": "brass",
+  "name": "BRASS",
+  "ch": "room",
+  "mood": "flat",
+  "text": "Our warning came back marked delivered. It says 'Open yesterday.'",
+  "click": false
+ },
+ "own24": {
+  "who": "brass",
+  "name": "BRASS",
+  "ch": "room",
+  "mood": "hushed",
+  "text": "The letter's still sealed. It gets heavier every night. It says 'Open yesterday.'",
+  "click": false
+ },
+ "own05": {
+  "who": "mica",
+  "name": "MICA",
+  "ch": "room",
+  "mood": "bright",
+  "text": "What've you got for me, then?",
+  "click": false
+ },
+ "own15": {
+  "who": "sedge",
+  "name": "SEDGE",
+  "ch": "room",
+  "mood": "patient",
+  "text": "Let me see it, dear. Closer.",
+  "click": false
+ },
+ "own25": {
+  "who": "brass",
+  "name": "BRASS",
+  "ch": "room",
+  "mood": "flat",
+  "text": "No refunds. No returns. No smiling.",
+  "click": false
+ },
+ "own35": {
+  "who": "pip",
+  "name": "PIP",
+  "ch": "room",
+  "mood": "hushed",
+  "text": "Trade fast. It counts the pearls.",
+  "click": false
+ },
  "x1": {
   "who": "ares_copy",
   "name": "ARES",

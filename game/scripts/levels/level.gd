@@ -172,18 +172,32 @@ func _helping(dt: float) -> void:
 		help_out()
 
 ## Something's walking, and it isn't far. You hear it in your own chest before you hear it.
+var _urged := false
+
 func _near_things(dt: float) -> void:
 	var near := 99.0
+	var coming := 99.0
 	var nearest_step := 14.0
 	hud.bearing = Vector2.ZERO
 	for h: Host in get_tree().get_nodes_in_group("hosts"):
 		if h.is_visible_in_tree() and h.awake:
 			var d := h.global_position.distance_to(player.global_position)
 			near = minf(near, d if h.walking else d * 1.8 + 1.0)
+			coming = minf(coming, d if h.walking else 99.0)
 			if Game.settings.warning_arc and h.walking and d < nearest_step:
 				nearest_step = d
 				var rel := (h.global_position-player.global_position).rotated(Vector3.UP,-player.rotation.y)
 				hud.bearing = Vector2(rel.x,rel.z).normalized() * (1.0-d/16.0)
+	# the button that'd stop it, lit up, for as long as it's any use
+	var stop := ""
+	if coming < 5.5 and hud.playing and player.free and bool(Game.settings.help) and int(Game.settings.difficulty) < 2:
+		for b: String in ["radio", "ability"]:
+			var row: Array = hud.touch.buttons[b]
+			if stop == "" and row[3] and (String(row[0]).begins_with("CUT") or row[0] in ["RADIO", "RADIO ON"]):
+				stop = b
+	if stop != "" or _urged:
+		hud.touch.urgent = stop
+		_urged = stop != ""
 	var want := smoothstep(11.0, 1.5, near) if hud.playing else 0.0
 	hud.dread = lerpf(hud.dread, want, 1.0 - exp(-dt * (3.0 if want > hud.dread else 0.9)))
 	if Game.testing:
@@ -368,6 +382,87 @@ const Walk := preload("res://scripts/world/walk_reel.gd")
 var reel: Node3D                          # the film that's on, if there is one
 
 ## Step outside for a minute and watch. Everything's put back how it was found.
+## Down out of the sky, over everybody's heads, and in through the back of your own helmet.
+## from: where it starts. at: what it's looking at. double: somebody standing where you are, until you're them.
+## stop: how much of the way in it gets before it cuts. Gives back whether there was one.
+func crane(from: Vector3, at: Vector3, secs := 6.5, over_ := Vector3.INF, double := true, fov := 34.0, stop := 1.0) -> bool:
+	if Game.testing and not Game.has_meta("films"):
+		return false
+	var eye := Camera3D.new()
+	eye.near = 0.05
+	eye.far = player.cam.far
+	eye.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	add_child(eye)
+	var you: CrewBody
+	if double:
+		you = CrewBody.make(String(player.who.id))
+		add_child(you)
+		you.global_position = player.global_position
+		you.rotation.y = player.yaw
+		you.play("Idle")
+	var end := player.cam.global_transform
+	var mid := over_ if over_ != Vector3.INF else from.lerp(end.origin, 0.55) + Vector3.UP * 1.6
+	var shown := [hud.playing, hud.visor.visible, hud.draw_.visible]
+	Game.sewing(false)
+	hud.playing = false
+	hud.visor.visible = false
+	hud.draw_.visible = false
+	player.visible = false
+	Controls.release_all()
+	eye.global_position = from
+	eye.look_at(at)
+	var first := eye.quaternion
+	eye.fov = fov
+	eye.current = true
+	Game.fade(0.0, 0.0)
+	var land: Variant = null                       # hills get in the way
+	for q in ["look", "night"]:
+		if land == null and get(q) is Object and (get(q) as Object).has_method("height"):
+			land = get(q)
+	var t := 0.0
+	var rush := false
+	while t < secs * stop and not over:
+		await get_tree().process_frame
+		if get_tree().paused:
+			continue
+		t += minf(get_process_delta_time(), 0.05)
+		if t > 0.8 and (Controls.tapped("use") or Controls.tapped("jump") or Input.is_action_just_pressed("ui_accept")):
+			break
+		var k := t / secs
+		var f := k * k * (3.0 - 2.0 * k)
+		f = lerpf(f, k * k * k, 0.45)                              # slow over the roofs, then all at once
+		var a := from.lerp(mid, f)
+		var p := a.lerp(mid.lerp(end.origin, f), f)
+		if land and k < 0.9:
+			p.y = maxf(p.y, land.height(p.x, p.z) + 0.8)
+		eye.global_position = p
+		var see := Basis.looking_at((at - p).normalized(), Vector3.UP).get_rotation_quaternion() if p.distance_to(at) > 0.6 else first
+		eye.quaternion = see.slerp(end.basis.get_rotation_quaternion(), smoothstep(0.42, 0.97, k) if stop >= 1.0 else 0.0)
+		eye.fov = lerpf(fov, player.cam.fov, smoothstep(0.35, 1.0, k))
+		if you and p.distance_to(end.origin) < 1.15:
+			you.visible = false
+		if not rush and k > 0.80:
+			rush = true
+			Sfx.ui("first_step", -8.0, 0.8)
+	if you:
+		you.queue_free()
+	player.visible = true
+	player.cam.current = true
+	hud.playing = shown[0]
+	hud.visor.visible = shown[1]
+	hud.draw_.visible = shown[2]
+	eye.queue_free()
+	Game.sewing(true)
+	Controls.release_all()
+	return true
+
+## The usual one: from high up behind you, over your shoulder.
+func crane_down(back := 26.0, up := 12.0, across := 9.0, secs := 6.5) -> bool:
+	var f := Vector3(-sin(player.yaw), 0, -cos(player.yaw))
+	var r := Vector3(-f.z, 0, f.x)
+	var me := player.global_position
+	return await crane(me - f * back + r * across + Vector3.UP * up, me + f * 3.0 + Vector3.UP * 1.3, secs, me - f * back * 0.30 + r * across * 0.35 + Vector3.UP * (2.2 + up * 0.12))
+
 func roll_film(film: Node3D) -> void:
 	if Game.testing and not Game.has_meta("films"):
 		film.free()
@@ -389,9 +484,11 @@ func roll_film(film: Node3D) -> void:
 	var ran := [is_processing(), is_physics_processing()]
 	set_process(false)                       # nothing out there gets to start without you
 	set_physics_process(false)
+	Game.sewing(false)
 	add_child(film)
 	await film.finished
 	film.queue_free()
+	Game.sewing(true)
 	reel = null
 	set_process(ran[0])
 	set_physics_process(ran[1])

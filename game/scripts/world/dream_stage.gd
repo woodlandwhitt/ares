@@ -45,6 +45,7 @@ func _prop(parent: Node3D, id: String, point: Vector3, size: float, yaw := 0.0) 
 	return Props.place_base(model,point)
 
 func build(lanes: Array) -> void:
+	cell = 14.0
 	skins = {WOOD: ["wood",0.55,0.0,1.0,0.5], INK: ["pad",0.6,1.0,0.5,0.6]}
 	for c: Color in COLOURS:
 		skins[c] = ["cloth",0.8,0.0,0.2,0.4]

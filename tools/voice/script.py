@@ -1684,9 +1684,69 @@ arc109|buttons|suit|tired|Oh, for the love of...
 arc110|control|room|hushed|Sir, the missing crew just landed on Mars.
 arc111|spokes|room|smooth|Which crew?
 arc112|control|room|afraid|That's what they asked me.
+# build 33: the other ship, the breakfast guests, the road home
+hb01|reg|suit|sharp|It's copying our engines. It can't copy the brakes till it hears them.
+hb02|kepler|suit|panic|Those are hotel doors! Go through the one with the light on!
+hb03|reg|suit|sharp|Wait till it's right beside us. Then brake.
+hb04|nibs|suit|hushed|There's nobody in there. They're waving.
+hb05|zebra|suit|sharp|Nobody wave back.
+hb06|gary|suit|quiet|It went past.
+hb07|buttons|suit|bright|It missed us! It's turning round. I take it back.
+hb08|kepler|suit|panic|It's coming straight at us! Duck!
+hb09|buttons|suit|flat|It's a spaceship, mate. Where would I duck to?
+hb10|ares|suit|brave|One more time. It goes when we go. So let it go.
+hb11|gary|suit|quiet|It's still going.
+hb12|reg|suit|calm|It thinks we're in front.
+hb13|nibs|suit|quiet|Should somebody tell it?
+hb14|gary|suit|flat|No.
+hb15|reg|suit|sharp|Too soon! It heard us!
+hb16|buttons|suit|panic|That's my side! It's leaning on my side!
+hb20|ares|suit|brave|Down we go. Sound off, everybody. Take your time.
+hb21|zebra|suit|calm|Zebra. Here. I've ticked the box.
+hb22|kepler|suit|awake|Kepler! Here! Oh, look at it! Here!
+hb23|buttons|suit|tired|Buttons. Regrettably.
+hb24|nibs|suit|bright|Nibs! I'm here! I'm still here!
+hb25|reg|suit|calm|Reg. Here. Everybody's got a pulse.
+hb26|buttons|suit|flat|Gary? He's sitting right next to you, Commander.
+hb27|gary|suit|quiet|Sorry. I was waiting for my turn.
+hb28|ares|suit|quiet|And me. That's seven.
+hb29|ares|suit|hushed|Anybody else?
+hb30|ares|suit|quiet|Good.
+hb31|nibs|suit|hushed|Commander? How many of those seats were empty?
+hb32|buttons|suit|hushed|All of them. Why?
+hb33|ares|suit|afraid|Excuse me. Sorry. Coming through. Don't get up.
+hb34|zebra|suit|hushed|They've laid a place for you. Don't sit in it.
+hb40|buttons|pa|bright|Would the owner of a small white moon please move it? It's blocking the door.
+hb41|buttons|pa|flat|Lost property is now closed. We've lost it.
+hb42|buttons|pa|calm|Could Mister Nobody come to the front desk? There's a call for you.
+hb43|buttons|room|calm|Left foot. Right foot. That's the whole trick, mate.
+hb44|buttons|room|bright|When we get home, I'm teaching you to sleep in.
+hb45|buttons|room|flat|I spy with my little eye. No, don't guess. Walk.
+# the islands: Mica, Sedge, Brass and Pip
+own00|mica|room|bright|The children think the reeds make bubbles for fun. They grow our air. Can you open both nursery valves?
+own10|sedge|room|tired|My chick is lost in the whiteout. She knows our bells. Ring three, one, two. Ignore the fourth. That's Pip, down south.
+own20|brass|room|flat|My courier fell out of the sky with one letter left. Bring two coils and a lens to the wreck. I'll pay double.
+own30|pip|room|hushed|I borrowed Sedge's voice. It kept talking after I stopped. Shut off Echo, then Reply. Do not tell it your name.
+own01|mica|room|bright|One valve at each end of the nursery. Follow the amber lamps.
+own11|sedge|room|patient|Ring bell three first, then one, then two. Once each. Get it wrong and the gulls come instead.
+own21|brass|room|sharp|Search the striped cases. I also trade parts for pearls. The courier is by the west lamp.
+own31|pip|room|sharp|The west mirror first. East second. If you hear your mother, she's lying. Mine hates phones.
+own02|mica|room|glad|That smell? Rain. We haven't had it for eleven years. Take these cuttings. You can grow a garden anywhere.
+own12|sedge|room|quiet|There. That whistle after the second bell. She heard you. Keep the echo lens. If Pip asks, I'm still taller.
+own22|brass|room|flat|The letter's for somebody on Mars. Signed in your hand. It says 'Don't send the ship.' Still want me to post it?
+own32|pip|room|hushed|I sent Sedge an apology. Something sent it back. It had my baby teeth inside. Owls don't have teeth.
+own03|mica|room|bright|We named a reed after Gary. It falls over whenever someone mentions the lever.
+own13|sedge|room|calm|My chick's home. Pip sent a fruit basket. Every apple has the same little bite out of it.
+own33|pip|room|awake|Sedge thinks I took up running to get fit. You've heard what's behind me.
+own23|brass|room|flat|Our warning came back marked delivered. It says 'Open yesterday.'
+own24|brass|room|hushed|The letter's still sealed. It gets heavier every night. It says 'Open yesterday.'
+own05|mica|room|bright|What've you got for me, then?
+own15|sedge|room|patient|Let me see it, dear. Closer.
+own25|brass|room|flat|No refunds. No returns. No smiling.
+own35|pip|room|hushed|Trade fast. It counts the pearls.
 """
 NAMES = {"ares": "ARES", "zebra": "ZEBRA", "nibs": "NIBS", "kepler": "KEPLER", "reg": "REG", "buttons": "BUTTONS", "gary": "GARY",
-	"human": "VOICE", "ship": "SHIP", "zebra_copy": "ZEBRA", "crewman": "RECORDING", "okafor": "RECORDING", "marsh": "RECORDING", "pruitt": "RECORDING", "delacroix": "RECORDING", "spokes": "SPOKESPERSON", "reporter": "REPORTER", "control": "MISSION CONTROL", "ian": "IAN", "shelby": "SHELBY", "ballgame": "RADIO", "wmrd": "WMRD", "operator": "OPERATOR", "dj": "FREE RADIO", "addie": "ADDIE"}
+	"human": "VOICE", "ship": "SHIP", "zebra_copy": "ZEBRA", "crewman": "RECORDING", "okafor": "RECORDING", "marsh": "RECORDING", "pruitt": "RECORDING", "delacroix": "RECORDING", "spokes": "SPOKESPERSON", "reporter": "REPORTER", "control": "MISSION CONTROL", "ian": "IAN", "shelby": "SHELBY", "ballgame": "RADIO", "wmrd": "WMRD", "operator": "OPERATOR", "dj": "FREE RADIO", "addie": "ADDIE", "mica": "MICA", "sedge": "SEDGE", "brass": "BRASS", "pip": "PIP"}
 WHOSE = {"six1": "HALE", "six2": "MARSH", "six3": "PRUITT", "six4": "DELACROIX", "six5": "OKAFOR", "six6": "LINDQVIST", "tp1": "DELACROIX", "tp2": "PRUITT", "tp3": "MARSH", "tp4": "OKAFOR", "tp5": "HALE"}      # these six are signed
 WHOSE.update({"perch05": "DELACROIX", "perch07": "DELACROIX", "tea02": "LEAF", "tea03": "LEAF",
 	"tea09": "THE OTHER BUTTONS", "tea12": "THE OTHER BUTTONS", "far24": "PRUITT", "far25": "OKAFOR",

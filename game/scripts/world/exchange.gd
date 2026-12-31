@@ -47,6 +47,7 @@ func _skin(col: Color, texture: Texture2D, repeat: float, strength: float) -> vo
 	m.uv1_scale = Vector3.ONE*repeat
 
 func build(archives: Array) -> void:
+	cell = 9.0
 	_shapes[1].height = 1
 	_shapes[1].radial_segments = 16
 	_shapes[2].radial_segments = 12
@@ -57,7 +58,7 @@ func build(archives: Array) -> void:
 	env.background_color = BLACK
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	env.ambient_light_color = Color("9fc4da")
-	env.ambient_light_energy = .36
+	env.ambient_light_energy = .44
 	env.tonemap_mode = Environment.TONE_MAPPER_ACES
 	env.fog_enabled = true
 	env.fog_density = .012

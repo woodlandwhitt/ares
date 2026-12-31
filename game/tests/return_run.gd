@@ -93,9 +93,9 @@ func fly(stop := true) -> void:
 	if not L.drive.assist: await tap("radio")
 	if L.drive.velocity.length()<1.: await tick(.78)
 	if not L.drive.cruise: await tap("ability")
-	for i in 1590:
+	for i in 2900:
 		if L.mode!="helm" or L.stage!=step or index!=L.run.index: break
-		if stop and L.panel.range_m<108.:
+		if stop and L.panel.range_m<108. and (step!="mars" or L.glide.done()):
 			await tap("jump")
 			await tick(1.02)
 			break
@@ -208,6 +208,35 @@ func _ready() -> void:
 	await _return_trip()
 	get_tree().quit(1 if bad else 0)
 
+# Keep to the open doors, and don't touch the brake until it's beside the window.
+func _chase() -> void:
+	L.drive.brake = false
+	var early := false
+	for i in 5200:
+		if L.stage!="run" or L.mode!="helm": break
+		var b: String = L.pursuit.beat
+		if b=="chase":
+			if not L.drive.assist: await tap("radio")
+			if not L.drive.cruise and not L.drive.brake: await tap("ability")
+			if not early and L.pursuit.tail>.5:
+				early = true
+				var was: float = L.pursuit.tail
+				await tap("jump")
+				await tick(.1)
+				check(L.pursuit.tail<was and L.pursuit.beat=="chase","it hears you if you brake too soon")
+		elif b=="beside":
+			await tick(.05)
+			check(L.panel.aux=="BRAKE NOW" and L.orbit.twin.visible,"it comes up beside us, round %d"%L.run.index)
+			await tap("jump")
+			await tick(.1)
+			check(L.pursuit.beat=="past","and goes straight past")
+		if L.pursuit.doors: threaded = L.pursuit.threaded
+		await get_tree().process_frame
+	check(threaded>=6,"through %d open doors"%threaded)
+	await _wait_mode("film")
+
+var threaded := 0
+
 func _return_trip() -> void:
 	await load_leg("coast")
 	await skip()
@@ -284,6 +313,22 @@ func _return_trip() -> void:
 	await skip()
 	check(not L.cabin.crew.gary.visible and L.cabin.mirror.visible,"set for seven, nobody home")
 	await use_at("book",Vector3(-1.6,0,.36))
+	check(L.guests.sat.is_empty(),"seven empty seats")
+	L.player.face(PI)
+	Radio.cut()
+	Radio.say("arc87",L.player,{"world":true,"tape":false})
+	for i in 900:
+		if L.guests.sat.size()>=2: break
+		if not Radio.busy(): Radio.say("arc85",L.player,{"world":true,"tape":false})
+		await get_tree().process_frame
+	check(L.guests.sat.size()>=2,"somebody sits down behind you while the tape plays")
+	var before: int = L.guests.sat.size()
+	Radio.cut()
+	for i in 200:
+		if Radio.busy(): Radio.cut()
+		await get_tree().process_frame
+	check(L.guests.sat.size()==before,"and nobody does in the quiet")
+	await load_leg("double")
 	await use_at("box",Vector3(.1,0,1.53))
 	await reach_shot(2)
 	check(L.cabin.crew.gary.is_visible_in_tree() and L.film.cam.current,"see Gary on the live shot")
@@ -323,8 +368,8 @@ func _return_trip() -> void:
 	await tick(3.06)
 	check(L.run.index==1 and L.orbit.twin.visible,"the pursuer mimics our stop")
 	await load_leg("homeward")
-	await tap("ability")
-	await tick(3.36)
+	check(L.pursuit.doors!=null and L.pursuit.beat=="chase","pick the chase up where it was")
+	await _chase()
 	check(L.film!=null and L.film.shots[2][5]=="arc101","Buttons provides the reply")
 	await skip()
 	await tap("radio")
@@ -334,6 +379,7 @@ func _return_trip() -> void:
 	await tick(1.82)
 	check(L.stage=="mars" and L.orbit.space.mars.visible,"back to Mars")
 	await fly()
+	check(L.glide.clean==8,"straight through every hoop, %d" % L.glide.clean)
 	await skip()
 	check(L.film!=null and L.film.screens.size()==7,"Mission Control got two receipts")
 	await skip()

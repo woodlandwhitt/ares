@@ -10,7 +10,8 @@ const RECEIPTS := {
 	"keep":"One message for Nibs, on a private line. He played the bit before she spoke.",
 	"send":"Both sides of the family line went to Earth. The return address is a house."}
 const TAPES := ["bell17","bell18"]
-const CALLS := ["bell31","bell32","bell33"]
+const CALLS := ["bell31","bell32","bell33","hb43","hb44","hb45"]
+const THROWS := ["bell35","hb40","hb41","hb42"]
 var hall: Exchange
 var film: Node3D
 var book: Dictionary
@@ -29,6 +30,7 @@ var _refresh := 0.
 var _speaking := false
 var _bait := false
 var _phrase := 0
+var _thrown := 0
 var _pulse := 0.
 var _beat := -1
 var _reply: Array = []
@@ -504,8 +506,10 @@ func _throw() -> void:
 	var bank := clampi(ceili((-player.position.z-12.5)/7.)+1,0,4)
 	hall.lure.position = Vector3(-2.79,3.32,-12.5-7*bank)
 	hall.lure.show()
-	_cool = Voice.length("bell35")+3.5
-	Radio.say("bell35",hall.lure.global_position,{"loud":true,"world":true,"tape":false})
+	var id: String = THROWS[_thrown%THROWS.size()]
+	_thrown += 1
+	_cool = Voice.length(id)+3.5
+	Radio.say(id,hall.lure.global_position,{"loud":true,"world":true,"tape":false})
 	_sync()
 
 func _state(i: int) -> int:

@@ -52,9 +52,9 @@ func _ready() -> void:
 		visitor.rotation.y = PI
 		visitor.at_glass = true
 		shots = [
-			[Vector3(0.36,1.63,-0.35),Vector3(0.0,1.4,-0.3),Vector3(-1.38,0.64,1),32,2.7,"far18",""],
+			[Vector3(0.02,1.12,-0.32),Vector3(-0.28,1.0,-0.1),Vector3(-1.38,0.74,1),34,2.7,"far18",""],
 			[Vector3(-1.3,2,1.56),Vector3(-1.11,2.27,1.36),Vector3(0.58,3.2,-0.86),29,2.6,"far19",""],
-			[Vector3(2.1,1.92,2.8),Vector3(2.2,1.97,2.9),Vector3(0,1.58,0),56,4.5,reply[trip.answer],""],
+			[Vector3(2.7,0.85,3.1),Vector3(3.0,0.95,3.0),Vector3(-0.35,1.95,-0.1),62,4.5,reply[trip.answer],""],
 			[Vector3(-3,1.44,2.85),Vector3(-2.8,1.45,3.1),Vector3(0,1.68,-4.05),26,3.7,"","KEPLER’S VOICE   /   I’m okay.    [ Two knocks. This time it waits. ]"],
 			[Vector3(-2.8,1.45,3.1),Vector3(-2.82,1.49,3.12),Vector3(0,1.68,-4.05),19,3.8,"far23",""]]
 	set_.kepler.gaze = set_.nibs

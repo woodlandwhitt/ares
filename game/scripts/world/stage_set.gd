@@ -11,6 +11,8 @@ const ICE := Color("77ede6")
 const RED := Color("ff5941")
 var _paint := {}
 var _batches := {}
+## A long hall's cut into lengths this deep, because one mesh can only be lit by eight lamps and a hall has thirty.
+var cell := 0.0
 var _shapes := [BoxMesh.new(), CylinderMesh.new(), SphereMesh.new()]
 
 func coat(color: Color) -> StandardMaterial3D:
@@ -60,7 +62,17 @@ static func aged(color: Color, rough: float, metal: float, shape := 0, skin: Arr
 	return m
 
 func piece(at: Vector3, dims: Vector3, color: Color, shape := 0, rot := Vector3.ZERO) -> void:
-	var key := [color,shape]
+	if cell > 0.0 and shape == 0 and dims.z > cell * 1.5 and rot == Vector3.ZERO:
+		var n := ceili(dims.z / cell)
+		for i in n:
+			piece(at + Vector3(0, 0, ((i + 0.5) / n - 0.5) * dims.z), Vector3(dims.x, dims.y, dims.z / n), color)
+		return
+	if cell > 0.0 and shape == 1 and dims.y > cell * 1.5 and rot == Vector3(PI / 2, 0, 0):       # pipes, laid along it
+		var n := ceili(dims.y / cell)
+		for i in n:
+			piece(at + Vector3(0, 0, ((i + 0.5) / n - 0.5) * dims.y), Vector3(dims.x, dims.y / n, dims.z), color, 1, rot)
+		return
+	var key := [color, shape, floori(at.z / cell) if cell > 0.0 else 0]
 	if not _batches.has(key):
 		var poses: Array[Transform3D] = []
 		_batches[key] = poses
