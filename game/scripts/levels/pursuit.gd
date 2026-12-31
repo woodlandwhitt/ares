@@ -153,7 +153,7 @@ func step(dt: float) -> void:
 					l.chat(["hb11", "hb12", "hb13", "hb14"])
 				else:
 					beat = "back"
-					if int(l.run.index) == 1:
+					if int(l.run.index) == 2:
 						l.chat(["hb08", "hb09"])
 		"back":                                        # it's turned round, and it's coming the other way
 			var f := clampf(t / 2.5, 0.0, 1.0)

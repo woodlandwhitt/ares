@@ -382,6 +382,14 @@ const Walk := preload("res://scripts/world/walk_reel.gd")
 var reel: Node3D                          # the film that's on, if there is one
 
 ## Step outside for a minute and watch. Everything's put back how it was found.
+## A finger, anywhere.
+class Tap:
+	extends Node
+	var hit := false
+	func _input(e: InputEvent) -> void:
+		if (e is InputEventScreenTouch or e is InputEventMouseButton) and e.pressed:
+			hit = true
+
 ## Down out of the sky, over everybody's heads, and in through the back of your own helmet.
 ## from: where it starts. at: what it's looking at. double: somebody standing where you are, until you're them.
 ## stop: how much of the way in it gets before it cuts. Gives back whether there was one.
@@ -415,6 +423,8 @@ func crane(from: Vector3, at: Vector3, secs := 6.5, over_ := Vector3.INF, double
 	eye.fov = fov
 	eye.current = true
 	Game.fade(0.0, 0.0)
+	var tap := Tap.new()
+	eye.add_child(tap)
 	var land: Variant = null                       # hills get in the way
 	for q in ["look", "night"]:
 		if land == null and get(q) is Object and (get(q) as Object).has_method("height"):
@@ -426,7 +436,9 @@ func crane(from: Vector3, at: Vector3, secs := 6.5, over_ := Vector3.INF, double
 		if get_tree().paused:
 			continue
 		t += minf(get_process_delta_time(), 0.05)
-		if t > 0.8 and (Controls.tapped("use") or Controls.tapped("jump") or Input.is_action_just_pressed("ui_accept")):
+		if t < 0.8:
+			tap.hit = false                             # that was for the card before
+		elif tap.hit or (Controls.tapped("use") or Controls.tapped("jump") or Input.is_action_just_pressed("ui_accept")):
 			break
 		var k := t / secs
 		var f := k * k * (3.0 - 2.0 * k)

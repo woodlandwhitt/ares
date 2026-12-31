@@ -369,6 +369,16 @@ func _return_trip() -> void:
 	check(L.run.index==1 and L.orbit.twin.visible,"the pursuer mimics our stop")
 	await load_leg("homeward")
 	check(L.pursuit.doors!=null and L.pursuit.beat=="chase","pick the chase up where it was")
+	# forget to brake, with the hull nearly gone
+	L.drive.hull = 4
+	await tap("radio")
+	await tap("ability")
+	for i in 1500:
+		if L.run.rescues>0: break
+		await get_tree().process_frame
+	check(L.run.rescues==1,"it leans on you if you don't stop")
+	await tick(1.2)
+	check(L.mode=="helm" and L.stage=="run" and L.run.index==1 and L.drive.hull==100 and L.pursuit.beat=="chase","and you start that round again")
 	await _chase()
 	check(L.film!=null and L.film.shots[2][5]=="arc101","Buttons provides the reply")
 	await skip()
