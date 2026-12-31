@@ -17,7 +17,7 @@ func use_at(k: Variant,offset := Vector3(0,0,1.87)) -> void:
 	var t: Thing = L.targets[k]
 	var at := t.global_position
 	at.y = L.SITE.y+.064 if L.stage in L.GROUND else .064
-	if k in ["pier","depart"]: at.y = L.shore.position.y+.064
+	if L.stage in ["pier","depart"]: at.y = L.shore.global_position.y+.064
 	await to(at+offset)
 	await tick(.14)
 	var d: Vector3 = t.global_position-L.player.cam.global_position
@@ -212,17 +212,8 @@ func _return_trip() -> void:
 	await load_leg("coast")
 	await skip()
 	check(L.orbit.planet.visible and not L.orbit.space.mars.visible,"orbit the ringed ocean world")
-	await fly()
-	check(L.mode=="descent" and L.shore.cam.current,"cross the cloud deck")
-	Controls.bot_move = Vector2.LEFT
-	await tick(.7)
-	check(L._drift<11.,"steer during descent")
-	Controls.bot_move = Vector2.ZERO
-	await tap("radio")
-	await tick(8.6)
-	check(L.panel.ok and absf(L._drift)<.1,"landing assist holds the pad")
-	await tap("use")
-	await tick(2.8)
+	_full_lap()
+	await _fly_to_port(0)
 	check(L.stage=="pier" and L.player.is_on_floor(),"touchdown on a solid deck")
 	await load_leg("coast")
 	check(L.stage=="pier" and L.player.cam.current and L.shore.visible,"reload on the pier")
@@ -243,7 +234,40 @@ func _return_trip() -> void:
 	await load_leg("coast")
 	check(L.stage=="depart" and L.shore.lit,"the lamp stays on after reload")
 	await use_at("depart",Vector3(0,0,-1.88))
-	await tick(3.36)
+	await tick(2.91)
+	check(L.ocean.active and L.ocean.nav==1 and L.Pilot.distance(L.drive.pos,0)<1.,"takeoff stays over the Meridian")
+	await tap("use")
+	check(L.mode=="atlas" and L.hud.choices.size()==4,"plot any route")
+	await tap("pick2")
+	await _fly_to_port(1)
+	await use_at("pier")
+	await _wait_mode("sonar")
+	await tap("use")
+	check(L._locks==0,"missed sonar sweep allows a retry")
+	for j in 3:
+		for step in 230:
+			if L.panel.ok and L.panel.step==j: break
+			await get_tree().process_frame
+		await tap("use")
+	await _wait_mode("walk")
+	check(1 in L.run.sites,"three timed pings resolve the moving signal")
+	await use_at("depart",Vector3(0,0,-1.88))
+	await tick(2.91)
+	await _fly_to_port(2)
+	await use_at("winch0",Vector3(1.81,0,0))
+	await load_leg("coast")
+	check(L.run.raised==1 and L.goal()==L.targets.winch1,"resume at the second cable")
+	await use_at("winch1",Vector3(-1.81,0,0))
+	await use_at("pier")
+	await _wait_mode("salvage")
+	await tap("pick2")
+	await _wait_mode("walk")
+	check(L.run.sites==[0,1,2] and L.run.reel=="keep","recover the supper tape")
+	await use_at("depart",Vector3(0,0,-1.88))
+	await tick(2.91)
+	check(L.ocean.nav==3 and L.mode=="helm","the player flies the ascent")
+	await tap("ability")
+	await _wait_mode("film")
 	await settle()
 	await tick(.26)
 	check(L.film!=null and L.film.section=="rise","a second ship leaves the sea")
@@ -252,7 +276,7 @@ func _return_trip() -> void:
 	check(L.stage=="dock" and L.orbit.twin.visible,"reload before docking")
 	await fly()
 	await skip()
-	check(Game.progress.coast.answer=="cable","hard seal")
+	check(Game.progress.coast.answer=="cable" and Game.progress.coast.reel=="keep","hard seal carries salvage choice")
 	await load_leg("double")
 	await skip()
 	check(not L.cabin.crew.gary.visible and L.cabin.mirror.visible,"set for seven, nobody home")
@@ -327,12 +351,8 @@ func _return_trip() -> void:
 	check(L.mode=="helm" and L.drive.pos==parked and L.cabin.pilot.current,"same ship position on return to helm")
 	L.drive.pos = Vector3(0,0,-1030)
 	await tick(.2)
-	check(L.hud.action=="DROP","a low pass in free flight offers landing")
-	await tap("use")
-	await tap("radio")
-	await tick(8.74)
-	await tap("use")
-	await tick(2.8)
+	check(L.hud.action=="MAP" and L.orbit.planet.visible,"free flight crosses into air")
+	await _fly_to_port(0)
 	await use_at("pier")
 	for i in 1200:
 		if L.mode=="light": break
@@ -344,7 +364,25 @@ func _return_trip() -> void:
 	check(not L.shore.lit and Game.progress.coast.light=="lamp","free flight can cut the line without rewriting the campaign")
 	await use_at("depart",Vector3(0,0,-1.88))
 	await tick(3.38)
-	check(L.stage=="free" and L.orbit.system=="tide" and L.drive.pos.distance_to(Vector3(0,0,-1030))<.2,"return to the same orbit")
+	check(L.stage=="free" and L.orbit.system=="tide" and L.Pilot.distance(L.drive.pos,0)<1. and L.ocean.active,"free flight lifts from the same port")
+	# Leave the programmed course by hand, and find the two polar broadcasts.
+	L.drive.assist = false
+	for latitude in [Vector3.UP,Vector3.DOWN]:
+		L.drive.pos = L.Orbit.TIDE+latitude*776.
+		L.drive.attitude = Basis.looking_at(Vector3.RIGHT,latitude)
+		L.ocean.enter(L.drive)
+		await tick(.1)
+	check(L.run.poles==["north","south"],"both polar transmissions are available off course")
+	await tap("jump")
+	Controls.press("kit")
+	await tick(6.1)
+	Controls.release("kit")
+	check(not L.ocean.active and L.mode=="helm" and L.Pilot.height(L.drive.pos)>312.,"CLIMB returns to space without changing scenes")
+	await tap("jump")
+	await tick(.72)
+	check(L.hud.action=="JUMP","a stop above the clouds restores sector travel")
+	await tap("use")
+	check(L.orbit.system=="nine" and L.drive.pos.length()<.1,"jump cleanly after a surface visit")
 	var drive = L.Drive.new()
 	drive.start(Vector3.ZERO,Vector3.FORWARD)
 	drive.velocity = Vector3.FORWARD*160.
@@ -361,3 +399,53 @@ func fly_to_recorder() -> void:
 		await get_tree().process_frame
 	await tap("jump")
 	await tick(3.48)
+
+func _wait_mode(next: String) -> void:
+	for j in 1750:
+		if L.mode==next: break
+		await get_tree().process_frame
+	check(L.mode==next,"reach "+next)
+
+func _fly_to_port(i: int) -> void:
+	var globe: Node = L.orbit.planet
+	var pad: Node = L.ports[i]
+	var smooth := true
+	var low := false
+	if not L.drive.assist: await tap("radio")
+	if not L.drive.cruise: await tap("ability")
+	for frame in 4000:
+		if L.hud.action=="LAND": break
+		var p: Vector3 = L.drive.pos
+		await get_tree().process_frame
+		if L.drive.pos.distance_to(p)>3.01 or globe!=L.orbit.planet or not globe.is_visible_in_tree(): smooth = false
+		if L.Pilot.height(p)<103.: low = true
+	check(smooth and low and L.mode=="helm","continuous flight to "+L.Pilot.NAMES[i])
+	check(L.hud.action=="LAND" and L.Pilot.distance(L.drive.pos,i)<18.,"within landing envelope")
+	await tap("use")
+	await tick(2.92)
+	check(L.shore==pad and L.player.is_on_floor(),"walk the same port seen from space")
+
+func _full_lap() -> void:
+	var pilot = L.Pilot.new()
+	var d = L.Drive.new()
+	var start: Vector3 = L.Orbit.TIDE+Vector3.BACK*770.
+	d.start(start,start+Vector3.UP)
+	d.attitude = Basis.looking_at(Vector3.UP,Vector3.BACK)
+	d.velocity = Vector3.UP*55.
+	d.cruise = true
+	pilot.enter(d)
+	var stable := true
+	var other_side := false
+	var dt := TAU*770./(55.*1800.)
+	for j in 1800:
+		pilot.step(d,dt,Vector2.ZERO,Vector2.ZERO,false)
+		if absf(L.Pilot.height(d.pos)-75.)>.3 or not d.attitude.is_finite(): stable = false
+		if (d.pos-L.Orbit.TIDE).z< -769.: other_side = true
+	check(stable and other_side and d.pos.distance_to(start)<.6,"manual full lap over both poles at constant altitude")
+	pilot.step(d,dt,Vector2.ZERO,Vector2(.37,-.46),false)
+	check(pilot.tilt>.4 and pilot.heading.x>.25,"manual yaw and pitch are local to the pilot")
+	d.stop()
+	for j in 25: pilot.step(d,dt,Vector2.ZERO,Vector2.ZERO,false)
+	check(is_zero_approx(pilot.tilt) and d.velocity.length()<.01,"braking levels and holds the ship")
+	for j in 210: pilot.step(d,dt,Vector2.ZERO,Vector2.ZERO,true)
+	check(not pilot.active and L.Pilot.height(d.pos)>312.,"manual climb out anywhere")

@@ -1,22 +1,28 @@
 extends "res://scripts/world/saucer_parts.gd"
-## The drowned Meridian. Local sea level stays below the landing deck.
-const Disc := preload("res://scripts/world/saucer.gd")
+## A fixed port in planet coordinates. Its local Y axis is the radial normal.
+const Pilot := preload("res://scripts/levels/ocean_pilot.gd")
+const WINCH := [Vector3(-2.32,1.14,-26),Vector3(2.32,1.14,-37)]
+const SIGNS := ["FRONT DESK    /    NIGHT SERVICE","GALE    /    HYDROPHONES","KEEL SOUND    /    RECOVERY"]
 const STATION := Vector3(0,1.34,-46.)
 const HATCH := Vector3(0,1.19,-14.6)
 const PIER := Color("314956")
 const GLASS := Color("102934")
 const CORAL := Color("cd6333")
-var disc := Disc.new()
+var site := 0
+var bodies: Array[StaticBody3D] = []
+var winches: Array[MeshInstance3D] = []
+var cradle: Node3D
+var raised := 0
 var cam := Camera3D.new()
-var sky := ShaderMaterial.new()
-var sea := ShaderMaterial.new()
-var beacon := Node3D.new()
+var beacon: Node3D
 var rooms: Array[MeshInstance3D] = []
 var clock := 0.
 var heard := false
 var lit := true
 
-func build() -> void:
+func build(index: int) -> void:
+	site = index
+	transform = Transform3D(Pilot.frame(site),Pilot.anchor(site))
 	materials()
 	_shapes[1].radial_segments = 48
 	var steel := coat(PIER)
@@ -30,34 +36,13 @@ func build() -> void:
 	add_child(cam)
 	cam.near = .12
 	cam.far = 3200.
-	sky.shader = preload("res://shaders/squall.gdshader")
-	sky.set_shader_parameter("vapour",preload("res://textures/planet_earth_cloud.jpg"))
-	var water := MeshInstance3D.new()
-	var plane := PlaneMesh.new()
-	plane.size = Vector2(1200,1200)
-	water.extra_cull_margin = 1800.
-	plane.subdivide_depth = 160
-	plane.subdivide_width = 160
-	water.mesh = plane
-	water.position.y = -2.3
-	sea.shader = preload("res://shaders/riptide.gdshader")
-	sea.set_shader_parameter("ripple",preload("res://textures/g_rock.png"))
-	water.material_override = sea
-	add_child(water)
-	var sun := DirectionalLight3D.new()
-	add_child(sun)
-	sun.rotation_degrees = Vector3(-18,-151,0)
-	sun.light_color = Color("ffd1aa")
-	sun.light_energy = 2.16
-	sun.shadow_enabled = false
 	_deck()
-	_hotel()
+	match site:
+		0: _hotel()
+		1: _array()
+		2: _wreck()
 	_stacks()
-	batch(self,720.)
-	add_child(disc)
-	disc.position = Vector3(0,3.5,0)
-	disc.rotation.y = PI
-	disc.power(0.)
+	batch(self,1100.)
 	for dims in [Vector3(12.8,6.,0.),Vector3(19.,1.,-.5)]:
 		var support := StaticBody3D.new()
 		add_child(support)
@@ -67,6 +52,16 @@ func build() -> void:
 		col.shape.height = dims.y
 		col.position.y = dims.z
 		support.add_child(col)
+
+	for mesh: GeometryInstance3D in find_children("*","GeometryInstance3D",true,false): mesh.layers = 2
+	for lamp: Light3D in find_children("*","Light3D",true,false): lamp.light_cull_mask = 2
+	for body: StaticBody3D in find_children("*","StaticBody3D",true,false):
+		bodies.append(body)
+		body.collision_mask = 0
+	walkable(false)
+
+func walkable(on: bool) -> void:
+	for body in bodies: body.collision_layer = 1 if on else 0
 
 func _deck() -> void:
 	piece(Vector3(0,-1.43,0),Vector3(38.,2.86,38.),SLATE,1)
@@ -111,7 +106,7 @@ func _deck() -> void:
 	var base := Vector3(0,0,-46.5)
 	wall(base+Vector3.UP*.67,Vector3(2.44,1.34,1.),PANEL)
 	piece(base+Vector3.UP*1.43,Vector3(2.32,.19,.98),INK)
-	stencil(base+Vector3(0,1.11,.513),"FRONT DESK    /    NIGHT SERVICE",2.07,.13,0,ICE)
+	stencil(base+Vector3(0,1.11,.513),SIGNS[site],2.07,.13,0,ICE)
 	for i in 7:
 		piece(base+Vector3((i-3)*.272,.76,.52),Vector3(.173,.114,.062),AMBER)
 	prop("radio",base+Vector3.UP*1.53,.52)
@@ -127,7 +122,7 @@ func _hotel() -> void:
 		var x := (i-7)*5.
 		var p := foot+Vector3(x,0,absf(x)*.19)
 		var floors := 8 if i in [0,7,14] else (6 if i%3==0 else 5)
-		piece(p+Vector3.UP*(floors*1.7-3.),Vector3(5.,floors*3.4+6.,11.),PIER)
+		piece(p+Vector3.UP*(floors*1.7-8.),Vector3(5.,floors*3.4+16.,11.),PIER)
 		piece(p+Vector3.UP*floors*3.4,Vector3(5.1,.49,11.8),FOIL)
 		for j in floors:
 			var b := p+Vector3(0,j*3.4+1.5,5.54)
@@ -153,6 +148,7 @@ func _hotel() -> void:
 			beam(q,q+Vector3.UP*16.2,.123,FOIL)
 			piece(q+Vector3.UP*16.2,Vector3(.24,.52,.24),ICE,1)
 	var at := Vector3(23,0,-66)
+	piece(at-Vector3.UP*5.5,Vector3(8.1,8.,8.1),STEEL,1)
 	for i in 7: piece(at+Vector3.UP*(i*3.8-1),Vector3(7.-i*.48,3.81,7.-i*.48),PORCELAIN if i%2==0 else CORAL,1)
 	piece(at+Vector3.UP*23.93,Vector3(6.3,.74,6.3),SLATE,1)
 	hoop(at+Vector3.UP*25,2.91,.11,FOIL)
@@ -162,6 +158,7 @@ func _hotel() -> void:
 	piece(at+Vector3.UP*28.,Vector3(5.4,.64,5.4),INK,1)
 	beam(at+Vector3.UP*28.,at+Vector3.UP*36.,.2,STEEL)
 	piece(at+Vector3.UP*36,Vector3.ONE*.51,RED,2)
+	beacon = Node3D.new()
 	add_child(beacon)
 	beacon.position = at+Vector3.UP*26.
 	dynamic(beacon,Vector3.ZERO,Vector3(3.,2.6,3.),AMBER,1)
@@ -174,30 +171,108 @@ func _hotel() -> void:
 		lamp.light_energy = 17.
 		lamp.light_color = Color("ffc679")
 
+static func basalt(mesh_: Mesh) -> StandardMaterial3D:
+	var rock := mesh_.surface_get_material(0).duplicate() as StandardMaterial3D
+	rock.albedo_color = Color("5f848c")
+	rock.roughness = .48
+	rock.metallic = .15
+	return rock
+
 func _stacks() -> void:
 	var rng := RandomNumberGenerator.new()
-	rng.seed = 4197
+	rng.seed = 4197+site*29
 	for key in ["boulder_b","rock_a","boulder_d"]:
 		var rock := Props.mesh(key)
 		var box := rock.get_aabb()
 		var poses: Array[Transform3D] = []
-		for i in 48:
+		for i in 34:
 			var a := rng.randf_range(0.,TAU)
-			var r := rng.randf_range(95.,398.) if i>8 else rng.randf_range(29.,91.)
-			var p := Vector3(sin(a)*r,-4.,cos(a)*r)
+			var r := rng.randf_range(95.,192.) if i>8 else rng.randf_range(29.,91.)
+			var p := Vector3(sin(a)*r,-3.-r*r/(2.*Pilot.R),cos(a)*r)
 			if absf(p.x)<22. or (p.z> -35. and absf(p.x)<52.): continue
 			if p.z< -44. and p.z> -141. and absf(p.x)<49.: continue
-			var tall := r*rng.randf_range(.05,.41)
+			var tall := minf(20.,r*rng.randf_range(.08,.32))
 			var scale_ := Vector3(rng.randf_range(.41,1.2),1.,.87)*tall
 			var basis_ := Basis(Vector3.UP,a).scaled(scale_/box.size)
 			poses.append(Transform3D(basis_,p-basis_*box.get_center()))
-		Props.many(self,rock,Props.rock_material(key),poses,700.,false)
+		Props.many(self,rock,basalt(rock),poses,700.,false)
+
+func _array() -> void:
+	# Three parabolic hydrophone relays, collecting the same burst out of phase.
+	for i in 3:
+		var center := Vector3((i-1)*38.,0,-89.+absf(i-1)*19.)
+		var h := 31.-absf(i-1)*14.
+		var r := 15.-absf(i-1)*5.
+		piece(center+Vector3.UP*(h*.5-7.),Vector3(4.6,h+14.,4.6),PIER,1)
+		for j in 4:
+			var u := Vector3(sin(j*PI*.5),0,cos(j*PI*.5))
+			beam(center+u*9.-Vector3.UP*12.,center+Vector3.UP*(h-6.),.92,FOIL)
+		for j in 6: piece(center+Vector3.UP*(h-7.-j*3.),Vector3(4.92,.5,4.92),ICE if j==0 else PORCELAIN,1)
+		var axis := Basis.from_euler(Vector3(.65,-.42*(i-1),0))
+		center.y = h
+		piece(center,Vector3.ONE*5.3,STEEL,2)
+		piece(center-Vector3.UP*2.7,Vector3(5.4,.49,5.4),AMBER,1)
+		for j in 32:
+			var az := TAU*j/32.
+			var ray := Vector3(sin(az),0,cos(az))
+			for k in 5:
+				var a := float(k)/5.
+				var b := a+.2
+				var p := center+axis*(ray*a+Vector3.UP*a*a*.38)*r
+				var q := center+axis*(ray*b+Vector3.UP*b*b*.38)*r
+				beam(p,q,maxf(.15,r*b*.202),PORCELAIN if j%4 else PANEL,0,.29)
+				if k==4: piece(q,Vector3.ONE*.48,ICE,2)
+			if j%8==0: beam(center+axis*(ray+Vector3.UP*.38)*r,center+axis.y*r,.22,STEEL)
+		piece(center+axis.y*r,Vector3.ONE*1.68,AMBER,2)
+
+func _wreck() -> void:
+	# A split lifeboat hanging by its keel, with a recovery cage on the davit.
+	var root := Vector3(-7.,-6.,-83.)
+	for s in [-1.,1.]:
+		light(Vector3(s*2.4,2.,-27.),AMBER,3.,10.)
+		light(Vector3(s*2.4,2.,-37.),ICE,3.,9.)
+	light(Vector3(1.,3.,-52.),AMBER,5.,10.)
+	var lean := Basis.from_euler(Vector3(0,.19,.46))
+	for j in 19:
+		if j in [7,8,9]: continue
+		var offset := float(j-9)
+		var pos := root+lean.x*offset*4.5
+		var radius := 13.-.077*offset*offset
+		piece(pos,Vector3(6.91,radius*2.,radius*1.29),PIER if j%3 else CORAL,2,lean.get_euler())
+		if j in [12,16]:
+			beam(pos,pos+lean.y*19.,.81,IVORY)
+			piece(pos+lean.y*19.,Vector3.ONE*1.02,RED,2)
+		if j>10:
+			beam(pos+lean.y*10.,pos+lean.y*10.+lean.x*4.57,.75,FOIL)
+			beam(pos+lean.z*7.,pos+lean.z*7.+lean.x*4.57,1.14,STEEL)
+		for k in 17:
+			var a := k*.35
+			var u := lean*Vector3(0,cos(a),.65*sin(a))
+			beam(pos+u*radius,pos+(lean*Vector3(0,cos(a+.35),.65*sin(a+.35)))*radius,.43,STEEL)
+			if k==4: piece(pos+u*radius,Vector3(3.,.55,.56),AMBER,0,lean.get_euler())
+	for side in [-1.,1.]:
+		var p := Vector3(side*9.,0.,-56.)
+		beam(p-Vector3.UP*8.,p+Vector3.UP*12.,1.,FOIL)
+		beam(p+Vector3.UP*12.,Vector3(0,14,-56.),.84,STEEL)
+		beam(p+Vector3.UP*8.,Vector3(0,14,-56.),.36,IVORY)
+		piece(p+Vector3.UP*12.6,Vector3.ONE*.65,RED,2)
+		beam(Vector3(side*2.,14.,-56.),Vector3(side*2.,-4.,-56.),.08,IVORY)
+	cradle = Node3D.new()
+	add_child(cradle)
+	cradle.position = Vector3(0,-6.,-56.)
+	dynamic(cradle,Vector3.ZERO,Vector3(4.84,2.3,2.6),CORAL)
+	for x in [-2.,2.]: dynamic(cradle,Vector3(x,0,0),Vector3(.22,2.53,2.83),ICE)
+	for w: Vector3 in WINCH:
+		wall(w-Vector3.UP*.53,Vector3(.67,1.16,1.14),PIER)
+		winches.append(dynamic(self,w+Vector3.UP*.09,Vector3(.53,.12,.95),AMBER))
 
 func _process(dt: float) -> void:
-	if not visible: return
+	if not is_visible_in_tree(): return
 	clock += dt
+	if site==2:
+		cradle.position.y = move_toward(cradle.position.y,-6.+raised*4.,dt*2.8)
+		for j in 2: winches[j].material_override = coat(ICE if j<raised else AMBER)
+	if site!=0: return
 	beacon.rotation.y += dt*.76
-	sky.set_shader_parameter("clock",clock)
-	sea.set_shader_parameter("clock",clock)
 	for i in rooms.size():
 		rooms[i].visible = lit and (heard or fmod(clock,6.)>.45*i)

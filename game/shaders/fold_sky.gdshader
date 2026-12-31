@@ -1,6 +1,9 @@
 shader_type sky;
 render_mode disable_fog;
 uniform mat3 attitude;
+uniform vec3 radial = vec3(0.,1.,0.);
+uniform float air = 0.;
+uniform float mist = 0.;
 uniform vec3 sun;
 uniform float fold = 0.;
 uniform float ninth = 0.;
@@ -42,6 +45,27 @@ void sky() {
 		float edge=smoothstep(.03,.25,r);
 		vec3 light=mix(vec3(.17,.27,.83),vec3(.22,1.25,1.79),rays);
 		c=mix(c,edge*(light*glow+vec3(.95,.4,.14)*exp(-abs(r-.181)*32.)),fold);
+	}
+	if (air>0.) {
+		float altitude=dot(radial,d);
+		float light=dot(radial,normalize(sun));
+		float day=smoothstep(-.27,.51,light);
+		float low=exp(-abs(altitude+.07)*3.7);
+		vec3 dome=mix(vec3(.003,.009,.05),vec3(.023,.19,.47),day);
+		vec3 haze=mix(vec3(.055,.14,.26),vec3(.62,.86,.98),day);
+		haze+=vec3(.96,.29,.044)*exp(-abs(light)*5.5)*(.31+g);
+		vec3 sky=mix(dome,haze,low)+vec3(1.,.74,.51)*(.51*pow(g,13.)+4.*pow(g,700.));
+		c=mix(c,sky,air*(.81+day*.19));
+		float polar = smoothstep(.73,.95,abs(radial.y))*air;
+		if (polar>0.) {
+			float x = dot(d,vec3(.81,.24,.53));
+			float a = altitude-.36-.17*sin(6.*x+.19*clock)-.08*sin(15.*x-clock*.31);
+			float folds = .46+.54*sin(30.*gas+79.*x+.83*clock);
+			float tail = smoothstep(-.055,.018,a)*exp(-max(0.,a)*(3.1+2.*folds));
+			vec3 aurora = mix(vec3(.046,.93,.62),vec3(.54,.21,.97),smoothstep(.015,.28,a));
+			c += aurora*polar*tail*(.43+.57*folds);
+		}
+		c=mix(c,haze,mist*.61);
 	}
 	COLOR=c;
 }

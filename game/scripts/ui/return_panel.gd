@@ -1,6 +1,7 @@
 extends Control
 ## The dial, switchboard and optical readout share the same inputs on
 ## phone, keyboard and controller. Touch hits use the painted cells.
+const Pilot := preload("res://scripts/levels/ocean_pilot.gd")
 const TEXT := Color("e6e3d7")
 const GREEN := Color("68edd5")
 const AMBER := Color("ffc376")
@@ -13,7 +14,7 @@ const PASS_SECONDS := 1.35
 const IMMEDIATE := .02
 const DELAYED := .42
 const MAP := ["THE QUIET SIDE","THE SHIP NEXT DOOR","HOME BY EAR"]
-const NOTE := ["Land at the Meridian.","Bring back the recorder.","Fly the crew back to Mars."]
+const NOTE := ["Find three bearings.","Bring back the recorder.","Fly the crew back to Mars."]
 const PIPES := [10,12,6,8,4,5,5,1,1,3,11,10]
 const DIRECTIONS := [Vector2i.UP,Vector2i.RIGHT,Vector2i.DOWN,Vector2i.LEFT]
 var mode := ""
@@ -203,7 +204,11 @@ func _draw() -> void:
 			_geometry()
 			_repair(c,safe.size)
 		"helm": _pilot(c,safe.size)
-		"descent": _landing(c,safe.size)
+		"air":
+			_pilot(c,safe.size)
+			_globe(c,safe.size)
+		"atlas","salvage": _brief(c,safe.size)
+		"sonar": _sonar(c,safe.size)
 		"light","echo": _message(c,safe.size)
 		"chart": _chart(c,safe.size)
 		"record": _channels(c,safe.size)
@@ -274,7 +279,16 @@ func _pilot(c: Vector2,s: Vector2) -> void:
 	var cam := get_viewport().get_camera_3d()
 	if not cam: return
 	var p := cam.unproject_position(target)
-	var front := not cam.is_position_behind(target)
+	# A course to the far hemisphere lies along the horizon, through open air.
+	if mode=="air" and range_m>252.:
+		var up: Vector3 = (level.drive.pos-level.Orbit.TIDE).normalized()
+		var bearing := Pilot.normal(level.ocean.nav).slide(up).normalized()
+		var local: Vector3 = level.drive.attitude.transposed()*bearing
+		if local.z>-.16:
+			p = c+Vector2(signf(local.x) if absf(local.x)>.01 else 1.,0.)*s.x
+		else:
+			p = c+Vector2(local.x,-local.y)*s.y*.46/(-local.z)
+	var front := (mode=="air" and range_m>252.) or not cam.is_position_behind(target)
 	var d := (p-c).normalized()
 	if not front: d = -d if d.length()>.1 else Vector2.LEFT
 	if d.length()<.01: d = Vector2.UP
@@ -295,14 +309,19 @@ func _pilot(c: Vector2,s: Vector2) -> void:
 	draw_rect(Rect2(strip-Vector2(wide*.5,24.),Vector2(wide*clampf(speed/165.,0.,1.),3.)),GREEN)
 	_text(strip+Vector2(-wide*.309,2),"%03d m/s"%roundi(speed),21,TEXT,"mono",wide*.276)
 	_text(strip+Vector2(0,2),status,19,AMBER if locked else TEXT,"mono",wide*.28)
-	_text(strip+Vector2(wide*.312,2),"HULL %d"%shield,19,GREEN if shield>35 else RED,"mono",wide*.29)
+	var readout := "ALT %d m"%roundi(Pilot.height(level.drive.pos)) if mode=="air" else "HULL %d"%shield
+	_text(strip+Vector2(wide*.312,2),readout,19,GREEN if shield>35 else RED,"mono",wide*.29)
 	if aux!="":
 		var here := c-Vector2(0,s.y*.311)
 		draw_rect(Rect2(here-Vector2(188,21),Vector2(376,42)),Color(INK,.85))
 		_text(here,aux,20,col,"mono",355.)
 		if bar>0.: draw_rect(Rect2(here+Vector2(-188,20),Vector2(376*bar,3)),col)
 	if note!="":
-		_text(c+Vector2(0,s.y*.235),note,19,TEXT,"bold",s.x*.48)
+		var y := s.y*(.308 if mode=="air" else .235)
+		if mode=="air":
+			var w := minf(s.x*.48,Fit.wide(Game.font("bold"),note,20)+32.)
+			draw_rect(Rect2(c+Vector2(-w*.5,y-19.),Vector2(w,38.)),Color(INK,.83))
+		_text(c+Vector2(0,y),note,19,TEXT,"bold",s.x*.46)
 
 func _chart(c: Vector2,s: Vector2) -> void:
 	draw_rect(Rect2(Vector2.ZERO,size),Color(.013,.024,.043,.88))
@@ -373,22 +392,63 @@ func _message(c: Vector2,s: Vector2) -> void:
 		_text(at,str(int(order[j])+1),23,INK if sent or j==side else TEXT,"mono")
 	_text(m+Vector2(0,s.y*.071),"Wrong pane. Read the remaining numbers backwards." if bar>0. else "Last sound first. Choose a pane of glass.",19,RED if bar>0. else TEXT,"bold",w*.92)
 
-func _landing(c: Vector2,s: Vector2) -> void:
-	var h := c-Vector2(0,s.y*.35)
-	var w := minf(510.,s.x*.42)
-	draw_rect(Rect2(h-Vector2(w*.5,50),Vector2(w,100)),Color(INK,.89))
-	var col := GREEN if ok else AMBER
-	var mode_ := "ASSIST" if locked else "MANUAL"
-	_text(h-Vector2(0,24),"MERIDIAN    /    %03d m    /    %s"%[roundi(range_m),mode_],20,col,"mono",w*.9)
-	var mid := h+Vector2(0,15)
-	var unit := w*.016
-	draw_line(mid-Vector2(w*.42,0),mid+Vector2(w*.42,0),DIM,2.)
-	draw_rect(Rect2(mid-Vector2(unit*4.2,9),Vector2(unit*8.4,18)),Color(GREEN,.45))
-	for i in 11:
-		var at := mid+Vector2((i-5)*unit*5,0)
-		draw_line(at-Vector2(0,5),at+Vector2(0,5),DIM,2.)
-	draw_circle(mid+Vector2(unit*speed,0),9.,TEXT)
-	var tip := "Steer left or right. AIM centers. BRAKE slows." if Controls.on_phone() else "A / D to steer. R centers. Space slows."
-	if ok: tip = "Tap LAND for touchdown" if Controls.on_phone() else "Press E for touchdown"
-	elif bar>=.88: tip = "Ease left to the green zone" if speed>0. else "Ease right to the green zone"
-	_text(c+Vector2(0,s.y*.234),tip,21,TEXT,"bold",s.x*.49)
+func _globe(c: Vector2,s: Vector2) -> void:
+	var p := c-Vector2(s.x*.321,s.y*.324)
+	var r := minf(s.x*.047,s.y*.081)
+	var up: Vector3 = (level.drive.pos-level.Orbit.TIDE).normalized()
+	var forward: Vector3 = level.ocean.heading
+	var right := forward.cross(up)
+	draw_circle(p,r,Color(INK,.85))
+	draw_arc(p,r,0.,TAU,64,Color(GREEN,.7),1.7,true)
+	draw_arc(p,r*.62,0.,TAU,48,Color(DIM,.49),1.,true)
+	draw_line(p-Vector2(0,r),p+Vector2(0,r),Color(DIM,.48))
+	draw_line(p-Vector2(r,0),p+Vector2(r,0),Color(DIM,.48))
+	for sign_ in [-1.,1.]:
+		var pole: Vector3 = Vector3.UP*sign_
+		if up.dot(pole)<-.02: continue
+		var pt := p+Vector2(pole.dot(right),-pole.dot(forward))*r*.89
+		draw_line(pt-Vector2(4,0),pt+Vector2(4,0),GREEN,2.)
+		draw_line(pt-Vector2(0,4),pt+Vector2(0,4),GREEN,2.)
+	for i in 3:
+		var n := Pilot.normal(i)
+		var q := Vector2(n.dot(right),-n.dot(forward))
+		var at := p+q*r
+		if n.dot(up)<0.: at = p+q.normalized()*(r-4.)
+		var col := GREEN if i in level.run.sites else AMBER
+		if n.dot(up)>0.: draw_circle(at,4.4,col)
+		else: draw_arc(at,4.4,0.,TAU,18,col,1.8,true)
+		if i==level.ocean.nav: draw_arc(at,8,0.,TAU,24,TEXT,1.6,true)
+	draw_colored_polygon(PackedVector2Array([p-Vector2(0,8),p+Vector2(5,5),p+Vector2(0,2),p+Vector2(-5,5)]),TEXT)
+
+func _brief(c: Vector2,s: Vector2) -> void:
+	var p := c-Vector2(0,s.y*.28)
+	var w := minf(630.,s.x*.57)
+	draw_rect(Rect2(p-Vector2(w*.5,58),Vector2(w,116)),Color(INK,.91))
+	draw_line(p-Vector2(w*.5,58),p+Vector2(w*.5,-58),GREEN,2.)
+	if mode=="atlas":
+		_text(p-Vector2(0,33),"OCEAN     /     %d OF 3 BEARINGS"%level.run.sites.size(),19,GREEN,"mono",w*.91)
+		_text(p,"Plot a course",27,TEXT,"title",w*.89)
+		_text(p+Vector2(0,34),"Fly low over the polar lights to hear two lost calls.",18,DIM,"bold",w*.94)
+	else:
+		_text(p-Vector2(0,33),"KEEL SOUND     /     PROVIDENCE",19,AMBER,"mono",w*.91)
+		_text(p,"A spoon. A tape. A little girl’s return address.",22,TEXT,"bold",w*.94)
+		_text(p+Vector2(0,34),"The receiver is listening. Sending could give away her location.",18,GREEN,"bold",w*.94)
+
+func _sonar(c: Vector2,s: Vector2) -> void:
+	var p := c-Vector2(0,s.y*.04)
+	var w := minf(580.,s.x*.53)
+	draw_rect(Rect2(p-Vector2(w*.5,111),Vector2(w,222)),Color(INK,.91))
+	_text(p-Vector2(0,83),"GALE ARRAY     /     ECHO  %d OF 3"%(step+1),20,GREEN,"mono",w*.89)
+	var start := p-Vector2(w*.43,0)
+	var length_ := w*.86
+	var mark := start+Vector2(length_*sight.x,0)
+	draw_rect(Rect2(mark-Vector2(length_*sight.y,51),Vector2(length_*sight.y*2.,102)),Color(GREEN,.32))
+	for i in 91:
+		var t := i/90.
+		var point := start+Vector2(t*length_,0)
+		var dy := Vector2(0,2.+(5.+39.*exp(-absf(t-sight.x)*14.))*absf(sin(i*1.51)))
+		draw_line(point-dy,point+dy,GREEN if absf(t-sight.x)<sight.y else DIM,2.)
+	var needle := start+Vector2(length_*bar,0)
+	draw_line(needle-Vector2(0,55),needle+Vector2(0,55),TEXT if ok else AMBER,4.)
+	var tip := "Tap PING inside the green band" if Controls.on_phone() else "Press E inside the green band"
+	_text(p+Vector2(0,81),"Lost the echo. Try the next sweep." if fault else tip,21,RED if fault else TEXT,"bold",w*.92)

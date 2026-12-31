@@ -1,26 +1,40 @@
 shader_type spatial;
-render_mode unshaded, shadows_disabled, fog_disabled;
-uniform sampler2D coast : filter_linear_mipmap,repeat_enable;
-uniform sampler2D cloud : filter_linear_mipmap,repeat_enable;
+render_mode unshaded, shadows_disabled;
+uniform sampler2D coast : filter_linear_mipmap, repeat_enable;
+uniform sampler2D ripple : hint_normal, filter_linear_mipmap, repeat_enable;
 uniform vec3 sun;
 uniform float time_;
-uniform float pulse;
-void fragment() {
-	vec3 l=normalize((VIEW_MATRIX*vec4(sun,0.)).xyz);
-	float lit=dot(NORMAL,l);
-	// Blend two scales of bathymetry to break up the repeating coastline.
-	float shelf=texture(coast,vec2(.13-UV.x,UV.y)).r;
-	float level=mix(texture(coast,UV*vec2(2.,1.)).r,shelf,.19);
-	float land=smoothstep(.827,.855,level);
-	float reef=exp(-abs(level-.822)*65.);
-	vec2 air=UV+vec2(time_*.0012,0.);
-	float clouds=texture(cloud,air).r*.83+texture(cloud,air*3.4-vec2(time_*.002,0.)).r*.34;
-	float shadow=texture(cloud,air+vec2(.004,.003)).r;
-	vec3 ocean=mix(vec3(.005,.051,.205),vec3(.012,.36,.43),smoothstep(.555,.822,level));
-	vec3 terrain=mix(ocean,vec3(.145,.194,.117)*level,land);
-	float spec=pow(max(0.,dot(reflect(-l,NORMAL),VIEW)),83.);
-	float rim=pow(1.-clamp(dot(NORMAL,VIEW),0.,1.),2.22);
-	vec3 surface=mix(terrain*(1.-.59*shadow)+reef*vec3(.027,.19,.23)+spec*(1.-land),vec3(.91,.99,1.),smoothstep(.04,.72,clouds)*.94);
-	float lights=step(.74,fract(sin(dot(floor(UV*vec2(992.,480.)),vec2(55.71,37.44)))*42721.));
-	ALBEDO=surface*(.042+1.32*smoothstep(-.09,.81,lit))+rim*mix(vec3(.021,.054,.245),vec3(.24,.76,1.29),smoothstep(-.48,.2,lit))+vec3(1.9,.62,.13)*lights*reef*(pulse+.035);
+varying vec3 p;
+varying float swell;
+void vertex(){
+	p = VERTEX;
+	swell = .32*sin(dot(p,vec3(.111,.083,.032))+time_*1.2)+.21*cos(dot(p,vec3(.064,-.12,.11))+time_*.92);
+	VERTEX += NORMAL*swell;
+}
+void fragment(){
+	vec3 l = normalize((VIEW_MATRIX*vec4(sun,0.)).xyz);
+	vec3 base = normalize(p);
+	vec3 weight = pow(abs(base),vec3(4.));
+	weight /= dot(weight,vec3(1.));
+	vec2 t = vec2(.019,.036)*time_;
+	// Triplanar swells travel continuously across the poles and the date line.
+	vec2 a = texture(ripple,p.yz*.052+t).rg-.5;
+	vec2 b = texture(ripple,p.zx*.044-t).rg-.5;
+	vec2 c = texture(ripple,p.xy*.037+t.yx).rg-.5;
+	vec3 chop = vec3(0.,a)*weight.x+vec3(b.y,0.,b.x)*weight.y+vec3(c,0.)*weight.z;
+	float close = 1.-smoothstep(85.,440.,length(VERTEX));
+	vec3 n = normalize((VIEW_MATRIX*MODEL_MATRIX*vec4(base+chop*.71*close,0.)).xyz);
+	float level = texture(coast,UV*vec2(2.,1.)).r;
+	float reef = exp(-abs(level-.822)*65.);
+	float lit = dot(NORMAL,l);
+	float day = smoothstep(-.27,.71,lit);
+	float rim = pow(1.-clamp(dot(n,VIEW),0.,1.),3.1);
+	float spec = max(0.,dot(reflect(-l,n),VIEW));
+	vec3 water = mix(vec3(.005,.036,.136),vec3(.012,.27,.34),smoothstep(.54,.87,level)+.22*close*swell);
+	water += reef*vec3(.017,.1,.13);
+	water += vec3(.48,.8,.97)*smoothstep(.42,.68,swell+length(chop)*.49)*close;
+	water *= .23+day*1.04;
+	water += (1.-day)*close*vec3(.026,.43,.42)*smoothstep(.33,.67,swell+length(chop)*.53);
+	water += mix(vec3(.021,.061,.19),vec3(.29,.7,1.),day)*rim;
+	ALBEDO = water+vec3(1.,.72,.51)*(.21*pow(spec,25.)+1.9*pow(spec,194.)+3.6*pow(spec,1280.))*day;
 }

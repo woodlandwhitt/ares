@@ -378,3 +378,19 @@ The lift now takes you straight from Wake-Up Call to the roof of the Meridian in
 - **Free Flight** lets you revisit the landing site and try the other decision without changing the campaign.
 
 At the Meridian, brake and tap DROP. Steer to the green band or tap AIM for assistance. Tap LAND when steady. In Free Flight, slow below 5 m/s within 290 m of the ocean, away from the drifting recorders.
+
+## Build 31
+
+**The ocean under your wings**
+
+Fly straight from orbit through the cloud bank in Chapter 18 and Free Flight. Stay in the cockpit or switch to the chase camera. Circle the planet, cross the poles, fly into night and climb back out wherever you like.
+
+Three ports triangulate a moving signal. Visit them in any order.
+
+- At **Meridian**, answer the night phone and decide whether to leave the lamp on.
+- At **Gale Array**, time three sonar pings to find what’s coming up beneath the water.
+- At **Keel Sound**, work the two winches and recover a tape from the wreck. Check page forty in Chapter 19 for the effect of your decision.
+
+Drag to steer. BRAKE levels the ship. CRUISE follows the horizon. Hold CLIMB to leave the atmosphere. For a guided approach, use AIM and CRUISE. MAP sets a new course in the atmosphere. When you’re below 32 m and moving under 8 m/s over a pad, tap LAND. Take off at the hatch and stay as long as you like.
+
+Two more calls are hidden under the polar lights. Fly low over the green crosses on the globe to hear them. When all three ports are clear, select high orbit and follow the signal to the other ship.

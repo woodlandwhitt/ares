@@ -9,7 +9,6 @@ const GATE := Vector3(440,180,-1720)
 const AIRFIELD := Vector3(20,-112,-544)
 const BUOYS := [Vector3(-336,117,-660),Vector3(313,-64,-1160)]
 const ENTRY := Vector3(-120,50,-1050)
-const ASCENT := Vector3(-690,182,-3040)
 const EXIT := Vector3(0,0,-2050)
 var space := Space.new()
 var sector := Node3D.new()
@@ -31,6 +30,8 @@ var system := ""
 var ring: MeshInstance3D
 var time := 0.
 var _planet_shader := ShaderMaterial.new()
+var clouds := ShaderMaterial.new()
+var ports := Node3D.new()
 var _sky_surface := false
 
 func build(eye: Vector3) -> void:
@@ -49,13 +50,27 @@ func build(eye: Vector3) -> void:
 	lit.shadow_enabled = false
 	planet = space._planet(695.,{"day":"mars"},Color(.2,.85,1.),.84,0.)
 	_planet_shader.shader = preload("res://shaders/pelagic.gdshader")
-	_planet_shader.set_shader_parameter("cloud",preload("res://textures/planet_earth_cloud.jpg"))
+	_planet_shader.set_shader_parameter("ripple",preload("res://textures/g_rock.png"))
+	planet.get_node("Ball").mesh.radial_segments = 224
+	planet.get_node("Ball").mesh.rings = 112
+	sector.add_child(ports)
 	_planet_shader.set_shader_parameter("coast",preload("res://textures/planet_mars.jpg"))
 	planet.get_node("Ball").material_override = _planet_shader
 	var air := ShaderMaterial.new()
 	air.shader = preload("res://shaders/airglow.gdshader")
 	planet.get_child(1).material_override = air
 	planet.get_child(1).scale = Vector3.ONE*1.025
+	var shell := MeshInstance3D.new()
+	shell.mesh = SphereMesh.new()
+	shell.mesh.radius = 798.
+	shell.mesh.height = 1596.
+	shell.mesh.radial_segments = 112
+	shell.mesh.rings = 56
+	shell.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	clouds.shader = preload("res://shaders/cloud_deck.gdshader")
+	clouds.set_shader_parameter("vapour",preload("res://textures/planet_earth_cloud.jpg"))
+	shell.material_override = clouds
+	planet.add_child(shell)
 	for body: Node3D in [planet,space.earth,space.mars]:
 		body.reparent(sector,false)
 	planet.position = TIDE
@@ -94,7 +109,7 @@ func _make_ring() -> void:
 		for j in [0,1,2,2,1,3]:
 			var a: float = TAU*(i+int(j/2.))/120.
 			st.set_uv(Vector2(j%2,0.))
-			st.add_vertex(Vector3(sin(a),0,cos(a))*(871.+j%2*369.))
+			st.add_vertex(Vector3(sin(a),0,cos(a))*(1042.+j%2*321.))
 	ring = MeshInstance3D.new()
 	ring.mesh = st.commit()
 	var mat := ShaderMaterial.new()
@@ -142,12 +157,12 @@ func _rubble(zone: String) -> void:
 			var size_ := random.randf_range(1.5,19.)
 			if zone=="tide":
 				var a := random.randf_range(.0,TAU)
-				p = TIDE+ring.basis*Vector3(sin(a),random.randf_range(-.18,.18),cos(a))*random.randf_range(812.,1353.)
+				p = TIDE+ring.basis*Vector3(sin(a),random.randf_range(-.18,.18),cos(a))*random.randf_range(1045.,1353.)
 				if p.z>-1290. and Vector2(p.x+60.,p.y-25.).length()<215.: continue
 			elif zone=="return": p.y += 70.
 			if p.length()<90.: continue
 			var clear := true
-			for dest: Vector3 in BUOYS+[ENTRY,ASCENT,GATE,AIRFIELD,COPY]:
+			for dest: Vector3 in BUOYS+[ENTRY,GATE,AIRFIELD,COPY]:
 				if p.distance_to(dest)<122.: clear = false
 			if not clear: continue
 			var b := Basis.from_euler(Vector3(p.x,p.z,p.y))*(2.*size_/box.size.length())
@@ -172,9 +187,15 @@ func surface(active: bool) -> void:
 
 func select(zone: String) -> void:
 	surface(false)
+	chase.position = origin+Vector3(0,11.8,34.)
+	chase.rotation.x = -.195
+	lit.light_energy = 1.62
 	space.mars.visible = zone in ["mars","return"]
 	planet.visible = zone=="tide"
 	ring.visible = planet.visible
+	ports.visible = planet.visible
+	sky.set_shader_parameter("air",0.)
+	sky.set_shader_parameter("mist",0.)
 	twin.visible = false
 	space.earth.visible = zone=="fold"
 	holo.visible = zone in ["nine","fold"]
@@ -191,6 +212,7 @@ func update_view(at: Vector3, attitude_: Basis, engine: float) -> void:
 	sector.basis = attitude_.transposed()
 	sector.position = origin-sector.basis*at
 	sky.set_shader_parameter("attitude",attitude_)
+	if system=="tide": _atmosphere(at,attitude_)
 	var sun_dir := sector.basis*SUN
 	lit.look_at_from_position(origin+sun_dir*5.,origin,Vector3.FORWARD if absf(sun_dir.y)>.93 else Vector3.UP)
 	var which: Node3D = planet if system=="tide" else (space.earth if system=="fold" else space.mars)
@@ -210,8 +232,31 @@ func _process(dt: float) -> void:
 	time += dt
 	if system=="tide":
 		_planet_shader.set_shader_parameter("time_",time)
-		_planet_shader.set_shader_parameter("pulse",pow(.5+.5*sin(time*2.49),6.))
-		planet.rotation.y = time*.008
+		clouds.set_shader_parameter("clock",time)
 		if twin.visible: twin.rotation.y = time*.055
-	if not sector.visible or system in ["fold","nine"]: sky.set_shader_parameter("clock",time)
+	if not sector.visible or system in ["fold","nine","tide"]: sky.set_shader_parameter("clock",time)
 	gauge.rotate_z(dt*.2)
+
+func _atmosphere(at: Vector3,pose: Basis) -> void:
+	var up := (at-TIDE).normalized()
+	var h := at.distance_to(TIDE)-695.
+	var density := 1.-smoothstep(19.,294.,h)
+	var mist := 1.-smoothstep(0.,32.,absf(h-103.))
+	var day := smoothstep(-.27,.51,up.dot(SUN))
+	sky.set_shader_parameter("radial",up)
+	sky.set_shader_parameter("air",density)
+	sky.set_shader_parameter("mist",mist)
+	lit.light_energy = lerpf(1.62,.16+day*1.46,density)
+	var env := space.env
+	env.fog_enabled = density>.001
+	env.fog_light_color = Color("466183").lerp(Color("bedce5"),day)
+	env.fog_light_energy = .76
+	env.fog_density = .00145*density+.012*mist
+	env.ambient_light_energy = .32+density*.24
+	env.ambient_light_color = Color("afc6e4").lerp(Color("76a3d4"),density*(1.-day))
+	# Keep the trailing camera above the ocean on a steep climb.
+	var eye := Vector3(0,11.8,34.)
+	var local_up := pose.transposed()*up
+	eye += local_up*maxf(0.,6.-h-eye.dot(local_up))
+	chase.position = origin+eye
+	chase.look_at(origin+Vector3.UP*4.8,Vector3.UP)

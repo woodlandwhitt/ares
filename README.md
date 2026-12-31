@@ -52,13 +52,17 @@ On board, hold PUMP (Space) to raise the pressure and release to let it drop. Ta
 
 In calm space, stop and tap RISE (Tab) to walk around. Repair hull damage at the aft pump. Use the pilot seat to resume flying. In the ninth dimension, tap the three panes of glass in reverse order. Fly toward the exit and brake when the ocean appears.
 
-**Chapter 18, The Quiet Side.** Take the helm from the interlude. Brake at the Meridian signal and tap DROP (E). Steer left or right against the wind. BRAKE slows the descent and AIM centers the ship. When the meter turns green, tap LAND (E). Follow the pier to the night phone, decide what to do with the light and return to the hatch. Approach the second ship, brake below 6 m/s and hold for a steady match before docking.
+**Chapter 18, The Quiet Side.** Fly straight through the clouds. Drag to pitch and turn. Brake to level off, then cruise to follow the horizon around the planet. Hold CLIMB (Tab) for vertical thrust. The atmosphere begins 300 metres above the sea.
+
+**Landing.** AIM and CRUISE guide you in. MAP (E) in the atmosphere plots a course to another port. Steer to take over at any time. Bring the ship within 18 metres of a pad, below 32 metres altitude and under 8 m/s. Tap LAND (E) to settle onto the deck. Use the hatch to take off, even if you still have work left on shore.
+
+**Three bearings.** Answer the Meridian night phone. At Gale Array, tap PING (E) while the line crosses the green band. At Keel Sound, haul both cables and open the cage. Fly low over the poles for two optional transmissions. Once you have all three bearings, follow the high orbit course to the other ship. Brake below 6 m/s and hold for a steady match before docking.
 
 **Chapter 19, The Ship Next Door.** Look in Zebra's seat and find the recorder on the left of the flight deck. Choose a sound to send back. Compare the recordings and remember what Okafor said about timing. THROW (F) draws a listener forward. CUT (R) stops it. Reach the pressure collar before the other ship folds.
 
 **Chapter 20, Home by Ear.** Brake and release the stick until the other ship stops. Accelerate or tap CRUISE while it waits. At the fork, use AIM to switch between channels. Stop at the one that gives you time to answer. Bring the crew down above the service lift.
 
-**Free flight.** Finishing Chapter 17 opens Free flight in the Archive. Explore four sectors and recover six drifting recorders from the Providence. Brake within 91 metres and hold for the download. Stop away from a recorder and use JUMP (E) to change sector. In the ocean sector, brake within 290 metres of the surface and away from the recorders. DROP takes you down to the pier. Your story checkpoint and phone decision stay put.
+**Free flight.** Finishing Chapter 17 opens Free flight in the Archive. Explore four sectors and recover six drifting recorders from the Providence. Brake within 91 metres and hold for the download. Stop away from a recorder and use JUMP (E) to change sector. Fly through the ocean planet’s clouds to explore all three ports. Climb back into orbit and stop to change sector. Your campaign decisions stay put.
 
 **Off the Dial.** A crossover with *Ashfall: Meridian*, outside the story and open from the start. Buttons falls asleep on watch and Meridian comes in on three stations: 1923, Ashfall and Mars. TUNE (F) turns the dial and the street changes round you; RADIO (R) picks a station by name. In 1923 the Wardens walk to the horn that's talking. On Mars the suits walk to your headset, so CUT MIC (F). In Ashfall nobody walks, but watch the counter. What's shut on one station is open on another. Three request cards, one on each, open a third way to sign off.
 
