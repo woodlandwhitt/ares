@@ -35,19 +35,30 @@ func _part(at: Vector3, dims: Vector3, color: Color, shape := 0, rot := Vector3.
 		_batches[k] = group
 	_batches[k].append(_frame * Transform3D(Basis.from_euler(rot)*Basis.from_scale(dims),at))
 
+const Stage := preload("res://scripts/world/stage_set.gd")
+const SKINS := {RED: ["pad",0.8,1.0,0.7,1.0], TILE: ["plate",0.9,1.0,0.8,1.0], INK: ["tread",0.62,1.0,0.6,1.0]}
+var _done := {}
+
+func _finish(color: Color, shape: int) -> Material:
+	var key := [color,mini(shape,1)]
+	if _done.has(key):
+		return _done[key]
+	var bright := color == STEEL or color == BRASS
+	if color in [PINK, ICE, LIGHT]:
+		var m := StandardMaterial3D.new()
+		m.albedo_color = color
+		m.roughness = 0.72
+		m.emission_enabled = true
+		m.emission = color
+		m.emission_energy_multiplier = 2.1
+		_done[key] = m
+	else:
+		_done[key] = Stage.aged(color,0.32 if bright else 0.66,0.48 if bright else 0.0,shape,SKINS.get(color,[]))
+	return _done[key]
+
 func _flush(parent: Node) -> void:
 	for k: Array in _batches:
-		var m := StandardMaterial3D.new()
-		m.albedo_color = k[0]
-		m.roughness = 0.72
-		if k[0] in [PINK, ICE, LIGHT]:
-			m.emission_enabled = true
-			m.emission = k[0]
-			m.emission_energy_multiplier = 2.1
-		elif k[0] == STEEL or k[0] == BRASS:
-			m.metallic = 0.48
-			m.roughness = 0.32
-		Props.many(parent,_shapes[k[1]],m,_batches[k],78,false)
+		Props.many(parent,_shapes[k[1]],_finish(k[0],k[1]),_batches[k],78,false)
 	_batches.clear()
 
 func _solid(at: Vector3, dims: Vector3) -> void:

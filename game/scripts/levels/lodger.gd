@@ -556,11 +556,7 @@ func _finish(answer: String) -> void:
 		Patches.give("bellhop")
 	if replies.size()==3:
 		Patches.give("vacancy")
-	hud.tell(RESULTS[answer],5)
-	await wait(5)
-	await hud.title("THE LODGER    /    %d OF 3 REPLIES"%replies.size(),"NEXT    /    WAKE-UP CALL",3.2)
-	if not Game.testing:
-		Game.go("res://scenes/title.tscn")
+	Game.carry_on("wake","","",RESULTS[answer])
 
 func goal() -> Variant:
 	if stage<ROOMS:

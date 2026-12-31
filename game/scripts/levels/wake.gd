@@ -630,12 +630,9 @@ func _finish(answer: String) -> void:
 	hud.list = [["TIME","%d s"%ceili(run.time),false],["BEST","%d s"%int(book.best),ceili(run.time)==book.best],
 		["RESCUES",str(int(run.rescues)),run.rescues==0],["MISSED TAPS",str(int(run.wrong)),run.wrong==0],
 		["SHORTS",str(int(run.shorts)),run.shorts==0]]
-	hud.tell(RECEIPTS[answer],5.)
-	await wait(5.)
+	await wait(3.6)
 	hud.list = []
-	await hud.title("WAKE-UP CALL    /    %d OF 3 REPLIES"%replies.size(),"NEXT    /    RETURN TO SENDER",3.2)
-	if not Game.testing:
-		Game.go("res://scenes/sender.tscn")
+	Game.carry_on("sender","","",RECEIPTS[answer])
 
 func goal() -> Variant:
 	if stage<=WINDOW:

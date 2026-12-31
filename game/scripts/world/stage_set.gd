@@ -27,6 +27,38 @@ func coat(color: Color) -> StandardMaterial3D:
 		_paint[color] = mat
 	return _paint[color]
 
+## The same paint on something that's been in use: see stage.gdshader. Anything that glows stays plain.
+const Worn := preload("res://shaders/stage.gdshader")
+const SKINS := {"plate": preload("res://textures/g_plate.png"), "wood": preload("res://textures/g_wood.png"), "cloth": preload("res://textures/g_cloth.png"),
+	"tread": preload("res://textures/g_tread.png"), "panel": preload("res://textures/g_panel.png"), "pad": preload("res://textures/g_pad.png")}
+const MACRO := preload("res://textures/macro.png")
+var skins := {}                           # colour -> [skin, repeats a metre, joints, wear, dust]
+var _worn := {}
+
+func finish_(color: Color, shape := 0) -> Material:
+	var from := coat(color)
+	if from.emission_enabled:
+		return from
+	var key := [color, mini(shape, 1)]
+	if not _worn.has(key):
+		_worn[key] = aged(color, from.roughness, from.metallic, shape, skins.get(color, []))
+	return _worn[key]
+
+static func aged(color: Color, rough: float, metal: float, shape := 0, skin: Array = []) -> ShaderMaterial:
+	var m := ShaderMaterial.new()
+	m.shader = Worn
+	m.set_shader_parameter("color", color)
+	m.set_shader_parameter("rough", rough)
+	m.set_shader_parameter("metal", metal)
+	m.set_shader_parameter("shape", float(shape))
+	m.set_shader_parameter("macro", MACRO)
+	m.set_shader_parameter("detail", SKINS[skin[0] if skin.size() > 0 else "plate"])
+	m.set_shader_parameter("tile", skin[1] if skin.size() > 1 else 0.55)
+	m.set_shader_parameter("joint", skin[2] if skin.size() > 2 else 1.0)
+	m.set_shader_parameter("wear", skin[3] if skin.size() > 3 else 1.0)
+	m.set_shader_parameter("dusty", skin[4] if skin.size() > 4 else 1.0)
+	return m
+
 func piece(at: Vector3, dims: Vector3, color: Color, shape := 0, rot := Vector3.ZERO) -> void:
 	var key := [color,shape]
 	if not _batches.has(key):
@@ -36,13 +68,13 @@ func piece(at: Vector3, dims: Vector3, color: Color, shape := 0, rot := Vector3.
 
 func batch(parent: Node3D, reach := 65.0) -> void:
 	for k: Array in _batches:
-		Props.many(parent, _shapes[k[1]], coat(k[0]), _batches[k], reach, false)
+		Props.many(parent, _shapes[k[1]], finish_(k[0], k[1]), _batches[k], reach, false)
 	_batches.clear()
 
 func dynamic(parent: Node3D, pos: Vector3, dims: Vector3, col: Color, shape := 0) -> MeshInstance3D:
 	var m := MeshInstance3D.new()
 	m.mesh = _shapes[shape]
-	m.material_override = coat(col)
+	m.material_override = finish_(col, shape)
 	m.scale = dims
 	m.position = pos
 	m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF

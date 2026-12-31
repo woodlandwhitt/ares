@@ -13,6 +13,10 @@ func _ready() -> void:
 func push(id: String) -> void:
 	_q.append(id)
 
+## How much of the top of the screen it's using.
+func room() -> float:
+	return 0.0 if _id == "" else 78.0 * smoothstep(0.0, 0.3, _t) * (1.0 - smoothstep(4.7, 5.2, _t))
+
 func _process(dt: float) -> void:
 	if _id == "":
 		if _q.is_empty():

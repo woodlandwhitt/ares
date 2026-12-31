@@ -66,6 +66,8 @@ var _tags: Array[Rect2] = []              # labels already up, so the next one g
 
 func _ready() -> void:
 	layer = 10
+	_glass.set_corner_radius_all(10)
+	_glass.border_width_left = 3
 	visor = ColorRect.new()
 	visor.set_anchors_preset(Control.PRESET_FULL_RECT)
 	visor.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -187,6 +189,7 @@ func _process(dt: float) -> void:
 	_t += dt
 	_bars = lerpf(_bars, bars, 1.0 - exp(-dt * 3.0))
 	note_t = maxf(0.0, note_t - dt)
+	_note_y = lerpf(_note_y, Game.patch_room(), 1.0 - exp(-dt * 9.0))
 	point_t = maxf(0.0, point_t - dt)
 	for s in subs.duplicate():
 		s.left -= dt
@@ -265,9 +268,14 @@ func _tag(p: Vector2, half: Vector2, up := true) -> Vector2:
 func reading() -> bool:
 	return holding != null and is_instance_valid(holding) and holding.up > 0.5
 
-func _plate(f: Font, p: Vector2, s: String, size: int, a: float) -> void:
-	var w := f.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
-	draw_.draw_rect(Rect2(p.x - w * 0.5 - 18, p.y - size - 2, w + 36, size + 14), Color(Game.INK, 0.86 * a))
+var _glass := StyleBoxFlat.new()
+var _note_y := 0.0
+
+## What's being told: the lines, how big, and how far down. Under a patch, while one's being sewn on.
+func _told(s: Vector2, f: Font) -> Array:
+	var ns := int(23 * clampf(float(Game.settings.text_size), 1.0, 1.5))
+	var lines := Fit.lines(f, note, ns, s.x * 0.50)
+	return [lines, ns, maxf(s.y * 0.155, _safe.position.y + ns * 1.6) + _note_y]
 
 func _paint() -> void:
 	var s := draw_.size
@@ -300,7 +308,8 @@ func _paint() -> void:
 	if not showing.is_empty():
 		_tags.append(Rect2(_safe.get_center().x-column*0.5,_low,column,bottom-_low))
 	if note_t > 0.0 and note != "":
-		_tags.append(Rect2(s.x * 0.26, s.y * 0.17 - 24.0, s.x * 0.48, Fit.lines(text, note, 22, s.x * 0.46).size() * 28.0 + 8.0))
+		var told := _told(s, text)
+		_tags.append(Rect2(s.x * 0.23, told[2] - told[1] * 1.12, s.x * 0.54, told[0].size() * told[1] * 1.28 + told[1] * 0.52))
 	if display > 0.01 and playing and helmet and not claims.is_empty():
 		_tags.append(Rect2(0, 0, s.x * 0.17 + 40.0, _side + 8.0))
 	for r in choice_rects:
@@ -411,14 +420,22 @@ func _paint() -> void:
 		_point(s, mono)
 	if note_t > 0.0 and note != "":
 		var na := clampf(note_t, 0, 1)
-		var nl := Fit.lines(text, note, 22, s.x * 0.46)
-		var ny := s.y * 0.17
+		var box := _told(s, text)
+		var nl: PackedStringArray = box[0]
+		var ns: int = box[1]
+		var top: float = box[2]
 		if reading():
-			ny = 30.0
-			for q in nl.size():
-				_plate(text, Vector2(s.x * 0.5, ny + q * 28), nl[q], 22, na)
+			top = 30.0
+		var wide := 0.0
 		for q in nl.size():
-			_text(text, Vector2(s.x * 0.5, ny + q * 28), nl[q], 22, Color(Game.CREAM, na), true, 6)
+			wide = maxf(wide, Fit.wide(text, nl[q], ns))
+		# a strip of smoked glass behind it: Mars is bright, and signs have words of their own
+		var r := Rect2(s.x * 0.5 - wide * 0.5 - 26.0, top - ns * 1.12, wide + 52.0, nl.size() * ns * 1.28 + ns * 0.52)
+		_glass.bg_color = Color(0.035, 0.028, 0.03, (0.90 if reading() else 0.66) * na)
+		_glass.border_color = Color(Game.ORANGE, 0.75 * na)
+		draw_.draw_style_box(_glass, r)
+		for q in nl.size():
+			_text(text, Vector2(s.x * 0.5, top + q * ns * 1.28), nl[q], ns, Color(Game.CREAM, na), true, 3)
 	if bool(Game.settings.show_fps):
 		_text(mono, Vector2(10, s.y - 10), "%d fps  %d draws  %dk tris" % [Engine.get_frames_per_second(), int(RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME)), int(RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME) / 1000.0)], 14, Game.GREEN)
 
@@ -689,21 +706,21 @@ func _smell(s: Vector2) -> void:
 ## What needs doing, in the order it was written down.
 func _list(s: Vector2, mono: Font, bold: Font) -> void:
 	var ts := clampf(float(Game.settings.text_size), 1.0, 1.4)
-	var n := int(15 * ts)
-	var row := 24.0 * ts
+	var n := int(18 * ts)
+	var row := 28.0 * ts
 	var x := maxf(s.x * 0.045, _safe.position.x + 12.0)
-	var y := maxf(s.y * 0.085, _safe.position.y + 22.0 * ts)
+	var y := maxf(s.y * 0.085, _safe.position.y + 24.0 * ts)
 	var keyw := 0.0
 	var valw := 0.0
 	for r: Array in list:
 		keyw = maxf(keyw, Fit.wide(mono, r[0], n))
 		valw = maxf(valw, Fit.wide(bold, str(r[1]), n))
 	var w := minf(20.0 + keyw + 22.0 + valw + 26.0, s.x * 0.34)
-	draw_.draw_rect(Rect2(x - 12, y - 20 * ts, w, 12 * ts + list.size() * row), Color(Game.INK, 0.52))
-	draw_.draw_rect(Rect2(x - 12, y - 20 * ts, 3, 12 * ts + list.size() * row), Color(Game.TEAL, 0.9))
+	draw_.draw_rect(Rect2(x - 12, y - 23 * ts, w, 13 * ts + list.size() * row), Color(Game.INK, 0.62))
+	draw_.draw_rect(Rect2(x - 12, y - 23 * ts, 3, 13 * ts + list.size() * row), Color(Game.TEAL, 0.9))
 	for r: Array in list:
 		var done: bool = r[2]
-		draw_.draw_rect(Rect2(x, y - 10, 10, 10), Color(Game.CREAM, 0.8), done, -1.0 if done else 1.5)
+		draw_.draw_rect(Rect2(x, y - 12 * ts, 11 * ts, 11 * ts), Color(Game.TEAL if done else Game.CREAM, 0.8), done, -1.0 if done else 1.5)
 		_text(mono, Vector2(x + 20, y), r[0], n, Color(Game.CREAM, 0.45 if done else 0.75))
 		var vx := 20.0 + keyw + 22.0
 		_text(bold, Vector2(x + vx, y), str(r[1]), Fit.size(bold, str(r[1]), n, w - vx - 18.0), Color(Game.CREAM, 0.45) if done else (Game.RED if r.size() > 3 and r[3] else Game.CREAM))

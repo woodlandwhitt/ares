@@ -563,12 +563,9 @@ func _finish() -> void:
 		Sfx.ui("bird_call",-6)
 	hud.tell(ENDING[run.answer],6)
 	await wait(6)
-	await hud.title("PRETTY BIRD    /    %d OF 4 WITNESSES"%run.found.size(),"CASE CLOSED",3.1)
 	Sfx.ui("kettle_start",-9,0.84)
-	hud.tell("Back at camp, Buttons asks for five more minutes. His eyes are closed. The voice comes from inside the kettle.",7)
-	await wait(7.0)
-	if not Game.testing:
-		Game.go("res://scenes/title.tscn")
+	Game.carry_on("dream","PRETTY BIRD    /    %d OF 4 WITNESSES"%run.found.size(),"CASE CLOSED",
+		"Back at camp, Buttons asks for five more minutes. His eyes are closed. The voice comes from inside the kettle.")
 
 func _transmit() -> void:
 	if Radio.busy():

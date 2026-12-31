@@ -481,11 +481,7 @@ func _finish() -> void:
 	if replies.size()==3:
 		Patches.give("switchboard")
 	await _movie("in")
-	hud.tell(RESULTS[run.answer],5.8)
-	await wait(5.8)
-	await hud.title("IT'S ONLY US    /    %d OF 3 REPLIES"%replies.size(),"NEXT    /    THE LODGER",3.3)
-	if not Game.testing:
-		Game.go("res://scenes/title.tscn")
+	Game.carry_on("lodger","","",RESULTS[run.answer])
 
 func goal() -> Variant:
 	if stage>=RUN:

@@ -1472,18 +1472,24 @@ func _finish(answer: String) -> void:
 		cabin.pilot.current = true
 	hud.list = [["TIME","%d s"%ceili(run.time),false],["BEST","%d s"%book.best,ceili(run.time)==book.best],
 		["RESCUES",str(run.rescues),run.rescues==0],["IMPACTS",str(run.hits),run.hits==0]]
-	hud.tell(NOTES[leg],4.)
-	await wait(4.2)
-	hud.list = []
-	await hud.title(END[leg],"SEVEN HOME    /    TWO RETURNS" if leg==3 else "NEXT    /    "+END[leg+1],2.67)
+	if leg==3:
+		hud.tell(NOTES[leg],5.)
+		await wait(5.2)
+		hud.list = []
+		await hud.title("TWO RETURNS","SEVEN HOME",3.4)
+	else:
+		await wait(3.8)
+		hud.list = []
 	_next_chapter()
 
 func _next_chapter() -> void:
 	if over: return
 	over = true
 	Controls.release_all()
-	if not Game.testing:
-		Game.go("res://scenes/%s.tscn"%("title" if leg==3 else KEYS[leg+1]))
+	if leg<3:
+		Game.carry_on(KEYS[leg+1],"","",NOTES[leg])
+	elif not Game.testing:
+		Game.go("res://scenes/title.tscn")
 
 func _process(dt: float) -> void:
 	if mode=="helm" and Controls.tapped("radio"):

@@ -2,6 +2,24 @@ extends Node
 ## monkey: presses anything. args: scene checkpoint seconds seed [difficulty] [lost,ids]
 var l: Node
 var caughts := 0
+var smart := false                        # heads for whatever the arrow points at, most of the time
+var _aim := 0.0
+var _off := Vector3.ZERO
+func _wander(dt: float) -> void:
+	if not l.has_method("goal") or not l.player:
+		return
+	var g: Variant = l.goal()
+	if g == null or (g is Object and not is_instance_valid(g)):
+		return
+	var at: Vector3 = g if g is Vector3 else g.global_position
+	_aim -= dt
+	if _aim <= 0.0:
+		_aim = randf_range(1.0, 4.0)
+		_off = Vector3(randf_range(-2, 2), 0, randf_range(-2, 2)) if randf() < 0.5 else Vector3.ZERO
+	var d: Vector3 = at + _off - l.player.global_position
+	var far := Vector2(d.x, d.z).length()
+	l.player.face(atan2(-d.x, -d.z), clampf(atan2(at.y - l.player.cam.global_position.y, maxf(far, 0.3)), -1.0, 1.0))
+	Controls.bot_move = Vector2(0, 1) if far > 1.4 else Vector2(randf_range(-0.4, 0.4), 0.2)
 func _ready() -> void:
 	var a := OS.get_cmdline_user_args()
 	seed(int(a[3]))
@@ -11,6 +29,9 @@ func _ready() -> void:
 	Game.settings.raise = [0.0, 0.18].pick_random()
 	Game.settings.difficulty = int(a[4]) if a.size() > 4 else 1
 	Game.progress.done = {"words": 1}
+	if OS.has_environment("PROG"):
+		var q: Dictionary = JSON.parse_string(OS.get_environment("PROG"))
+		for k in q: Game.progress[k] = q[k]
 	if a.size() > 5 and a[5] != "-":
 		for k in a[5].split(","): Game.progress.done[k] = true
 	Game.checkpoint = int(a[1])
@@ -22,6 +43,7 @@ func _ready() -> void:
 	var mv := Vector2.ZERO
 	var look := Vector2.ZERO
 	var acts := {}
+	smart = OS.has_environment("SMART")
 	while t < float(a[2]):
 		await get_tree().process_frame
 		var dt := get_process_delta_time()
@@ -43,8 +65,11 @@ func _ready() -> void:
 			continue
 		if randf() < dt * 0.7: mv = Vector2.from_angle(randf() * TAU) * randf_range(0.0, 1.0) if randf() < 0.6 else Vector2(randf_range(-0.2, 0.2), 1)
 		if randf() < dt * 0.9: look = Vector2(randf_range(-4, 4), randf_range(-1.6, 1.6)) if randf() < 0.6 else Vector2.ZERO
-		Controls.bot_move = mv
-		Controls.touch_look += look
+		if smart and randf() < 0.985:
+			_wander(dt)
+		else:
+			Controls.bot_move = mv
+			Controls.touch_look += look
 		if randf() < dt * 1.2:
 			var k: String = ["jump", "use", "use", "use", "radio", "radio", "ability", "hint", "thumb", "pick1", "pick2", "pick3"].pick_random()
 			acts[k] = acts.get(k, 0) + 1

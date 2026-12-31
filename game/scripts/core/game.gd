@@ -117,6 +117,9 @@ func patched(id: String) -> void:
 	if _patch_card:
 		_patch_card.push(id)
 
+func patch_room() -> float:
+	return _patch_card.room() if _patch_card else 0.0
+
 func set_setting(k: String, v: Variant) -> void:
 	settings[k] = v
 	if testing:
@@ -421,6 +424,13 @@ func on_to(chapter: String, line := "", word := "") -> void:
 	if not testing and chapter in FieldNotes.BEFORE:
 		await field_note(FieldNotes.BEFORE[chapter])
 	passage.cross(chapter, line, word)
+
+## The same, from Chapter 9 on. Those keep a logbook each, so there's no bookmark to move.
+func carry_on(chapter: String, line := "", word := "", then := "") -> void:
+	if testing:
+		return
+	save()
+	passage.cross(chapter, line, word, then)
 
 func again() -> void:
 	returning = true

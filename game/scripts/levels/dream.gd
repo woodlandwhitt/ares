@@ -545,12 +545,9 @@ func _wake() -> void:
 	Sfx.ui("kettle",-8)
 	hud.tell(ENDS[run.answer],6.8)
 	await wait(6.8)
-	await hud.title("FIVE MORE MINUTES    /    %d BLINKS"%int(run.blinks),"07   :   00",3.0)
 	Sfx.ui("click",-3)
-	hud.tell("Kepler circles a speck in the photograph. It's the big dish on the far side. In the second picture it’s pointing at camp.",7)
-	await wait(7.0)
-	if not Game.testing:
-		Game.go("res://scenes/title.tscn")
+	Game.carry_on("dish","FIVE MORE MINUTES    /    %d BLINKS"%int(run.blinks),"07 : 00",
+		"Kepler circles a speck in the photograph. It's the big dish on the far side. In the second picture it’s pointing at camp.")
 
 func _gate_index() -> int:
 	if stage==HOME:

@@ -398,11 +398,8 @@ func _finish(answer: String) -> void:
 	await Game.fade(0,0.8)
 	hud.tell(OUTCOMES[answer],5)
 	await wait(5)
-	await hud.title("MAIN STREET, MARS    /    %d OF 3 CHECKS" % run.checks.size(),"OPEN ALL NIGHT",3.1)
-	hud.tell("Reg hears the bird whistle from the empty cage. The tunnel whistles back." if answer=="claim" else "A whistle comes from the service tunnel. Reg goes to find out who answered.",5.5)
-	await wait(5.6)
-	if not Game.testing:
-		Game.go("res://scenes/title.tscn")
+	Game.carry_on("bird","MAIN STREET, MARS    /    %d OF 3 CHECKS" % run.checks.size(),"OPEN ALL NIGHT",
+		"Reg hears the bird whistle from the empty cage. The tunnel whistles back." if answer=="claim" else "A whistle comes from the service tunnel. Reg goes to find out who answered.")
 
 func _phone_home() -> void:
 	silence()

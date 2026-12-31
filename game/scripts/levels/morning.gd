@@ -412,11 +412,8 @@ func _answer(reply: String) -> void:
 	night = false
 	_lamp.visible = false
 	air_of("air_mars")
-	await hud.title("CHAPTER NINE    /    %ds     •     BEST %ds" % [int(run.time), int(book.best)], "SEVEN PRESENT", 3.1)
-	hud.tell("The town powers our recycler. Twelve days of air. Gary takes the wheel. Nibs packs eleven lunches.", 6.0)
-	await wait(6.5)
-	if not Game.testing:
-		Game.go("res://scenes/title.tscn")
+	Game.carry_on("road", "ROLL CALL    /    %d S    /    BEST %d S" % [int(run.time), int(book.best)], "SEVEN PRESENT",
+		"The town powers our recycler. Twelve days of air. Gary takes the wheel. Nibs packs eleven lunches.")
 
 func _process(dt: float) -> void:
 	if finished:

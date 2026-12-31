@@ -4,11 +4,15 @@ extends CanvasLayer
 ## The next place is built behind it, and then it clears, and you're there. Nothing cuts, and nobody goes back to a menu.
 
 const Chapters := preload("res://scripts/ui/chapters.gd")
-const NEXT := {"backyard": "opening", "opening": "launch", "launch": "mars", "mars": "wreck", "wreck": "arrival", "arrival": "climb", "climb": "hush", "hush": "bones", "bones": "actual", "actual": "aboard"}
+const NEXT := {"backyard": "opening", "opening": "launch", "launch": "mars", "mars": "wreck", "wreck": "arrival", "arrival": "climb", "climb": "hush", "hush": "bones", "bones": "actual", "actual": "aboard",
+	"morning": "road", "road": "street", "street": "bird", "bird": "dream", "dream": "dish", "dish": "lodger", "lodger": "wake", "wake": "sender", "sender": "coast", "coast": "double", "double": "homeward"}
 const LAST := {"backyard": 0, "opening": 1, "launch": 3, "mars": 2, "wreck": 4, "arrival": 3, "climb": 5, "hush": 4, "bones": 5, "actual": 6}      # when to start getting the next one ready
 # what the light's like where you're going: low, high
 const HUES := {"launch": [Color("3a1a12"), Color("0a0c16")], "mars": [Color("6a2c14"), Color("150d0c")], "wreck": [Color("141a2c"), Color("06070d")], "arrival": [Color("5a2a17"), Color("120d10")],
-	"climb": [Color("4a2a26"), Color("0d111f")], "hush": [Color("5a3214"), Color("0c0806")], "bones": [Color("3b2414"), Color("0b0a10")], "actual": [Color("7a3f1c"), Color("171122")]}
+	"climb": [Color("4a2a26"), Color("0d111f")], "hush": [Color("5a3214"), Color("0c0806")], "bones": [Color("3b2414"), Color("0b0a10")], "actual": [Color("7a3f1c"), Color("171122")],
+	"road": [Color("7a4420"), Color("1c1518")], "street": [Color("3a1a20"), Color("07131a")], "bird": [Color("0f3a3e"), Color("070a14")], "dream": [Color("3c1c30"), Color("120a1c")],
+	"dish": [Color("2a3550"), Color("0a0c18")], "lodger": [Color("4a1418"), Color("0a1212")], "wake": [Color("0c3038"), Color("05080f")], "sender": [Color("7a3a1c"), Color("180e14")],
+	"coast": [Color("14505a"), Color("081226")], "double": [Color("2c1430"), Color("05060f")], "homeward": [Color("1c3a6a"), Color("06081a")]}
 
 var face: Control
 var on := 0.0                             # how much of it there is
@@ -19,6 +23,7 @@ var cards: Array = []                     # [top, big, how there it is, how ther
 var waiting := false                      # built, and hasn't said it's ready yet
 var up_t := 0.0
 var _t := 0.0
+var head := ""
 var note := ""                            # what Zebra wrote about the last one
 var _note_a := 0.0
 var _dust: Array = []
@@ -52,8 +57,6 @@ func prepare(scene: String) -> void:
 	_want = []
 	var all: Variant = Game.read_json("res://data/needs.json") if FileAccess.file_exists("res://data/needs.json") else {}
 	var which := scene if scene != "after" else "after_%s" % Game.progress.done.get("ending", "")
-	if which == "morning":
-		which = "basin"
 	for p: String in (all as Dictionary).get(which, []):
 		_want.append(p)
 	_want.append("res://scenes/%s.tscn" % scene)
@@ -75,10 +78,13 @@ func _load_some() -> void:
 			_asked.append(p)
 
 ## From here to there. `line` and `word` are as much of page 40 as anybody's got.
-func cross(scene: String, line := "", word := "") -> void:
+## `then` is where things stand, for the chapters that say so.
+func cross(scene: String, line := "", word := "", then := "") -> void:
 	prepare(scene)
 	showing = scene
-	note = Game.log_line(scene)
+	_hurry = false
+	note = then if then != "" else Game.log_line(scene)
+	head = "MISSION LOG" if then != "" else "FROM ZEBRA'S BINDER"
 	_note_a = 0.0
 	cards.clear()
 	visible = true
@@ -98,7 +104,7 @@ func cross(scene: String, line := "", word := "") -> void:
 	var c: Array = Chapters.card(scene)
 	cards.append([c[0], c[1], 0.0, 1.0])
 	Sfx.ui("title_hit", -6.0, 0.94, "Music")
-	up_t = 0.0 if note == "" else -1.6          # long enough to read it
+	up_t = 0.0 if note == "" else 3.4 - clampf(note.length() / 15.0, 5.0, 9.5)          # long enough to read it
 	await _held(1.1)
 	var t := 0.0
 	while not ready_() and t < 25.0:
@@ -107,10 +113,25 @@ func cross(scene: String, line := "", word := "") -> void:
 	waiting = true
 	Game.checkpoint = 0
 	Game.swap("res://scenes/%s.tscn" % scene)
-	# if the chapter never says it's ready, it doesn't get to keep you here
-	await _held(14.0)
+	# if the chapter never says it's ready, or you've been there before and there's nothing to say, it doesn't get to keep you here
+	var up := 0.0
+	var going := 0.0
+	while waiting and showing == scene and up < 14.0:
+		await get_tree().process_frame
+		var dt := get_process_delta_time()
+		up += dt
+		var l := get_tree().current_scene as Level
+		going = going + dt if l and l.hud and l.hud.playing and l.player else 0.0
+		if going > 0.7:
+			break
 	if waiting and showing == scene:
-		arrive(0.0)
+		arrive(3.4 if going > 0.0 else 0.0)
+
+var _hurry := false                       # they've read it
+
+func _input(e: InputEvent) -> void:
+	if visible and to > 0.0 and (e is InputEventScreenTouch or e is InputEventMouseButton or e is InputEventKey) and e.is_pressed() and not e.is_echo():
+		_hurry = true
 
 func _held(secs: float) -> void:
 	await get_tree().create_timer(secs, true, false, true).timeout
@@ -119,7 +140,7 @@ func _held(secs: float) -> void:
 func arrive(least := 3.4) -> void:
 	for i in 6:
 		await get_tree().process_frame
-	while up_t < least:
+	while up_t < least and not (_hurry and up_t > -2.6):
 		await get_tree().process_frame
 	waiting = false
 	showing = ""
@@ -142,7 +163,7 @@ func _process(dt: float) -> void:
 	_t += dt
 	up_t += dt
 	on = move_toward(on, to, dt / fade_)
-	_note_a = move_toward(_note_a, 1.0 if cards.size() > 0 and cards[-1][1] == Chapters.card(showing)[1] and up_t > -1.0 else (_note_a if showing == "" else 0.0), dt / 0.9)
+	_note_a = move_toward(_note_a, 1.0 if cards.size() > 0 and cards[-1][1] == Chapters.card(showing)[1] and cards[-1][2] > 0.8 else (_note_a if showing == "" else 0.0), dt / 0.9)
 	for c: Array in cards:
 		c[2] = move_toward(c[2], c[3], dt / 0.7)
 	if on <= 0.0:
@@ -170,9 +191,9 @@ func _paint() -> void:
 		var q := smoothstep(0.0, 1.0, _note_a) * a
 		var text := Game.font("text")
 		var ns := int(21 * clampf(float(Game.settings.text_size), 1.0, 1.5))
-		var ls := Fit.lines(text, note, ns, s.x * 0.62)
+		var ls := Fit.lines(text, note, ns, s.x * 0.66)
 		var y := s.y * 0.745 - (ls.size() - 1) * ns * 1.3
-		face.draw_string(mono, Vector2(s.x * 0.5 - Fit.wide(mono, "FROM ZEBRA'S BINDER", 15) * 0.5, y - ns * 1.25), "FROM ZEBRA'S BINDER", HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Color(Game.ORANGE, q * 0.9))
+		face.draw_string(mono, Vector2(s.x * 0.5 - Fit.wide(mono, head, 15) * 0.5, y - ns * 1.35), head, HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Color(Game.ORANGE, q * 0.9))
 		for i in ls.size():
 			face.draw_string(text, Vector2(s.x * 0.5 - Fit.wide(text, ls[i], ns) * 0.5, y + i * ns * 1.3), ls[i], HORIZONTAL_ALIGNMENT_LEFT, -1, ns, Color(Game.CREAM, q * 0.92))
 	for c: Array in cards:

@@ -572,13 +572,12 @@ func _finish(answer: String) -> void:
 			await wait(0.64)
 	await wait(4)
 	Sfx.ui("rumble",-7,0.75)
-	await hud.title("DAY 11    /    1,000 MILES    /    %d OF 15 SIGNALS"%score,"ARE WE THERE YET",3)
-	hud.tell("The lift drops under Mars. Three dark streets and a diner. Nibs takes the torch.",6)
 	Voice.speak("cab13")
-	await wait(6)
+	await wait(3.4)
 	if not Game.testing:
 		await Game.night_shift(3)
-		Game.go("res://scenes/title.tscn")
+	Game.carry_on("street","DAY 11    /    1,000 MILES    /    %d OF 15 SIGNALS"%score,"WE'RE THERE",
+		"The lift drops under Mars. Three dark streets and a diner. Nibs takes the torch.")
 
 func caught(_by: Node) -> void:
 	if _rescue or over or _decision or Game.has_meta("safe"):
